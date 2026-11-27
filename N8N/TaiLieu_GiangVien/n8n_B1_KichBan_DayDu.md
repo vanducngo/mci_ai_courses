@@ -2,6 +2,19 @@
 
 > **Học Viện Đào Tạo Công Nghệ MCI Việt Nam** · Khóa **n8n Mastery** · Giảng viên: **Văn Đức Ngọ**
 
+> [!IMPORTANT]
+> 📂 **MỞ SẴN TRƯỚC GIỜ DẠY** (cửa sổ riêng, cạnh slide). Trong kịch bản, chỗ nào cần lật sang file sẽ có ô **📂 MỞ FILE** như ô này.
+>
+> | File | Thư mục | Mở ở |
+> | --- | --- | --- |
+> | `B1_PhuLucA_DuAn_LaNhoStore.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Slide 2 |
+> | `B1_BangChieu.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Slide 5 (trang 1), 6 (trang 2), 9 (trang 3), 17 (trang 4) |
+> | `1_Huong_dan_cai_dat_n8n_MCI.pdf` | `N8N/TaiLieu_HocVien/` | Slide 10, khi có bạn KẸT cài đặt |
+> | `B1_PhuLucF_LoiThuongGap.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Slide 10, Lab 01, Lab 02, demo lịch: khi nhiều bạn cùng lỗi |
+> | `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Lab 01, Lab 02: gửi riêng cho bạn bị tụt lại |
+> | `B1_PhuLucG_TomTat_BaiVeNha.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Demo lịch (khi trễ), slide 20 |
+> | `B1_PhuLucB_CauHoiThuongGap.pdf` | `N8N/TaiLieu_HocVien/Buoi1/` | Slide 20, hỏi đáp |
+
 ---
 
 # PHẦN 1 · TỔNG QUAN (SLIDE 1–7)
@@ -88,7 +101,11 @@
 
 ### 🖥 Thao tác: chiếu sơ đồ project
 
-Chiếu Phụ lục A (bảng A.1 và sơ đồ A.2), hoặc vẽ lên bảng:
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucA_DuAn_LaNhoStore.pdf` → mục **A.3 Sơ đồ toàn bộ hệ thống**
+> Chiếu khi nói "n8n nhận, xử lý, báo". Không mở được thì vẽ lên bảng hình dưới.
+
+Hình vẽ lên bảng nếu không chiếu:
 
 ```text
    NHẬN                    XỬ LÝ                       BÁO / LƯU
@@ -101,6 +118,10 @@ Chiếu Phụ lục A (bảng A.1 và sơ đồ A.2), hoặc vẽ lên bảng:
 > Xuyên suốt 6 buổi, chúng ta làm cho **một cửa hàng online giả tên là Lá Nhỏ Store**. Cửa hàng bán đồ gốm thủ công, trà và quà tặng, nhận đơn qua Website, Fanpage và Zalo. Nhân viên ở đây đang làm rất nhiều việc lặp lại bằng tay.
 >
 > Mỗi buổi, chúng ta dùng n8n thay **một** việc lặp lại của cửa hàng. Hết khóa, các bạn có cả một "văn phòng tự động" với 6 workflow.
+
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucA_DuAn_LaNhoStore.pdf` → mục **A.4 Bạn sẽ thấy gì sau mỗi buổi**
+> Giữ màn hình ở mục này trong lúc đọc bảng 6 buổi bên dưới, để học viên thấy kết quả mẫu của từng buổi.
 
 Đọc bảng, mỗi dòng 20–30 giây:
 
@@ -202,7 +223,11 @@ Chiếu Phụ lục A (bảng A.1 và sơ đồ A.2), hoặc vẽ lên bảng:
 
 ### 🖥 Thao tác
 
-Chiếu slide 5, mở song song **`B1_BangChieu.pdf` trang 1** (bảng đã sửa các chỗ slide nói chưa chính xác). Đọc hàng **"Định giá thực thi"** trước, vì đó là khác biệt dễ thấy nhất. Sau đó đọc "Self-host", "Mô hình mã nguồn", cuối cùng "AI".
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_BangChieu.pdf` → **trang 1** (n8n, Zapier, Make)
+> Chiếu slide 5 vài giây rồi chuyển sang trang này: bảng đã sửa các chỗ slide nói chưa chính xác.
+
+Đọc hàng **"Định giá thực thi"** trước, vì đó là khác biệt dễ thấy nhất. Sau đó đọc "Self-host", "Mô hình mã nguồn", cuối cùng "AI".
 
 ### 🗣 Lời thoại: cách tính phí (1,5 phút)
 
@@ -261,7 +286,9 @@ Chiếu slide 5, mở song song **`B1_BangChieu.pdf` trang 1** (bảng đã sử
 
 ### 🖥 Thao tác: vẽ hoặc chiếu bảng chi phí
 
-Chiếu **`B1_BangChieu.pdf` trang 2**.
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_BangChieu.pdf` → **trang 2** ("0 đồng" và bảng giá)
+> Chiếu ngay sau đoạn lời thoại 0 đồng, thay cho việc vẽ bảng.
 
 Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại trước khi dạy.**
 
@@ -354,7 +381,9 @@ Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại
 
 ### 🖥 Thao tác: chiếu hoặc vẽ bảng chi tiết
 
-Chiếu **`B1_BangChieu.pdf` trang 3**. Bảng này cũng có trong Phụ lục G gửi học viên.
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_BangChieu.pdf` → **trang 3** (Cloud hay self-host)
+> Chiếu sau hình ảnh thuê nhà/xây nhà. Bảng này cũng có trong Phụ lục G gửi học viên.
 
 |                                         | **n8n Cloud**                          | **Self-host (máy mình hoặc VPS)**                              |
 | --------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
@@ -401,6 +430,13 @@ Chiếu **`B1_BangChieu.pdf` trang 3**. Bảng này cũng có trong Phụ lục 
 ### 🗣 Lời thoại: lớp mình làm hơi khác slide (30 giây)
 
 > Slide ghi lệnh `npx n8n`. Lớp mình dùng cách **chắc chắn hơn**, như trong file PDF hướng dẫn các bạn đã làm: cài Node.js **24** bằng công cụ **fnm**, rồi cài n8n **ghim đúng phiên bản 2.48.7**. Mục đích là cả lớp dùng **giống hệt nhau**, để khi một bạn gặp lỗi thì cả lớp cùng hiểu.
+
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `1_Huong_dan_cai_dat_n8n_MCI.pdf` → (thư mục `N8N/TaiLieu_HocVien/`)
+> Mở khi có bạn KẸT ở phần kiểm tra cả lớp: chỉ đúng bước trong file hướng dẫn cài đặt các bạn đã làm ở nhà.
+>
+> 📂 **MỞ FILE:** `B1_PhuLucF_LoiThuongGap.pdf` → mục **Lỗi khi chạy n8n**
+> Chiếu khi nhiều bạn cùng báo `ERR_CONNECTION_REFUSED` hoặc không nhận lệnh `n8n`.
 
 ### 🗣 Lời thoại: giải thích từng thành phần (1,5 phút)
 
@@ -766,7 +802,9 @@ Nói khi cả lớp đang nhìn canvas. Trỏ chuột vào từng chỗ.
 
 ### 🖥 Thao tác: vẽ lên bảng (không đọc slide)
 
-Không có bảng trắng: chiếu **`B1_BangChieu.pdf` trang 4** (có sơ đồ, mẫu JSON, Fixed/Expression).
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_BangChieu.pdf` → **trang 4** (Trigger → Transform → Action)
+> Không có bảng trắng thì chiếu trang này thay cho vẽ: có sơ đồ, mẫu JSON, Fixed/Expression.
 
 ```text
  [Trigger]  ───►  [Transform]  ───►  [Action]
@@ -843,6 +881,12 @@ Không có bảng trắng: chiếu **`B1_BangChieu.pdf` trang 4** (có sơ đồ
 **Mục tiêu:** học viên thấy dữ liệu chảy từ node này sang node kia; đọc được INPUT, Parameters, OUTPUT; phân biệt Fixed và Expression; phân biệt Execute step và Execute workflow.
 
 **Câu chốt phải thuộc:** *"Trigger bắn ra 1 item, Edit Fields thêm dữ liệu vào item đó. Mọi workflow sau này chỉ là thêm node vào chuỗi này."*
+
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucF_LoiThuongGap.pdf` → mục **Lỗi trong Lab 01**
+> Mở sẵn. Khi từ 3 bạn trở lên cùng gặp một lỗi (Fixed/Expression, sai giờ, kéo thả nhầm ô), chiếu mục này cho cả lớp thay vì sửa từng máy.
+>
+> 📂 **GỬI RIÊNG:** `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` → mục **LAB 01** cho bạn bị tụt lại, để tự đuổi theo từng bước.
 
 **Kết quả cuối Lab 01:**
 
@@ -998,6 +1042,12 @@ Cách chuyển sang Expression: rê chuột lên ô Value, bấm chữ **Express
 **Mục tiêu:** tạo credential an toàn; đưa dữ liệu ra ứng dụng thật; hiểu bẫy `$json`; so sánh hai kiểu kết nối.
 
 **Câu chốt phải thuộc:** *"Token cho biết bot nào gửi. Chat ID cho biết gửi cho ai. `$json` là dữ liệu của node ngay trước."*
+
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucF_LoiThuongGap.pdf` → mục **Lỗi trong Lab 02** và **Trông giống lỗi nhưng không phải lỗi**
+> Chiếu khi nhiều bạn gặp `chat not found`, `Unauthorized`, tin Discord trống; hoặc hỏi về tam giác vàng, dòng "sent automatically with n8n", chữ `sendLegacy: undefined`.
+>
+> 📂 **GỬI RIÊNG:** `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` → mục **LAB 02** cho bạn bị tụt lại.
 
 **Kết quả cuối Lab 02:**
 
@@ -1166,7 +1216,7 @@ Cách chuyển sang Expression: rê chuột lên ô Value, bấm chữ **Express
 ### ⏩ Co giãn
 
 - **Trễ ở mốc 01:55** (chưa xong Telegram): giao Discord về nhà, đi thẳng sang demo lịch. **Không cắt Telegram.**
-- Một số học viên KẸT Telegram: cho Import file JSON cứu hộ, chỉ cần tạo credential và sửa Chat ID.
+- Một số học viên KẸT Telegram: cho Import file JSON cứu hộ, chỉ cần tạo credential và sửa Chat ID. ⚠ **File JSON cứu hộ chưa có** trong `TaiLieu_HocVien/Buoi1/`: xuất `01_ThongBao.json` từ máy giảng viên trước buổi học.
 - **Dư giờ:** "thí nghiệm phá":
 
 | 💥 Làm                                                                                                 | Quan sát                                                   |
@@ -1187,6 +1237,10 @@ Cách chuyển sang Expression: rê chuột lên ô Value, bấm chữ **Express
 **Mục tiêu:** học viên thấy workflow **tự chạy** không cần bấm; thấy tận mắt giới hạn của local; biết Publish/Unpublish và Export JSON.
 
 **Câu chốt phải thuộc:** *"Trigger đổi, các node sau y nguyên. Và local tắt là lịch dừng."*
+
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucF_LoiThuongGap.pdf` → mục **Lỗi khi thử lịch chạy (bài về nhà)**
+> Mở khi học viên hỏi "đã Publish mà không thấy tin", "tin đến liên tục", "sai giờ".
 
 ### Bước 1 · Thay trigger bằng lịch (4 phút)
 
@@ -1238,7 +1292,7 @@ Cách chuyển sang Expression: rê chuột lên ô Value, bấm chữ **Express
 ### ⏩ Co giãn
 
 - **Trễ:** chỉ làm Bước 1, 2, 4 (8 phút); Bước 5 chỉ nói; Bước 6 giao về nhà.
-- **Rất trễ:** chỉ nói và giao toàn bộ về nhà theo Phụ lục G.
+- **Rất trễ:** chỉ nói và giao toàn bộ về nhà: chiếu `B1_PhuLucG_TomTat_BaiVeNha.pdf` mục **Hướng dẫn bài 2: lời chào lúc 8:00 mỗi ngày**.
 
 ---
 
@@ -1281,6 +1335,10 @@ Hỏi miệng hoặc cho gõ vào khung chat. Gọi tên ngẫu nhiên, ưu tiê
 
 - Ai trả lời sai câu 2 hoặc 3: ghi tên, đầu Buổi 2 ôn lại 2 phút.
 
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucG_TomTat_BaiVeNha.pdf` → mục **Bài về nhà**, rồi **Hướng dẫn bài 2**
+> Chiếu trong lúc đọc 4 bài về nhà, để học viên chụp lại hoặc biết file nào cần đọc.
+
 ### 🗣 Lời thoại: giao bài về nhà (2 phút)
 
 > Bài về nhà, mình gửi kèm file PDF:
@@ -1313,10 +1371,15 @@ Gửi vào nhóm lớp các file PDF trong `N8N/TaiLieu_HocVien/Buoi1/`:
 | `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` | Làm lại Lab từng bước  |
 | `B1_PhuLucF_LoiThuongGap.pdf`         | Tự sửa lỗi               |
 | `B1_PhuLucG_TomTat_BaiVeNha.pdf`      | Tóm tắt và bài về nhà |
+| `B1_BangChieu.pdf`                    | Các bảng đã chiếu trên lớp |
 
 ### Hỏi đáp và đánh giá (2 phút)
 
-- Mở hỏi đáp. Câu hỏi khó hoặc ngoài phạm vi: *"Câu này hay, mình ghi lại và trả lời ở nhóm lớp / buổi sau."* Tham khảo Phụ lục B.
+> [!IMPORTANT]
+> 📂 **MỞ FILE:** `B1_PhuLucB_CauHoiThuongGap.pdf` → tìm theo nhóm: n8n nói chung · So sánh · Cloud, local · Bảo mật · Giao diện
+> Mở sẵn trong lúc hỏi đáp. Câu đã có trong file thì trả lời ngắn và nói "có trong Phụ lục B".
+
+- Mở hỏi đáp. Câu hỏi khó hoặc ngoài phạm vi: *"Câu này hay, mình ghi lại và trả lời ở nhóm lớp / buổi sau."*
 - Gửi phiếu đánh giá buổi học (nếu học viện có).
 
 ### ⏩ Co giãn

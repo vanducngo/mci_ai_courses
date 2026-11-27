@@ -209,22 +209,29 @@ function main() {
   fs.mkdirSync(PDF_DIR, { recursive: true });
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "phuluc-b1-"));
 
-  let m, count = 0;
+  let m, count = 0, failed = 0;
   while ((m = re.exec(md))) {
     const [name, title, sub = "", mode = ""] = m[1].split("|").map((s) => s.trim());
     const htmlPath = path.join(HTML_DIR, `${name}.html`);
     const pdfPath = path.join(PDF_DIR, `${name}.pdf`);
     fs.writeFileSync(htmlPath, page(title, sub, mdToHtml(m[2]), mode), "utf8");
+    const before = Date.now();
     execFileSync(browser, [
       "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
       `--user-data-dir=${profile}`, `--print-to-pdf=${pdfPath}`,
       pathToFileURL(htmlPath).href,
     ], { stdio: "ignore" });
-    console.log(`${name}.pdf  (${Math.round(fs.statSync(pdfPath).size / 1024)} KB)`);
+    const st = fs.existsSync(pdfPath) ? fs.statSync(pdfPath) : null;
+    if (!st || st.mtimeMs < before - 2000) {
+      console.warn(`⚠ ${name}.pdf KHÔNG được ghi lại (file đang mở trong trình đọc PDF?). Đóng file rồi chạy lại.`);
+      failed++;
+      continue;
+    }
+    console.log(`${name}.pdf  (${Math.round(st.size / 1024)} KB)`);
     count++;
   }
   fs.rmSync(profile, { recursive: true, force: true });
-  console.log(`Đã tạo ${count} file PDF trong ${PDF_DIR}`);
+  console.log(`Đã tạo ${count} file PDF trong ${PDF_DIR}` + (failed ? ` · ${failed} file lỗi` : ""));
 }
 
 main();
