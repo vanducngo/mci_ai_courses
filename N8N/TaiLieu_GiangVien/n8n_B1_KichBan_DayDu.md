@@ -1,148 +1,6 @@
-# n8n · Buổi 1 · Kịch bản giảng dạy đầy đủ (bản luyện tập trước khi đứng lớp)
+# n8n · Buổi 1
 
 > **Học Viện Đào Tạo Công Nghệ MCI Việt Nam** · Khóa **n8n Mastery** · Giảng viên: **Văn Đức Ngọ**
-> **Slide:** `N8N/Slide/n8n - Buổi 1.pdf` (20 slide) · **Thời lượng:** 150 phút, gồm 10 phút giải lao
-> **Hình thức:** giảng slide ngắn, thực hành là chính · **Project xuyên suốt:** Lá Nhỏ Store (cửa hàng online giả)
-> **Phiên bản tham chiếu:** n8n local **2.48.7**, Node.js **24** · **Cập nhật:** 27/11/2026
-> **Gộp và thay cho:** `n8n_B1_KichBan_TheoSlide.md`, `n8n_B1_KichBan_ChiTiet_2.md`, `n8n_B1_KichBan_Note.md` (bản Note vẫn dùng được làm "phao" khi đứng lớp).
-> **Phụ lục gửi học viên:** A, B, D, E, F, G đã xuất thành PDF ở `N8N/TaiLieu_HocVien/Buoi1/`. Sửa nội dung phụ lục trong file này rồi chạy lại `node N8N/TaiLieu_HocVien/nguon/build_phuluc_b1.js` để tạo lại PDF.
-
----
-
-## Cách dùng tài liệu này
-
-Tài liệu viết để **luyện tập trước**, không phải để đọc trên lớp. Mỗi slide có đủ các khối sau:
-
-| Khối                               | Ý nghĩa                                                                              | Khi luyện tập                                                  |
-| ----------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| **Trên slide có gì**       | Chép đúng chữ trên slide                                                          | Biết học viên đang nhìn thấy gì                           |
-| **Mục tiêu**                | Học viên phải đạt được gì sau slide này                                      | Tự hỏi: mình đã làm học viên đạt chưa?                |
-| **Câu chốt phải thuộc**   | Một câu duy nhất tóm cả slide                                                     | **Học thuộc.** Nếu quên hết, chỉ cần nói câu này |
-| 🗣 **Lời thoại**            | Lời nói gần như nguyên văn. "Mình" là giảng viên, "các bạn" là học viên | Đọc to, bấm giờ, sửa thành giọng của mình               |
-| 🖥 **Thao tác**              | Việc giảng viên làm trên máy                                                     | Làm thật trên máy, đúng thứ tự                           |
-| ❓ **Hỏi lớp**              | Câu hỏi, đáp án mong đợi, cách xử lý câu trả lời sai                      | Chuẩn bị sẵn câu trả lời khi lớp im lặng                 |
-| ⚠ **Hiệu chỉnh / lưu ý** | Chỗ slide nói chưa chính xác, chỗ dễ sai                                        | Nhớ để không nói sai                                        |
-| ✅ **Check**                  | Điều học viên phải làm được, báo XONG mới đi tiếp                         | Biết lúc nào dừng chờ lớp                                  |
-| ➡ **Chuyển ý**             | Câu nối sang slide sau                                                               | Giúp bài giảng liền mạch                                    |
-| ⏩ **Co giãn**               | Cắt gì nếu thiếu giờ, thêm gì nếu dư giờ                                     | Không hoảng khi lệch giờ                                     |
-
-**Ký hiệu nhanh:** ⏱ mốc giờ · 🗣 lời thoại · 📚 kiến thức nền cho giảng viên (nói khi cần) · 🖥 thao tác · ❓ hỏi lớp · ⚠ chú ý · ✅ kiểm tra · ➡ chuyển ý · ⏩ co giãn · `[chưa kiểm chứng]` cần xem lại trên máy thật trước khi dạy.
-
-**Quy tắc vàng khi đứng lớp:**
-
-1. **Giảng viên làm một bước → học viên làm theo → ✅ kiểm tra → bước tiếp.** Không demo cả lab rồi bảo học viên tự làm.
-2. **Lý thuyết nói khi tay đang làm.** Giải thích credential lúc tạo credential, giải thích JSON lúc xem OUTPUT.
-3. **Tin màn hình, không tin slide.** Tên nút n8n đổi theo phiên bản. Nói: "Slide ghi X, màn hình mình ghi Y".
-4. **Không bao giờ chiếu token, Chat ID thật, Webhook URL.** Che trước khi chia sẻ màn hình.
-5. Lý thuyết thuần tối đa khoảng **25 phút**. Phần còn lại là mở máy làm cùng.
-
----
-
-# PHẦN 0 · MỤC TIÊU VÀ CHUẨN BỊ
-
-## 0.1. Mục tiêu buổi học
-
-Sau Buổi 1, học viên có thể:
-
-| # | Học viên làm được                                                                                                | Đạt ở slide | Cách kiểm tra                                 |
-| - | ---------------------------------------------------------------------------------------------------------------------- | -------------- | ----------------------------------------------- |
-| 1 | Giải thích n8n bằng lời của mình: "nền tảng nối các ứng dụng và xử lý dữ liệu bằng luồng kéo thả" | 2, 4, 7, 17    | Exit ticket câu 1                              |
-| 2 | Nêu 3 khác biệt giữa n8n và Zapier/Make: cách tính phí, tự cài, viết code                                   | 4, 5, 6        | Hỏi miệng ở slide 5                          |
-| 3 | Phân biệt n8n với Dify: Dify là bộ não AI, n8n là đường ống                                                 | 2, 7           | Hỏi miệng ở slide 7                          |
-| 4 | Chọn Cloud hay self-host theo tình huống; biết vì sao lớp dùng local (B1–B4) rồi Cloud (B5–B6)               | 9, 10, 11      | Câu hỏi tình huống ở slide 9               |
-| 5 | Mở được `localhost:5678`, nhận diện Overview, Canvas, tab Executions, nút Publish, Credentials                | 10, 13         | ✅ ở slide 10 và 13                           |
-| 6 | Tạo credential và nêu 3 quy tắc bảo mật khóa                                                                    | 15, 19         | ✅ ở Lab 02                                    |
-| 7 | Xây và chạy workflow `01_ThongBao`: Trigger → Edit Fields → Telegram + Discord                                  | 18, 19         | Tin nhắn đến điện thoại và kênh Discord |
-| 8 | Hiểu item, JSON, `$json`, Fixed và Expression, Execute step và Execute workflow                                   | 17, 18, 19     | Exit ticket câu 2, 3                           |
-
-## 0.2. Chuẩn bị của giảng viên
-
-### Trước buổi học 3–7 ngày
-
-| ☐ | Việc                                                                                                                        | Ghi chú                                                                                                              |
-| -- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| ☐ | Gửi học viên PDF `1_Huong_dan_cai_dat_n8n_MCI.pdf`, yêu cầu gửi lại ảnh chụp trang Overview ở `localhost:5678` | Lập danh sách ai đã gửi, ai chưa                                                                                |
-| ☐ | Dặn học viên chuẩn bị: Telegram trên điện thoại, tài khoản Discord và **một server riêng**, Chrome       | Có trong cuối PDF cài đặt                                                                                        |
-| ☐ | Tự đăng ký **n8n Cloud dùng thử** bằng email riêng, **chụp ảnh từng bước** (để demo ở slide 11)  | Bản dùng thử 14 ngày: đăng ký không quá sớm. Ghi lại số ngày và số lần chạy còn lại hiện ở đâu |
-| ☐ | Mở trang giá n8n, Zapier, Make, ghi lại đơn vị tính phí và giá hiện tại                                          | Số liệu trong tài liệu này kiểm tra ngày 23/11/2026                                                            |
-| ☐ | Luyện tập theo **Phụ lục H** ít nhất 2 lượt                                                                    | Lượt cuối bấm giờ đủ 150 phút                                                                                 |
-
-### Trước buổi học 1 ngày
-
-| ☐ | Việc                                                                                     | Ghi chú                                                                                                                                       |
-| -- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| ☐ | n8n local chạy được, đúng bản 2.48.7                                               | Menu dưới trái hoặc Settings để xem phiên bản                                                                                          |
-| ☐ | Workflow mẫu `01_ThongBao` đã chạy thử thành công cả Telegram và Discord       | Dùng cho demo "wow" ở slide 1                                                                                                                |
-| ☐ | **Export** workflow mẫu ra file JSON                                               | Bản "cứu hộ" phát cho ai kẹt                                                                                                              |
-| ☐ | Bot Telegram riêng cho khóa học (không dùng bot đang gắn Dify), đã biết Chat ID | Một bot chỉ có một webhook                                                                                                                 |
-| ☐ | Server Discord có kênh `#thong-bao` và webhook                                       | **Webhook URL không chiếu lên màn hình**                                                                                            |
-| ☐ | Tạo sẵn **một bot Telegram dự phòng** chưa dùng                              | Để làm mẫu `/newbot` mà không lộ token bot chính                                                                                     |
-| ☐ | Đọc lại Phụ lục C (cứu nhanh) và Phụ lục I (chưa kiểm chứng)                  |                                                                                                                                                |
-| ☐ | Nếu lớp có học viên cũ khóa Dify: chuẩn bị bảng đối chiếu Dify ↔ n8n        | Bắt đầu ↔ Trigger · Mã ↔ Code · NẾU/THÌ ↔ IF · Biến ENV Secret ↔ Credentials · Xuất bản ↔ Publish · Nhật ký ↔ Executions |
-
-### Trước giờ học 30 phút
-
-| ☐ | Việc                                                                                                                        |
-| -- | ---------------------------------------------------------------------------------------------------------------------------- |
-| ☐ | Bật n8n (khởi động có thể mất khoảng 4 phút), mở `localhost:5678`                                                |
-| ☐ | Mở workflow `01_ThongBao`, chạy thử một lần, xác nhận tin đến                                                     |
-| ☐ | Mở Telegram Desktop (hoặc điện thoại chiếu qua phần mềm) và Discord, **tắt thông báo tin cá nhân** khác |
-| ☐ | Mở slide, chế độ trình chiếu ở màn hình 1; n8n ở màn hình 2 hoặc cửa sổ riêng                                |
-| ☐ | Zoom trình duyệt n8n lên **125–150%** để học viên online đọc được                                         |
-| ☐ | Mở sẵn file note (`n8n_B1_KichBan_Note.md`) ở màn hình riêng                                                         |
-| ☐ | Mở sẵn `TaiLieu_HocVien/Buoi1/B1_BangChieu.pdf` ở cửa sổ riêng, để lật trang khi tới slide 5, 6, 9, 17 |
-| ☐ | Đóng mọi tab có token, email cá nhân, ngân hàng                                                                      |
-| ☐ | Chuẩn bị đồng hồ bấm giờ hoặc đặt mốc giờ trên điện thoại                                                    |
-
-### Bố trí màn hình khi dạy (online)
-
-```text
-┌────────── Màn hình chia sẻ ──────────┐   ┌──── Màn hình riêng ────┐
-│ Tab 1: Slide (trình chiếu)            │   │ File note Buổi 1       │
-│ Tab 2: n8n localhost:5678 (zoom 125%) │   │ Khung chat lớp học     │
-│ Cửa sổ: Telegram Desktop / Discord    │   │ Đồng hồ                │
-└───────────────────────────────────────┘   └────────────────────────┘
-```
-
-## 0.3. Bảng thời gian
-
-| Mốc     | Phút | Nội dung                                                                          | Slide          | Loại                 |
-| -------- | ----- | ---------------------------------------------------------------------------------- | -------------- | --------------------- |
-| 00:00    | 3     | Chào lớp, quy ước, demo "wow"                                                  | 1              | Mở đầu             |
-| 00:03    | 9     | 4 mục tiêu, giới thiệu project Lá Nhỏ Store                                  | 2              | Giới thiệu          |
-| 00:12    | 0,5   | Chuyển Phần 01                                                                   | 3              |                       |
-| 00:12:30 | 1,5   | Tự động hóa là gì; nền tảng đóng và n8n                                 | 4              | Lý thuyết           |
-| 00:14    | 4     | So sánh n8n, Zapier, Make                                                         | 5              | Lý thuyết           |
-| 00:18    | 3     | "0 đồng": phí phần mềm khác chi phí vận hành                              | 6              | Lý thuyết           |
-| 00:21    | 2     | 4 trụ cột, so sánh với Dify                                                    | 7              | Lý thuyết           |
-| 00:23    | 0,5   | Chuyển Phần 02                                                                   | 8              |                       |
-| 00:23:30 | 5     | Cloud hay self-host; vì sao lớp dùng local rồi Cloud                           | 9              | Lý thuyết + hỏi    |
-| 00:28:30 | 5     | Kiểm tra cài đặt cả lớp; demo tắt n8n                                       | 10             | **Thực hành** |
-| 00:33:30 | 2,5   | Demo đăng ký n8n Cloud (chỉ xem)                                               | 11             | Demo                  |
-| 00:36    | 6,5   | Tour Overview: thanh bên, thẻ số liệu, 6 tab, danh sách workflow | 12–15 (A) | **Thực hành** |
-| 00:42:30 | 5     | Tạo `01_ThongBao`; tour Canvas 7 vùng; workflow, node, trigger, execution; các loại Trigger | 12–15 (B) | **Thực hành** |
-| 00:47:30 | 7,5   | Phân quyền (nhãn Personal, Settings); API, Credentials, 3 quy tắc bảo mật | 12–15 (C) | Lý thuyết trên màn hình |
-| 00:55    | 10    | ☕ Giải lao                                                                       |                |                       |
-| 01:05    | 1     | Chuyển Phần 04                                                                   | 16             |                       |
-| 01:06    | 6     | Trigger → Transform → Action; item, JSON                                         | 17             | Lý thuyết           |
-| 01:12    | 25    | **Lab 01: Hello World**                                                      | 18             | **Thực hành** |
-| 01:37    | 28    | **Lab 02: Telegram và Discord**                                             | 19             | **Thực hành** |
-| 02:05    | 15    | Demo lịch chạy, Publish, giới hạn local, Export                                | (không slide) | **Demo**        |
-| 02:20    | 10    | Tổng kết, exit ticket, bài về nhà                                             | 20             | Tổng kết            |
-| 02:30    |       | Kết thúc                                                                         |                |                       |
-
-**Mốc kiểm tra tiến độ (nhìn đồng hồ ở 4 mốc này):**
-
-| Mốc  | Phải đang ở     | Nếu trễ hơn 5 phút                                      |
-| ----- | ------------------ | ----------------------------------------------------------- |
-| 00:23 | Bắt đầu slide 8 | Rút slide 9 xuống 3 phút, bỏ câu hỏi tình huống     |
-| 00:55 | Giải lao          | Rút phần C1 (phân quyền) còn 1 phút           |
-| 01:37 | Bắt đầu Lab 02  | Bỏ bước G (Include Other Input Fields) của Lab 01       |
-| 02:05 | Xong Lab 02        | Demo lịch rút còn 8 phút hoặc chỉ nói, giao về nhà |
-
-**Thứ tự cắt khi trễ giờ:** (1) demo lịch 02:05 còn 8 phút; (2) Discord giao về nhà (**không bao giờ cắt Telegram**); (3) slide 5–7 rút còn 8 phút tổng; (4) phần C1 (phân quyền) chỉ nói câu chốt.
-
-**Nếu dư giờ (theo thứ tự ưu tiên):** (1) "thí nghiệm phá" ở cuối Lab 01; (2) Export rồi mở file JSON bằng Notepad để chứng minh không có token; (3) node Code tạo 3 item để thấy node sau chạy 3 lần; (4) hỏi đáp mở rộng.
 
 ---
 
@@ -150,12 +8,7 @@ Sau Buổi 1, học viên có thể:
 
 ## SLIDE 1 · Trang bìa
 
-| ⏱ 00:00–00:03 (3 phút) | Màn hình: slide 1, sau đó n8n + Telegram + Discord | Loại: mở đầu |
-| ------------------------- | ------------------------------------------------------ | ---------------- |
-
 **Trên slide có gì:** "BUỔI 01 · KHÓA HỌC N8N MASTERY". Tiêu đề: *Nhập Môn n8n: Mở Khóa Tự Động Hóa Mã Nguồn Mở*. Phụ đề: *Thiết lập nền tảng tự động hóa linh hoạt, làm chủ chi phí và bảo mật tuyệt đối luồng dữ liệu doanh nghiệp.* Dòng cuối: *Giới thiệu nền tảng • Cài đặt • Workspace • Workflow đầu tiên.*
-
-**Mục tiêu:** tạo không khí, đặt 3 quy ước lớp, cho học viên thấy ngay kết quả cuối buổi.
 
 **Câu chốt phải thuộc:** *"Cuối buổi hôm nay, mỗi bạn sẽ tự làm được đúng cái mình vừa bấm."*
 
@@ -187,15 +40,10 @@ Sau Buổi 1, học viên có thể:
 ### ⚠ Hiệu chỉnh / lưu ý
 
 - Tiêu đề ghi "**Mã Nguồn Mở**". n8n thực ra theo mô hình **fair-code**, không phải mã nguồn mở theo định nghĩa OSI. **Chưa nói ở đây**; giải thích ở slide 5. Nếu học viên hỏi ngay: *"Câu hỏi hay, mình sẽ trả lời chính xác ở slide 5."*
-- Phụ đề ghi "bảo mật **tuyệt đối**". Không nhắc lại chữ "tuyệt đối"; không có hệ thống nào bảo mật tuyệt đối.
-- Nếu demo hỏng (tin không đến): **không sửa trước lớp quá 30 giây**. Nói: *"Đây chính là lý do chúng ta cần học cách đọc lỗi. Lát nữa các bạn sẽ thấy cách sửa."* Rồi chuyển slide 2. Sửa trong giờ giải lao.
 
----
+
 
 ## SLIDE 2 · Mục tiêu đào tạo và project xuyên suốt
-
-| ⏱ 00:03–00:12 (9 phút) | Màn hình: slide 2, sau đó sơ đồ project (Phụ lục A) | Loại: giới thiệu |
-| ------------------------- | ------------------------------------------------------------ | ------------------- |
 
 **Trên slide có gì:** "MỤC TIÊU ĐÀO TẠO · 4 Kết Quả Đạt Được Sau Buổi 1". Bốn thẻ:
 
@@ -273,53 +121,30 @@ Chiếu Phụ lục A (bảng A.1 và sơ đồ A.2), hoặc vẽ lên bảng:
 
 > Bạn nào đã học khóa Dify: ở khóa đó các bạn xây **bộ não**, tức chatbot có vai trò, có kho tri thức, biết dùng công cụ. Khóa n8n xây phần còn lại: **đường ống, cửa ngõ và tay chân**. n8n nhận tin từ bên ngoài, đưa vào bộ não, nhận câu trả lời, gửi về đúng kênh, và giữ cho mọi thứ chạy 24/7. **AI chỉ xuất hiện từ Buổi 4.** Ba buổi đầu hoàn toàn là đường ống.
 
-### ❓ Hỏi lớp
-
-> Ai từng dùng Zapier, Make, Power Automate, hoặc viết macro trong Excel? Giơ tay hoặc gõ "CÓ" vào chat.
-
-- Đếm số người. **Nhiều người có:** đi nhanh slide 4–5, so sánh sâu hơn. **Ít người có:** đi chậm, dùng nhiều ví dụ đời thường.
-- Không dùng kết quả để đánh giá ai giỏi ai kém. Nói: *"Chưa dùng bao giờ cũng không sao, khóa này bắt đầu từ số 0."*
-
 ### 🗣 Lời thoại chốt
 
 > Một câu trấn an: khóa này **không yêu cầu biết lập trình** từ đầu. Buổi 1 và 2 chủ yếu là kéo node và ghép dữ liệu. Buổi 3 mới có một đoạn code nhỏ, và mình sẽ đưa code mẫu.
 
-### ⚠ Lưu ý
-
-- Thẻ "Quản trị workspace" ghi "phân quyền". Trên bản local, học viên **sẽ không thấy** phân quyền đầy đủ (xem phần C1 của slide 12–15). Đừng hứa "hôm nay các bạn sẽ tự phân quyền".
-- Thẻ "Làm chủ cài đặt" ghi "triển khai n8n Cloud". Hôm nay học viên **chỉ xem demo** Cloud, chưa đăng ký (xem slide 11).
-
 ### ➡ Chuyển ý
 
-> Rồi, giờ chúng ta vào phần đầu: n8n là gì, và vì sao nhiều doanh nghiệp chọn nó.
+> Rồi, giờ chúng ta vào phần đầu: vì sao nhiều doanh nghiệp chọn nó.
 
 ---
 
 ## SLIDE 3 · Phần 01: Tổng quan và lợi thế
 
-| ⏱ 00:12–00:12:30 (30 giây) | Màn hình: slide 3 | Loại: chuyển phần |
-| ----------------------------- | ------------------- | -------------------- |
-
 **Trên slide có gì:** "PHẦN 01 · Tổng Quan & Lợi Thế Tự Động Hóa Mã Nguồn Mở". Phụ đề: *Tại sao n8n trở thành lựa chọn hàng đầu của các kỹ sư dữ liệu và doanh nghiệp hiện đại.*
 
-**Câu chốt phải thuộc:** *"12 phút để hiểu n8n là gì, rồi mở máy làm ngay."*
 
 ### 🗣 Lời thoại
 
-> Phần đầu này trả lời ba câu: **n8n là gì? Vì sao doanh nghiệp cần tự động hóa? n8n khác Zapier, Make, Dify ở đâu?**
+> Phần đầu này trả lời hai câu: Vì sao doanh nghiệp cần tự động hóa? n8n khác Zapier, Make, Dify ở đâu?**
 >
 > Mình nói ngắn, khoảng 12 phút, rồi chúng ta mở máy. Mục tiêu không phải thuộc lý thuyết; mục tiêu là các bạn hiểu đủ để biết mình đang bấm cái gì.
-
-### ⚠ Lưu ý
-
-Không giải thích chữ "mã nguồn mở" ở đây. Để dành cho slide 5.
 
 ---
 
 ## SLIDE 4 · Bối cảnh nền tảng: Thách thức của nền tảng đóng
-
-| ⏱ 00:12:30–00:14 (1,5 phút) | Màn hình: slide 4 | Loại: lý thuyết |
-| ------------------------------ | ------------------- | ------------------ |
 
 **Trên slide có gì:** "BỐI CẢNH NỀN TẢNG · Thách Thức Của Nền Tảng Đóng". Hai cột:
 
@@ -332,8 +157,6 @@ Không giải thích chữ "mã nguồn mở" ở đây. Để dành cho slide 5
 **Mục tiêu:** học viên hiểu "nền tảng tự động hóa" là gì (lời dẫn cho chữ "nền tảng" trên slide) và ba khác biệt giữa SaaS đóng và n8n.
 
 **Câu chốt phải thuộc:** *"Zapier và Make cho bạn thuê dây chuyền. n8n cho bạn tự dựng dây chuyền trong nhà mình."*
-
-> 📌 **Vì sao slide này không giải thích API, node:** slide 4 không có hai chữ đó. API được giải thích ở **phần C2 (tab Credentials, nội dung slide 15)**. Bốn khái niệm workflow, node, trigger, execution được giới thiệu ở **phần B3**, khi học viên nhìn thấy canvas trên màn hình. Ở đây chỉ dùng hình ảnh dây chuyền để làm rõ câu chốt.
 
 ### 🗣 Lời thoại: tự động hóa và hình ảnh dây chuyền (30 giây)
 
@@ -355,12 +178,6 @@ Không giải thích chữ "mã nguồn mở" ở đây. Để dành cho slide 5
 >
 > n8n cho phép bạn **tự dựng dây chuyền trong nhà mình**: tự cài trên máy chủ riêng, dữ liệu nằm ở chỗ bạn chọn, và có node Code chạy JavaScript, Python. Đổi lại, tự dựng thì tốn công hơn.
 
-### ⚠ Hiệu chỉnh / lưu ý
-
-- "**Không giới hạn**" trên slide chỉ đúng với **bản tự cài**: n8n không giới hạn số lần chạy. Nhưng máy chủ vẫn có giới hạn của nó, và vẫn tốn tiền máy chủ (nói kỹ ở slide 6). Nói: *"Không giới hạn ở đây nghĩa là phần mềm không đếm số lần chạy, không phải là miễn phí và vô tận."*
-- "Private Cloud / On-premise": nếu học viên hỏi, giải thích *"On-premise là máy chủ đặt tại công ty; Private Cloud là máy chủ thuê riêng cho công ty mình."*
-- Không chê Zapier, Make. Nói công bằng: đó là sản phẩm tốt cho nhu cầu khác.
-
 ### ➡ Chuyển ý
 
 > Nói "chi phí leo thang" nghe chung chung. Slide tiếp theo mình so sánh cụ thể ba công cụ, kèm một phép tính.
@@ -369,8 +186,6 @@ Không giải thích chữ "mã nguồn mở" ở đây. Để dành cho slide 5
 
 ## SLIDE 5 · Phân tích đối chiếu: So sánh n8n với Zapier và Make
 
-| ⏱ 00:14–00:18 (4 phút) | Màn hình: slide 5 | Loại: lý thuyết |
-| ------------------------- | ------------------- | ------------------ |
 
 **Trên slide có gì:** "PHÂN TÍCH ĐỐI CHIẾU · So Sánh n8n Với Zapier Và Make".
 
@@ -417,52 +232,24 @@ Chiếu slide 5, mở song song **`B1_BangChieu.pdf` trang 1** (bảng đã sử
 >
 > Nói gọn: **xem được mã nguồn, tự cài được, dùng nội bộ thì miễn phí; muốn bán lại thì phải đọc kỹ giấy phép.**
 
-### ❓ Hỏi lớp
-
-> Công ty bạn có **300 đơn hàng mỗi ngày**, mỗi đơn đi qua **8 bước**. Nền tảng tính theo từng bước sẽ đếm khoảng bao nhiêu? Còn n8n Cloud, nếu xử lý cả 300 đơn trong một lần chạy, thì tính bao nhiêu?
-
-- **Đáp án mong đợi:** khoảng 300 × 8 = **2.400** đơn vị nếu đếm từng bước; n8n Cloud tính **1 execution** cho lần chạy đó.
-- **Nếu học viên trả lời "n8n miễn phí":** sửa nhẹ: *"Bản tự cài thì phần mềm không tính phí, nhưng câu hỏi đang nói n8n Cloud, tức bản thuê. Bản thuê vẫn tính tiền, chỉ là tính theo lần chạy."*
-- **Nếu không ai trả lời trong 10 giây:** tự trả lời, không chờ lâu.
 
 ### 🗣 Lời thoại chốt (30 giây)
 
 > Không có công cụ nào luôn tốt nhất. Quy trình chỉ hai, ba bước, đội ngũ không rành kỹ thuật, cần chạy ngay trong vài phút: **Zapier** dễ nhất. Cần nhìn trực quan nhiều nhánh mà không muốn quản máy chủ: **Make** là lựa chọn tốt. Cần tự giữ dữ liệu, cần code, khối lượng lớn: **n8n** mạnh hơn.
 
-### ⚠ Hiệu chỉnh / lưu ý
-
-- Ô "**Fair-code / Mở**": chữ "Mở" dễ hiểu nhầm là mã nguồn mở chuẩn. Đã sửa bằng đoạn lời thoại fair-code.
-- "**Đóng hoàn toàn**": cách nói gọn. Zapier và Make vẫn có API và tích hợp, chỉ là không tự cài được và không công khai mã nguồn.
-- Slide **thiếu hàng "độ dễ cho người mới"**. Nói thêm cho công bằng: Zapier dễ nhất, Make dễ, n8n mức trung bình.
-- **Trước khi dạy:** mở trang giá Zapier và Make, kiểm tra họ còn gọi đơn vị tính phí là "task" và "operation" không (Make có thể đã đổi tên). Không đọc con số giá từ trí nhớ.
-- Ví dụ "500 đơn vị" là ước lượng minh họa. Cách đếm thật của từng hãng khác nhau (ví dụ Zapier thường không đếm bước trigger). Nói "**khoảng**", "**có thể lên tới**".
 
 ### ➡ Chuyển ý
 
 > Slide tiếp theo có một con số rất to: **0 đồng**. Mình cần nói rõ con số này đúng ở đâu và sai ở đâu.
 
-### ⏩ Co giãn
-
-- Thiếu giờ: bỏ câu hỏi 300 đơn, giữ ví dụ 50 đơn và đoạn fair-code.
-- Dư giờ: mở trang giá n8n trực tiếp, chỉ dòng "unlimited steps".
-
 ---
 
 ## SLIDE 6 · Kinh nghiệm thực chiến: "0 ĐỒNG"
-
-| ⏱ 00:18–00:21 (3 phút) | Màn hình: slide 6, có thể vẽ thêm bảng chi phí | Loại: lý thuyết |
-| ------------------------- | ------------------------------------------------------ | ------------------ |
-
 **Trên slide có gì:** Nhãn "KINH NGHIỆM THỰC CHIẾN". Tiêu đề: *3 Lỗi Phổ Biến Khi Đồng Bộ Dữ Liệu*. Khung giữa: **0 ĐỒNG** · *Phí thực thi khi triển khai trên máy chủ riêng* · *Không lo giới hạn số lượng bước chạy mỗi tháng.*
 
 **Mục tiêu:** học viên hiểu "0 đồng" là phí **phần mềm**, không phải chi phí **vận hành**; biết bảng giá Cloud cơ bản; biết lịch chạy có thể "ăn" hết hạn mức.
 
 **Câu chốt phải thuộc:** *"0 đồng là phí phần mềm. Máy chủ, sao lưu, bảo mật và người quản trị thì vẫn tốn."*
-
-### ⚠ Hiệu chỉnh bắt buộc (đọc trước khi lên lớp)
-
-- **Tiêu đề slide sai nội dung:** tiêu đề ghi "3 Lỗi Phổ Biến Khi Đồng Bộ Dữ Liệu" nhưng nội dung là "0 ĐỒNG". Đây là lỗi slide. Khi chiếu, nói: *"Tiêu đề slide này bị nhầm, nội dung đúng là chi phí khi tự cài."* Báo bộ phận làm slide sửa.
-- Chữ "**không lo giới hạn số lượng bước chạy**": n8n Cloud cũng không đếm bước; khác biệt thật của self-host là **không giới hạn số lần chạy** (executions).
 
 ### 🗣 Lời thoại (1,5 phút)
 
@@ -497,16 +284,9 @@ Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại
 
 > Giá là một chuyện. Vì sao kỹ sư thích n8n? Slide tiếp theo là bốn trụ cột.
 
-### ⏩ Co giãn
-
-- Thiếu giờ: không vẽ bảng, chỉ nói câu chốt và cảnh báo lịch chạy.
-
 ---
 
 ## SLIDE 7 · Sức mạnh công nghệ: 4 trụ cột
-
-| ⏱ 00:21–00:23 (2 phút) | Màn hình: slide 7 | Loại: lý thuyết |
-| ------------------------- | ------------------- | ------------------ |
 
 **Trên slide có gì:** "SỨC MẠNH CÔNG NGHỆ · 4 Trụ Cột Khiến n8n Khác Biệt". Bốn thẻ: **Bảo Mật Nội Bộ** (Dữ liệu lưu nội bộ 100%) · **Viết Code Linh Hoạt** (Tích hợp JavaScript và Python) · **400+ Tích Hợp** (Kết nối ứng dụng tức thì) · **AI Agent Sẵn Sàng** (Tương tác LLM đa kênh).
 
@@ -535,23 +315,12 @@ Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại
 >
 > Xong phần lý thuyết đầu. Giờ chúng ta nói chuyện cài đặt.
 
-### ⚠ Hiệu chỉnh / lưu ý
-
-- "**400+** tích hợp": con số thay đổi theo thời gian. Nói "**hàng trăm** tích hợp".
-- "Dữ liệu lưu nội bộ **100%**": chỉ đúng khi tự cài **và** workflow không gửi dữ liệu ra ngoài. Hôm nay gửi tin qua Telegram thì nội dung tin nằm trên máy chủ Telegram. Nếu học viên hỏi, nói đúng như vậy.
-
-### ➡ Chuyển ý
-
-> Có hai cách dùng n8n. Mình mở Phần 02.
 
 ---
 
 # PHẦN 2 · CÀI ĐẶT VÀ TRIỂN KHAI (SLIDE 8–11)
 
 ## SLIDE 8 · Phần 02: Cài đặt và triển khai
-
-| ⏱ 00:23–00:23:30 (30 giây) | Màn hình: slide 8 | Loại: chuyển phần |
-| ----------------------------- | ------------------- | -------------------- |
 
 **Trên slide có gì:** "PHẦN 02 · Cài Đặt & Triển Khai Môi Trường n8n". Phụ đề: *Chọn lựa giữa nền tảng n8n Cloud nhanh gọn hoặc triển khai Self-host linh hoạt.*
 
@@ -567,9 +336,6 @@ Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại
 
 ## SLIDE 9 · Kiến trúc triển khai: Cloud hay Self-host
 
-| ⏱ 00:23:30–00:28:30 (5 phút) | Màn hình: slide 9, sau đó bảng chi tiết | Loại: lý thuyết + hỏi |
-| ------------------------------- | --------------------------------------------- | ------------------------- |
-
 **Trên slide có gì:** "KIẾN TRÚC TRIỂN KHAI · Lựa Chọn Bản Cloud Hay Self-Host?"
 
 | Bản n8n Cloud                                                    | Bản Self-Hosted                                                 |
@@ -577,8 +343,6 @@ Số liệu từ trang giá n8n, kiểm tra ngày 23/11/2026. **Kiểm tra lại
 | **Khởi tạo tức thì:** Sẵn sàng dùng dưới 2 phút.  | **Kiểm soát toàn diện:** Lưu trữ cục bộ hoặc VPS. |
 | **Hạ tầng tự động:** Không cần quản trị máy chủ. | **Tối ưu chi phí:** Chạy số lượng lớn workflows.   |
 | **Phù hợp:** Người mới bắt đầu và nhóm nhỏ.      | **Phù hợp:** Doanh nghiệp và kỹ sư tự động hóa.  |
-
-**Mục tiêu:** học viên chọn được Cloud hay self-host theo tình huống; hiểu vì sao lớp dùng local (B1–B4) rồi Cloud (B5–B6); hiểu vì sao local không nhận được webhook từ bên ngoài.
 
 **Câu chốt phải thuộc:** *"Cloud giống thuê nhà có người quản lý. Self-host giống tự xây nhà."*
 
@@ -620,25 +384,6 @@ Chiếu **`B1_BangChieu.pdf` trang 3**. Bảng này cũng có trong Phụ lục 
 - **n8n Assistant** (trợ lý AI trong giao diện) **không hoạt động khi cài bằng npm**. Học viên có thể thấy nút "Ask n8n Assistant" hoặc trang Assistant: bỏ qua.
 - Tunnel (`--tunnel`): tài liệu chính thức chỉ dành cho môi trường phát triển. Không dùng cho lớp.
 
-### ❓ Hỏi lớp
-
-> Công ty bạn xử lý **dữ liệu khách hàng nhạy cảm**, ví dụ hồ sơ bệnh nhân hay số tài khoản ngân hàng. Bạn chọn Cloud hay self-host? Vì sao?
-
-- **Đáp án mong đợi:** không có đáp án tuyệt đối. Cần xem **quy định bảo mật** của công ty, **mức nhạy cảm** của dữ liệu, **năng lực kỹ thuật** của đội, và **chi phí**. Self-host cho thêm quyền kiểm soát, nhưng cũng thêm trách nhiệm: tự cài mà không biết bảo mật thì còn rủi ro hơn dùng Cloud.
-- **Nếu cả lớp trả lời "self-host":** hỏi tiếp *"Nếu công ty không có ai biết quản trị máy chủ thì sao?"* để thấy mặt trái.
-- **Nếu không ai trả lời sau 10 giây:** gọi tên một học viên đã giơ tay ở slide 2.
-
-### ⚠ Hiệu chỉnh
-
-- "**Sẵn sàng dùng dưới 2 phút**": thời gian thực tế phụ thuộc xác nhận email và mạng. Đừng hứa con số này.
-
-### ➡ Chuyển ý
-
-> Các bạn đã cài bản local ở nhà rồi. Giờ mình kiểm tra cả lớp xem đã chạy được chưa.
-
-### ⏩ Co giãn
-
-- Thiếu giờ: bỏ bảng chi tiết, chỉ nói hình ảnh thuê nhà/xây nhà và đoạn phạm vi lớp học; bỏ câu hỏi tình huống.
 
 ---
 
@@ -691,54 +436,19 @@ Chiếu **`B1_BangChieu.pdf` trang 3**. Bảng này cũng có trong Phụ lục 
 >
 > Mình bật lại nhé. Khởi động lần đầu có thể mất vài phút, đó là bình thường. **Đừng nhấn Ctrl + C giữa lúc đang khởi động.**
 
-### ⚠ Lưu ý
-
-- **Bật n8n dự phòng trước giờ học** nếu muốn demo tắt mà không mất thời gian chờ. Hoặc chỉ nói, không demo.
-- Học viên chưa cài được: xem Phụ lục C. Phương án cuối: cho riêng người đó dùng Cloud dùng thử trong buổi này.
-- Nếu học viên dùng macOS: hướng dẫn PDF chỉ viết cho Windows. Hỗ trợ riêng sau giờ.
-
 ### ✅ Check
 
 - Chrome mở được `localhost:5678`.
 - Đã tạo tài khoản owner (ở nhà) và đang ở màn hình **Overview**.
 - Học viên hiểu tài khoản này **chỉ nằm trên máy mình**, không phải tài khoản n8n Cloud.
 
-### ➡ Chuyển ý
-
-> Đó là bản local. Còn bản Cloud trông thế nào? Mình cho các bạn xem, nhưng hôm nay **chưa ai đăng ký**.
-
 ---
 
 ## SLIDE 11 · Khởi tạo đám mây: Thiết lập tài khoản n8n Cloud
 
-| ⏱ 00:33:30–00:36 (2,5 phút) | Màn hình: slide 11, sau đó ảnh chụp hoặc tài khoản Cloud của giảng viên | Loại: demo (chỉ xem) |
-| ------------------------------ | ----------------------------------------------------------------------------------- | ---------------------- |
-
 **Trên slide có gì:** "KHỞI TẠO ĐÁM MÂY · Thiết Lập Tài Khoản n8n Cloud". **1** Đăng Ký Tài Khoản (Truy cập cổng n8n.io Cloud) · **2** Chọn Tên Miền (Khởi tạo instance URL riêng) · **3** Vào Workspace (Bắt đầu thiết kế workflow).
 
-**Mục tiêu:** học viên biết các bước đăng ký Cloud và hiểu "instance" là gì; **không đăng ký hôm nay**.
-
 **Câu chốt phải thuộc:** *"Đăng ký Cloud sát Buổi 5, vì bản dùng thử chỉ có 14 ngày."*
-
-### 🗣 Lời thoại (30 giây)
-
-> Đây là cách đăng ký n8n Cloud. Mình **làm mẫu** cho các bạn xem, nhưng **hôm nay chưa ai đăng ký**. Lý do mình đã nói: bản dùng thử chỉ có 14 ngày, khóa mình kéo dài 6 tuần.
-
-### 🖥 Thao tác: demo (1,5 phút)
-
-Mở ảnh chụp từng bước đã chuẩn bị (hoặc đăng nhập tài khoản Cloud dùng thử của giảng viên). Chỉ lần lượt:
-
-1. Trang n8n.io, nút bắt đầu dùng thử. Chỉ dòng **không cần thẻ tín dụng**.
-2. Điền email, tên, mật khẩu. Nói: *"Dùng email riêng cho việc học, không dùng email công ty."*
-3. Chọn **tên instance**. Địa chỉ có dạng `ten-cua-ban.app.n8n.cloud`.
-4. Màn hình sau khi vào: **Overview**, gần giống bản local.
-5. Chỗ hiển thị số ngày dùng thử còn lại `[chưa kiểm chứng: xác nhận vị trí trên màn hình thật]`.
-
-### 🗣 Lời thoại khi demo
-
-> **Instance** giống một "căn phòng n8n riêng" của bạn trên mạng. Tên instance tạo ra một địa chỉ công khai, ví dụ `lanho-store.app.n8n.cloud`. Đến Buổi 5, Telegram sẽ gọi vào địa chỉ này. Khi đăng ký, **ghi lại tên instance** của mình.
->
-> Các bạn thấy giao diện bên trong gần giống hệt bản local. Những gì học từ Buổi 1 đến Buổi 4 trên local, sang Cloud dùng y như vậy.
 
 ### 📚 Giới hạn bản dùng thử (theo trang giá, 23/11/2026)
 
@@ -748,45 +458,24 @@ Mở ảnh chụp từng bước đã chuẩn bị (hoặc đăng nhập tài kh
 
 > Nhắc lại: **đăng ký Cloud sát Buổi 5**. Và khi đã có Cloud, **đừng để lịch chạy mỗi phút rồi quên tắt**, vì bản dùng thử chỉ có 1.000 lần chạy.
 
-### ⚠ Hiệu chỉnh
-
-- Slide ghi "Chọn **Tên Miền**". Chính xác hơn là "chọn **tên instance**" (tên con trong `app.n8n.cloud`), không phải mua tên miền riêng.
-- Giao diện đăng ký thay đổi theo thời gian. Không hứa vị trí từng nút.
-
-### ➡ Chuyển ý
-
-> Từ giờ các bạn sẽ thực hành nhiều. Mở n8n local của các bạn lên, mình đi một vòng giao diện.
-
 ---
 
 # PHẦN 3 · GIAO DIỆN VÀ QUẢN TRỊ (SLIDE 12–15)
 
 ## SLIDE 12–15 · Tour Workspace theo màn hình thật (gộp 4 slide)
 
-| ⏱ 00:36–00:55 (19 phút) | Màn hình: slide 12 (30 giây), sau đó **n8n** (zoom 125–150%) | Loại: **thực hành** + lý thuyết gắn vào màn hình |
-| ------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
 
-**Vì sao gộp:** bốn slide này đều nói về giao diện và quản trị, nhưng slide vẽ theo giao diện cũ. Đi theo **màn hình thật** dễ hiểu hơn và học viên làm theo được ngay. Slide chỉ chiếu lướt để giữ mạch, phần giảng nằm trên n8n.
-
-**Trên các slide có gì (để biết mà chiếu lướt):**
-
-| Slide | Nội dung | Được giảng ở |
-| --- | --- | --- |
-| 12 | "PHẦN 03 · Giao Diện Workspace & Quản Trị Hệ Thống" | Mở đầu (A0) |
-| 13 | 3 vùng: Thanh điều hướng · Vùng Canvas · Lịch sử chạy | A2, A5, Phần B |
-| 14 | Phân quyền: Owner & Admin · Member | C1 (khi chỉ vào nhãn **Personal** và **Settings**) |
-| 15 | Credentials & API Keys: mã hóa, tái sử dụng | C2 (khi mở tab **Credentials**) |
+| Slide | Nội dung                                                        | Được giảng ở                                                  |
+| ----- | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 12    | "PHẦN 03 · Giao Diện Workspace & Quản Trị Hệ Thống"       | Mở đầu (A0)                                                     |
+| 13    | 3 vùng: Thanh điều hướng · Vùng Canvas · Lịch sử chạy | A2, A5, Phần B                                                    |
+| 14    | Phân quyền: Owner & Admin · Member                            | C1 (khi chỉ vào nhãn **Personal** và **Settings**) |
+| 15    | Credentials & API Keys: mã hóa, tái sử dụng                 | C2 (khi mở tab **Credentials**)                             |
 
 **Mục tiêu:** học viên tự tìm được các vùng chính trên **bản của mình**; biết mỗi tab ở Overview dùng để làm gì; nắm bốn từ workflow, node, trigger, execution; hiểu phân quyền và credential; tạo xong workflow `01_ThongBao`.
 
 **Câu chốt phải thuộc:** *"Overview là sảnh: thấy mọi thứ mình có. Bấm vào một workflow là vào xưởng. Khóa thì cất trong tủ Credentials."*
 
-### ⚠ Hiệu chỉnh: slide khác màn hình 2.48.7
-
-- Slide vẽ Executions ở thanh bên. Bản 2.48.7: Executions là **một tab ở Overview** (lịch sử của mọi workflow) **và** một tab bên trong từng workflow.
-- Slide gọi nút bật workflow là "Activate". Bản 2.48.7 gọi là **Publish**.
-- Nút tạo workflow: trang Overview **đã có workflow** hiện nút **Create workflow** (góc phải trên). Trang **trống** (học viên mới cài) hiện nút **Build a workflow** ở giữa trang.
-- Credentials không nằm ở thanh bên mà là **một tab ở Overview**.
 
 ### Sơ đồ màn hình Overview (chiếu hoặc vẽ lên bảng)
 
@@ -817,31 +506,25 @@ Thứ tự đi: **① → ② → ③ → ④ → ⑤ → ⑥**, từ trên xu�
 
 > Từ lúc này chúng ta chuyển sang **thực hành**. Mỗi bạn mở n8n của mình ở `localhost:5678`, để cửa sổ n8n cạnh cửa sổ lớp học.
 >
-> Slide phần này vẽ giao diện cũ, nên mình đi thẳng trên **màn hình thật**. Mình chơi trò **"đi tìm kho báu"**: mình nói tên một thứ, các bạn tìm trên màn hình của mình, thấy rồi gõ **XONG**, không thấy gõ **KẸT**.
->
-> Màn hình các bạn có thể **trống trơn** vì chưa có workflow nào; màn hình mình có sẵn `01_ThongBao` là workflow demo lúc đầu buổi. Khác chỗ đó là bình thường.
-
-🖥 Giảng viên chờ khoảng 70% lớp XONG rồi mới chỉ trên màn hình mình, ở mọi điểm bên dưới.
+> Slide phần này vẽ giao diện cũ, nên mình đi thẳng trên **màn hình thật**.
 
 #### A1 · Vùng ① Thanh thông báo trên cùng (15 giây)
 
 > Dòng trên cùng: *"Get ready for n8n 3.0"*. n8n báo trước là sắp có bản 3.0 và mời kiểm tra workflow nào cần sửa. **Không ảnh hưởng gì đến bài học.** Bấm dấu ✕ để tắt.
 
-⚠ Nếu học viên hỏi thêm: *"Mình đã kiểm tra ở Settings → Migration Report, workflow của lớp tương thích với 3.0."*
-
 #### A2 · Vùng ② Thanh bên trái: nơi đi lại (1 phút)
 
-| # | Tìm | 🗣 Nói gì |
-| --- | --- | --- |
-| 1 | **Overview** | "Trang chủ, giống **sảnh** của tòa nhà: thấy mọi workflow, credential, bảng dữ liệu bạn có. Lạc ở đâu thì bấm Overview để về." |
-| 2 | Dấu **+** cạnh logo | "Tạo nhanh: workflow, credential... Cùng việc với nút Create workflow." |
-| 3 | Kính lúp 🔍 | "Tìm nhanh workflow theo tên. Khi có hai chục workflow sẽ cần." |
-| 4 | Ô vuông ▯ | "Thu gọn hoặc mở rộng thanh bên, khi màn hình nhỏ." |
-| 5 | **New chat** | "Trợ lý AI của n8n. Khóa mình **không dùng**." |
-| 6 | **Templates** (góc dưới) | "Kho workflow mẫu của cộng đồng, copy về dùng được. Làm xong khóa, đây là chỗ học tiếp." |
-| 7 | **Insights** | "Thống kê số lần chạy, lỗi. Bấm vào sẽ thấy **ổ khóa Upgrade**: bản chi tiết là tính năng trả phí. Bản tóm tắt miễn phí chính là các con số ở vùng ④. '0 đồng' ở slide 6 là phí chạy workflow, không phải mọi tính năng đều miễn phí; những gì khóa này cần đều miễn phí." |
-| 8 | **Help** | "Tài liệu, diễn đàn, có dấu chấm đỏ khi có tin mới." |
-| 9 | **Settings** | "Cài đặt: tài khoản, người dùng, phiên bản n8n. Lát nữa nói về phân quyền mình quay lại đây." |
+| # | Tìm                              | 🗣 Nói gì                                                                                                                                                                                                                                                                                                                             |
+| - | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | **Overview**                | "Trang chủ, giống **sảnh** của tòa nhà: thấy mọi workflow, credential, bảng dữ liệu bạn có. Lạc ở đâu thì bấm Overview để về."                                                                                                                                                                              |
+| 2 | Dấu **+** cạnh logo       | "Tạo nhanh: workflow, credential... Cùng việc với nút Create workflow."                                                                                                                                                                                                                                                            |
+| 3 | Kính lúp 🔍                     | "Tìm nhanh workflow theo tên. Khi có hai chục workflow sẽ cần."                                                                                                                                                                                                                                                                   |
+| 4 | Ô vuông ▯                      | "Thu gọn hoặc mở rộng thanh bên, khi màn hình nhỏ."                                                                                                                                                                                                                                                                             |
+| 5 | **New chat**                | "Trợ lý AI của n8n. Khóa mình **không dùng**."                                                                                                                                                                                                                                                                             |
+| 6 | **Templates** (góc dưới) | "Kho workflow mẫu của cộng đồng, copy về dùng được. Làm xong khóa, đây là chỗ học tiếp."                                                                                                                                                                                                                              |
+| 7 | **Insights**                | "Thống kê số lần chạy, lỗi. Bấm vào sẽ thấy **ổ khóa Upgrade**: bản chi tiết là tính năng trả phí. Bản tóm tắt miễn phí chính là các con số ở vùng ④. '0 đồng' ở slide 6 là phí chạy workflow, không phải mọi tính năng đều miễn phí; những gì khóa này cần đều miễn phí." |
+| 8 | **Help**                    | "Tài liệu, diễn đàn, có dấu chấm đỏ khi có tin mới."                                                                                                                                                                                                                                                                        |
+| 9 | **Settings**                | "Cài đặt: tài khoản, người dùng, phiên bản n8n. Lát nữa nói về phân quyền mình quay lại đây."                                                                                                                                                                                                                       |
 
 ⚠ **New chat** dùng trợ lý AI của n8n, thường **không dùng được** trên bản cài bằng npm. Học viên tò mò bấm thử thì nói *"bỏ qua, quay lại Overview"*.
 
@@ -853,34 +536,30 @@ Thứ tự đi: **① → ② → ③ → ④ → ⑤ → ⑥**, từ trên xu�
 
 #### A4 · Vùng ④ Năm thẻ số liệu (1 phút)
 
-| Thẻ | 🗣 Nói gì |
-| --- | --- |
-| **Prod. executions** | "Số lần chạy **thật**, tức workflow đã Publish và tự chạy theo trigger. Lần bấm tay để thử **không tính**. Vì vậy dù mình đã chạy demo, số vẫn là 0." |
-| **Failed prod. executions** | "Số lần chạy thật bị lỗi." |
-| **Failure rate** | "Tỉ lệ lỗi. Doanh nghiệp nhìn con số này mỗi sáng." |
-| **Time saved** | "Thời gian tiết kiệm được. Đang là `--` vì mình chưa khai báo mỗi lần chạy tiết kiệm bao nhiêu phút." |
-| **Run time (avg.)** | "Thời gian chạy trung bình mỗi lần." |
-
-> Hôm nay các con số đều là 0, không sao. **Buổi 6** mình quay lại đây để canh workflow chạy 24/7: chạy bao nhiêu lần, lỗi bao nhiêu.
-
-`[chưa kiểm chứng: lần bấm tay không tính vào Prod. executions; cách khai báo Time saved]`
+| Thẻ                              | 🗣 Nói gì                                                                                                                                                                                  |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prod. executions**        | "Số lần chạy **thật**, tức workflow đã Publish và tự chạy theo trigger. Lần bấm tay để thử **không tính**. Vì vậy dù mình đã chạy demo, số vẫn là 0." |
+| **Failed prod. executions** | "Số lần chạy thật bị lỗi."                                                                                                                                                             |
+| **Failure rate**            | "Tỉ lệ lỗi. Doanh nghiệp nhìn con số này mỗi sáng."                                                                                                                                 |
+| **Time saved**              | "Thời gian tiết kiệm được. Đang là `--` vì mình chưa khai báo mỗi lần chạy tiết kiệm bao nhiêu phút."                                                                   |
+| **Run time (avg.)**         | "Thời gian chạy trung bình mỗi lần."                                                                                                                                                    |
 
 #### A5 · Vùng ⑤ Sáu tab: nơi cất "tài sản" (2 phút)
 
 Bấm vào **từng tab** khi nói.
 
-| Tab | 🗣 Nói gì | Dùng ở buổi |
-| --- | --- | --- |
-| **Workflows** | "Danh sách workflow. Tab mặc định." | Mọi buổi |
-| **Agents** `Preview` | "Tính năng mới đang thử nghiệm. Khóa mình **không dùng**; AI Agent mình học bằng **node** từ Buổi 4." | Không dùng |
-| **Credentials** | "**Tủ khóa**: nơi cất token, mật khẩu. Hôm nay trống. Mình nói kỹ ngay sau đây (C2)." | Từ Lab 02 |
-| **Executions** | "**Lịch sử chạy** của **mọi** workflow: lần nào chạy, thành công hay lỗi, dữ liệu đi qua ra sao. Bên trong từng workflow cũng có tab Executions riêng." | Mọi buổi, nhất là Buổi 6 |
-| **Variables** | "Biến dùng chung cho nhiều workflow, ví dụ tên cửa hàng. Trên bản miễn phí có thể bị khóa." | Không dùng |
-| **Data tables** | "**Bảng dữ liệu ngay trong n8n**, giống một bảng Excel nhỏ, không cần Google Sheets." | Buổi 3 trở đi (Mức Lõi) |
+| Tab                          | 🗣 Nói gì                                                                                                                                                                            | Dùng ở buổi                |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| **Workflows**          | "Danh sách workflow. Tab mặc định."                                                                                                                                                | Mọi buổi                    |
+| **Agents** `Preview` | "Tính năng mới đang thử nghiệm. Khóa mình **không dùng**; AI Agent mình học bằng **node** từ Buổi 4."                                                       | Không dùng                  |
+| **Credentials**        | "**Tủ khóa**: nơi cất token, mật khẩu. Hôm nay trống. Mình nói kỹ ngay sau đây (C2)."                                                                               | Từ Lab 02                    |
+| **Executions**         | "**Lịch sử chạy** của **mọi** workflow: lần nào chạy, thành công hay lỗi, dữ liệu đi qua ra sao. Bên trong từng workflow cũng có tab Executions riêng." | Mọi buổi, nhất là Buổi 6 |
+| **Variables**          | "Biến dùng chung cho nhiều workflow, ví dụ tên cửa hàng. Trên bản miễn phí có thể bị khóa."                                                                            | Không dùng                  |
+| **Data tables**        | "**Bảng dữ liệu ngay trong n8n**, giống một bảng Excel nhỏ, không cần Google Sheets."                                                                                   | Buổi 3 trở đi (Mức Lõi)  |
 
 > Nhớ ba tab quan trọng nhất: **Workflows** là việc mình làm, **Credentials** là khóa, **Executions** là lịch sử.
 
-`[chưa kiểm chứng: Variables có bị khóa trên bản Community không]`
+
 
 #### A6 · Vùng ⑥ Danh sách workflow (1 phút)
 
@@ -891,10 +570,6 @@ Chỉ trên màn hình giảng viên (học viên chưa có workflow).
 > Mỗi dòng là một workflow: **tên**, **lần sửa cuối**, **ngày tạo**. Bên phải có nhãn **Personal**, nghĩa là workflow nằm trong **không gian cá nhân** của mình. Trong doanh nghiệp, workflow có thể nằm trong không gian chung của một nhóm; đó là chuyện phân quyền, nói ngay sau đây.
 >
 > Dấu **`...`** cuối dòng: mở, đổi tên, nhân bản, chuyển, xóa.
-
-⚠ Nhãn có số (ví dụ `2`) cạnh chữ Personal: rê chuột để xem ý nghĩa trước khi dạy, đừng đoán trên lớp. `[chưa kiểm chứng]`
-
-✅ **Check phần A:** học viên tìm được Overview, Templates, Settings, và ba tab Workflows, Credentials, Executions.
 
 ---
 
@@ -938,15 +613,15 @@ Câu mở: 🗣 *"Bấm vào một workflow là đi từ **sảnh** (Overview) v
 
 Vẫn chơi "đi tìm kho báu". Chỉ đi nhanh, chưa bấm thử: Lab 01 sẽ dùng thật.
 
-| Vùng | Tìm | 🗣 Nói gì |
-| --- | --- | --- |
-| ① | **Personal / My workflow** và `...` (trái trên) | "Đường dẫn: workflow này nằm trong không gian **Personal**. Bấm chữ **Personal** để quay về danh sách workflow của mình. Bấm tên để đổi tên. Menu `...`: nhân bản, tải xuống file JSON, nhập file, cài đặt workflow (múi giờ, ...)." |
-| ② | Tab **Editor / Executions / Evaluations** (giữa trên) | "**Editor** là nơi xây, đang mở. **Executions** là lịch sử chạy của **riêng** workflow này. **Evaluations** để chấm chất lượng câu trả lời AI, khóa mình chưa dùng." |
-| ③ | Nút **Publish** (phải trên) | "Bật workflow **chạy thật** theo trigger. Đang mờ vì chưa có node nào. Slide và tài liệu cũ gọi là Activate." |
-| ④ | Ô **Add first step…** (giữa) | "Bước đầu tiên luôn là **Trigger**, quyết định khi nào workflow chạy. Bấm dấu + này là chọn trigger. Lát nữa Lab 01 bắt đầu từ đây." |
-| ⑤ | Cột công cụ (cạnh phải) | "Dấu **+** mở danh sách node để thêm. **Kính lúp** để tìm node. Nút **tờ giấy gấp góc** thêm **ghi chú dán** (sticky note) lên canvas, để ghi chú thích cho người sau đọc. Nút **ô vuông có vạch** mở **bảng bên** (side panel) với ba tab **Setup / Focus / Evaluations**. Nút **ngôi sao** cuối là trợ lý AI của n8n, khóa mình không dùng." |
-| ⑥ | Bốn nút (trái dưới) | "Thứ tự: **vừa khung** (thấy toàn bộ workflow), **phóng to**, **thu nhỏ**, **sắp xếp gọn** các node. Workflow dài thì hay dùng nút vừa khung." |
-| ⑦ | Thanh **Logs** (đáy) | "Nhật ký của lần chạy thử: node nào chạy, mất bao lâu, ra dữ liệu gì. Mũi tên **^** để mở rộng. Lỗi thì nhìn đây trước." |
+| Vùng | Tìm                                                          | 🗣 Nói gì                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ①    | **Personal / My workflow** và `...` (trái trên)    | "Đường dẫn: workflow này nằm trong không gian **Personal**. Bấm chữ **Personal** để quay về danh sách workflow của mình. Bấm tên để đổi tên. Menu `...`: nhân bản, tải xuống file JSON, nhập file, cài đặt workflow (múi giờ, ...)."                                                                                                                                                             |
+| ②    | Tab **Editor / Executions / Evaluations** (giữa trên) | "**Editor** là nơi xây, đang mở. **Executions** là lịch sử chạy của **riêng** workflow này. **Evaluations** để chấm chất lượng câu trả lời AI, khóa mình chưa dùng."                                                                                                                                                                                                                          |
+| ③    | Nút **Publish** (phải trên)                          | "Bật workflow **chạy thật** theo trigger. Đang mờ vì chưa có node nào. Slide và tài liệu cũ gọi là Activate."                                                                                                                                                                                                                                                                                                             |
+| ④    | Ô **Add first step…** (giữa)                         | "Bước đầu tiên luôn là **Trigger**, quyết định khi nào workflow chạy. Bấm dấu + này là chọn trigger. Lát nữa Lab 01 bắt đầu từ đây."                                                                                                                                                                                                                                                                            |
+| ⑤    | Cột công cụ (cạnh phải)                                  | "Dấu **+** mở danh sách node để thêm. **Kính lúp** để tìm node. Nút **tờ giấy gấp góc** thêm **ghi chú dán** (sticky note) lên canvas, để ghi chú thích cho người sau đọc. Nút **ô vuông có vạch** mở **bảng bên** (side panel) với ba tab **Setup / Focus / Evaluations**. Nút **ngôi sao** cuối là trợ lý AI của n8n, khóa mình không dùng." |
+| ⑥    | Bốn nút (trái dưới)                                      | "Thứ tự: **vừa khung** (thấy toàn bộ workflow), **phóng to**, **thu nhỏ**, **sắp xếp gọn** các node. Workflow dài thì hay dùng nút vừa khung."                                                                                                                                                                                                                                                        |
+| ⑦    | Thanh **Logs** (đáy)                                  | "Nhật ký của lần chạy thử: node nào chạy, mất bao lâu, ra dữ liệu gì. Mũi tên **^** để mở rộng. Lỗi thì nhìn đây trước."                                                                                                                                                                                                                                                                                       |
 
 > Khi đã có node, ở giữa phía dưới hiện thêm nút **Execute** để chạy thử bằng tay. Lần chạy thử **không** tính vào Prod. executions ở Overview.
 >
@@ -954,15 +629,14 @@ Vẫn chơi "đi tìm kho báu". Chỉ đi nhanh, chưa bấm thử: Lab 01 sẽ
 
 **Bảng bên (side panel), mở bằng nút ô vuông ở cột ⑤:**
 
-| Tab | 🗣 Nói gì |
-| --- | --- |
-| **Setup** | "Danh sách **việc còn thiếu** để workflow chạy được, ví dụ node chưa chọn credential. Giờ ghi *Nothing to configure* vì canvas trống. Công tắc *Show completed steps* để hiện cả việc đã xong." |
-| **Focus** | "Mở to một ô nhập của node (ví dụ ô viết prompt hay code dài) để sửa cho thoải mái." |
-| **Evaluations** | "Chấm chất lượng câu trả lời AI. Khóa mình chưa dùng." |
+| Tab                   | 🗣 Nói gì                                                                                                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Setup**       | "Danh sách **việc còn thiếu** để workflow chạy được, ví dụ node chưa chọn credential. Giờ ghi *Nothing to configure* vì canvas trống. Công tắc *Show completed steps* để hiện cả việc đã xong." |
+| **Focus**       | "Mở to một ô nhập của node (ví dụ ô viết prompt hay code dài) để sửa cho thoải mái."                                                                                                                                 |
+| **Evaluations** | "Chấm chất lượng câu trả lời AI. Khóa mình chưa dùng."                                                                                                                                                                   |
 
 > Bảng bên không bắt buộc. Bấm dấu ✕ để đóng.
 
-⚠ Trên lớp **không đoán** tên nút thứ tư ở ⑥ và nút ngôi sao ở ⑤: rê chuột cho lớp đọc tên hiện ra. `[chưa kiểm chứng: tab Focus, nút ngôi sao, nút thứ tư ở ⑥]`
 
 **Mẹo canvas nói kèm (nếu dư 30 giây):** giữ chuột phải hoặc phím Space rồi kéo để di chuyển canvas; Ctrl + lăn chuột để phóng to. `[chưa kiểm chứng: thao tác kéo canvas]`
 
@@ -982,16 +656,16 @@ Nói khi cả lớp đang nhìn canvas. Trỏ chuột vào từng chỗ.
 
 > Vừa nói Trigger là **cổng vào** của dây chuyền. Bấm vào đây, n8n hỏi: *workflow này bắt đầu khi nào?* Có nhiều kiểu cổng. Mình không học hết hôm nay, chỉ cần biết **khóa này sẽ dùng cổng nào ở buổi nào**.
 
-| Trigger trong danh sách | Nghĩa là workflow chạy khi... | Dùng ở |
-| --- | --- | --- |
-| **Trigger manually** | **Bạn bấm nút** Execute | **Hôm nay**, Lab 01 và Lab 02 |
-| **On a schedule** | **Đến giờ hẹn**: mỗi sáng 8:00, mỗi giờ... | Demo cuối buổi, bài về nhà; Buổi 6 đăng bài |
-| **On form submission** | Có người **điền form** do n8n tạo | Buổi 2: khách đăng ký |
-| **On app event** | Có **sự kiện ở ứng dụng khác**: Gmail có thư mới, Google Sheets có dòng mới, Telegram có tin nhắn | Buổi 2, 4 (mức nâng cao) |
-| **On webhook call** | Một hệ thống khác **gọi vào địa chỉ riêng** của workflow | Buổi 5: chatbot |
-| **On chat message** | Có người **chat** với bot ngay trong n8n | Buổi 5 (thử nhanh) |
-| **When executed by another workflow** | Một **workflow khác gọi** nó | Sau khóa học |
-| **Other ways…** | Các cách khác, trong đó có **Error Trigger**: chạy khi một workflow bị lỗi | Buổi 6: `99_BaoLoi` |
+| Trigger trong danh sách                    | Nghĩa là workflow chạy khi...                                                                                       | Dùng ở                                             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Trigger manually**                  | **Bạn bấm nút** Execute                                                                                       | **Hôm nay**, Lab 01 và Lab 02                |
+| **On a schedule**                     | **Đến giờ hẹn**: mỗi sáng 8:00, mỗi giờ...                                                               | Demo cuối buổi, bài về nhà; Buổi 6 đăng bài |
+| **On form submission**                | Có người **điền form** do n8n tạo                                                                          | Buổi 2: khách đăng ký                           |
+| **On app event**                      | Có **sự kiện ở ứng dụng khác**: Gmail có thư mới, Google Sheets có dòng mới, Telegram có tin nhắn | Buổi 2, 4 (mức nâng cao)                          |
+| **On webhook call**                   | Một hệ thống khác **gọi vào địa chỉ riêng** của workflow                                              | Buổi 5: chatbot                                     |
+| **On chat message**                   | Có người **chat** với bot ngay trong n8n                                                                     | Buổi 5 (thử nhanh)                                 |
+| **When executed by another workflow** | Một **workflow khác gọi** nó                                                                                 | Sau khóa học                                       |
+| **Other ways…**                      | Các cách khác, trong đó có **Error Trigger**: chạy khi một workflow bị lỗi                             | Buổi 6: `99_BaoLoi`                               |
 
 > Một workflow có thể có nhiều node, nhưng **luôn bắt đầu từ một Trigger**. Muốn biết một workflow "chạy lúc nào", nhìn node đầu tiên.
 
@@ -999,35 +673,9 @@ Nói khi cả lớp đang nhìn canvas. Trỏ chuột vào từng chỗ.
 
 **Câu chốt:** *"Muốn biết workflow chạy lúc nào, nhìn Trigger: bấm tay, theo giờ, khi có form, khi có sự kiện, khi được gọi."*
 
-⚠ Tên và thứ tự các mục trong danh sách lấy theo các bản n8n gần đây, `[chưa kiểm chứng trên 2.48.7]`. Trên lớp đọc đúng chữ hiện trên màn hình. Nếu học viên hỏi về "Telegram Trigger": nằm trong **On app event**, nhưng cần địa chỉ công khai nên bản local không dùng được; Buổi 5 sẽ nói.
-
-✅ **Check phần B:** mọi học viên có workflow `01_ThongBao` đã lưu, đang ở canvas trống. Quay về **Overview** cho phần C: mở thanh bên bấm Overview, hoặc bấm chữ **Personal** ở góc trái trên.
-
 ---
 
-### PHẦN C · Quản trị: ai được làm gì, khóa cất ở đâu (7,5 phút · 00:47:30–00:55)
-
-> Trước khi xây, mình nói hai chuyện quản trị mà doanh nghiệp rất quan tâm: **ai được làm gì**, và **khóa cất ở đâu**.
-
-#### C1 · Phân quyền: chỉ vào nhãn Personal, rồi mở Settings (2 phút) · nội dung slide 14
-
-🖥 Chỉ nhãn **Personal** trên dòng `01_ThongBao`. Có thể chiếu lướt slide 14.
-
-> Nhãn **Personal** nghĩa là workflow này của riêng mình. Trong công ty, một hệ thống n8n có nhiều người dùng với **quyền khác nhau**.
->
-> **Owner** là chủ hệ thống, quyền cao nhất. **Admin** quản trị: thêm thành viên, chỉnh cài đặt. **Member** là người làm việc: xây và chạy workflow trong phạm vi được cấp.
->
-> Ví dụ ở Lá Nhỏ Store: chị quản lý là Owner. Anh kỹ thuật là Admin, giữ khóa Telegram, khóa Google. Bạn nhân viên marketing là Member, được làm workflow đăng bài, **dùng** credential Telegram nhưng **không xem được** token bên trong. Bạn ấy nghỉ việc thì công ty chỉ cần khóa tài khoản, không phải đổi toàn bộ khóa.
-
-🖥 Mở **Settings** ở góc dưới thanh bên. Chỉ các mục có trên màn hình, **không thay đổi gì**. `[chưa kiểm chứng: các mục trong Settings của bản local]`
-
-> Bản của chúng ta là bản tự cài, chỉ có **một người dùng** là chính các bạn, vai trò Owner. Chia sẻ cho nhiều người, phân quyền chi tiết, không gian chung cho nhóm là **tính năng của gói trả phí**. Mình nói để các bạn hiểu doanh nghiệp vận hành thế nào; trên máy các bạn sẽ **không thấy** đủ các nút này.
-
-**Câu chốt:** *"Người làm workflow không cần biết token. Quyền được chia theo vai trò."*
-
-⚠ Không cam kết Owner/Admin/Member có đầy đủ trên bản Community. Mục "Push to git" bị mờ trong menu `...` cũng vì lý do gói trả phí.
-
-#### C2 · Credentials: mở tab Credentials (5,5 phút) · nội dung slide 15
+### Credentials: mở tab Credentials (5,5 phút) · nội dung slide 15
 
 🖥 Về Overview, bấm tab **Credentials** (đang trống). Có thể chiếu lướt slide 15.
 
@@ -1043,25 +691,13 @@ Nói khi cả lớp đang nhìn canvas. Trỏ chuột vào từng chỗ.
 >
 > Nhưng bồi bàn không phục vụ người lạ. Muốn gọi món, bạn phải đưa **thẻ thành viên**. Thẻ đó là **API key**, hay **token**. Ai cầm thẻ là được phục vụ nhân danh bạn. Vì vậy thẻ này phải cất cho kỹ.
 
-**Câu chốt:** *"API là bồi bàn của phần mềm. API key là thẻ để bồi bàn chịu phục vụ mình."*
-
-**Credential là gì (1,5 phút)**
-
-> Cách tệ nhất là dán thẳng token vào một ô chữ trong node. Khi bạn chia sẻ workflow cho đồng nghiệp hay gửi file cho mình chấm bài, token đi theo luôn.
->
-> n8n có **Credentials**, chính là tab này, hình dung như **tủ khóa của công ty**. Chìa khóa cất trong tủ. Workflow chỉ ghi "node này dùng chìa số 3". Ai xem workflow cũng **không thấy chìa**.
->
-> Bạn nào học Dify rồi: credential giống **biến môi trường kiểu Secret**, giữ khóa API khỏi prompt.
-
-**Câu chốt:** *"Credential là tủ khóa. Workflow chỉ ghi 'lấy chìa số 3', ai xem workflow cũng không thấy chìa."*
-
 **Ba lợi ích, gắn vào Lá Nhỏ Store (1,5 phút)**
 
-| Lợi ích | Ví dụ ở Lá Nhỏ Store |
-| --- | --- |
-| **Tạo một lần, dùng nhiều nơi** | Cả 6 workflow đều gửi Telegram, cùng dùng một credential `Telegram_LaNho` |
+| Lợi ích                                        | Ví dụ ở Lá Nhỏ Store                                                                                            |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Tạo một lần, dùng nhiều nơi**      | Cả 6 workflow đều gửi Telegram, cùng dùng một credential `Telegram_LaNho`                                   |
 | **Đổi một chỗ, mọi nơi chạy tiếp** | Token bị lộ: vào BotFather đổi token, vào tab Credentials sửa **một chỗ**, cả 6 workflow chạy tiếp |
-| **Xuất workflow không lộ khóa** | File JSON tải về chỉ có **tên** credential, không có giá trị token. Nộp bài mà không lộ khóa |
+| **Xuất workflow không lộ khóa**        | File JSON tải về chỉ có **tên** credential, không có giá trị token. Nộp bài mà không lộ khóa    |
 
 > Về "mã hóa AES-256" trên slide: n8n lưu credential **đã mã hóa**. Chìa giải mã nằm trong thư mục `.n8n` trên máy các bạn. Vì vậy: **sao lưu thì sao lưu cả thư mục `.n8n`**. Mất chìa giải mã là credential cũ vô dụng, phải tạo lại.
 
@@ -1073,18 +709,6 @@ Nói khi cả lớp đang nhìn canvas. Trỏ chuột vào từng chỗ.
 >
 > **Ba: lỡ lộ thì đổi ngay.** Telegram: nhắn BotFather lệnh `/revoke`. Discord: xóa webhook cũ, tạo webhook mới. Rồi vào tab Credentials cập nhật.
 
-📚 **Kiến thức nền cho giảng viên**
-
-- Đặt tên credential rõ ràng: `Telegram_LaNho`, `Discord_LaNho`, không để mặc định "Telegram account".
-- Sau khi gửi Telegram, INPUT/OUTPUT của node hiện **Chat ID, tên, username** người nhận. Dặn học viên che khi chia sẻ ảnh.
-- File khóa giải mã (`config` trong `.n8n`) `[chưa kiểm chứng trên máy]`. Trên lớp chỉ nói "trong thư mục `.n8n`".
-
-⚠ **Hiệu chỉnh slide 15:** "Mã hóa **Đầu - Cuối**" không phải mã hóa đầu-cuối (end-to-end) theo nghĩa kỹ thuật; chính xác là credential **được mã hóa khi lưu**. "Khóa API không nằm trong **mã code**": hiểu là không nằm trong nội dung workflow.
-
-### ⏩ Co giãn cả phần
-
-- **Thiếu giờ:** A2 chỉ nói Overview, Templates, Settings; A4 chỉ nói "các con số này Buổi 6 dùng"; C1 chỉ nói câu chốt và "bản local chỉ một người dùng" (1 phút).
-- **Dư giờ:** mở tab **Templates**, tìm một mẫu có Telegram, cho lớp xem workflow người khác làm (không import).
 
 ### ➡ Chuyển ý
 
@@ -1703,18 +1327,18 @@ Gửi vào nhóm lớp các file PDF trong `N8N/TaiLieu_HocVien/Buoi1/`:
 
 # PHỤ LỤC
 
-| Phụ lục | Nội dung                                      | Dành cho                                | File PDF                                |
-| --------- | ---------------------------------------------- | ---------------------------------------- | --------------------------------------- |
-| A         | Dự án Lá Nhỏ Store                         | **Học viên** + chiếu ở slide 2 | `B1_PhuLucA_DuAn_LaNhoStore.pdf`      |
-| B         | Câu hỏi thường gặp                        | **Học viên**                     | `B1_PhuLucB_CauHoiThuongGap.pdf`      |
-| C         | Cứu nhanh sự cố trên lớp                  | Giảng viên                             | (không xuất)                          |
-| D         | Thuật ngữ Buổi 1                            | **Học viên**                     | `B1_PhuLucD_ThuatNgu.pdf`             |
-| E         | Hướng dẫn Lab 01 và Lab 02 từng bước    | **Học viên**                     | `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` |
-| F         | Lỗi thường gặp và cách tự sửa          | **Học viên**                     | `B1_PhuLucF_LoiThuongGap.pdf`         |
-| G         | Tóm tắt Buổi 1 và bài về nhà            | **Học viên**                     | `B1_PhuLucG_TomTat_BaiVeNha.pdf`      |
-| H         | Kế hoạch luyện tập trước khi đứng lớp | Giảng viên                             | (không xuất)                          |
-| I         | Những điều chưa kiểm chứng               | Giảng viên                             | (không xuất)                          |
-| J         | Bảng chiếu song song với slide 5, 6, 9, 17 | Giảng viên chiếu; gửi được học viên | `B1_BangChieu.pdf` |
+| Phụ lục | Nội dung                                      | Dành cho                                    | File PDF                                |
+| --------- | ---------------------------------------------- | -------------------------------------------- | --------------------------------------- |
+| A         | Dự án Lá Nhỏ Store                         | **Học viên** + chiếu ở slide 2     | `B1_PhuLucA_DuAn_LaNhoStore.pdf`      |
+| B         | Câu hỏi thường gặp                        | **Học viên**                         | `B1_PhuLucB_CauHoiThuongGap.pdf`      |
+| C         | Cứu nhanh sự cố trên lớp                  | Giảng viên                                 | (không xuất)                          |
+| D         | Thuật ngữ Buổi 1                            | **Học viên**                         | `B1_PhuLucD_ThuatNgu.pdf`             |
+| E         | Hướng dẫn Lab 01 và Lab 02 từng bước    | **Học viên**                         | `B1_PhuLucE_HuongDan_Lab01_Lab02.pdf` |
+| F         | Lỗi thường gặp và cách tự sửa          | **Học viên**                         | `B1_PhuLucF_LoiThuongGap.pdf`         |
+| G         | Tóm tắt Buổi 1 và bài về nhà            | **Học viên**                         | `B1_PhuLucG_TomTat_BaiVeNha.pdf`      |
+| H         | Kế hoạch luyện tập trước khi đứng lớp | Giảng viên                                 | (không xuất)                          |
+| I         | Những điều chưa kiểm chứng               | Giảng viên                                 | (không xuất)                          |
+| J         | Bảng chiếu song song với slide 5, 6, 9, 17  | Giảng viên chiếu; gửi được học viên | `B1_BangChieu.pdf`                    |
 
 Các phụ lục dành cho học viên viết theo giọng gửi học viên ("bạn"). Nội dung nằm giữa hai dấu `<!-- PDF: ... -->` và `<!-- /PDF -->` được script chuyển thành PDF; sửa ở đây rồi chạy lại script.
 
@@ -1854,12 +1478,12 @@ Project chỉ là phương tiện. Thứ bạn mang về là kỹ năng:
 
 ### Giao diện
 
-| Câu hỏi                                              | Trả lời                                                                                                    |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Slide ghi "Activate", màn hình ghi "Publish"?        | Cùng một việc: bật workflow chạy thật theo trigger. n8n đổi tên nút giữa các phiên bản         |
-| Slide ghi Executions ở thanh bên, tôi không thấy? | Trên bản 2.48.7, Executions là một tab bên trong từng workflow (cạnh tab Editor)                      |
-| Nút "Ask n8n Assistant" không chạy?                 | Trợ lý AI của n8n không hoạt động trên bản cài bằng npm. Khóa học không dùng tính năng này |
-| Nên bấm "Create workflow" hay "Build an agent", tab Agents? | **Create workflow** (trang trống: Build a workflow). Khóa học dạy workflow; tab Agents chưa dùng                                                         |
+| Câu hỏi                                                     | Trả lời                                                                                                    |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Slide ghi "Activate", màn hình ghi "Publish"?               | Cùng một việc: bật workflow chạy thật theo trigger. n8n đổi tên nút giữa các phiên bản         |
+| Slide ghi Executions ở thanh bên, tôi không thấy?        | Trên bản 2.48.7, Executions là một tab bên trong từng workflow (cạnh tab Editor)                      |
+| Nút "Ask n8n Assistant" không chạy?                        | Trợ lý AI của n8n không hoạt động trên bản cài bằng npm. Khóa học không dùng tính năng này |
+| Nên bấm "Create workflow" hay "Build an agent", tab Agents? | **Create workflow** (trang trống: Build a workflow). Khóa học dạy workflow; tab Agents chưa dùng |
 
 <!-- /PDF -->
 
@@ -2253,16 +1877,16 @@ n8n user-management:reset
 
 ### Cloud hay self-host
 
-|                                     | n8n Cloud                                   | Self-host (máy mình hoặc VPS)                                 |
-| ----------------------------------- | ------------------------------------------- | ------------------------------------------------------------- |
-| Bắt đầu                             | Đăng ký là dùng                             | Phải cài đặt                                                  |
-| Máy chủ                             | Hãng lo                                     | Bạn lo: cập nhật, sao lưu, bảo mật                            |
-| Nhận tin từ bên ngoài (Buổi 5)      | Có địa chỉ công khai sẵn                    | Máy cá nhân: không. Cần VPS có tên miền và HTTPS, hoặc tunnel |
-| Chạy 24/7                           | Có                                          | Chỉ khi máy bật và n8n đang chạy                              |
-| Chi phí                             | Dùng thử 14 ngày, sau đó trả theo gói       | Phần mềm miễn phí; tốn máy chủ và công quản trị               |
-| Giới hạn                            | Số lần chạy theo gói                        | Không giới hạn số lần chạy                                    |
-| Dữ liệu nằm ở                       | Máy chủ của hãng                            | Máy hoặc VPS bạn chọn                                         |
-| Hợp với                             | Người mới, nhóm nhỏ                         | Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn    |
+|                                     | n8n Cloud                                    | Self-host (máy mình hoặc VPS)                                        |
+| ----------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| Bắt đầu                          | Đăng ký là dùng                         | Phải cài đặt                                                        |
+| Máy chủ                           | Hãng lo                                     | Bạn lo: cập nhật, sao lưu, bảo mật                                |
+| Nhận tin từ bên ngoài (Buổi 5) | Có địa chỉ công khai sẵn               | Máy cá nhân: không. Cần VPS có tên miền và HTTPS, hoặc tunnel |
+| Chạy 24/7                          | Có                                          | Chỉ khi máy bật và n8n đang chạy                                  |
+| Chi phí                            | Dùng thử 14 ngày, sau đó trả theo gói | Phần mềm miễn phí; tốn máy chủ và công quản trị              |
+| Giới hạn                          | Số lần chạy theo gói                     | Không giới hạn số lần chạy                                        |
+| Dữ liệu nằm ở                   | Máy chủ của hãng                         | Máy hoặc VPS bạn chọn                                               |
+| Hợp với                           | Người mới, nhóm nhỏ                     | Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn  |
 
 Lớp mình: **Buổi 1–4 dùng bản local** trên máy bạn (miễn phí, không hết hạn). **Buổi 5–6 dùng n8n Cloud dùng thử** vì cần nhận tin từ bên ngoài. Đăng ký Cloud **sát Buổi 5** để 14 ngày dùng thử không hết giữa chừng.
 
@@ -2317,52 +1941,52 @@ Lớp mình: **Buổi 1–4 dùng bản local** trên máy bạn (miễn phí, k
 
 Giảng viên mở file PDF này ở một cửa sổ riêng (hoặc màn hình thứ hai), lật đúng trang khi tới slide tương ứng. Mỗi trang một bảng, chữ to, khổ ngang. Nội dung đã **sửa các chỗ slide nói chưa chính xác** (xem phần ⚠ ở từng slide). Gửi được cho học viên sau buổi học.
 
-| Trang | Chiếu cùng slide | Nội dung |
-|---|---|---|
-| 1 | Slide 5 | So sánh n8n, Zapier, Make |
-| 2 | Slide 6 | "0 đồng": chi phí thật khi dùng n8n |
-| 3 | Slide 9 | Cloud hay self-host, và lớp mình dùng gì |
-| 4 | Slide 17 | Trigger → Transform → Action, item, JSON, Fixed/Expression |
+| Trang | Chiếu cùng slide | Nội dung                                                    |
+| ----- | ------------------ | ------------------------------------------------------------ |
+| 1     | Slide 5            | So sánh n8n, Zapier, Make                                   |
+| 2     | Slide 6            | "0 đồng": chi phí thật khi dùng n8n                     |
+| 3     | Slide 9            | Cloud hay self-host, và lớp mình dùng gì                |
+| 4     | Slide 17           | Trigger → Transform → Action, item, JSON, Fixed/Expression |
 
 <!-- PDF: B1_BangChieu | Bảng chiếu Buổi 1 | Các bảng so sánh chiếu song song với slide | chieu -->
 
 ### Slide 5 · n8n, Zapier và Make khác nhau ở đâu?
 
-| Tiêu chí | n8n | Zapier | Make |
-| --- | --- | --- | --- |
-| Mô hình | **Fair-code**: công khai mã nguồn, tự cài được | Dịch vụ trên mạng (SaaS) | Dịch vụ trên mạng (SaaS) |
-| Tự cài trên máy chủ riêng | **Có** | Không | Không |
-| Cách tính phí bản thuê | Theo **lần chạy cả workflow** | Theo từng task | Theo từng operation |
-| Khi tự cài | Phần mềm **không đếm** lần chạy | Không áp dụng | Không áp dụng |
-| Viết code | JavaScript, Python | Hạn chế | Hạn chế |
-| AI | Node AI Agent (LangChain) | Có, mức cơ bản | Có, mức vừa phải |
-| Dễ cho người mới | Trung bình | **Dễ nhất** | Dễ |
+| Tiêu chí                      | n8n                                                          | Zapier                       | Make                         |
+| ------------------------------- | ------------------------------------------------------------ | ---------------------------- | ---------------------------- |
+| Mô hình                       | **Fair-code**: công khai mã nguồn, tự cài được | Dịch vụ trên mạng (SaaS) | Dịch vụ trên mạng (SaaS) |
+| Tự cài trên máy chủ riêng | **Có**                                                | Không                       | Không                       |
+| Cách tính phí bản thuê     | Theo **lần chạy cả workflow**                       | Theo từng task              | Theo từng operation         |
+| Khi tự cài                    | Phần mềm **không đếm** lần chạy                 | Không áp dụng             | Không áp dụng             |
+| Viết code                      | JavaScript, Python                                           | Hạn chế                    | Hạn chế                    |
+| AI                              | Node AI Agent (LangChain)                                    | Có, mức cơ bản           | Có, mức vừa phải         |
+| Dễ cho người mới            | Trung bình                                                  | **Dễ nhất**          | Dễ                          |
 
 > **Ví dụ:** 50 đơn hàng, mỗi đơn qua 10 bước. Cách đếm từng bước: có thể lên tới **khoảng 500 đơn vị**. n8n Cloud xử lý cả 50 đơn trong một lần chạy: **1 execution**.
 
 ### Slide 6 · "0 đồng" là phí phần mềm, không phải chi phí vận hành
 
-| Cách dùng | Chi phí | Ghi chú |
-| --- | --- | --- |
-| n8n Cloud dùng thử | Miễn phí, không cần thẻ | 14 ngày; 1.000 lần chạy |
-| n8n Cloud Starter | 20€/tháng, trả theo năm | 2.500 lần chạy mỗi tháng |
-| n8n Cloud Pro | 50€/tháng, trả theo năm | 10.000 lần chạy mỗi tháng |
+| Cách dùng              | Chi phí                           | Ghi chú                                                                                              |
+| ------------------------ | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| n8n Cloud dùng thử     | Miễn phí, không cần thẻ       | 14 ngày; 1.000 lần chạy                                                                            |
+| n8n Cloud Starter        | 20€/tháng, trả theo năm        | 2.500 lần chạy mỗi tháng                                                                          |
+| n8n Cloud Pro            | 50€/tháng, trả theo năm        | 10.000 lần chạy mỗi tháng                                                                         |
 | Self-host bản Community | **0 đồng phí phần mềm** | Vẫn tốn: máy chủ, điện, Internet, cập nhật, sao lưu, bảo mật, **người quản trị** |
 
 > Giá theo trang n8n.io/pricing ngày 23/11/2026, có thể thay đổi. **Cảnh báo:** lịch chạy mỗi phút trên bản dùng thử ăn hết 1.000 lần chạy trong khoảng **17 tiếng**.
 
 ### Slide 9 · Cloud hay self-host?
 
-|  | n8n Cloud | Self-host (máy mình hoặc VPS) |
-| --- | --- | --- |
-| Bắt đầu | Đăng ký là dùng | Phải cài đặt |
-| Máy chủ | Hãng lo | **Bạn lo**: cập nhật, sao lưu, bảo mật |
+|                                     | n8n Cloud                                | Self-host (máy mình hoặc VPS)                                        |
+| ----------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
+| Bắt đầu                          | Đăng ký là dùng                     | Phải cài đặt                                                        |
+| Máy chủ                           | Hãng lo                                 | **Bạn lo**: cập nhật, sao lưu, bảo mật                      |
 | Nhận tin từ bên ngoài (Buổi 5) | **Có địa chỉ công khai sẵn** | Máy cá nhân: không. Cần VPS có tên miền và HTTPS, hoặc tunnel |
-| Chạy 24/7 | Có | **Chỉ khi máy bật** và n8n đang chạy |
-| Chi phí | Dùng thử 14 ngày, sau đó theo gói | Phần mềm miễn phí; tốn máy chủ và công quản trị |
-| Giới hạn | Số lần chạy theo gói | Không giới hạn số lần chạy |
-| Dữ liệu nằm ở | Máy chủ của hãng | Máy hoặc VPS bạn chọn |
-| Hợp với | Người mới, nhóm nhỏ | Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn |
+| Chạy 24/7                          | Có                                      | **Chỉ khi máy bật** và n8n đang chạy                        |
+| Chi phí                            | Dùng thử 14 ngày, sau đó theo gói  | Phần mềm miễn phí; tốn máy chủ và công quản trị              |
+| Giới hạn                          | Số lần chạy theo gói                 | Không giới hạn số lần chạy                                        |
+| Dữ liệu nằm ở                   | Máy chủ của hãng                     | Máy hoặc VPS bạn chọn                                               |
+| Hợp với                           | Người mới, nhóm nhỏ                 | Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn  |
 
 > **Lớp mình:** Buổi 1–4 dùng **bản local** (miễn phí, không hết hạn). Buổi 5–6 dùng **n8n Cloud dùng thử** vì cần nhận tin từ bên ngoài. Cloud giống **thuê nhà có người quản lý**; self-host giống **tự xây nhà**.
 
@@ -2383,12 +2007,12 @@ Giảng viên mở file PDF này ở một cửa sổ riêng (hoặc màn hình 
 { "ten": "Lan", "san_pham": "Bình gốm", "gia": 250000 }
 ```
 
-| Khái niệm | Nhớ một câu |
-| --- | --- |
-| Item | Dữ liệu là danh sách các dòng. Node nhận 10 item thì **tự chạy 10 lần** |
-| `{{ $json.ten }}` | Lấy trường `ten` của item hiện tại, từ **node ngay trước** |
-| Fixed | Chữ cố định, gõ gì gửi nấy |
-| Expression | Ô có tính toán, đọc được `{{ }}`. Gõ `{{ }}` vào ô Fixed là **lỗi số 1** của người mới |
+| Khái niệm         | Nhớ một câu                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Item                | Dữ liệu là danh sách các dòng. Node nhận 10 item thì **tự chạy 10 lần**                            |
+| `{{ $json.ten }}` | Lấy trường `ten` của item hiện tại, từ **node ngay trước**                                         |
+| Fixed               | Chữ cố định, gõ gì gửi nấy                                                                                  |
+| Expression          | Ô có tính toán, đọc được `{{ }}`. Gõ `{{ }}` vào ô Fixed là **lỗi số 1** của người mới |
 
 <!-- /PDF -->
 
@@ -2476,28 +2100,28 @@ Trả lời được hết các câu sau **không nhìn tài liệu** thì sẵn
 
 ## Phụ lục I · Những điều chưa kiểm chứng (xác nhận trước khi dạy)
 
-| ☐ | Điều cần xác nhận                                                                               | Cách xác nhận                                   | Dùng ở                  |
-| -- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------- |
-| ☐ | Các màn hình đăng ký n8n Cloud; vị trí hiển thị số ngày và số lần chạy còn lại     | Tự đăng ký dùng thử, chụp ảnh từng bước | Slide 11                  |
-| ☐ | Giá và giới hạn các gói Cloud (số liệu kiểm tra ngày 23/11/2026)                           | Mở n8n.io/pricing                                 | Slide 6, Phụ lục B, G   |
-| ☐ | Đơn vị tính phí hiện tại của Zapier và Make                                                 | Mở trang giá của họ                            | Slide 5                   |
-| ☐ | Nhãn có số (ví dụ `2`) cạnh chữ Personal trên dòng workflow nghĩa là gì | Rê chuột lên nhãn | Slide 12–15 (A6) |
-| ☐ | Lần bấm tay có bị tính vào Prod. executions không; cách khai báo Time saved | Chạy tay rồi xem Overview | Slide 12–15 (A4) |
-| ☐ | Tab Variables có bị khóa trên bản Community không | Bấm tab Variables | Slide 12–15 (A5) |
-| ☐ | Các lựa chọn trong mũi tên ▾ của Create workflow, dấu + ở thanh bên, menu `...` cuối dòng workflow | Bấm thử từng chỗ | Slide 12–15 (A2, A3, A6) |
-| ☐ | Tên ba nút dưới của cột công cụ phải canvas, nút thứ tư góc trái dưới, mũi tên ▾ cạnh Publish; cách kéo canvas | Rê chuột, bấm thử | Slide 12–15 (B3) |
-| ☐ | Các mục trong Settings của bản local                                                             | Mở Settings                                       | Slide 12–15 (C1) |
-| ☐ | Vị trí công tắc Include Other Input Fields (Options/Add option)                                  | Mở node Edit Fields                               | Lab 01 bước G           |
-| ☐ | Tên action Discord ("Send a Message")                                                               | Thêm node Discord                                 | Lab 02 bước E           |
-| ☐ | Tên tùy chọn tắt chữ ký "sent automatically with n8n" của Telegram                            | Xem Additional Fields của node                    | Lab 02 bước C           |
-| ☐ | Tên nút tắt Publish (Unpublish hay công tắc)                                                    | Publish rồi tắt                                  | Demo lịch                |
-| ☐ | Tên mục tải JSON trong menu `...` (Download hay Export)                                         | Mở menu                                           | Demo lịch, Phụ lục E   |
-| ☐ | Lịch có dùng múi giờ đặt ở Settings của workflow                                            | Đặt lịch giờ cụ thể, xem giờ chạy          | Demo lịch, bài về nhà |
-| ☐ | Khi dán chuỗi `{{ ... }}` vào ô Fixed, n8n có tự chuyển sang Expression không              | Thử gõ và thử dán                             | Lab 01 bước D           |
-| ☐ | Khóa mã hóa credential nằm ở file `config` trong `.n8n`                                     | Tài liệu chính thức n8n                        | Slide 12–15 (C2) |
-| ☐ | Lệnh `n8n user-management:reset` chạy được trên 2.48.7 và giữ nguyên workflow, credential | Sao lưu `.n8n`, chạy thử lệnh                | Phụ lục F               |
-| ☐ | Quy trình cài trên máy Windows sạch theo PDF cài đặt                                         | Làm trên một máy mới                          | Slide 10                  |
-| ☐ | Toàn bộ mốc thời gian                                                                            | Tổng duyệt bấm giờ (Phụ lục H)               | Cả buổi                 |
+| ☐ | Điều cần xác nhận                                                                                                               | Cách xác nhận                                   | Dùng ở                  |
+| -- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- | ------------------------- |
+| ☐ | Các màn hình đăng ký n8n Cloud; vị trí hiển thị số ngày và số lần chạy còn lại                                     | Tự đăng ký dùng thử, chụp ảnh từng bước | Slide 11                  |
+| ☐ | Giá và giới hạn các gói Cloud (số liệu kiểm tra ngày 23/11/2026)                                                           | Mở n8n.io/pricing                                 | Slide 6, Phụ lục B, G   |
+| ☐ | Đơn vị tính phí hiện tại của Zapier và Make                                                                                 | Mở trang giá của họ                            | Slide 5                   |
+| ☐ | Nhãn có số (ví dụ `2`) cạnh chữ Personal trên dòng workflow nghĩa là gì                                                | Rê chuột lên nhãn                              | Slide 12–15 (A6)         |
+| ☐ | Lần bấm tay có bị tính vào Prod. executions không; cách khai báo Time saved                                                 | Chạy tay rồi xem Overview                        | Slide 12–15 (A4)         |
+| ☐ | Tab Variables có bị khóa trên bản Community không                                                                              | Bấm tab Variables                                 | Slide 12–15 (A5)         |
+| ☐ | Các lựa chọn trong mũi tên ▾ của Create workflow, dấu + ở thanh bên, menu `...` cuối dòng workflow                     | Bấm thử từng chỗ                               | Slide 12–15 (A2, A3, A6) |
+| ☐ | Tên ba nút dưới của cột công cụ phải canvas, nút thứ tư góc trái dưới, mũi tên ▾ cạnh Publish; cách kéo canvas | Rê chuột, bấm thử                              | Slide 12–15 (B3)         |
+| ☐ | Các mục trong Settings của bản local                                                                                             | Mở Settings                                       | Slide 12–15 (C1)         |
+| ☐ | Vị trí công tắc Include Other Input Fields (Options/Add option)                                                                  | Mở node Edit Fields                               | Lab 01 bước G           |
+| ☐ | Tên action Discord ("Send a Message")                                                                                               | Thêm node Discord                                 | Lab 02 bước E           |
+| ☐ | Tên tùy chọn tắt chữ ký "sent automatically with n8n" của Telegram                                                            | Xem Additional Fields của node                    | Lab 02 bước C           |
+| ☐ | Tên nút tắt Publish (Unpublish hay công tắc)                                                                                    | Publish rồi tắt                                  | Demo lịch                |
+| ☐ | Tên mục tải JSON trong menu `...` (Download hay Export)                                                                         | Mở menu                                           | Demo lịch, Phụ lục E   |
+| ☐ | Lịch có dùng múi giờ đặt ở Settings của workflow                                                                            | Đặt lịch giờ cụ thể, xem giờ chạy          | Demo lịch, bài về nhà |
+| ☐ | Khi dán chuỗi `{{ ... }}` vào ô Fixed, n8n có tự chuyển sang Expression không                                              | Thử gõ và thử dán                             | Lab 01 bước D           |
+| ☐ | Khóa mã hóa credential nằm ở file `config` trong `.n8n`                                                                     | Tài liệu chính thức n8n                        | Slide 12–15 (C2)         |
+| ☐ | Lệnh `n8n user-management:reset` chạy được trên 2.48.7 và giữ nguyên workflow, credential                                 | Sao lưu `.n8n`, chạy thử lệnh                | Phụ lục F               |
+| ☐ | Quy trình cài trên máy Windows sạch theo PDF cài đặt                                                                         | Làm trên một máy mới                          | Slide 10                  |
+| ☐ | Toàn bộ mốc thời gian                                                                                                            | Tổng duyệt bấm giờ (Phụ lục H)               | Cả buổi                 |
 
 ---
 
