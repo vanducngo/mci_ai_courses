@@ -1,0 +1,9 @@
+SỐ NEO ĐƠN HÀNG (chỉ giảng viên)
+Số dòng hợp lệ (tongTien là số)       : 48 / 50
+Tổng tongTien (dòng hợp lệ)          : 278980000
+Tổng hoa hồng 5% (dòng hợp lệ)       : 13949000
+Số đơn VIP (>= 10.000.000)           : 7
+Số đơn miễn phí ship (> 5.000.000)   : 19
+Số đơn 'Chờ chuyển khoản' (50 dòng)   : 8
+Số đơn 'Đã hoàn tiền' (50 dòng)       : 4
+Dòng lỗi cố ý: DH0013 (thiếu sdt), DH0027 (tongTien = '3.450.000' dạng chuỗi), DH0041 (thiếu tongTien)

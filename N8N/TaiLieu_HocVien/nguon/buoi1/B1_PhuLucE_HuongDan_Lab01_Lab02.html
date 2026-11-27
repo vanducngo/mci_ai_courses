@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục E · Hướng dẫn Lab 01 và Lab 02 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục E · Hướng dẫn Lab 01 và Lab 02</h1><div class="sub">Tự làm lại workflow 01_ThongBao từng bước</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>Trước khi bắt đầu</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Cần có</th></tr></thead><tbody><tr><td>☐</td><td>n8n đang chạy, mở được <code>http://localhost:5678</code> (xem tài liệu cài đặt)</td></tr><tr><td>☐</td><td>Telegram trên điện thoại hoặc máy tính</td></tr><tr><td>☐</td><td>Tài khoản Discord và một server của riêng bạn</td></tr><tr><td>☐</td><td>Notepad để lưu tạm token, Chat ID, Webhook URL (<b>không</b> gửi cho ai)</td></tr></tbody></table>
+<p>Kết quả cuối cùng:</p>
+<pre class="diagram">[When clicking 'Execute workflow'] ──► [Edit Fields] ──┬──► [Telegram]
+                                                       └──► [Discord]</pre>
+<h2>LAB 01 · Hello World</h2>
+<h3 class="step">Bước 1. Tạo workflow</h3>
+<ol><li>Ở trang <b>Overview</b>, bấm <b>Create workflow</b> ở góc phải trên. Nếu trang trống, nút ở giữa trang tên <b>Build a workflow</b>. Không bấm Build an agent hay tab Agents.</li><li>Bấm vào chữ <b>My workflow</b> ở góc trên, gõ <code>01_ThongBao</code>, nhấn Enter.</li><li>Nhấn <b>Ctrl + S</b> để lưu.</li></ol>
+<h3 class="step">Bước 2. Thêm trigger</h3>
+<ol><li>Bấm <b>Add first step</b> (dấu <code>+</code> giữa canvas).</li><li>Chọn <b>Trigger manually</b>.</li><li>Canvas có node tên <b>When clicking 'Execute workflow'</b>.</li></ol>
+<div class="box"><p>Trigger manually nghĩa là workflow chỉ chạy khi bạn bấm nút Execute workflow.</p></div>
+<h3 class="step">Bước 3. Thêm node Edit Fields và trường <code>loi_chao</code></h3>
+<ol><li>Rê chuột vào node trigger, bấm dấu <code>+</code> bên phải.</li><li>Gõ <code>edit fields</code>, chọn <b>Edit Fields (Set)</b>.</li><li>Để <b>Mode: Manual Mapping</b>. Bấm <b>Add Field</b> và điền:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th></tr></thead><tbody><tr><td>Name</td><td><code>loi_chao</code></td></tr><tr><td>Type</td><td>String</td></tr><tr><td>Value</td><td><code>Xin chào Lá Nhỏ Store!</code> (chế độ <b>Fixed</b>)</td></tr></tbody></table>
+<div class="box"><p>Cửa sổ node có 3 vùng: <b>INPUT</b> (dữ liệu vào) · <b>Parameters</b> (cài đặt) · <b>OUTPUT</b> (dữ liệu ra). INPUT đang trống là bình thường, vì trigger bấm tay không mang dữ liệu.</p></div>
+<h3 class="step">Bước 4. Thêm trường <code>gio</code> bằng Expression</h3>
+<ol><li>Bấm <b>Add Field</b> lần nữa. Name: <code>gio</code>, Type: String.</li><li>Rê chuột lên ô Value, bấm <b>Expression</b>.</li><li>Gõ chính xác:</li></ol>
+<pre class="">{{ $now.toFormat('HH:mm dd/MM/yyyy') }}</pre>
+<ol start="4"><li>Kiểm tra: chữ đổi màu và <b>dòng xem trước</b> bên dưới hiện giờ hiện tại.</li></ol>
+<div class="box"><p><b>HH</b> (hoa) là giờ, <b>mm</b> (thường) là phút, <b>MM</b> (hoa) là tháng. Gõ nhầm hoa thường sẽ ra sai.</p></div>
+<h3 class="step">Bước 5. Chạy thử node và xem dữ liệu</h3>
+<ol><li>Bấm <b>Execute step</b>.</li><li>Cột OUTPUT hiện <b>1 item</b> có <code>loi_chao</code> và <code>gio</code>.</li><li>Bấm lần lượt <b>Schema</b>, <b>Table</b>, <b>JSON</b>: ba cách nhìn cùng một dữ liệu.</li></ol>
+<h3 class="step">Bước 6. Chạy cả workflow</h3>
+<ol><li>Đóng cửa sổ node.</li><li>Bấm <b>Execute workflow</b> ở dưới canvas.</li><li>Hai node viền xanh, đường nối ghi <b>1 item</b>.</li><li>Nhấn <b>Ctrl + S</b>.</li></ol>
+<div class="box"><p><b>Execute step</b> chạy một node, dùng lại dữ liệu cũ của node trước. <b>Execute workflow</b> chạy cả luồng từ trigger. Sửa gì ở node trước thì chạy lại cả workflow.</p></div>
+<h3 class="step">Thử thêm (không bắt buộc): Include Other Input Fields</h3>
+<ol><li>Thêm một Edit Fields thứ hai sau Edit Fields đầu, tạo trường <code>ghi_chu</code> = <code>Thử nghiệm</code>.</li><li>Tìm công tắc <b>Include Other Input Fields</b> (trong phần Options/Add option). Tắt rồi chạy: OUTPUT chỉ có <code>ghi_chu</code>. Bật rồi chạy: có cả <code>loi_chao</code>, <code>gio</code>, <code>ghi_chu</code>.</li><li>Xong thì xóa node thứ hai này.</li></ol>
+<h2>LAB 02 · Gửi tin ra Telegram và Discord</h2>
+<h3 class="step">Bước 7. Tạo bot Telegram</h3>
+<ol><li>Trong Telegram, tìm <b>@BotFather</b> (có <b>dấu tích xanh</b>). Bấm Start.</li><li>Gõ <code>/newbot</code>.</li><li>Đặt <b>tên hiển thị</b>, ví dụ <code>La Nho Thong Bao</code>.</li><li>Đặt <b>username</b>, phải <b>kết thúc bằng <code>bot</code></b>, ví dụ <code>lanho_tenban_bot</code>.</li><li>BotFather gửi <b>token</b> dạng <code>1234567890:AAH...</code>. Copy và lưu vào Notepad.</li><li>Bấm link <code>t.me/...</code> để mở bot vừa tạo, bấm <b>Start</b> hoặc nhắn <code>hi</code>.</li></ol>
+<div class="box"><p><b>Bắt buộc nhắn cho bot trước.</b> Telegram không cho bot chủ động nhắn người chưa từng nói chuyện với nó.</p><p><b>Token là chìa khóa của bot.</b> Không chụp màn hình, không gửi vào nhóm chat.</p></div>
+<h3 class="step">Bước 8. Lấy Chat ID</h3>
+<ol><li>Tìm <b>@userinfobot</b>, bấm Start.</li><li>Bot trả về <code>Id: 123456789</code>. Copy dãy số này.</li></ol>
+<div class="box"><p>Token cho biết <b>bot nào gửi</b>. Chat ID cho biết <b>gửi cho ai</b>.</p></div>
+<h3 class="step">Bước 9. Thêm node Telegram và tạo credential</h3>
+<ol><li>Trong n8n, bấm <code>+</code> bên phải node <b>Edit Fields</b>.</li><li>Tìm <code>telegram</code>, chọn <b>Telegram</b> → <b>Send a text message</b>. (Nếu tìm chữ <code>send</code> không thấy, gõ <code>text</code> hoặc cuộn danh sách Actions.)</li><li>Ô <b>Credential to connect with</b> → <b>Create new credential</b>.</li><li>Dán token vào <b>Access Token</b> → <b>Save</b>. Đặt tên credential <code>Telegram_LaNho</code>. Đóng cửa sổ credential.</li><li>Điền node:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th></tr></thead><tbody><tr><td>Chat ID</td><td>Dãy số lấy ở bước 8</td></tr><tr><td>Text</td><td>Chuyển sang <b>Expression</b>, gõ: <code>{{ $json.loi_chao }} ({{ $json.gio }})</code></td></tr></tbody></table>
+<ol start="6"><li>Bấm <b>Execute step</b>. Điện thoại nhận tin: <code>Xin chào Lá Nhỏ Store! (14:05 27/11/2026)</code>.</li></ol>
+<div class="box"><p>Mẹo: bạn có thể <b>kéo</b> trường <code>loi_chao</code> từ cột INPUT thả vào ô Text, n8n tự viết biểu thức.</p></div>
+<h3 class="step">Bước 10. Tạo webhook Discord</h3>
+<ol><li>Mở server <b>của bạn</b> trong Discord → bấm tên server → <b>Server Settings</b>.</li><li><b>Integrations</b> → <b>Webhooks</b> → <b>New Webhook</b>.</li><li>Bấm vào webhook mới: đổi tên <code>n8n-LaNho</code>, chọn kênh (ví dụ <code>#general</code>).</li><li>Bấm <b>Copy Webhook URL</b>, lưu vào Notepad. Bấm <b>Save Changes</b> nếu có.</li></ol>
+<div class="box"><p>Webhook URL là địa chỉ bí mật: ai có nó là gửi được tin vào kênh của bạn. Giữ như token.</p></div>
+<h3 class="step">Bước 11. Thêm node Discord</h3>
+<ol><li>Bấm <code>+</code> bên phải node <b>Edit Fields</b> (<b>không</b> nối sau node Telegram).</li><li>Tìm <code>discord</code>, chọn <b>Discord</b> → action gửi tin (Send a Message).</li><li><b>Connection Type:</b> đổi sang <b>Webhook</b>.</li><li>Credential → <b>Create new credential</b> → dán Webhook URL → Save → đặt tên <code>Discord_LaNho</code>.</li><li>Ô <b>Message</b> (Expression):</li></ol>
+<pre class="">Thông báo từ n8n: {{ $json.loi_chao }}</pre>
+<ol start="6"><li>Bấm <b>Execute step</b>. Kênh Discord nhận: <code>Thông báo từ n8n: Xin chào Lá Nhỏ Store!</code></li></ol>
+<h3 class="step">Bước 12. Chạy cả workflow và lưu</h3>
+<ol><li>Đóng node, bấm <b>Execute workflow</b>: tin đến cả Telegram và Discord.</li><li>Nhấn <b>Ctrl + S</b>.</li><li>Menu <code>...</code> cạnh tên workflow → tải xuống (Download/Export) → lưu file <code>01_ThongBao.json</code>.</li></ol>
+<h2>Vì sao phải nối Discord từ Edit Fields?</h2>
+<p><code>$json</code> là dữ liệu của <b>node ngay trước</b>. Nếu nối Discord <b>sau</b> Telegram, node ngay trước là Telegram, mà kết quả của Telegram không có trường <code>loi_chao</code>, nên tin Discord bị trống. Hai cách đúng:</p>
+<table class="keep"><thead><tr><th>Cách</th><th>Làm</th></tr></thead><tbody><tr><td>1. Nối song song</td><td>Nối Discord trực tiếp từ Edit Fields (như bước 11)</td></tr><tr><td>2. Gọi tên node</td><td>Dùng <code>{{ $('Edit Fields').item.json.loi_chao }}</code></td></tr></tbody></table>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đạt khi</th></tr></thead><tbody><tr><td>☐</td><td>Workflow tên <code>01_ThongBao</code>, có 4 node: trigger, Edit Fields, Telegram, Discord</td></tr><tr><td>☐</td><td>Bấm Execute workflow: tin đến cả Telegram và Discord, giờ trong tin đúng giờ hiện tại</td></tr><tr><td>☐</td><td>Token và Webhook URL nằm trong <b>Credentials</b>, không nằm trong ô chữ nào</td></tr><tr><td>☐</td><td>Đã tải file <code>01_ThongBao.json</code></td></tr><tr><td>☐</td><td>Giải thích được: <code>$json</code> là gì; Execute step khác Execute workflow thế nào</td></tr></tbody></table>
+<p>Gặp lỗi? Xem <b>Phụ lục F · Lỗi thường gặp và cách tự sửa</b>.</p>
+</body></html>

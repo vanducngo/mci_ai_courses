@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục A · Dự án xuyên suốt "Lá Nhỏ Store" - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục A · Dự án xuyên suốt "Lá Nhỏ Store"</h1><div class="sub">Sáu buổi học, sáu workflow cho một cửa hàng online</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>A.1. Lá Nhỏ Store là ai?</h2>
+<p><b>Lá Nhỏ Store</b> là một cửa hàng online <b>giả lập</b>, bán đồ gốm thủ công, trà và quà tặng, nhận đơn qua Website, Fanpage và Zalo. Mọi dữ liệu dùng trong khóa học (khách hàng, đơn hàng, email) đều là <b>dữ liệu giả</b>.</p>
+<p>Nhân viên của cửa hàng đang làm rất nhiều việc lặp lại bằng tay. Mỗi buổi học, bạn dùng n8n để tự động hóa <b>một</b> việc. Hết khóa, bạn có cả một "văn phòng tự động" gồm 6 workflow.</p>
+<h2>A.2. Một ngày của Lá Nhỏ Store</h2>
+<table class="keep"><thead><tr><th>Chuyện trong ngày</th><th>Trước đây (làm tay)</th><th>Với n8n</th><th>Buổi</th></tr></thead><tbody><tr><td>Sáng, nhóm cần nhận thông báo</td><td>Nhắn tay cho từng người</td><td>Workflow tự gửi lên Telegram và Discord</td><td><b>1</b></td></tr><tr><td>Khách điền form đăng ký ưu đãi</td><td>Chép từng người vào sổ, gõ lại tên, số điện thoại</td><td>Form → n8n chuẩn hóa → báo Telegram "Có khách mới"</td><td><b>2</b></td></tr><tr><td>Cuối ngày có 50 đơn hàng</td><td>Kế toán mở Excel tính ship, hoa hồng mất khoảng một giờ; tự lọc đơn lớn</td><td>n8n tính hết; đơn lớn báo quản lý, đơn thường báo nhóm sale, đơn lỗi báo kỹ thuật</td><td><b>3</b></td></tr><tr><td>Email khiếu nại đổ về</td><td>Đọc từng email, đoán cái nào gấp</td><td>n8n làm sạch, AI chấm mức khẩn 1–10; từ 8 điểm trở lên báo ngay</td><td><b>4</b></td></tr><tr><td>Khách nhắn hỏi sản phẩm ngoài giờ</td><td>Nhân viên trả lời khi rảnh</td><td>Chatbot trả lời ngay</td><td><b>5</b></td></tr><tr><td>Đăng bài khuyến mãi mỗi sáng; hệ thống lỗi</td><td>Có người nhớ thì đăng; lỗi thì không ai biết</td><td>n8n tự đăng đúng giờ; có lỗi thì báo về Telegram</td><td><b>6</b></td></tr></tbody></table>
+<h2>A.3. Sơ đồ toàn bộ hệ thống</h2>
+<pre class="diagram">                     ┌──────────────── n8n (máy của bạn / Cloud) ────────────────┐
+ Bạn bấm / đúng giờ ►│ [B1] 01_ThongBao  → Telegram + Discord                     │
+ Khách điền form    ►│ [B2] 02_DangKy    → chuẩn hóa tên, SĐT → báo "khách mới"   │
+ 50 đơn hàng        ►│ [B3] 03_DonHang   → tính ship + hoa hồng → chia nhánh      │
+ Email khiếu nại    ►│ [B4] 04_KhieuNai  → làm sạch → AI chấm điểm → báo khẩn     │
+ Tin nhắn khách     ►│ [B5] 05_Chatbot   → AI trả lời                             │
+ Đúng 9:00 sáng     ►│ [B6] 06_DangBai   → đăng bài      99_BaoLoi → báo lỗi      │
+                     └───────────────────────────────────────────────────────────┘
+                                            │
+                                            ▼
+                          Điện thoại của bạn (Telegram) + kênh Discord</pre>
+<p>Mọi workflow đều có cùng một dáng:</p>
+<pre class="diagram"> NHẬN (Trigger)  ──►  XỬ LÝ (các node ở giữa)  ──►  BÁO / LƯU (Action)</pre>
+<h2>A.4. Bạn sẽ thấy gì sau mỗi buổi</h2>
+<table class="keep"><thead><tr><th>Buổi</th><th>Workflow</th><th>Kết quả mẫu</th></tr></thead><tbody><tr><td>1</td><td><code>01_ThongBao</code></td><td>Telegram nhận: <code>Xin chào Lá Nhỏ Store! (09:30 24/11/2026)</code></td></tr><tr><td>2</td><td><code>02_DangKy</code></td><td>Telegram nhận: <code>Có khách mới: Nguyễn Văn An, 0901234567</code></td></tr><tr><td>3</td><td><code>03_DonHang</code></td><td>Quản lý nhận đơn VIP kèm hoa hồng; nhóm sale nhận đơn thường; kỹ thuật nhận các dòng dữ liệu lỗi</td></tr><tr><td>4</td><td><code>04_KhieuNai</code></td><td><code>KHẨN (9/10): KN08, "Shop lừa đảo", dọa trình báo</code>. Email cảm ơn chỉ được lưu, không báo</td></tr><tr><td>5</td><td><code>05_Chatbot</code></td><td>Gửi một câu hỏi, nhận câu trả lời tư vấn từ chatbot</td></tr><tr><td>6</td><td><code>06_DangBai</code>, <code>99_BaoLoi</code></td><td>Cố ý gây lỗi, vài giây sau nhận tin <code>Lỗi workflow 06_DangBai, node ...</code></td></tr></tbody></table>
+<h2>A.5. Mỗi buổi một nhóm kỹ năng</h2>
+<p>Project chỉ là phương tiện. Thứ bạn mang về là kỹ năng:</p>
+<table class="keep"><thead><tr><th>Buổi</th><th>Kỹ năng cốt lõi</th></tr></thead><tbody><tr><td>1</td><td>Trigger, node, item, JSON, credential</td></tr><tr><td>2</td><td>Chuyển dữ liệu từ nơi này sang nơi khác (data mapping)</td></tr><tr><td>3</td><td>Xử lý hàng loạt, rẽ nhánh, viết code nhỏ</td></tr><tr><td>4</td><td>Đưa AI vào luồng và kiểm soát kết quả</td></tr><tr><td>5</td><td>Nhận tin theo thời gian thực (webhook)</td></tr><tr><td>6</td><td>Chạy ổn định theo lịch, báo lỗi khi hỏng</td></tr></tbody></table>
+<h2>A.6. Quy ước chung của lớp</h2>
+<table class="keep"><thead><tr><th>Quy ước</th><th>Cách làm</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Tên workflow</td><td>Số buổi, gạch dưới, tên việc, không dấu</td><td><code>01_ThongBao</code>, <code>03_DonHang</code>, <code>99_BaoLoi</code></td></tr><tr><td>Tên node</td><td>Đặt theo chức năng, không để mặc định</td><td><code>Tinh_Hoa_Hong</code>, <code>Bao_Quan_Ly</code></td></tr><tr><td>Tên credential</td><td>Tên dịch vụ, gạch dưới, <code>LaNho</code></td><td><code>Telegram_LaNho</code>, <code>Discord_LaNho</code></td></tr><tr><td>Tên trường dữ liệu</td><td>Không dấu, không khoảng trắng</td><td><code>loi_chao</code>, <code>tenKhach</code>, <code>tongTien</code></td></tr><tr><td>Bảo mật</td><td>Không chụp màn hình có token, Chat ID, Webhook URL; không dán token vào ô thường</td><td></td></tr><tr><td>Nộp bài</td><td>Cuối mỗi buổi tải workflow ra file JSON</td><td><code>01_ThongBao.json</code></td></tr></tbody></table>
+<h2>A.7. Chạy n8n ở đâu trong từng buổi</h2>
+<table class="keep"><thead><tr><th>Buổi</th><th>Nền tảng</th><th>Lý do</th></tr></thead><tbody><tr><td>1–4</td><td><b>n8n local</b> trên máy bạn</td><td>Miễn phí, không hết hạn; chỉ cần gửi dữ liệu ra ngoài</td></tr><tr><td>5–6</td><td><b>n8n Cloud dùng thử</b></td><td>Cần địa chỉ công khai để nhận tin từ bên ngoài và chạy 24/7</td></tr></tbody></table>
+<div class="box"><p><b>Đăng ký n8n Cloud sát Buổi 5.</b> Bản dùng thử chỉ có 14 ngày; đăng ký sớm sẽ hết hạn giữa khóa.</p></div>
+</body></html>

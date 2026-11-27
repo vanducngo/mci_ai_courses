@@ -1,0 +1,72 @@
+[
+    {
+        "receivedAt":  "2026-11-20T08:10:00+07:00",
+        "from":  "khach01@example.com",
+        "id":  "KN01",
+        "bodyHtml":  "\u003cp\u003eTôi đặt đơn \u003cb\u003eDH0007\u003c/b\u003e từ ngày 15/11, đến nay \u003cb\u003e5 ngày\u003c/b\u003e vẫn chưa nhận được hàng. Gọi hotline không ai nghe máy. Nếu mai chưa có hàng tôi sẽ hủy và yêu cầu hoàn tiền, đồng thời báo lên hội bảo vệ người tiêu dùng.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e\u003cblockquote\u003eVào 20/11/2026, Lá Nhỏ Store \u0026lt;cskh@example.com\u0026gt; đã viết:\u003cbr\u003eCảm ơn quý khách đã mua hàng tại Lá Nhỏ Store...\u003c/blockquote\u003e",
+        "subject":  "GIAO HÀNG TRỄ 5 NGÀY"
+    },
+    {
+        "receivedAt":  "2026-11-20T09:25:00+07:00",
+        "from":  "khach02@example.com",
+        "id":  "KN02",
+        "bodyHtml":  "\u003cdiv\u003eMình thanh toán đơn \u003cb\u003eDH0021\u003c/b\u003e thì ngân hàng báo \u003cb\u003etrừ tiền hai lần\u003c/b\u003e (2 x 1.250.000đ). Nhờ shop kiểm tra và hoàn lại gấp giúp mình. Số thẻ mình dùng là 4111 1111 1111 1111, hết hạn 12/28.\u003c/div\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e",
+        "subject":  "Bị trừ tiền 2 lần"
+    },
+    {
+        "receivedAt":  "2026-11-20T10:02:00+07:00",
+        "from":  "khach03@example.com",
+        "id":  "KN03",
+        "bodyHtml":  "\u003cp\u003eChiếc bình gốm trong đơn \u003cb\u003eDH0033\u003c/b\u003e bị \u003cb\u003evỡ\u003c/b\u003e hoàn toàn khi tôi mở hộp. Tôi đã chụp hình và quay video. Yêu cầu đổi mới hoặc hoàn tiền ngay.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e\u003cblockquote\u003eVào 20/11/2026, Lá Nhỏ Store \u0026lt;cskh@example.com\u0026gt; đã viết:\u003cbr\u003eCảm ơn quý khách đã mua hàng tại Lá Nhỏ Store...\u003c/blockquote\u003e",
+        "subject":  "Sản phẩm bị vỡ khi nhận"
+    },
+    {
+        "receivedAt":  "2026-11-20T11:40:00+07:00",
+        "from":  "khach04@example.com",
+        "id":  "KN04",
+        "bodyHtml":  "\u003cp\u003eShop ơi áo mình mua size M hơi chật, mình muốn đổi sang size L được không? Mã đơn DH0012. Không gấp ạ.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e",
+        "subject":  "Hỏi về đổi size"
+    },
+    {
+        "receivedAt":  "2026-11-20T13:15:00+07:00",
+        "from":  "khach05@example.com",
+        "id":  "KN05",
+        "bodyHtml":  "\u003cp\u003eMàu sản phẩm thực tế hơi nhạt hơn so với ảnh trên Fanpage. Mình vẫn dùng được nhưng hơi thất vọng một chút.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e\u003cblockquote\u003eVào 20/11/2026, Lá Nhỏ Store \u0026lt;cskh@example.com\u0026gt; đã viết:\u003cbr\u003eCảm ơn quý khách đã mua hàng tại Lá Nhỏ Store...\u003c/blockquote\u003e",
+        "subject":  "Màu sắc không giống hình"
+    },
+    {
+        "receivedAt":  "2026-11-20T14:30:00+07:00",
+        "from":  "khach06@example.com",
+        "id":  "KN06",
+        "bodyHtml":  "\u003cp\u003eHàng về nhanh, đóng gói đẹp, nhân viên tư vấn nhiệt tình. Mình sẽ ủng hộ shop tiếp. Cảm ơn nhiều!\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e",
+        "subject":  "Cảm ơn shop"
+    },
+    {
+        "receivedAt":  "2026-11-20T15:05:00+07:00",
+        "from":  "khach07@example.com",
+        "id":  "KN07",
+        "bodyHtml":  "\u003cp\u003eMình đăng ký nhận tin hôm qua nhưng chưa thấy email mã giảm giá 10% như shop quảng cáo. Nhờ shop gửi lại giúp.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e\u003cblockquote\u003eVào 20/11/2026, Lá Nhỏ Store \u0026lt;cskh@example.com\u0026gt; đã viết:\u003cbr\u003eCảm ơn quý khách đã mua hàng tại Lá Nhỏ Store...\u003c/blockquote\u003e",
+        "subject":  "Chưa nhận được mã giảm giá"
+    },
+    {
+        "receivedAt":  "2026-11-20T16:20:00+07:00",
+        "from":  "khach08@example.com",
+        "id":  "KN08",
+        "bodyHtml":  "\u003cp\u003eTôi chuyển khoản \u003cb\u003e8.900.000đ\u003c/b\u003e cho đơn \u003cb\u003eDH0044\u003c/b\u003e cách đây 3 ngày, shop không giao hàng, không trả lời tin nhắn, còn chặn tôi trên Zalo. Nếu không giải quyết trong hôm nay tôi sẽ đăng lên mạng xã hội và trình báo công an.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e",
+        "subject":  "SHOP LỪA ĐẢO!!!"
+    },
+    {
+        "receivedAt":  "2026-11-20T17:45:00+07:00",
+        "from":  "khach09@example.com",
+        "id":  "KN09",
+        "bodyHtml":  "\u003cp\u003eTrang thanh toán trên điện thoại hơi khó bấm, nút Đặt hàng nhỏ quá. Mong shop cải thiện. Chúc shop buôn may bán đắt.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e",
+        "subject":  "Góp ý website"
+    },
+    {
+        "receivedAt":  "2026-11-21T08:00:00+07:00",
+        "from":  "khach10@example.com",
+        "id":  "KN10",
+        "bodyHtml":  "\u003cp\u003eTôi đặt 2 hộp trà hoa cúc nhưng nhận được 2 hộp trà gừng. Đơn \u003cb\u003eDH0029\u003c/b\u003e. Nhờ shop đổi lại giúp, tôi cần dùng trong tuần này.\u003c/p\u003e\u003cbr\u003e\u003cbr\u003e\u003cdiv style=\"font-size:11px;color:#888\"\u003e--\u003cbr\u003eGửi từ iPhone của tôi\u003cbr\u003eCông ty TNHH Mẫu | 0900 000 000 | www.example.com\u003c/div\u003e\u003cblockquote\u003eVào 20/11/2026, Lá Nhỏ Store \u0026lt;cskh@example.com\u0026gt; đã viết:\u003cbr\u003eCảm ơn quý khách đã mua hàng tại Lá Nhỏ Store...\u003c/blockquote\u003e",
+        "subject":  "Đơn hàng bị giao nhầm"
+    }
+]

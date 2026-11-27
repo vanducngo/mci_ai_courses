@@ -1,0 +1,198 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="sodo" name="1. Sơ đồ">
+    <mxGraphModel dx="2000" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="&lt;b&gt;Agent điều phối ticket IT (GLPI) · bạn Nguyễn Gia Hiến&lt;/b&gt; · ánh xạ từng ô POC (①–⑫) sang ô Dify [trong ngoặc vuông]" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1900" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Mỗi ticket chạy hết chuỗi trong một lần. Hiện tại app dừng ở ô ③ và chỉ trả ra tên lớp. Giai đoạn 2: trả chẩn đoán cho admin đọc. Giai đoạn 3: admin duyệt rồi mới cập nhật ticket." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="1900" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng trên: nâng cao (nhận ticket thật) -->
+        <mxCell id="n1" value="&lt;b&gt;① Ticket GLPI mới&lt;/b&gt;&lt;br&gt;[Kích hoạt: Webhook]&lt;br&gt;GLPI gửi ticket_id&lt;br&gt;&lt;i&gt;thay cho ô Début&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="110" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;② Đọc ticket qua API&lt;/b&gt;&lt;br&gt;[Yêu cầu HTTP] GET GLPI&lt;br&gt;ticket_id → nội dung&lt;br&gt;&lt;i&gt;cần mở phiên (initSession) trước&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="110" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng chính -->
+        <mxCell id="n1b" value="&lt;b&gt;Début&lt;/b&gt;&lt;br&gt;[Bắt đầu]&lt;br&gt;ticket_text&lt;br&gt;&lt;i&gt;hiện: dán tay ticket giả&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n2b" value="&lt;b&gt;② Làm sạch + che dữ liệu&lt;/b&gt;&lt;br&gt;[Mã]&lt;br&gt;bỏ HTML, chữ ký; che tên, SĐT, email, số hồ sơ&lt;br&gt;→ ticket_sach" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="230" y="250" width="210" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;③ Phân loại ticket&lt;/b&gt;&lt;br&gt;[Phân loại câu hỏi]&lt;br&gt;= AGENT TỔNG&lt;br&gt;8 lớp · mơ hồ → Autre&lt;br&gt;→ class_name" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="255" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n3b" value="&lt;b&gt;Tách tên lớp&lt;/b&gt;&lt;br&gt;[Mã]&lt;br&gt;&quot;Microsoft 365 : Outlook…&quot;&lt;br&gt;→ classe = Microsoft 365" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="670" y="260" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="nAutre" value="&lt;b&gt;Nhánh Autre&lt;/b&gt;&lt;br&gt;[Đầu ra] câu cố định &quot;Chuyển nhóm DSI&quot;&lt;br&gt;&lt;font color=&quot;#b85450&quot;&gt;⚠ CẦN SỬA: hiện CLASS 8 nối thẳng Sortie chung, lấy Code/classe → rỗng.&lt;br&gt;Sửa: cho Autre ra Đầu ra riêng như ô này (hoặc nối CLASS 8 vào ô Mã).&lt;/font&gt;&lt;br&gt;&lt;i&gt;Giai đoạn 3: nối sang ⑨&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="640" y="410" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;④ Danh mục IT&lt;/b&gt;&lt;br&gt;[Kiến thức]&lt;br&gt;16 lĩnh vực, mỗi đoạn gắn nhãn classe (trùng từng ký tự tên lớp)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="890" y="100" width="190" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;⑤ Tìm tài liệu đúng lớp&lt;/b&gt;&lt;br&gt;[Truy xuất kiến thức]&lt;br&gt;truy vấn = ticket_sach&lt;br&gt;lọc nhãn = classe · Top K 3–5&lt;br&gt;→ result" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="890" y="255" width="190" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;b&gt;⑥ Chẩn đoán&lt;/b&gt;&lt;br&gt;[LLM] = AGENT CON (dùng chung 7 lớp)&lt;br&gt;ticket_sach + classe + result&lt;br&gt;→ nguyên nhân · các bước · risque · cần hỏi thêm" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="245" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="nOut" value="&lt;b&gt;Đầu ra giai đoạn 2&lt;/b&gt;&lt;br&gt;[Đầu ra]&lt;br&gt;classe + chẩn đoán&lt;br&gt;→ admin đọc trong Nhật ký, tự quyết" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="260" width="210" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Nâng cao -->
+        <mxCell id="n6b" value="&lt;b&gt;Đọc mức rủi ro&lt;/b&gt;&lt;br&gt;[Mã]&lt;br&gt;lấy risque; giá trị lạ → Nghiêm trọng&lt;br&gt;Sécurité: tối thiểu Ghi có giới hạn" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="420" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;b&gt;⑦ Mức rủi ro?&lt;/b&gt;&lt;br&gt;[NẾU/NGƯỢC LẠI]&lt;br&gt;không dùng AI" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="560" width="180" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;b&gt;⑧ Ghi chú nội bộ vào ticket&lt;/b&gt;&lt;br&gt;[Yêu cầu HTTP] POST GLPI&lt;br&gt;người dùng không thấy" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="460" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="&lt;b&gt;⑩ Admin duyệt&lt;/b&gt;&lt;br&gt;[Đầu vào của con người]&lt;br&gt;Đồng ý / Từ chối" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="580" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="&lt;b&gt;⑨ Chuyển người xử lý&lt;/b&gt;&lt;br&gt;[Yêu cầu HTTP] gán nhóm DSI / Change trên GLPI&lt;br&gt;&lt;i&gt;nhận từ: Nghiêm trọng · Từ chối · Autre&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="740" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="&lt;b&gt;⑪ Gửi yêu cầu thực thi&lt;/b&gt;&lt;br&gt;[Yêu cầu HTTP]&lt;br&gt;chỉ hành động trong danh sách cho phép" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="590" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="nExt" value="&lt;b&gt;Dịch vụ thực thi (NGOÀI DIFY)&lt;/b&gt;&lt;br&gt;tài khoản cs_* quyền tối thiểu&lt;br&gt;AD · M365 · mạng" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="740" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="&lt;b&gt;⑫ Cập nhật GLPI + nhật ký&lt;/b&gt;&lt;br&gt;[Yêu cầu HTTP]&lt;br&gt;ai duyệt, làm gì, lúc nào, kết quả" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1860" y="590" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="nEnd" value="&lt;b&gt;Đầu ra&lt;/b&gt;&lt;br&gt;[Đầu ra]&lt;br&gt;nhật ký xử lý" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="2100" y="590" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Chú thích -->
+        <mxCell id="legend" value="&lt;b&gt;CHÚ THÍCH&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;background-color:#d5e8d4;&quot;&gt;&amp;nbsp;Xanh lá&amp;nbsp;&lt;/span&gt; Giai đoạn 1 · &lt;b&gt;đã làm&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;background-color:#fff2cc;&quot;&gt;&amp;nbsp;Vàng&amp;nbsp;&lt;/span&gt; Giai đoạn 2 · &lt;b&gt;bước tiếp theo&lt;/b&gt; (trong khóa)&lt;br&gt;&lt;span style=&quot;background-color:#dae8fc;&quot;&gt;&amp;nbsp;Xanh dương, nét đứt&amp;nbsp;&lt;/span&gt; Giai đoạn 3 · &lt;b&gt;nâng cao&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffe6cc;&quot;&gt;&amp;nbsp;Cam&amp;nbsp;&lt;/span&gt; Con người (duyệt, xử lý tay)&lt;br&gt;&lt;span style=&quot;background-color:#f8cecc;&quot;&gt;&amp;nbsp;Đỏ&amp;nbsp;&lt;/span&gt; &lt;b&gt;Cần sửa&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;background-color:#f5f5f5;&quot;&gt;&amp;nbsp;Xám&amp;nbsp;&lt;/span&gt; Ngoài Dify&lt;br&gt;&lt;br&gt;Viền đậm = vai trò Multi-Agent:&lt;br&gt;③ Agent tổng · ⑥ Agent con · ⑩ người duyệt&lt;br&gt;&lt;br&gt;[Tên trong ngoặc] = loại ô trên Dify" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="20" y="580" width="400" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="&lt;b&gt;Giai đoạn 2 (làm ngay)&lt;/b&gt;: Début → ② che dữ liệu → ③ → Tách lớp → ⑤ → ⑥ → Đầu ra.&lt;br&gt;Admin đọc chẩn đoán rồi tự xử lý. Chưa có nút duyệt, chưa nối GLPI.&lt;br&gt;Chỉ dùng &lt;b&gt;ticket giả&lt;/b&gt; cho đến khi ô ② chạy đúng." style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=8;fillColor=#fffbe6;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="460" y="580" width="420" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" value="&lt;b&gt;Giai đoạn 3 (nâng cao)&lt;/b&gt;: cần GLPI bật REST API (App-Token + token người dùng, để trong biến Secret).&lt;br&gt;Bắt đầu bằng hành động an toàn nhất: &lt;b&gt;⑧ ghi chú nội bộ&lt;/b&gt;. Thay đổi hệ thống (reset mật khẩu, mở khóa AD) luôn qua &lt;b&gt;⑩ duyệt&lt;/b&gt; và chạy &lt;b&gt;ngoài Dify&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=8;fillColor=#eef4fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="690" width="620" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Đường nối -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="bản thật" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" parent="1" source="n2" target="n2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="ticket_text" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n1b" target="n2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="ticket_sach" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n2b" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="7 lớp" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n3" target="n3b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Autre (CLASS 8)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;strokeColor=#b85450;" edge="1" parent="1" source="n3" target="nAutre">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="classe" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n3b" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="nguồn tài liệu" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;dashPattern=1 3;fontSize=11;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="result" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="GĐ2: chỉ nối dây này" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n6" target="nOut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="GĐ3: XÓA dây GĐ2, nối dây này&lt;br&gt;(2 dây cùng lúc = chạy song song)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" parent="1" source="n6" target="n6b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="risque" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" parent="1" source="n6b" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="Chỉ đọc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;fontSize=11;exitX=0.75;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1265" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="Ghi có giới hạn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#d79b00;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="Nghiêm trọng" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#b85450;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="Đồng ý" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#d79b00;fontSize=11;" edge="1" parent="1" source="n10" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="Từ chối" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#d79b00;fontSize=11;" edge="1" parent="1" source="n10" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="gọi" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#666666;fontSize=11;" edge="1" parent="1" source="n11" target="nExt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="n8" target="n12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1960" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="kết quả" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" parent="1" source="n11" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="n9" target="n12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1960" y="860" />
+              <mxPoint x="1480" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="n12" target="nEnd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="bang" name="2. Bảng ánh xạ">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" value="&lt;b&gt;Bảng ánh xạ: ô POC → ô Dify → vào / ra → trạng thái&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl" value="&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse;font-size:12px;width:100%;&quot;&gt;&lt;tr style=&quot;background:#eeeeee;&quot;&gt;&lt;th&gt;Ô POC&lt;/th&gt;&lt;th&gt;Việc&lt;/th&gt;&lt;th&gt;Ô Dify&lt;/th&gt;&lt;th&gt;Đầu vào&lt;/th&gt;&lt;th&gt;Đầu ra&lt;/th&gt;&lt;th&gt;Trạng thái&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;①&lt;/td&gt;&lt;td&gt;Nhận ticket mới từ GLPI&lt;/td&gt;&lt;td&gt;Kích hoạt: Webhook&lt;/td&gt;&lt;td&gt;GLPI gửi ticket_id&lt;/td&gt;&lt;td&gt;ticket_id&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;Nhập ticket bằng tay (để thử)&lt;/td&gt;&lt;td&gt;Bắt đầu (Début)&lt;/td&gt;&lt;td&gt;dán ticket giả&lt;/td&gt;&lt;td&gt;ticket_text&lt;/td&gt;&lt;td style=&quot;background:#d5e8d4;&quot;&gt;Đã làm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;②&lt;/td&gt;&lt;td&gt;Đọc ticket qua API GLPI&lt;/td&gt;&lt;td&gt;Yêu cầu HTTP (GET)&lt;/td&gt;&lt;td&gt;ticket_id, App-Token, Session-Token (Secret)&lt;/td&gt;&lt;td&gt;nội dung ticket&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;②&lt;/td&gt;&lt;td&gt;Làm sạch, che dữ liệu cá nhân&lt;/td&gt;&lt;td&gt;Mã&lt;/td&gt;&lt;td&gt;ticket_text&lt;/td&gt;&lt;td&gt;ticket_sach&lt;/td&gt;&lt;td style=&quot;background:#fff2cc;&quot;&gt;Bước tiếp · bắt buộc trước dữ liệu thật&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;③&lt;/td&gt;&lt;td&gt;Phân loại ticket (Agent tổng)&lt;/td&gt;&lt;td&gt;Phân loại câu hỏi, 8 lớp&lt;/td&gt;&lt;td&gt;ticket_sach (hiện: ticket_text)&lt;/td&gt;&lt;td&gt;class_name&lt;/td&gt;&lt;td style=&quot;background:#d5e8d4;&quot;&gt;Đã làm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;③&lt;/td&gt;&lt;td&gt;Tách tên lớp gọn&lt;/td&gt;&lt;td&gt;Mã&lt;/td&gt;&lt;td&gt;class_name&lt;/td&gt;&lt;td&gt;classe&lt;/td&gt;&lt;td style=&quot;background:#d5e8d4;&quot;&gt;Đã làm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;Nhánh Autre (giai đoạn 2; giai đoạn 3 nối sang ⑨)&lt;/td&gt;&lt;td&gt;Đầu ra riêng (câu cố định)&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;&quot;Chuyển nhóm DSI&quot;&lt;/td&gt;&lt;td style=&quot;background:#f8cecc;&quot;&gt;Cần sửa: CLASS 8 đang nối thẳng Sortie chung → classe rỗng&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;④&lt;/td&gt;&lt;td&gt;Danh mục IT 16 lĩnh vực&lt;/td&gt;&lt;td&gt;Kiến thức (nhãn classe)&lt;/td&gt;&lt;td&gt;file danh mục&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td style=&quot;background:#fff2cc;&quot;&gt;Bước tiếp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑤&lt;/td&gt;&lt;td&gt;Tìm tài liệu đúng lớp&lt;/td&gt;&lt;td&gt;Truy xuất kiến thức&lt;/td&gt;&lt;td&gt;truy vấn = ticket_sach · lọc = classe&lt;/td&gt;&lt;td&gt;result&lt;/td&gt;&lt;td style=&quot;background:#fff2cc;&quot;&gt;Bước tiếp (lần đầu có thể chưa lọc)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑥&lt;/td&gt;&lt;td&gt;Chẩn đoán (Agent con dùng chung)&lt;/td&gt;&lt;td&gt;LLM&lt;/td&gt;&lt;td&gt;ticket_sach, classe, result&lt;/td&gt;&lt;td&gt;nguyên nhân · các bước · risque · cần hỏi thêm&lt;/td&gt;&lt;td style=&quot;background:#fff2cc;&quot;&gt;Bước tiếp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;Trả chẩn đoán cho admin đọc&lt;/td&gt;&lt;td&gt;Đầu ra&lt;/td&gt;&lt;td&gt;classe, chẩn đoán&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td style=&quot;background:#fff2cc;&quot;&gt;Bước tiếp&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;Đọc mức rủi ro&lt;/td&gt;&lt;td&gt;Mã&lt;/td&gt;&lt;td&gt;text của ⑥, classe&lt;/td&gt;&lt;td&gt;risque (lạ → Nghiêm trọng; Sécurité ≥ Ghi có giới hạn)&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑦&lt;/td&gt;&lt;td&gt;Chia 3 hướng theo rủi ro&lt;/td&gt;&lt;td&gt;NẾU/NGƯỢC LẠI&lt;/td&gt;&lt;td&gt;risque&lt;/td&gt;&lt;td&gt;Chỉ đọc / Ghi có giới hạn / Nghiêm trọng&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑧&lt;/td&gt;&lt;td&gt;Ghi chú nội bộ vào ticket&lt;/td&gt;&lt;td&gt;Yêu cầu HTTP (POST)&lt;/td&gt;&lt;td&gt;ticket_id, chẩn đoán&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao · làm đầu tiên&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑩&lt;/td&gt;&lt;td&gt;Admin duyệt&lt;/td&gt;&lt;td&gt;Đầu vào của con người&lt;/td&gt;&lt;td&gt;đề xuất&lt;/td&gt;&lt;td&gt;Đồng ý / Từ chối&lt;/td&gt;&lt;td style=&quot;background:#ffe6cc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑪&lt;/td&gt;&lt;td&gt;Gửi yêu cầu thực thi&lt;/td&gt;&lt;td&gt;Yêu cầu HTTP → dịch vụ ngoài Dify&lt;/td&gt;&lt;td&gt;hành động đã duyệt&lt;/td&gt;&lt;td&gt;kết quả&lt;/td&gt;&lt;td style=&quot;background:#f5f5f5;&quot;&gt;Ngoài khóa (đội IT)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑨&lt;/td&gt;&lt;td&gt;Chuyển người xử lý&lt;/td&gt;&lt;td&gt;Yêu cầu HTTP (gán nhóm GLPI)&lt;/td&gt;&lt;td&gt;ticket_id&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td style=&quot;background:#ffe6cc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⑫&lt;/td&gt;&lt;td&gt;Cập nhật GLPI + nhật ký kiểm toán&lt;/td&gt;&lt;td&gt;Yêu cầu HTTP&lt;/td&gt;&lt;td&gt;toàn bộ kết quả&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td style=&quot;background:#dae8fc;&quot;&gt;Nâng cao&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;overflow=fill;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="1560" height="900" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

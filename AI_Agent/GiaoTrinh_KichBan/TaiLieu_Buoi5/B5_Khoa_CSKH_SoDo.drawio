@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="khoa" name="CSKH bán thêm (Khoa)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="&lt;b&gt;HV2 · CSKH bán thêm (bạn Đăng Khoa)&lt;/b&gt; · Dòng trò chuyện · [tên trong ngoặc] = loại ô Dify" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Cùng khung Agent tổng với D0. Khác: có Kiến thức sản phẩm (giá phải đúng) và luật gợi ý bán thêm. Khiếu nại đi câu viết sẵn, không gọi AI." style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kb" value="&lt;b&gt;Kiến thức &quot;Mộc An&quot;&lt;/b&gt;&lt;br&gt;[Kiến thức]&lt;br&gt;MocAn_BangGia.md&lt;br&gt;MocAn_ChinhSach_FAQ.md&lt;br&gt;gemini-embedding-001" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="250" y="110" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="start" value="&lt;b&gt;Khách nhắn&lt;/b&gt;&lt;br&gt;[Bắt đầu]&lt;br&gt;sys.query" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ret" value="&lt;b&gt;Tra tài liệu&lt;/b&gt;&lt;br&gt;[Truy xuất kiến thức]&lt;br&gt;truy vấn = sys.query&lt;br&gt;Top K 3 · tắt Rerank&lt;br&gt;→ result (dùng chung)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="250" y="290" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="&lt;b&gt;AGENT TỔNG&lt;/b&gt;&lt;br&gt;[Phân loại câu hỏi]&lt;br&gt;Gemini Flash-Lite · Bộ nhớ BẬT&lt;br&gt;4 lớp · vừa phàn nàn vừa hỏi giá → Khiếu nại" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="285" width="220" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tv" value="&lt;b&gt;AGENT TƯ VẤN&lt;/b&gt;&lt;br&gt;[LLM] Ngữ cảnh = result · Bộ nhớ BẬT&lt;br&gt;hỏi nhu cầu → 1–2 liệu trình kèm giá&lt;br&gt;chưa bán thêm" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="850" y="110" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bt" value="&lt;b&gt;AGENT BÁN THÊM&lt;/b&gt;&lt;br&gt;[LLM] Ngữ cảnh = result · Bộ nhớ BẬT&lt;br&gt;xác nhận dịch vụ → giờ vàng HOẶC đúng 1 gợi ý&lt;br&gt;(lên gói / mua kèm) · không ép mua" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="850" y="240" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="vt" value="&lt;b&gt;AGENT VỪA TÚI TIỀN&lt;/b&gt;&lt;br&gt;[LLM] Ngữ cảnh = result · Bộ nhớ BẬT&lt;br&gt;đúng 1 lựa chọn rẻ hơn hoặc ưu đãi&lt;br&gt;không chê khách" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="850" y="370" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="kn" value="&lt;b&gt;Câu viết sẵn: chuyển quản lý&lt;/b&gt;&lt;br&gt;[Trả lời] · KHÔNG gọi AI&lt;br&gt;&quot;Mộc An rất tiếc… Quản lý sẽ liên hệ lại bạn trong hôm nay…&quot;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="850" y="500" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a1" value="&lt;b&gt;Trả lời&lt;/b&gt;&lt;br&gt;[Trả lời]&lt;br&gt;Agent Tư vấn / text" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="120" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="&lt;b&gt;Trả lời&lt;/b&gt;&lt;br&gt;[Trả lời]&lt;br&gt;Agent Bán thêm / text" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="250" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="&lt;b&gt;Trả lời&lt;/b&gt;&lt;br&gt;[Trả lời]&lt;br&gt;Agent Vừa túi tiền / text" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="380" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tests" value="&lt;b&gt;5 câu chạy thử (liền một cuộc trò chuyện)&lt;/b&gt;&lt;br&gt;① Da khô nên làm gì? → &lt;b&gt;Tư vấn&lt;/b&gt;: Cấp ẩm 60', 600.000đ&lt;br&gt;② Đặt Cấp ẩm thứ Ba 10h → &lt;b&gt;Đã chọn&lt;/b&gt;: nhắc &lt;b&gt;giờ vàng 15%&lt;/b&gt;, không bán thêm&lt;br&gt;③ Đổi thứ Bảy, làm thêm vùng mắt? → &lt;b&gt;Đã chọn&lt;/b&gt;: vùng mắt 30', 300.000đ&lt;br&gt;④ Hơi đắt, có gì rẻ hơn? → &lt;b&gt;Chê đắt&lt;/b&gt;: 1 lựa chọn, ví dụ Chăm sóc da cơ bản 450.000đ&lt;br&gt;⑤ Nhân viên làm mình đau → &lt;b&gt;Khiếu nại&lt;/b&gt;: câu viết sẵn, không AI" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="20" y="480" width="720" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Màu&lt;/b&gt;: &lt;span style=&quot;background-color:#d5e8d4;&quot;&gt;&amp;nbsp;Agent tổng&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#dae8fc;&quot;&gt;&amp;nbsp;Agent con (LLM)&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#fff2cc;&quot;&gt;&amp;nbsp;Tài liệu (RAG)&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#ffe6cc;&quot;&gt;&amp;nbsp;Không dùng AI&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#f5f5f5;&quot;&gt;&amp;nbsp;Vào / ra&amp;nbsp;&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="650" width="900" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e0" value="nguồn tài liệu" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;dashPattern=1 3;fontSize=11;" edge="1" parent="1" source="kb" target="ret">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="sys.query" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="start" target="ret">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="result" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="ret" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Tư vấn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="router" target="tv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Đã chọn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="router" target="bt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Chê đắt" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="router" target="vt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Khiếu nại" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;strokeColor=#d79b00;" edge="1" parent="1" source="router" target="kn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="tv" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="bt" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="vt" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

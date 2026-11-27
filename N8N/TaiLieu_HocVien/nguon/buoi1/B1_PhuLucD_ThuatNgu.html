@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục D · Thuật ngữ Buổi 1 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục D · Thuật ngữ Buổi 1</h1><div class="sub">Các từ bạn sẽ gặp suốt khóa n8n</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>Khái niệm cốt lõi</h2>
+<table class="keep"><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th><th>Ví dụ trong Buổi 1</th></tr></thead><tbody><tr><td><b>Workflow</b></td><td>Một luồng tự động hoàn chỉnh, gồm nhiều node nối với nhau</td><td><code>01_ThongBao</code></td></tr><tr><td><b>Node</b></td><td>Một khối làm một việc</td><td>Edit Fields, Telegram, Discord</td></tr><tr><td><b>Trigger</b></td><td>Node đầu tiên, quyết định <b>khi nào</b> workflow chạy</td><td>Trigger manually (bấm nút), On a schedule (theo lịch)</td></tr><tr><td><b>Action</b></td><td>Node làm việc với ứng dụng bên ngoài: gửi, ghi, đăng</td><td>Telegram: Send a text message</td></tr><tr><td><b>Execution</b></td><td>Một lần workflow thực sự chạy; n8n lưu lại dữ liệu của lần chạy đó</td><td>Mỗi lần bấm Execute workflow tạo một execution</td></tr><tr><td><b>Item</b></td><td>Một "dòng" dữ liệu. Node nhận 10 item thì tự chạy 10 lần</td><td>Trigger bấm tay tạo 1 item</td></tr><tr><td><b>JSON</b></td><td>Cách ghi dữ liệu dạng các cặp "tên: giá trị"</td><td><code>{ "loi_chao": "Xin chào Lá Nhỏ Store!" }</code></td></tr><tr><td><b>Trường (field)</b></td><td>Một cặp "tên: giá trị" trong item, giống một cột trong bảng tính</td><td><code>loi_chao</code>, <code>gio</code></td></tr></tbody></table>
+<h2>Dữ liệu và biểu thức</h2>
+<table class="keep"><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th><th>Ví dụ</th></tr></thead><tbody><tr><td><b>Expression (biểu thức)</b></td><td>Đoạn viết trong <code>{{ }}</code> để lấy dữ liệu động hoặc tính toán</td><td><code>{{ $now.toFormat('HH:mm dd/MM/yyyy') }}</code></td></tr><tr><td><b>Fixed</b></td><td>Chế độ ô nhập chữ cố định: gõ gì gửi nấy</td><td><code>Xin chào Lá Nhỏ Store!</code></td></tr><tr><td><b><code>$json</code></b></td><td>Dữ liệu (item hiện tại) của node <b>ngay trước</b></td><td><code>{{ $json.loi_chao }}</code></td></tr><tr><td><b><code>$('Tên node')</code></b></td><td>Lấy dữ liệu từ một node cụ thể, kể cả node ở xa</td><td><code>{{ $('Edit Fields').item.json.loi_chao }}</code></td></tr><tr><td><b><code>$now</code></b></td><td>Thời điểm hiện tại</td><td><code>{{ $now.toFormat('HH:mm') }}</code></td></tr><tr><td><b>INPUT / OUTPUT</b></td><td>Dữ liệu đi vào / đi ra một node, hiện ở hai cột trái và phải của cửa sổ node</td><td></td></tr><tr><td><b>Schema / Table / JSON</b></td><td>Ba cách xem cùng một dữ liệu: danh sách trường / bảng như Excel / dạng gốc</td><td></td></tr></tbody></table>
+<h2>Giao diện và thao tác</h2>
+<table class="keep"><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th></tr></thead><tbody><tr><td><b>Canvas</b></td><td>Vùng chấm chấm, nơi đặt và nối node</td></tr><tr><td><b>Overview</b></td><td>Trang chủ, danh sách workflow</td></tr><tr><td><b>Execute step</b></td><td>Chạy <b>một node</b> đang mở, dùng lại dữ liệu cũ của node trước</td></tr><tr><td><b>Execute workflow</b></td><td>Chạy <b>cả luồng</b> từ trigger</td></tr><tr><td><b>Publish</b></td><td>Bật workflow chạy thật theo trigger (tài liệu cũ gọi là Activate)</td></tr><tr><td><b>Executions (tab)</b></td><td>Lịch sử các lần chạy của một workflow</td></tr><tr><td><b>Export / Import</b></td><td>Tải workflow ra file JSON / nạp lại từ file JSON</td></tr><tr><td><b>Include Other Input Fields</b></td><td>Công tắc trong Edit Fields: bật thì giữ các trường cũ, tắt thì chỉ còn trường mới</td></tr></tbody></table>
+<h2>Kết nối và bảo mật</h2>
+<table class="keep"><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th></tr></thead><tbody><tr><td><b>API</b></td><td>"Cửa giao dịch" của một phần mềm dành cho máy móc (giống bồi bàn trong nhà hàng)</td></tr><tr><td><b>Credential</b></td><td>"Tủ khóa" của n8n: nơi cất token, mật khẩu, API key, dùng chung cho nhiều workflow</td></tr><tr><td><b>Token (Access Token)</b></td><td>Chuỗi bí mật dùng như chìa khóa. Ai có token là điều khiển được bot</td></tr><tr><td><b>Chat ID</b></td><td>"Địa chỉ" của một người hoặc nhóm trên Telegram</td></tr><tr><td><b>BotFather</b></td><td>Bot chính thức của Telegram dùng để tạo bot mới</td></tr><tr><td><b>Webhook</b></td><td>Một địa chỉ URL để hệ thống này gọi vào hệ thống kia. Discord Webhook URL là địa chỉ bí mật để gửi tin vào một kênh</td></tr></tbody></table>
+<h2>Triển khai</h2>
+<table><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th></tr></thead><tbody><tr><td><b>n8n Cloud</b></td><td>n8n chạy trên máy chủ của hãng; đăng ký là dùng, trả theo gói</td></tr><tr><td><b>Self-host</b></td><td>Tự cài n8n trên máy tính hoặc máy chủ của mình</td></tr><tr><td><b>Local / localhost</b></td><td>Chạy trên chính máy của bạn; <code>localhost</code> nghĩa là "chính máy này"</td></tr><tr><td><b>Cổng (port) 5678</b></td><td>"Số phòng" mà n8n mở trên máy bạn: <code>localhost:5678</code></td></tr><tr><td><b>Instance</b></td><td>Một bản n8n riêng của bạn trên Cloud, có địa chỉ dạng <code>ten-cua-ban.app.n8n.cloud</code></td></tr><tr><td><b>VPS</b></td><td>Máy chủ ảo thuê trên mạng, luôn bật, dùng để tự cài n8n chạy 24/7</td></tr><tr><td><b>Node.js</b></td><td>Phần mềm nền để n8n chạy</td></tr><tr><td><b>fnm</b></td><td>Công cụ cài và chuyển đổi nhiều phiên bản Node.js</td></tr><tr><td><b>Fair-code</b></td><td>Mô hình giấy phép của n8n: xem được mã nguồn, dùng nội bộ miễn phí, hạn chế bán lại</td></tr><tr><td><b>SaaS</b></td><td>Phần mềm dạng dịch vụ thuê trên mạng (Zapier, Make, n8n Cloud)</td></tr></tbody></table>
+</body></html>

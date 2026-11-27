@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hướng dẫn cài đặt n8n - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 11mm 16mm 17mm 16mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Giảng viên: Văn Đức Ngọ"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root {
+    --ink: #1b2733; --muted: #5b6b7a; --brand: #0f3d5e; --accent: #e8590c;
+    --line: #d9e1e8; --soft: #f3f6f9; --ok: #1f7a4d; --warn: #9a6700; --info: #1c5d99;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+
+  .head { background: var(--brand); color: #fff; padding: 18px 22px 16px; border-radius: 8px; }
+  .head .org { font-size: 9.5pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 21pt; line-height: 1.2; }
+  .head .sub { font-size: 11pt; opacity: .92; }
+  .meta { display: flex; gap: 0; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 8px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .03em; }
+
+  h2 { font-size: 14pt; color: var(--brand); margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 4px; }
+  .flow .s { flex: 1; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 9.5pt; line-height: 1.3; }
+  .flow .s b { display: block; color: var(--brand); font-size: 12pt; }
+  .flow .arrow { align-self: center; color: var(--muted); font-size: 13pt; }
+
+  .step { border: 1px solid var(--line); border-radius: 8px; margin: 9px 0; break-inside: avoid; }
+  .step > .t { display: flex; align-items: center; gap: 10px; background: var(--soft); padding: 8px 12px; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+  .step > .t .n { background: var(--accent); color: #fff; width: 26px; height: 26px; border-radius: 50%; text-align: center; line-height: 26px; font-weight: 700; flex: none; }
+  .step > .t h3 { margin: 0; font-size: 12pt; color: var(--brand); }
+  .step > .b { padding: 8px 14px 10px; }
+
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; line-height: 1.5; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.6pt; }
+  pre .c { color: #8fa3b8; }
+
+  .box { border-left: 4px solid var(--info); background: #eef5fc; padding: 7px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box.warn { border-color: var(--warn); background: #fff6e0; }
+  .box.ok { border-color: var(--ok); background: #eaf7f0; }
+  .box b.k { display: block; font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 1px; }
+  .box.warn b.k { color: var(--warn); } .box.ok b.k { color: var(--ok); } .box:not(.warn):not(.ok) b.k { color: var(--info); }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.8pt; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+
+  .foot { position: fixed; bottom: -13mm; left: 0; right: 0; border-top: 1px solid var(--line); padding-top: 4px; font-size: 8.5pt; color: var(--muted); display: flex; justify-content: space-between; }
+  .daily li { margin: 4px 0; }
+  .check li { list-style: none; margin-left: -18px; }
+  .check li::before { content: "☐  "; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div>
+  <h1>Hướng dẫn cài đặt n8n<br>trên máy tính cá nhân</h1>
+  <div class="sub">Dành cho học viên khóa n8n Mastery &nbsp;·&nbsp; Windows 10/11</div>
+</div>
+
+<div class="meta">
+  <div><b>Giảng viên</b>Văn Đức Ngọ</div>
+  <div><b>Phiên bản n8n</b>2.48.7</div>
+  <div><b>Node.js</b>24</div>
+  <div><b>Cập nhật</b>24/11/2026</div>
+</div>
+
+<h2>Bạn sẽ làm gì?</h2>
+<p>Kết quả cuối cùng: mở trình duyệt vào <code>http://localhost:5678</code> và thấy giao diện n8n chạy trên chính máy của bạn. Việc này gồm 5 bước:</p>
+<div class="flow">
+  <div class="s"><b>1</b>Cài<br>fnm</div><div class="arrow">›</div>
+  <div class="s"><b>2</b>Cài<br>Node.js 24</div><div class="arrow">›</div>
+  <div class="s"><b>3</b>Cài<br>n8n</div><div class="arrow">›</div>
+  <div class="s"><b>4</b>Chạy<br>n8n</div><div class="arrow">›</div>
+  <div class="s"><b>5</b>Tạo<br>tài khoản</div>
+</div>
+<p><b>fnm</b> là công cụ giúp cài Node.js đúng phiên bản mà không ảnh hưởng đến Node.js khác đã có trên máy. <b>Node.js</b> là phần mềm nền để n8n chạy. n8n yêu cầu Node.js từ phiên bản 20.19 đến 24.x, nên cả lớp dùng <b>Node.js 24</b>.</p>
+
+<h2>Trước khi bắt đầu</h2>
+<ul>
+  <li>Máy tính chạy <b>Windows 10 hoặc 11</b>, có trình duyệt <b>Google Chrome</b>.</li>
+  <li>Ổ đĩa còn trống <b>ít nhất 3 GB</b>. Lần cài đầu tiên tải khoảng <b>2 GB</b>.</li>
+  <li>Kết nối mạng ổn định. Hãy làm <b>trước buổi học</b>, chừa khoảng <b>1 giờ</b>: tải và khởi động có thể mất vài chục phút tùy mạng.</li>
+  <li>Không cần biết lập trình. Nếu máy đã có Node.js phiên bản khác thì <b>không cần gỡ</b>.</li>
+</ul>
+<div class="box"><b class="k">Cách làm</b>Mỗi khung màu đen bên dưới là lệnh. Bạn <b>gõ hoặc dán</b> từng dòng vào cửa sổ PowerShell, rồi nhấn <b>Enter</b>. Đợi lệnh chạy xong (thấy lại dòng bắt đầu bằng <code>PS C:\...&gt;</code>) rồi mới sang dòng tiếp theo.</div>
+
+<div class="step">
+  <div class="t"><div class="n">1</div><h3>Mở PowerShell và cài fnm</h3></div>
+  <div class="b">
+    <p>Nhấn phím <b>Windows</b>, gõ <b>PowerShell</b>, chọn <b>Windows PowerShell</b> (không chọn "cmd"). Gõ lần lượt:</p>
+<pre>winget --version
+winget install Schniz.fnm</pre>
+    <p>Lệnh đầu in ra một số phiên bản (ví dụ <code>v1.x</code>). Lệnh thứ hai cài fnm. Khi xong, <b>đóng hẳn cửa sổ PowerShell và mở lại một cửa sổ mới</b> để Windows nhận fnm.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="t"><div class="n">2</div><h3>Cài Node.js 24</h3></div>
+  <div class="b">
+    <p>Trong PowerShell <b>mới</b>, gõ lần lượt:</p>
+<pre><span class="c"># Kích hoạt fnm trong cửa sổ này</span>
+fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+
+<span class="c"># Cài và dùng Node.js 24</span>
+fnm install --use 24
+
+<span class="c"># Kiểm tra</span>
+node -v
+npm -v</pre>
+    <div class="box ok"><b class="k">Kết quả đúng</b>Lệnh <code>node -v</code> in ra số bắt đầu bằng <b>v24</b> (ví dụ <code>v24.22.3</code>). Lệnh <code>npm -v</code> in ra một số phiên bản (ví dụ <code>11.19.1</code>).</div>
+    <p>Nếu <code>node -v</code> không bắt đầu bằng <b>v24</b>, gõ <code>fnm use 24</code> rồi kiểm tra lại.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="t"><div class="n">3</div><h3>Cài n8n (làm một lần)</h3></div>
+  <div class="b">
+    <p>Vẫn trong cửa sổ PowerShell đó, gõ:</p>
+<pre>npm install -g n8n@2.48.7</pre>
+    <p>Lệnh này tải khoảng <b>2 GB</b>, mất vài phút đến vài chục phút. Trong lúc chạy bạn sẽ thấy <b>rất nhiều dòng chữ <code>npm warn ...</code></b>. Đó là cảnh báo thông thường, <b>không phải lỗi</b>, cứ để chạy. Đừng đóng cửa sổ cho đến khi thấy lại dòng <code>PS C:\...&gt;</code>.</p>
+    <p>Kiểm tra đã cài đúng chưa:</p>
+<pre>npm list -g n8n --depth=0</pre>
+    <p>Kết quả có dòng <code>n8n@2.48.7</code>.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="t"><div class="n">4</div><h3>Chạy n8n</h3></div>
+  <div class="b">
+<pre>n8n start</pre>
+    <p>n8n cần <b>vài phút</b> để khởi động (lần đầu thường lâu hơn). Hãy chờ cho đến khi PowerShell hiện dòng:</p>
+<pre>Editor is now accessible via: http://localhost:5678</pre>
+    <p>Lúc đó mở <b>Chrome</b>, vào địa chỉ <code>http://localhost:5678</code>.</p>
+    <div class="box warn"><b class="k">Lưu ý</b>Trong lúc chờ, <b>không nhấn Ctrl + C</b> và <b>không đóng cửa sổ PowerShell</b>. Nếu Chrome báo <code>ERR_CONNECTION_REFUSED</code>, nghĩa là n8n chưa khởi động xong: cứ chờ thêm rồi tải lại trang (F5). Nếu Windows hỏi quyền truy cập mạng (Firewall), chọn cho phép.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="t"><div class="n">5</div><h3>Tạo tài khoản n8n</h3></div>
+  <div class="b">
+    <p>Lần đầu, n8n hiện màn hình <b>Set up owner account</b>. Điền:</p>
+    <table>
+      <tr><th style="width:28%">Ô</th><th>Điền gì</th></tr>
+      <tr><td>Email</td><td>Email của bạn</td></tr>
+      <tr><td>First Name / Last Name</td><td>Tên và họ</td></tr>
+      <tr><td>Password</td><td>Ít nhất 8 ký tự, có <b>1 chữ số</b> và <b>1 chữ hoa</b>. <b>Hãy nhớ mật khẩu này.</b></td></tr>
+    </table>
+    <p>Bấm <b>Next</b>. Nếu hiện bảng mời nhận mã kích hoạt miễn phí (<i>license key</i>), bạn có thể bấm <b>Skip</b>. Cuối cùng bạn vào màn hình <b>Overview</b> của n8n.</p>
+    <p>Tài khoản này <b>chỉ lưu trên máy của bạn</b>, không phải tài khoản n8n Cloud.</p>
+  </div>
+</div>
+
+<div class="box ok"><b class="k">Hoàn thành</b>Bạn đã cài xong. Hãy chụp màn hình trình duyệt tại trang <b>Overview</b> (thấy thanh địa chỉ <code>localhost:5678</code>) và gửi cho giảng viên <b>trước buổi học</b>. Không chụp để lộ mật khẩu.</div>
+
+<div style="break-inside: avoid;">
+<h2>Mỗi lần học: cách bật và tắt n8n</h2>
+<p>n8n chỉ chạy khi cửa sổ PowerShell đang mở. Mỗi lần học, làm lại như sau:</p>
+<ol class="daily">
+  <li>Mở <b>PowerShell</b>.</li>
+  <li>Kích hoạt fnm và chọn Node 24:
+<pre>fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+fnm use 24</pre></li>
+  <li>Chạy n8n: <code>n8n start</code>. Chờ dòng <code>Editor is now accessible via ...</code>.</li>
+  <li>Mở Chrome vào <code>http://localhost:5678</code>. <b>Hãy bật n8n trước giờ học ít nhất 10 phút.</b></li>
+  <li>Học xong: quay lại PowerShell, nhấn <b>Ctrl + C</b> để tắt n8n.</li>
+</ol>
+<div class="box"><b class="k">Dữ liệu của bạn</b>Workflow, tài khoản và thông tin kết nối (credential) lưu trong thư mục <code>C:\Users\&lt;tên bạn&gt;\.n8n</code>. <b>Xóa thư mục này là mất hết.</b> Tắt n8n thì dữ liệu vẫn còn, lần sau bật lại là dùng tiếp.</div>
+</div>
+
+<h2>Lỗi thường gặp</h2>
+<table>
+  <thead><tr><th style="width:34%">Hiện tượng</th><th style="width:30%">Nguyên nhân</th><th>Cách xử lý</th></tr></thead>
+  <tbody>
+    <tr><td><code>winget</code> không nhận ra</td><td>Máy chưa có công cụ App Installer</td><td>Mở Microsoft Store, tìm <b>App Installer</b>, cài hoặc cập nhật, rồi thử lại</td></tr>
+    <tr><td><code>fnm</code> hoặc <code>node</code> không nhận ra</td><td>Chưa mở PowerShell mới sau khi cài, hoặc chưa kích hoạt fnm</td><td>Đóng hẳn PowerShell, mở lại, chạy dòng <code>fnm env ...</code> rồi <code>fnm use 24</code></td></tr>
+    <tr><td><code>node -v</code> không phải v24</td><td>Đang dùng phiên bản Node khác</td><td>Gõ <code>fnm use 24</code>. Nếu báo chưa cài: <code>fnm install --use 24</code></td></tr>
+    <tr><td><code>n8n</code> không nhận ra</td><td>Cửa sổ này chưa kích hoạt fnm, hoặc đang dùng Node khác 24</td><td>Chạy <code>fnm env ...</code> và <code>fnm use 24</code>, rồi <code>n8n start</code></td></tr>
+    <tr><td>Cài n8n bị ngắt hoặc báo lỗi mạng</td><td>Mạng yếu hoặc ổ đĩa đầy</td><td>Kiểm tra còn trống 3 GB, chạy lại lệnh <code>npm install -g n8n@2.48.7</code></td></tr>
+    <tr><td><code>ERR_CONNECTION_REFUSED</code> trên Chrome</td><td>n8n chưa khởi động xong</td><td>Chờ dòng <code>Editor is now accessible</code> rồi tải lại (F5). Đừng nhấn Ctrl + C</td></tr>
+    <tr><td>Báo cổng (port) đang được sử dụng</td><td>Một n8n khác đang chạy ở cửa sổ PowerShell khác</td><td>Tắt cửa sổ đó (Ctrl + C), hoặc khởi động lại máy rồi chạy lại</td></tr>
+    <tr><td>Rất nhiều dòng <code>npm warn ...</code></td><td>Cảnh báo thông thường khi cài</td><td>Bình thường, không cần xử lý</td></tr>
+  </tbody>
+</table>
+
+<div style="break-inside: avoid;">
+<h2>Chuẩn bị cho buổi học đầu tiên</h2>
+<ul class="check">
+  <li>Mở được <code>http://localhost:5678</code> và đã tạo tài khoản n8n.</li>
+  <li>Gửi ảnh chụp màn hình trang Overview cho giảng viên.</li>
+  <li>Có tài khoản <b>Telegram</b> trên điện thoại (giảng viên sẽ hướng dẫn tạo bot trong buổi học).</li>
+  <li>Có tài khoản <b>Discord</b> và một server của riêng bạn (nếu chưa có, tạo trước một server trống).</li>
+  <li>Dùng Chrome, đã đăng nhập sẵn các tài khoản trên.</li>
+</ul>
+<div class="box warn"><b class="k">An toàn thông tin</b>Trong khóa học bạn sẽ làm việc với mật khẩu, token và địa chỉ webhook. <b>Không chia sẻ</b> chúng, không chụp màn hình có lộ các thông tin này khi gửi cho người khác. Nếu lỡ lộ, hãy báo giảng viên để đổi ngay.</div>
+</div>
+
+</body>
+</html>

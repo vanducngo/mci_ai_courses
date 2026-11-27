@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng chiếu Buổi 1 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+
+  @page { size: A4 landscape; margin: 10mm 14mm 14mm 14mm; }
+  body { font-size: 14pt; line-height: 1.4; }
+  .head { padding: 10px 18px; }
+  .head h1 { font-size: 18pt; margin: 2px 0; }
+  .meta { display: none; }
+  h2 { font-size: 21pt; margin: 0 0 10px; }
+  h2 ~ h2 { break-before: page; }
+  .head + .meta + h2 { margin-top: 12px; }
+  table { font-size: 13.5pt; }
+  th, td { padding: 7px 12px; }
+  code { font-size: 12.5pt; }
+  pre { font-size: 15pt; }
+  pre.diagram { font-size: 16pt; }
+  .box { font-size: 13.5pt; padding: 8px 14px; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Bảng chiếu Buổi 1</h1><div class="sub">Các bảng so sánh chiếu song song với slide</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>Slide 5 · n8n, Zapier và Make khác nhau ở đâu?</h2>
+<table class="keep"><thead><tr><th>Tiêu chí</th><th>n8n</th><th>Zapier</th><th>Make</th></tr></thead><tbody><tr><td>Mô hình</td><td><b>Fair-code</b>: công khai mã nguồn, tự cài được</td><td>Dịch vụ trên mạng (SaaS)</td><td>Dịch vụ trên mạng (SaaS)</td></tr><tr><td>Tự cài trên máy chủ riêng</td><td><b>Có</b></td><td>Không</td><td>Không</td></tr><tr><td>Cách tính phí bản thuê</td><td>Theo <b>lần chạy cả workflow</b></td><td>Theo từng task</td><td>Theo từng operation</td></tr><tr><td>Khi tự cài</td><td>Phần mềm <b>không đếm</b> lần chạy</td><td>Không áp dụng</td><td>Không áp dụng</td></tr><tr><td>Viết code</td><td>JavaScript, Python</td><td>Hạn chế</td><td>Hạn chế</td></tr><tr><td>AI</td><td>Node AI Agent (LangChain)</td><td>Có, mức cơ bản</td><td>Có, mức vừa phải</td></tr><tr><td>Dễ cho người mới</td><td>Trung bình</td><td><b>Dễ nhất</b></td><td>Dễ</td></tr></tbody></table>
+<div class="box"><p><b>Ví dụ:</b> 50 đơn hàng, mỗi đơn qua 10 bước. Cách đếm từng bước: có thể lên tới <b>khoảng 500 đơn vị</b>. n8n Cloud xử lý cả 50 đơn trong một lần chạy: <b>1 execution</b>.</p></div>
+<h2>Slide 6 · "0 đồng" là phí phần mềm, không phải chi phí vận hành</h2>
+<table class="keep"><thead><tr><th>Cách dùng</th><th>Chi phí</th><th>Ghi chú</th></tr></thead><tbody><tr><td>n8n Cloud dùng thử</td><td>Miễn phí, không cần thẻ</td><td>14 ngày; 1.000 lần chạy</td></tr><tr><td>n8n Cloud Starter</td><td>20€/tháng, trả theo năm</td><td>2.500 lần chạy mỗi tháng</td></tr><tr><td>n8n Cloud Pro</td><td>50€/tháng, trả theo năm</td><td>10.000 lần chạy mỗi tháng</td></tr><tr><td>Self-host bản Community</td><td><b>0 đồng phí phần mềm</b></td><td>Vẫn tốn: máy chủ, điện, Internet, cập nhật, sao lưu, bảo mật, <b>người quản trị</b></td></tr></tbody></table>
+<div class="box"><p>Giá theo trang n8n.io/pricing ngày 23/11/2026, có thể thay đổi. <b>Cảnh báo:</b> lịch chạy mỗi phút trên bản dùng thử ăn hết 1.000 lần chạy trong khoảng <b>17 tiếng</b>.</p></div>
+<h2>Slide 9 · Cloud hay self-host?</h2>
+<table class="keep"><thead><tr><th></th><th>n8n Cloud</th><th>Self-host (máy mình hoặc VPS)</th></tr></thead><tbody><tr><td>Bắt đầu</td><td>Đăng ký là dùng</td><td>Phải cài đặt</td></tr><tr><td>Máy chủ</td><td>Hãng lo</td><td><b>Bạn lo</b>: cập nhật, sao lưu, bảo mật</td></tr><tr><td>Nhận tin từ bên ngoài (Buổi 5)</td><td><b>Có địa chỉ công khai sẵn</b></td><td>Máy cá nhân: không. Cần VPS có tên miền và HTTPS, hoặc tunnel</td></tr><tr><td>Chạy 24/7</td><td>Có</td><td><b>Chỉ khi máy bật</b> và n8n đang chạy</td></tr><tr><td>Chi phí</td><td>Dùng thử 14 ngày, sau đó theo gói</td><td>Phần mềm miễn phí; tốn máy chủ và công quản trị</td></tr><tr><td>Giới hạn</td><td>Số lần chạy theo gói</td><td>Không giới hạn số lần chạy</td></tr><tr><td>Dữ liệu nằm ở</td><td>Máy chủ của hãng</td><td>Máy hoặc VPS bạn chọn</td></tr><tr><td>Hợp với</td><td>Người mới, nhóm nhỏ</td><td>Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn</td></tr></tbody></table>
+<div class="box"><p><b>Lớp mình:</b> Buổi 1–4 dùng <b>bản local</b> (miễn phí, không hết hạn). Buổi 5–6 dùng <b>n8n Cloud dùng thử</b> vì cần nhận tin từ bên ngoài. Cloud giống <b>thuê nhà có người quản lý</b>; self-host giống <b>tự xây nhà</b>.</p></div>
+<h2>Slide 17 · Ba mắt xích của mọi workflow</h2>
+<pre class="diagram"> [Trigger]  ───►  [Transform]  ───►  [Action]
+  khi nào           biến đổi            làm gì
+  chạy?             dữ liệu             (gửi, lưu)
+
+ hôm nay:           Edit Fields        Telegram + Discord
+ bấm nút</pre>
+<p><b>Một item</b> viết bằng JSON, giống một dòng bảng tính:</p>
+<pre class="">{ "ten": "Lan", "san_pham": "Bình gốm", "gia": 250000 }</pre>
+<table class="keep"><thead><tr><th>Khái niệm</th><th>Nhớ một câu</th></tr></thead><tbody><tr><td>Item</td><td>Dữ liệu là danh sách các dòng. Node nhận 10 item thì <b>tự chạy 10 lần</b></td></tr><tr><td><code>{{ $json.ten }}</code></td><td>Lấy trường <code>ten</code> của item hiện tại, từ <b>node ngay trước</b></td></tr><tr><td>Fixed</td><td>Chữ cố định, gõ gì gửi nấy</td></tr><tr><td>Expression</td><td>Ô có tính toán, đọc được <code>{{ }}</code>. Gõ <code>{{ }}</code> vào ô Fixed là <b>lỗi số 1</b> của người mới</td></tr></tbody></table>
+</body></html>

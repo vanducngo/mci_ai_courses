@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mộc An Spa – Chăm sóc da & thư giãn</title>
+  <!-- Trang demo cho lớp học. Tên spa, giá, địa chỉ đều là dữ liệu giả. -->
+  <style>
+    :root {
+      --green: #4f7a5a;
+      --green-dark: #3b5e45;
+      --cream: #f7f3ec;
+      --sand: #e9e1d3;
+      --text: #2e2a25;
+      --muted: #6b645b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: var(--green-dark); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 243, 236, 0.95);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); text-decoration: none; }
+    .logo span { font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--green); }
+
+    .hero { padding: 72px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: 2.4rem; line-height: 1.25; margin: 0 0 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin: 0 0 24px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: var(--green); color: var(--white); text-decoration: none;
+      font-weight: 600; border: none; cursor: pointer; font-size: 1rem;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn-outline { background: transparent; color: var(--green-dark); border: 2px solid var(--green); margin-left: 8px; }
+    .btn-outline:hover { background: var(--sand); }
+    .hero-card {
+      background: var(--white); border-radius: 20px; padding: 28px;
+      box-shadow: 0 8px 30px rgba(59, 94, 69, 0.12);
+    }
+    .hero-card h3 { margin-top: 0; color: var(--green-dark); }
+    .hero-card ul { padding-left: 18px; margin: 0; }
+    .hero-card li { margin-bottom: 8px; }
+
+    section { padding: 56px 0; }
+    section h2 { font-size: 1.8rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 28px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--white); border-radius: 16px; padding: 22px;
+      border: 1px solid var(--sand);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .card .price { font-weight: 700; color: var(--green-dark); font-size: 1.15rem; }
+
+    .offers { background: var(--white); }
+    .offer { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+    .offer .tag {
+      flex: none; background: var(--green); color: var(--white);
+      border-radius: 10px; padding: 6px 10px; font-weight: 700; min-width: 64px; text-align: center;
+    }
+
+    .assistant {
+      background: var(--green-dark); color: var(--white); border-radius: 20px; padding: 32px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+    }
+    .assistant h2 { color: var(--white); }
+    .assistant p { color: #dfe8e1; margin: 0 0 12px; }
+    .assistant .btn { background: var(--white); color: var(--green-dark); }
+    .assistant .note { font-size: 0.85rem; color: #c8d6cc; }
+    .samples { background: rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 18px; }
+    .samples p { margin: 0 0 8px; color: var(--white); }
+
+    footer { background: var(--text); color: #d9d3c9; padding: 36px 0; font-size: 0.92rem; }
+    footer .grid-3 { gap: 28px; }
+    footer h4 { color: var(--white); margin: 0 0 8px; }
+    footer p { margin: 0 0 6px; }
+
+    @media (max-width: 800px) {
+      .hero-grid, .assistant { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 1.9rem; }
+      .btn-outline { margin-left: 0; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">🌿 Mộc An Spa <span>Chăm sóc da & thư giãn</span></a>
+      <nav class="nav-links">
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#uu-dai">Ưu đãi</a>
+        <a href="#tro-ly">Tư vấn 24/7</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Chăm sóc da mộc mạc, an lành giữa lòng Sài Gòn</h1>
+          <p>Mỹ phẩm thiên nhiên có nguồn gốc rõ ràng, phòng riêng cho từng khách, kỹ thuật viên có chứng chỉ nghề. Tư vấn đúng nhu cầu, không ép mua gói.</p>
+          <a class="btn" href="#" onclick="openAssistant(event)">Hỏi trợ lý tư vấn</a>
+          <a class="btn btn-outline" href="tel:1900xxxx">Gọi 1900 xxxx</a>
+        </div>
+        <div class="hero-card">
+          <h3>Vì sao chọn Mộc An?</h3>
+          <ul>
+            <li>Dòng mỹ phẩm Mộc An Organic, xưởng đạt chuẩn CGMP</li>
+            <li>Hỏi kỹ tình trạng da, thai kỳ, dị ứng trước khi làm</li>
+            <li>Kích ứng trong 48 giờ: hỗ trợ phục hồi miễn phí</li>
+            <li>Mở cửa 9h–21h mỗi ngày, Quận 1 và Quận 7</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="dich-vu">
+      <div class="container">
+        <h2>Dịch vụ nổi bật</h2>
+        <p class="section-sub">Giá đã gồm VAT. Xem đầy đủ 23 liệu trình bằng cách hỏi trợ lý tư vấn ở góc phải màn hình.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Chăm sóc da cơ bản</h3>
+            <div class="meta">60 phút · mọi loại da</div>
+            <div class="price">450.000đ</div>
+          </div>
+          <div class="card">
+            <h3>Làm sạch sâu, lấy nhân mụn</h3>
+            <div class="meta">75 phút · da dầu, mụn đầu đen</div>
+            <div class="price">550.000đ</div>
+          </div>
+          <div class="card">
+            <h3>Cấp ẩm phục hồi da khô</h3>
+            <div class="meta">60 phút · da khô, mất nước</div>
+            <div class="price">600.000đ</div>
+          </div>
+          <div class="card">
+            <h3>Massage body đá nóng</h3>
+            <div class="meta">90 phút · giảm mỏi, dễ ngủ</div>
+            <div class="price">650.000đ</div>
+          </div>
+          <div class="card">
+            <h3>Massage bầu</h3>
+            <div class="meta">60 phút · thai kỳ tháng 4–8</div>
+            <div class="price">550.000đ</div>
+          </div>
+          <div class="card">
+            <h3>Gội đầu dưỡng sinh</h3>
+            <div class="meta">45 phút · thư giãn da đầu</div>
+            <div class="price">250.000đ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uu-dai" class="offers">
+      <div class="container">
+        <h2>Ưu đãi đang áp dụng</h2>
+        <p class="section-sub">Các ưu đãi không cộng dồn; khách được chọn ưu đãi có lợi nhất.</p>
+        <div class="offer"><div class="tag">-20%</div><div><strong>Khách lần đầu</strong><br>Giảm 20% cho một liệu trình lẻ.</div></div>
+        <div class="offer"><div class="tag">-15%</div><div><strong>Giờ vàng</strong><br>Thứ Hai đến thứ Năm, 9h–12h, giảm 15% mọi liệu trình lẻ.</div></div>
+        <div class="offer"><div class="tag">-10%</div><div><strong>Khách quay lại trong 60 ngày</strong><br>Giảm 10% các liệu trình massage và thư giãn.</div></div>
+        <div class="offer"><div class="tag">Quà</div><div><strong>Sinh nhật trong tháng</strong><br>Tặng một buổi Gội đầu dưỡng sinh.</div></div>
+      </div>
+    </section>
+
+    <section id="tro-ly">
+      <div class="container">
+        <div class="assistant">
+          <div>
+            <h2>Trợ lý tư vấn 24/7</h2>
+            <p>Hỏi về liệu trình, giá, ưu đãi, chính sách bảo lưu, hoàn tiền… bất cứ lúc nào, kể cả 11 giờ đêm.</p>
+            <p class="note">Đây là <strong>trợ lý tư vấn tự động (AI)</strong>. Lịch hẹn chỉ được xác nhận khi nhân viên gọi lại. Muốn gặp nhân viên, nhắn "gặp nhân viên" hoặc gọi 1900 xxxx.</p>
+            <a class="btn" href="#" onclick="openAssistant(event)">Bắt đầu trò chuyện</a>
+          </div>
+          <div class="samples">
+            <p><strong>Thử hỏi:</strong></p>
+            <p>• Gói 10 buổi để dành được bao lâu?</p>
+            <p>• Chị bị kích ứng thì spa có hoàn tiền không?</p>
+            <p>• Ủ tóc giá bao nhiêu?</p>
+            <p>• Đi ô tô đến chi nhánh Quận 1 gửi xe ở đâu?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="lien-he">
+    <div class="container grid-3">
+      <div>
+        <h4>Mộc An Spa – Quận 1</h4>
+        <p>12 Nguyễn Huệ, Quận 1, TP.HCM</p>
+        <p>Gửi xe máy miễn phí</p>
+      </div>
+      <div>
+        <h4>Mộc An Spa – Quận 7</h4>
+        <p>45 Nguyễn Thị Thập, Quận 7, TP.HCM</p>
+        <p>Đậu ô tô miễn phí, phòng VIP</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <p>Hotline: 1900 xxxx</p>
+        <p>Mở cửa 9h–21h mỗi ngày (trừ mùng 1 Tết)</p>
+        <p style="font-size:0.8rem; margin-top:12px;">Trang demo cho lớp học AI Agent – dữ liệu giả.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nút "Hỏi trợ lý tư vấn" trên trang: mở khung chat của Dify (bong bóng góc phải)
+    function openAssistant(e) {
+      e.preventDefault();
+      var bubble = document.getElementById('dify-chatbot-bubble-button');
+      if (bubble) {
+        bubble.click();
+      } else {
+        alert('Chưa gắn mã nhúng Dify. Xem hướng dẫn trong phần cuối file index.html.');
+      }
+    }
+  </script>
+
+  <!-- ============================================================
+       MÃ NHÚNG CHATBOT DIFY — THAY BẰNG MÃ CỦA BẠN
+       1. Dify → mở chatbot → Điểm truy cập → thẻ Ứng dụng web
+          → Nhúng vào trang web → chọn kiểu thứ hai (bong bóng góc phải)
+          → Sao chép.
+       2. Xóa toàn bộ đoạn từ dòng <script> ngay dưới đến hết </style>,
+          dán đoạn vừa sao chép vào đúng chỗ đó.
+       Hoặc chỉ cần thay 2 chỗ DAN_TOKEN_CUA_BAN bằng mã token của bạn
+       (chuỗi cuối link ứng dụng web, ví dụ udify.app/chat/AbCdEf123 → AbCdEf123).
+       ============================================================ -->
+  <script>
+    window.difyChatbotConfig = {
+      token: 'mOZqHlfixmg3h2UX',
+      baseUrl: 'https://udify.app',
+      inputs: {},
+      systemVariables: {},
+      userVariables: {},
+    }
+  </script>
+  <script
+    src="https://udify.app/embed.min.js"
+    id="mOZqHlfixmg3h2UX"
+    defer>
+  </script>
+  <style>
+    #dify-chatbot-bubble-button {
+      background-color: #4f7a5a !important;
+    }
+    #dify-chatbot-bubble-window {
+      width: 24rem !important;
+      height: 40rem !important;
+    }
+  </style>
+
+</body>
+</html>

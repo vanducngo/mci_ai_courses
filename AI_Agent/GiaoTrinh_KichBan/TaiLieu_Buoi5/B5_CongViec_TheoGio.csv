@@ -1,0 +1,337 @@
+﻿ma_viec,cong_viec,nguoi_phu_trach,han_chot,trang_thai
+V001,Gọi xác nhận đơn hàng khách K-100,Lan,2026-11-06 08:30,Chưa làm
+V002,Gửi báo giá cho khách K-101,Hải,2026-11-06 10:00,Chưa làm
+V003,Họp giao ban nhóm,Tuấn,2026-11-06 11:30,Chưa làm
+V004,Cập nhật tồn kho trên phần mềm,Minh,2026-11-06 14:00,Xong
+V005,Đối chiếu công nợ khách K-104,Lan,2026-11-06 15:30,Chưa làm
+V006,Gửi báo cáo cuối ngày,Hải,2026-11-06 17:00,Đang làm
+V007,Kiểm tra hàng nhập kho,Tuấn,2026-11-07 08:30,Chưa làm
+V008,Trả lời email khách hàng,Minh,2026-11-07 10:00,Chưa làm
+V009,Chốt lịch giao hàng ngày mai,Lan,2026-11-07 11:30,Chưa làm
+V010,Duyệt đề xuất mua hàng,Hải,2026-11-07 14:00,Chưa làm
+V011,Gọi nhắc thanh toán khách K-110,Tuấn,2026-11-07 15:30,Xong
+V012,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-07 17:00,Chưa làm
+V013,Gọi xác nhận đơn hàng khách K-112,Lan,2026-11-08 08:30,Chưa làm
+V014,Gửi báo giá cho khách K-113,Hải,2026-11-08 10:00,Chưa làm
+V015,Họp giao ban nhóm,Tuấn,2026-11-08 11:30,Chưa làm
+V016,Cập nhật tồn kho trên phần mềm,Minh,2026-11-08 14:00,Chưa làm
+V017,Đối chiếu công nợ khách K-116,Lan,2026-11-08 15:30,Đang làm
+V018,Gửi báo cáo cuối ngày,Hải,2026-11-08 17:00,Xong
+V019,Kiểm tra hàng nhập kho,Tuấn,2026-11-09 08:30,Chưa làm
+V020,Trả lời email khách hàng,Minh,2026-11-09 10:00,Chưa làm
+V021,Chốt lịch giao hàng ngày mai,Lan,2026-11-09 11:30,Chưa làm
+V022,Duyệt đề xuất mua hàng,Hải,2026-11-09 14:00,Chưa làm
+V023,Gọi nhắc thanh toán khách K-122,Tuấn,2026-11-09 15:30,Chưa làm
+V024,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-09 17:00,Chưa làm
+V025,Gọi xác nhận đơn hàng khách K-124,Lan,2026-11-10 08:30,Xong
+V026,Gửi báo giá cho khách K-125,Hải,2026-11-10 10:00,Chưa làm
+V027,Họp giao ban nhóm,Tuấn,2026-11-10 11:30,Chưa làm
+V028,Cập nhật tồn kho trên phần mềm,Minh,2026-11-10 14:00,Đang làm
+V029,Đối chiếu công nợ khách K-128,Lan,2026-11-10 15:30,Chưa làm
+V030,Gửi báo cáo cuối ngày,Hải,2026-11-10 17:00,Chưa làm
+V031,Kiểm tra hàng nhập kho,Tuấn,2026-11-11 08:30,Chưa làm
+V032,Trả lời email khách hàng,Minh,2026-11-11 10:00,Xong
+V033,Chốt lịch giao hàng ngày mai,Lan,2026-11-11 11:30,Chưa làm
+V034,Duyệt đề xuất mua hàng,Hải,2026-11-11 14:00,Chưa làm
+V035,Gọi nhắc thanh toán khách K-134,Tuấn,2026-11-11 15:30,Chưa làm
+V036,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-11 17:00,Chưa làm
+V037,Gọi xác nhận đơn hàng khách K-136,Lan,2026-11-12 08:30,Chưa làm
+V038,Gửi báo giá cho khách K-137,Hải,2026-11-12 10:00,Chưa làm
+V039,Họp giao ban nhóm,Tuấn,2026-11-12 11:30,Xong
+V040,Cập nhật tồn kho trên phần mềm,Minh,2026-11-12 14:00,Chưa làm
+V041,Đối chiếu công nợ khách K-140,Lan,2026-11-12 15:30,Chưa làm
+V042,Gửi báo cáo cuối ngày,Hải,2026-11-12 17:00,Chưa làm
+V043,Kiểm tra hàng nhập kho,Tuấn,2026-11-13 08:30,Chưa làm
+V044,Trả lời email khách hàng,Minh,2026-11-13 10:00,Chưa làm
+V045,Chốt lịch giao hàng ngày mai,Lan,2026-11-13 11:30,Chưa làm
+V046,Duyệt đề xuất mua hàng,Hải,2026-11-13 14:00,Xong
+V047,Gọi nhắc thanh toán khách K-146,Tuấn,2026-11-13 15:30,Chưa làm
+V048,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-13 17:00,Chưa làm
+V049,Gọi xác nhận đơn hàng khách K-148,Lan,2026-11-14 08:30,Chưa làm
+V050,Gửi báo giá cho khách K-149,Hải,2026-11-14 10:00,Đang làm
+V051,Họp giao ban nhóm,Tuấn,2026-11-14 11:30,Chưa làm
+V052,Cập nhật tồn kho trên phần mềm,Minh,2026-11-14 14:00,Chưa làm
+V053,Đối chiếu công nợ khách K-102,Lan,2026-11-14 15:30,Xong
+V054,Gửi báo cáo cuối ngày,Hải,2026-11-14 17:00,Chưa làm
+V055,Kiểm tra hàng nhập kho,Tuấn,2026-11-15 08:30,Chưa làm
+V056,Trả lời email khách hàng,Minh,2026-11-15 10:00,Chưa làm
+V057,Chốt lịch giao hàng ngày mai,Lan,2026-11-15 11:30,Chưa làm
+V058,Duyệt đề xuất mua hàng,Hải,2026-11-15 14:00,Chưa làm
+V059,Gọi nhắc thanh toán khách K-108,Tuấn,2026-11-15 15:30,Chưa làm
+V060,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-15 17:00,Xong
+V061,Gọi xác nhận đơn hàng khách K-110,Lan,2026-11-16 08:30,Đang làm
+V062,Gửi báo giá cho khách K-111,Hải,2026-11-16 10:00,Chưa làm
+V063,Họp giao ban nhóm,Tuấn,2026-11-16 11:30,Chưa làm
+V064,Cập nhật tồn kho trên phần mềm,Minh,2026-11-16 14:00,Chưa làm
+V065,Đối chiếu công nợ khách K-114,Lan,2026-11-16 15:30,Chưa làm
+V066,Gửi báo cáo cuối ngày,Hải,2026-11-16 17:00,Chưa làm
+V067,Kiểm tra hàng nhập kho,Tuấn,2026-11-17 08:30,Xong
+V068,Trả lời email khách hàng,Minh,2026-11-17 10:00,Chưa làm
+V069,Chốt lịch giao hàng ngày mai,Lan,2026-11-17 11:30,Chưa làm
+V070,Duyệt đề xuất mua hàng,Hải,2026-11-17 14:00,Chưa làm
+V071,Gọi nhắc thanh toán khách K-120,Tuấn,2026-11-17 15:30,Chưa làm
+V072,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-17 17:00,Đang làm
+V073,Gọi xác nhận đơn hàng khách K-122,Lan,2026-11-18 08:30,Chưa làm
+V074,Gửi báo giá cho khách K-123,Hải,2026-11-18 10:00,Xong
+V075,Họp giao ban nhóm,Tuấn,2026-11-18 11:30,Chưa làm
+V076,Cập nhật tồn kho trên phần mềm,Minh,2026-11-18 14:00,Chưa làm
+V077,Đối chiếu công nợ khách K-126,Lan,2026-11-18 15:30,Chưa làm
+V078,Gửi báo cáo cuối ngày,Hải,2026-11-18 17:00,Chưa làm
+V079,Kiểm tra hàng nhập kho,Tuấn,2026-11-19 08:30,Chưa làm
+V080,Trả lời email khách hàng,Minh,2026-11-19 10:00,Chưa làm
+V081,Chốt lịch giao hàng ngày mai,Lan,2026-11-19 11:30,Xong
+V082,Duyệt đề xuất mua hàng,Hải,2026-11-19 14:00,Chưa làm
+V083,Gọi nhắc thanh toán khách K-132,Tuấn,2026-11-19 15:30,Đang làm
+V084,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-19 17:00,Chưa làm
+V085,Gọi xác nhận đơn hàng khách K-134,Lan,2026-11-20 08:30,Chưa làm
+V086,Gửi báo giá cho khách K-135,Hải,2026-11-20 10:00,Chưa làm
+V087,Họp giao ban nhóm,Tuấn,2026-11-20 11:30,Chưa làm
+V088,Cập nhật tồn kho trên phần mềm,Minh,2026-11-20 14:00,Xong
+V089,Đối chiếu công nợ khách K-138,Lan,2026-11-20 15:30,Chưa làm
+V090,Gửi báo cáo cuối ngày,Hải,2026-11-20 17:00,Chưa làm
+V091,Kiểm tra hàng nhập kho,Tuấn,2026-11-21 08:30,Chưa làm
+V092,Trả lời email khách hàng,Minh,2026-11-21 10:00,Chưa làm
+V093,Chốt lịch giao hàng ngày mai,Lan,2026-11-21 11:30,Chưa làm
+V094,Duyệt đề xuất mua hàng,Hải,2026-11-21 14:00,Đang làm
+V095,Gọi nhắc thanh toán khách K-144,Tuấn,2026-11-21 15:30,Xong
+V096,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-21 17:00,Chưa làm
+V097,Gọi xác nhận đơn hàng khách K-146,Lan,2026-11-22 08:30,Chưa làm
+V098,Gửi báo giá cho khách K-147,Hải,2026-11-22 10:00,Chưa làm
+V099,Họp giao ban nhóm,Tuấn,2026-11-22 11:30,Chưa làm
+V100,Cập nhật tồn kho trên phần mềm,Minh,2026-11-22 14:00,Chưa làm
+V101,Đối chiếu công nợ khách K-100,Lan,2026-11-22 15:30,Chưa làm
+V102,Gửi báo cáo cuối ngày,Hải,2026-11-22 17:00,Xong
+V103,Kiểm tra hàng nhập kho,Tuấn,2026-11-23 08:30,Chưa làm
+V104,Trả lời email khách hàng,Minh,2026-11-23 10:00,Chưa làm
+V105,Chốt lịch giao hàng ngày mai,Lan,2026-11-23 11:30,Đang làm
+V106,Duyệt đề xuất mua hàng,Hải,2026-11-23 14:00,Chưa làm
+V107,Gọi nhắc thanh toán khách K-106,Tuấn,2026-11-23 15:30,Chưa làm
+V108,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-23 17:00,Chưa làm
+V109,Gọi xác nhận đơn hàng khách K-108,Lan,2026-11-24 08:30,Xong
+V110,Gửi báo giá cho khách K-109,Hải,2026-11-24 10:00,Chưa làm
+V111,Họp giao ban nhóm,Tuấn,2026-11-24 11:30,Chưa làm
+V112,Cập nhật tồn kho trên phần mềm,Minh,2026-11-24 14:00,Chưa làm
+V113,Đối chiếu công nợ khách K-112,Lan,2026-11-24 15:30,Chưa làm
+V114,Gửi báo cáo cuối ngày,Hải,2026-11-24 17:00,Chưa làm
+V115,Kiểm tra hàng nhập kho,Tuấn,2026-11-25 08:30,Chưa làm
+V116,Trả lời email khách hàng,Minh,2026-11-25 10:00,Xong
+V117,Chốt lịch giao hàng ngày mai,Lan,2026-11-25 11:30,Chưa làm
+V118,Duyệt đề xuất mua hàng,Hải,2026-11-25 14:00,Chưa làm
+V119,Gọi nhắc thanh toán khách K-118,Tuấn,2026-11-25 15:30,Chưa làm
+V120,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-25 17:00,Chưa làm
+V121,Gọi xác nhận đơn hàng khách K-120,Lan,2026-11-26 08:30,Chưa làm
+V122,Gửi báo giá cho khách K-121,Hải,2026-11-26 10:00,Chưa làm
+V123,Họp giao ban nhóm,Tuấn,2026-11-26 11:30,Xong
+V124,Cập nhật tồn kho trên phần mềm,Minh,2026-11-26 14:00,Chưa làm
+V125,Đối chiếu công nợ khách K-124,Lan,2026-11-26 15:30,Chưa làm
+V126,Gửi báo cáo cuối ngày,Hải,2026-11-26 17:00,Chưa làm
+V127,Kiểm tra hàng nhập kho,Tuấn,2026-11-27 08:30,Đang làm
+V128,Trả lời email khách hàng,Minh,2026-11-27 10:00,Chưa làm
+V129,Chốt lịch giao hàng ngày mai,Lan,2026-11-27 11:30,Chưa làm
+V130,Duyệt đề xuất mua hàng,Hải,2026-11-27 14:00,Xong
+V131,Gọi nhắc thanh toán khách K-130,Tuấn,2026-11-27 15:30,Chưa làm
+V132,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-27 17:00,Chưa làm
+V133,Gọi xác nhận đơn hàng khách K-132,Lan,2026-11-28 08:30,Chưa làm
+V134,Gửi báo giá cho khách K-133,Hải,2026-11-28 10:00,Chưa làm
+V135,Họp giao ban nhóm,Tuấn,2026-11-28 11:30,Chưa làm
+V136,Cập nhật tồn kho trên phần mềm,Minh,2026-11-28 14:00,Chưa làm
+V137,Đối chiếu công nợ khách K-136,Lan,2026-11-28 15:30,Xong
+V138,Gửi báo cáo cuối ngày,Hải,2026-11-28 17:00,Đang làm
+V139,Kiểm tra hàng nhập kho,Tuấn,2026-11-29 08:30,Chưa làm
+V140,Trả lời email khách hàng,Minh,2026-11-29 10:00,Chưa làm
+V141,Chốt lịch giao hàng ngày mai,Lan,2026-11-29 11:30,Chưa làm
+V142,Duyệt đề xuất mua hàng,Hải,2026-11-29 14:00,Chưa làm
+V143,Gọi nhắc thanh toán khách K-142,Tuấn,2026-11-29 15:30,Chưa làm
+V144,Sắp xếp hồ sơ hợp đồng,Minh,2026-11-29 17:00,Xong
+V145,Gọi xác nhận đơn hàng khách K-144,Lan,2026-11-30 08:30,Chưa làm
+V146,Gửi báo giá cho khách K-145,Hải,2026-11-30 10:00,Chưa làm
+V147,Họp giao ban nhóm,Tuấn,2026-11-30 11:30,Chưa làm
+V148,Cập nhật tồn kho trên phần mềm,Minh,2026-11-30 14:00,Chưa làm
+V149,Đối chiếu công nợ khách K-148,Lan,2026-11-30 15:30,Đang làm
+V150,Gửi báo cáo cuối ngày,Hải,2026-11-30 17:00,Chưa làm
+V151,Kiểm tra hàng nhập kho,Tuấn,2026-12-01 08:30,Xong
+V152,Trả lời email khách hàng,Minh,2026-12-01 10:00,Chưa làm
+V153,Chốt lịch giao hàng ngày mai,Lan,2026-12-01 11:30,Chưa làm
+V154,Duyệt đề xuất mua hàng,Hải,2026-12-01 14:00,Chưa làm
+V155,Gọi nhắc thanh toán khách K-104,Tuấn,2026-12-01 15:30,Chưa làm
+V156,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-01 17:00,Chưa làm
+V157,Gọi xác nhận đơn hàng khách K-106,Lan,2026-12-02 08:30,Chưa làm
+V158,Gửi báo giá cho khách K-107,Hải,2026-12-02 10:00,Xong
+V159,Họp giao ban nhóm,Tuấn,2026-12-02 11:30,Chưa làm
+V160,Cập nhật tồn kho trên phần mềm,Minh,2026-12-02 14:00,Đang làm
+V161,Đối chiếu công nợ khách K-110,Lan,2026-12-02 15:30,Chưa làm
+V162,Gửi báo cáo cuối ngày,Hải,2026-12-02 17:00,Chưa làm
+V163,Kiểm tra hàng nhập kho,Tuấn,2026-12-03 08:30,Chưa làm
+V164,Trả lời email khách hàng,Minh,2026-12-03 10:00,Chưa làm
+V165,Chốt lịch giao hàng ngày mai,Lan,2026-12-03 11:30,Xong
+V166,Duyệt đề xuất mua hàng,Hải,2026-12-03 14:00,Chưa làm
+V167,Gọi nhắc thanh toán khách K-116,Tuấn,2026-12-03 15:30,Chưa làm
+V168,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-03 17:00,Chưa làm
+V169,Gọi xác nhận đơn hàng khách K-118,Lan,2026-12-04 08:30,Chưa làm
+V170,Gửi báo giá cho khách K-119,Hải,2026-12-04 10:00,Chưa làm
+V171,Họp giao ban nhóm,Tuấn,2026-12-04 11:30,Đang làm
+V172,Cập nhật tồn kho trên phần mềm,Minh,2026-12-04 14:00,Xong
+V173,Đối chiếu công nợ khách K-122,Lan,2026-12-04 15:30,Chưa làm
+V174,Gửi báo cáo cuối ngày,Hải,2026-12-04 17:00,Chưa làm
+V175,Kiểm tra hàng nhập kho,Tuấn,2026-12-05 08:30,Chưa làm
+V176,Trả lời email khách hàng,Minh,2026-12-05 10:00,Chưa làm
+V177,Chốt lịch giao hàng ngày mai,Lan,2026-12-05 11:30,Chưa làm
+V178,Duyệt đề xuất mua hàng,Hải,2026-12-05 14:00,Chưa làm
+V179,Gọi nhắc thanh toán khách K-128,Tuấn,2026-12-05 15:30,Xong
+V180,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-05 17:00,Chưa làm
+V181,Gọi xác nhận đơn hàng khách K-130,Lan,2026-12-06 08:30,Chưa làm
+V182,Gửi báo giá cho khách K-131,Hải,2026-12-06 10:00,Đang làm
+V183,Họp giao ban nhóm,Tuấn,2026-12-06 11:30,Chưa làm
+V184,Cập nhật tồn kho trên phần mềm,Minh,2026-12-06 14:00,Chưa làm
+V185,Đối chiếu công nợ khách K-134,Lan,2026-12-06 15:30,Chưa làm
+V186,Gửi báo cáo cuối ngày,Hải,2026-12-06 17:00,Xong
+V187,Kiểm tra hàng nhập kho,Tuấn,2026-12-07 08:30,Chưa làm
+V188,Trả lời email khách hàng,Minh,2026-12-07 10:00,Chưa làm
+V189,Chốt lịch giao hàng ngày mai,Lan,2026-12-07 11:30,Chưa làm
+V190,Duyệt đề xuất mua hàng,Hải,2026-12-07 14:00,Chưa làm
+V191,Gọi nhắc thanh toán khách K-140,Tuấn,2026-12-07 15:30,Chưa làm
+V192,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-07 17:00,Chưa làm
+V193,Gọi xác nhận đơn hàng khách K-142,Lan,2026-12-08 08:30,Xong
+V194,Gửi báo giá cho khách K-143,Hải,2026-12-08 10:00,Chưa làm
+V195,Họp giao ban nhóm,Tuấn,2026-12-08 11:30,Chưa làm
+V196,Cập nhật tồn kho trên phần mềm,Minh,2026-12-08 14:00,Chưa làm
+V197,Đối chiếu công nợ khách K-146,Lan,2026-12-08 15:30,Chưa làm
+V198,Gửi báo cáo cuối ngày,Hải,2026-12-08 17:00,Chưa làm
+V199,Kiểm tra hàng nhập kho,Tuấn,2026-12-09 08:30,Chưa làm
+V200,Trả lời email khách hàng,Minh,2026-12-09 10:00,Xong
+V201,Chốt lịch giao hàng ngày mai,Lan,2026-12-09 11:30,Chưa làm
+V202,Duyệt đề xuất mua hàng,Hải,2026-12-09 14:00,Chưa làm
+V203,Gọi nhắc thanh toán khách K-102,Tuấn,2026-12-09 15:30,Chưa làm
+V204,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-09 17:00,Đang làm
+V205,Gọi xác nhận đơn hàng khách K-104,Lan,2026-12-10 08:30,Chưa làm
+V206,Gửi báo giá cho khách K-105,Hải,2026-12-10 10:00,Chưa làm
+V207,Họp giao ban nhóm,Tuấn,2026-12-10 11:30,Xong
+V208,Cập nhật tồn kho trên phần mềm,Minh,2026-12-10 14:00,Chưa làm
+V209,Đối chiếu công nợ khách K-108,Lan,2026-12-10 15:30,Chưa làm
+V210,Gửi báo cáo cuối ngày,Hải,2026-12-10 17:00,Chưa làm
+V211,Kiểm tra hàng nhập kho,Tuấn,2026-12-11 08:30,Chưa làm
+V212,Trả lời email khách hàng,Minh,2026-12-11 10:00,Chưa làm
+V213,Chốt lịch giao hàng ngày mai,Lan,2026-12-11 11:30,Chưa làm
+V214,Duyệt đề xuất mua hàng,Hải,2026-12-11 14:00,Xong
+V215,Gọi nhắc thanh toán khách K-114,Tuấn,2026-12-11 15:30,Đang làm
+V216,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-11 17:00,Chưa làm
+V217,Gọi xác nhận đơn hàng khách K-116,Lan,2026-12-12 08:30,Chưa làm
+V218,Gửi báo giá cho khách K-117,Hải,2026-12-12 10:00,Chưa làm
+V219,Họp giao ban nhóm,Tuấn,2026-12-12 11:30,Chưa làm
+V220,Cập nhật tồn kho trên phần mềm,Minh,2026-12-12 14:00,Chưa làm
+V221,Đối chiếu công nợ khách K-120,Lan,2026-12-12 15:30,Xong
+V222,Gửi báo cáo cuối ngày,Hải,2026-12-12 17:00,Chưa làm
+V223,Kiểm tra hàng nhập kho,Tuấn,2026-12-13 08:30,Chưa làm
+V224,Trả lời email khách hàng,Minh,2026-12-13 10:00,Chưa làm
+V225,Chốt lịch giao hàng ngày mai,Lan,2026-12-13 11:30,Chưa làm
+V226,Duyệt đề xuất mua hàng,Hải,2026-12-13 14:00,Đang làm
+V227,Gọi nhắc thanh toán khách K-126,Tuấn,2026-12-13 15:30,Chưa làm
+V228,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-13 17:00,Xong
+V229,Gọi xác nhận đơn hàng khách K-128,Lan,2026-12-14 08:30,Chưa làm
+V230,Gửi báo giá cho khách K-129,Hải,2026-12-14 10:00,Chưa làm
+V231,Họp giao ban nhóm,Tuấn,2026-12-14 11:30,Chưa làm
+V232,Cập nhật tồn kho trên phần mềm,Minh,2026-12-14 14:00,Chưa làm
+V233,Đối chiếu công nợ khách K-132,Lan,2026-12-14 15:30,Chưa làm
+V234,Gửi báo cáo cuối ngày,Hải,2026-12-14 17:00,Chưa làm
+V235,Kiểm tra hàng nhập kho,Tuấn,2026-12-15 08:30,Xong
+V236,Trả lời email khách hàng,Minh,2026-12-15 10:00,Chưa làm
+V237,Chốt lịch giao hàng ngày mai,Lan,2026-12-15 11:30,Đang làm
+V238,Duyệt đề xuất mua hàng,Hải,2026-12-15 14:00,Chưa làm
+V239,Gọi nhắc thanh toán khách K-138,Tuấn,2026-12-15 15:30,Chưa làm
+V240,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-15 17:00,Chưa làm
+V241,Gọi xác nhận đơn hàng khách K-140,Lan,2026-12-16 08:30,Chưa làm
+V242,Gửi báo giá cho khách K-141,Hải,2026-12-16 10:00,Xong
+V243,Họp giao ban nhóm,Tuấn,2026-12-16 11:30,Chưa làm
+V244,Cập nhật tồn kho trên phần mềm,Minh,2026-12-16 14:00,Chưa làm
+V245,Đối chiếu công nợ khách K-144,Lan,2026-12-16 15:30,Chưa làm
+V246,Gửi báo cáo cuối ngày,Hải,2026-12-16 17:00,Chưa làm
+V247,Kiểm tra hàng nhập kho,Tuấn,2026-12-17 08:30,Chưa làm
+V248,Trả lời email khách hàng,Minh,2026-12-17 10:00,Đang làm
+V249,Chốt lịch giao hàng ngày mai,Lan,2026-12-17 11:30,Xong
+V250,Duyệt đề xuất mua hàng,Hải,2026-12-17 14:00,Chưa làm
+V251,Gọi nhắc thanh toán khách K-100,Tuấn,2026-12-17 15:30,Chưa làm
+V252,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-17 17:00,Chưa làm
+V253,Gọi xác nhận đơn hàng khách K-102,Lan,2026-12-18 08:30,Chưa làm
+V254,Gửi báo giá cho khách K-103,Hải,2026-12-18 10:00,Chưa làm
+V255,Họp giao ban nhóm,Tuấn,2026-12-18 11:30,Chưa làm
+V256,Cập nhật tồn kho trên phần mềm,Minh,2026-12-18 14:00,Xong
+V257,Đối chiếu công nợ khách K-106,Lan,2026-12-18 15:30,Chưa làm
+V258,Gửi báo cáo cuối ngày,Hải,2026-12-18 17:00,Chưa làm
+V259,Kiểm tra hàng nhập kho,Tuấn,2026-12-19 08:30,Đang làm
+V260,Trả lời email khách hàng,Minh,2026-12-19 10:00,Chưa làm
+V261,Chốt lịch giao hàng ngày mai,Lan,2026-12-19 11:30,Chưa làm
+V262,Duyệt đề xuất mua hàng,Hải,2026-12-19 14:00,Chưa làm
+V263,Gọi nhắc thanh toán khách K-112,Tuấn,2026-12-19 15:30,Xong
+V264,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-19 17:00,Chưa làm
+V265,Gọi xác nhận đơn hàng khách K-114,Lan,2026-12-20 08:30,Chưa làm
+V266,Gửi báo giá cho khách K-115,Hải,2026-12-20 10:00,Chưa làm
+V267,Họp giao ban nhóm,Tuấn,2026-12-20 11:30,Chưa làm
+V268,Cập nhật tồn kho trên phần mềm,Minh,2026-12-20 14:00,Chưa làm
+V269,Đối chiếu công nợ khách K-118,Lan,2026-12-20 15:30,Chưa làm
+V270,Gửi báo cáo cuối ngày,Hải,2026-12-20 17:00,Xong
+V271,Kiểm tra hàng nhập kho,Tuấn,2026-12-21 08:30,Chưa làm
+V272,Trả lời email khách hàng,Minh,2026-12-21 10:00,Chưa làm
+V273,Chốt lịch giao hàng ngày mai,Lan,2026-12-21 11:30,Chưa làm
+V274,Duyệt đề xuất mua hàng,Hải,2026-12-21 14:00,Chưa làm
+V275,Gọi nhắc thanh toán khách K-124,Tuấn,2026-12-21 15:30,Chưa làm
+V276,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-21 17:00,Chưa làm
+V277,Gọi xác nhận đơn hàng khách K-126,Lan,2026-12-22 08:30,Xong
+V278,Gửi báo giá cho khách K-127,Hải,2026-12-22 10:00,Chưa làm
+V279,Họp giao ban nhóm,Tuấn,2026-12-22 11:30,Chưa làm
+V280,Cập nhật tồn kho trên phần mềm,Minh,2026-12-22 14:00,Chưa làm
+V281,Đối chiếu công nợ khách K-130,Lan,2026-12-22 15:30,Đang làm
+V282,Gửi báo cáo cuối ngày,Hải,2026-12-22 17:00,Chưa làm
+V283,Kiểm tra hàng nhập kho,Tuấn,2026-12-23 08:30,Chưa làm
+V284,Trả lời email khách hàng,Minh,2026-12-23 10:00,Xong
+V285,Chốt lịch giao hàng ngày mai,Lan,2026-12-23 11:30,Chưa làm
+V286,Duyệt đề xuất mua hàng,Hải,2026-12-23 14:00,Chưa làm
+V287,Gọi nhắc thanh toán khách K-136,Tuấn,2026-12-23 15:30,Chưa làm
+V288,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-23 17:00,Chưa làm
+V289,Gọi xác nhận đơn hàng khách K-138,Lan,2026-12-24 08:30,Chưa làm
+V290,Gửi báo giá cho khách K-139,Hải,2026-12-24 10:00,Chưa làm
+V291,Họp giao ban nhóm,Tuấn,2026-12-24 11:30,Xong
+V292,Cập nhật tồn kho trên phần mềm,Minh,2026-12-24 14:00,Đang làm
+V293,Đối chiếu công nợ khách K-142,Lan,2026-12-24 15:30,Chưa làm
+V294,Gửi báo cáo cuối ngày,Hải,2026-12-24 17:00,Chưa làm
+V295,Kiểm tra hàng nhập kho,Tuấn,2026-12-25 08:30,Chưa làm
+V296,Trả lời email khách hàng,Minh,2026-12-25 10:00,Chưa làm
+V297,Chốt lịch giao hàng ngày mai,Lan,2026-12-25 11:30,Chưa làm
+V298,Duyệt đề xuất mua hàng,Hải,2026-12-25 14:00,Xong
+V299,Gọi nhắc thanh toán khách K-148,Tuấn,2026-12-25 15:30,Chưa làm
+V300,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-25 17:00,Chưa làm
+V301,Gọi xác nhận đơn hàng khách K-100,Lan,2026-12-26 08:30,Chưa làm
+V302,Gửi báo giá cho khách K-101,Hải,2026-12-26 10:00,Chưa làm
+V303,Họp giao ban nhóm,Tuấn,2026-12-26 11:30,Đang làm
+V304,Cập nhật tồn kho trên phần mềm,Minh,2026-12-26 14:00,Chưa làm
+V305,Đối chiếu công nợ khách K-104,Lan,2026-12-26 15:30,Xong
+V306,Gửi báo cáo cuối ngày,Hải,2026-12-26 17:00,Chưa làm
+V307,Kiểm tra hàng nhập kho,Tuấn,2026-12-27 08:30,Chưa làm
+V308,Trả lời email khách hàng,Minh,2026-12-27 10:00,Chưa làm
+V309,Chốt lịch giao hàng ngày mai,Lan,2026-12-27 11:30,Chưa làm
+V310,Duyệt đề xuất mua hàng,Hải,2026-12-27 14:00,Chưa làm
+V311,Gọi nhắc thanh toán khách K-110,Tuấn,2026-12-27 15:30,Chưa làm
+V312,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-27 17:00,Xong
+V313,Gọi xác nhận đơn hàng khách K-112,Lan,2026-12-28 08:30,Chưa làm
+V314,Gửi báo giá cho khách K-113,Hải,2026-12-28 10:00,Đang làm
+V315,Họp giao ban nhóm,Tuấn,2026-12-28 11:30,Chưa làm
+V316,Cập nhật tồn kho trên phần mềm,Minh,2026-12-28 14:00,Chưa làm
+V317,Đối chiếu công nợ khách K-116,Lan,2026-12-28 15:30,Chưa làm
+V318,Gửi báo cáo cuối ngày,Hải,2026-12-28 17:00,Chưa làm
+V319,Kiểm tra hàng nhập kho,Tuấn,2026-12-29 08:30,Xong
+V320,Trả lời email khách hàng,Minh,2026-12-29 10:00,Chưa làm
+V321,Chốt lịch giao hàng ngày mai,Lan,2026-12-29 11:30,Chưa làm
+V322,Duyệt đề xuất mua hàng,Hải,2026-12-29 14:00,Chưa làm
+V323,Gọi nhắc thanh toán khách K-122,Tuấn,2026-12-29 15:30,Chưa làm
+V324,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-29 17:00,Chưa làm
+V325,Gọi xác nhận đơn hàng khách K-124,Lan,2026-12-30 08:30,Đang làm
+V326,Gửi báo giá cho khách K-125,Hải,2026-12-30 10:00,Xong
+V327,Họp giao ban nhóm,Tuấn,2026-12-30 11:30,Chưa làm
+V328,Cập nhật tồn kho trên phần mềm,Minh,2026-12-30 14:00,Chưa làm
+V329,Đối chiếu công nợ khách K-128,Lan,2026-12-30 15:30,Chưa làm
+V330,Gửi báo cáo cuối ngày,Hải,2026-12-30 17:00,Chưa làm
+V331,Kiểm tra hàng nhập kho,Tuấn,2026-12-31 08:30,Chưa làm
+V332,Trả lời email khách hàng,Minh,2026-12-31 10:00,Chưa làm
+V333,Chốt lịch giao hàng ngày mai,Lan,2026-12-31 11:30,Xong
+V334,Duyệt đề xuất mua hàng,Hải,2026-12-31 14:00,Chưa làm
+V335,Gọi nhắc thanh toán khách K-134,Tuấn,2026-12-31 15:30,Chưa làm
+V336,Sắp xếp hồ sơ hợp đồng,Minh,2026-12-31 17:00,Đang làm

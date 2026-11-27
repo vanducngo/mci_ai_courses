@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="phuoc" name="HV8+ Nhắc việc theo giờ (Phước)">
+    <mxGraphModel dx="2000" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="&lt;b&gt;HV8+ · Nhắc việc THEO GIỜ · bạn Văn Phước&lt;/b&gt; · Google Sheet → AI → Telegram · Quy trình, tài khoản C" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2000" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Không cần Agent tổng · chỉ 1 ô AI · giờ nào không có việc thì ô NẾU chặn: không gọi AI, không gửi tin · Xuất bản xong là tự chạy mỗi giờ (chỉ bản đã xuất bản mới chạy)" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="2000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Ngoài Dify -->
+        <mxCell id="sheet" value="&lt;b&gt;Google Sheet&lt;/b&gt; · ngoài Dify&lt;br&gt;tab CongViecGio · 336 việc giả&lt;br&gt;06/11 → 31/12/2026&lt;br&gt;cột hạn = Văn bản thuần túy&lt;br&gt;chia sẻ: ai có link · Người xem" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="250" y="110" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tg" value="&lt;b&gt;Telegram&lt;/b&gt; · ngoài Dify&lt;br&gt;bot tạo bằng @BotFather&lt;br&gt;chat_id lấy qua getUpdates&lt;br&gt;→ điện thoại quản lý / nhóm" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="110" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng chính, đúng thứ tự canvas -->
+        <mxCell id="n1" value="&lt;b&gt;① KÍCH HOẠT THEO LỊCH&lt;/b&gt;&lt;br&gt;Hằng giờ · phút 00&lt;br&gt;Asia/Ho_Chi_Minh&lt;br&gt;&lt;i&gt;thay ô Bắt đầu: không ai bấm&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;② YÊU CẦU HTTP&lt;/b&gt; · Đọc Google Sheet&lt;br&gt;GET · URL = ENV SHEET_URL&lt;br&gt;(link gviz CSV, không phải link chia sẻ)&lt;br&gt;Google trả về FILE .csv → &lt;b&gt;files&lt;/b&gt;, body rỗng" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="250" y="290" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;③ TRÌNH TRÍCH XUẤT TÀI LIỆU&lt;/b&gt;&lt;br&gt;đầu vào = Yêu cầu HTTP / files&lt;br&gt;file .csv → text" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="510" y="300" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;④ MÃ&lt;/b&gt; · Lọc việc theo giờ · &lt;i&gt;không dùng AI&lt;/i&gt;&lt;br&gt;vào: noi_dung = Trích xuất / text · ngay_hom_nay = ENV NGAY_THU&lt;br&gt;3 nhóm: trong 1 giờ tới · quá hạn 24 giờ · còn lại hôm nay&lt;br&gt;ra: &lt;b&gt;danh_sach_nhac&lt;/b&gt;, &lt;b&gt;co_viec&lt;/b&gt; (co / khong)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="285" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;⑤ NẾU/NGƯỢC LẠI&lt;/b&gt;&lt;br&gt;Mã / co_viec là co" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="290" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Nhánh IF -->
+        <mxCell id="n6" value="&lt;b&gt;⑥ LLM&lt;/b&gt; · Soạn tin nhắc · &lt;b&gt;ô AI DUY NHẤT&lt;/b&gt;&lt;br&gt;Gemini Flash-Lite&lt;br&gt;USER = Mã / danh_sach_nhac&lt;br&gt;&quot;⏰ Nhắc việc lúc …&quot; · Gửi &amp;lt;tên&amp;gt;: · không Markdown" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="220" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;b&gt;⑦ YÊU CẦU HTTP 2&lt;/b&gt; · Gửi Telegram&lt;br&gt;POST · URL = ENV TELEGRAM_SEND_URL (Secret)&lt;br&gt;x-www-form-urlencoded:&lt;br&gt;chat_id = ENV TELEGRAM_CHAT_ID · text = LLM / text&lt;br&gt;&lt;font color=&quot;#b85450&quot;&gt;⚠ không để token dạng chữ trong URL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="215" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="&lt;b&gt;⑧ ĐẦU RA 2&lt;/b&gt;&lt;br&gt;trang_thai = Yêu cầu HTTP 2 / status_code&lt;br&gt;(200 = đã gửi)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1880" y="235" width="190" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Nhánh ELSE -->
+        <mxCell id="n9" value="&lt;b&gt;⑨ ĐẦU RA&lt;/b&gt; (nhánh ELSE)&lt;br&gt;ket_qua = Mã / danh_sach_nhac&lt;br&gt;(&quot;Không có việc nào cần nhắc.&quot;)&lt;br&gt;&lt;i&gt;không gọi AI, không gửi tin&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="420" width="250" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Ghi chú -->
+        <mxCell id="anchor" value="&lt;b&gt;Số neo&lt;/b&gt; · ENV NGAY_THU = 2026-11-06 09:00&lt;br&gt;• Trong 1 giờ tới: &lt;b&gt;1&lt;/b&gt; · V002 Hải, Gửi báo giá K-101, còn 60 phút&lt;br&gt;• Quá hạn 24 giờ: &lt;b&gt;1&lt;/b&gt; · V001 Lan, Gọi xác nhận đơn K-100, trễ 30 phút&lt;br&gt;• Còn lại hôm nay: &lt;b&gt;3&lt;/b&gt; · V003 Tuấn 11:30 · V005 Lan 15:30 · V006 Hải 17:00 (V004 Xong bị bỏ)&lt;br&gt;• NGAY_THU = 2026-11-05 20:00 → co_viec = khong → nhánh ELSE, không có tin&lt;br&gt;• NGAY_THU = bay_gio → giờ thật (dùng khi chạy theo lịch)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="760" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="envbox" value="&lt;b&gt;Biến môi trường (ENV)&lt;/b&gt;&lt;br&gt;SHEET_URL · &lt;b&gt;Secret&lt;/b&gt; · link gviz CSV, sheet=CongViecGio&lt;br&gt;TELEGRAM_SEND_URL · &lt;b&gt;Secret&lt;/b&gt; · https://api.telegram.org/bot&amp;lt;TOKEN&amp;gt;/sendMessage&lt;br&gt;TELEGRAM_CHAT_ID · String&lt;br&gt;NGAY_THU · String · 2026-11-06 09:00 (demo) / bay_gio (chạy thật)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="810" y="560" width="560" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="run" value="&lt;b&gt;Vận hành&lt;/b&gt;&lt;br&gt;• Xuất bản → lịch tự chạy; ô lịch hiện &quot;thời gian thực thi tiếp theo&quot;&lt;br&gt;• Sửa canvas phải &lt;b&gt;Xuất bản lại&lt;/b&gt;&lt;br&gt;• Kiểm: thanh trái → &lt;b&gt;Nhật ký&lt;/b&gt;&lt;br&gt;• Ô gửi Telegram: tắt/giảm &quot;thử lại&quot; để tránh tin trùng&lt;br&gt;• &lt;b&gt;Sau buổi học: tắt lịch / gỡ xuất bản&lt;/b&gt; (dữ liệu tới 31/12)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#fff8f0;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="560" width="470" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Màu&lt;/b&gt;: &lt;span style=&quot;background-color:#ffe6cc;&quot;&gt;&amp;nbsp;Không dùng AI&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#dae8fc;&quot;&gt;&amp;nbsp;AI&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#fff2cc;&quot;&gt;&amp;nbsp;Ngoài Dify&amp;nbsp;&lt;/span&gt; &lt;span style=&quot;background-color:#f5f5f5;&quot;&gt;&amp;nbsp;Vào / ra&amp;nbsp;&lt;/span&gt; · Tên ô IN HOA = tên ô đúng như trên canvas Dify" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="720" width="1200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Dây -->
+        <mxCell id="ea" value="đọc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;dashPattern=1 3;fontSize=11;" edge="1" parent="1" source="sheet" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="files" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="text" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="co_viec" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="IF: co" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1260" y="350" /><mxPoint x="1260" y="275" /></Array></mxGeometry></mxCell>
+        <mxCell id="e6" value="ELSE: khong" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="n5" target="n9"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1140" y="465" /></Array></mxGeometry></mxCell>
+        <mxCell id="e7" value="text" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eb" value="gửi tin" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;dashPattern=1 3;fontSize=11;" edge="1" parent="1" source="n7" target="tg"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

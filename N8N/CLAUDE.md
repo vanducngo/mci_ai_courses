@@ -1,0 +1,68 @@
+# Khóa n8n Mastery (MCI) — ghi chú cho phiên làm việc mới
+
+Đọc file này trước khi làm bất cứ việc gì trong thư mục `N8N/`.
+
+## Khóa học
+
+- **Tên:** n8n Mastery, 6 buổi, Học Viện Đào Tạo Công Nghệ MCI Việt Nam. Giảng viên: Văn Đức Ngọ.
+- **Học viên:** người đi làm, không cần biết lập trình; nhiều người đã học khóa AI Agent trên Dify (thư mục `../AI_Agent/`).
+- **Dự án xuyên suốt:** cửa hàng online **Lá Nhỏ Store**, mỗi buổi một workflow (`01_ThongBao`, `02_DangKy`, `03_DonHang`, ...; `99_BaoLoi`). Tài liệu cũ hơn (đề cương, giáo án B2–B6) còn dùng case **Mộc An Spa**.
+- **Phiên bản tham chiếu:** n8n local **2.48.7**, Node 24, cài bằng npm qua **fnm** trên Windows. Buổi 1–4 dùng local, Buổi 5–6 dùng n8n Cloud dùng thử (14 ngày).
+- **Sự thật đã chốt (dùng thống nhất):** n8n là **fair-code** (Sustainable Use License), không gọi là "mã nguồn mở". Giá Cloud kiểm tra 23/11/2026: dùng thử 14 ngày/1.000 lần chạy; Starter 20€/tháng, Pro 50€/tháng (trả theo năm). Nút bật workflow là **Publish** (trước gọi là Activate). Executions là **tab trong từng workflow**.
+
+## Bản đồ thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `Slide/n8n - Buổi N.pdf` | Slide gốc 6 buổi (không sửa được, chỉ đọc) |
+| `TaiLieu_GiangVien/00_DeCuong_n8n.md` | Đề cương cả khóa |
+| `TaiLieu_GiangVien/n8n_B1_KichBan_DayDu.md` | **Kịch bản Buổi 1 bản chính** (thay cho TheoSlide, ChiTiet, ChiTiet_2, Note). Chứa luôn các phụ lục A–J |
+| `TaiLieu_GiangVien/n8n_B{2..6}_GiaoAn.md` | Giáo án Buổi 2–6 (bản cũ, chưa viết kịch bản đầy đủ) |
+| `TaiLieu_GiangVien/n8n_DuAn_LaNhoStore.md` | Thiết kế dự án Lá Nhỏ Store, hai mức Lõi / Đầy đủ |
+| `TaiLieu_GiangVien/n8n_HuongDan_TuDau_Project.md` | Hướng dẫn làm từng workflow đã chạy thật |
+| `TaiLieu_GiangVien/n8n_CamNang_GiangVien.md` | Cẩm nang kiến thức nền |
+| `DuAn_CuaHang/DuLieu/` | Dữ liệu giả cho lab (đơn hàng, khiếu nại, bài viết) |
+| `TaiLieu_HocVien/Buoi1/*.pdf` | PDF gửi học viên Buổi 1 (tạo bằng script, **không sửa tay**) |
+| `TaiLieu_HocVien/nguon/` | Nguồn HTML + script tạo PDF |
+
+## Kịch bản Buổi 1: cấu trúc
+
+`n8n_B1_KichBan_DayDu.md` gồm Phần 0 (mục tiêu, chuẩn bị, bảng giờ, mốc kiểm tra), từng slide 1–20 và các phụ lục. Mỗi slide có các khối: Trên slide có gì · Mục tiêu · Câu chốt · 🗣 Lời thoại · 🖥 Thao tác · ❓ Hỏi lớp · ⚠ Hiệu chỉnh · ✅ Check · ➡ Chuyển ý · ⏩ Co giãn.
+
+Slide 12–15 đã **gộp thành một phần "Tour Workspace theo màn hình thật"** (A: trang Overview theo vùng ①–⑥; B: tạo workflow và bên trong workflow; C: phân quyền ở nhãn Personal/Settings, API + Credentials ở tab Credentials), dựa trên ảnh chụp Overview thật của bản 2.48.7.
+
+Phụ lục: A Dự án · B Câu hỏi thường gặp · C Cứu nhanh (GV) · D Thuật ngữ · E Lab 01/02 từng bước · F Lỗi thường gặp · G Tóm tắt + bài về nhà · H Kế hoạch luyện tập (GV) · I Chưa kiểm chứng (GV) · J Bảng chiếu cạnh slide 5, 6, 9, 17.
+
+Nguyên tắc nội dung:
+- Chỉ giảng khái niệm ở **slide có nội dung đó** (ví dụ API giảng ở slide 15 vì slide ghi "API Keys", không ở slide 4).
+- Khi slide sai, kịch bản ghi rõ trong khối ⚠ và nói câu sửa; bảng chiếu và PDF học viên dùng nội dung **đã sửa**.
+- Đổi thời lượng một slide thì phải cập nhật **bảng giờ Phần 0, dòng ⏱ đầu từng slide và các mốc kiểm tra** cho khớp (trước giải lao phải kết thúc đúng 00:55).
+- Điều chưa kiểm chứng trên máy thật: đánh dấu `[chưa kiểm chứng]` / ghi vào Phụ lục I.
+- PDF học viên viết giọng "bạn"; không để lộ token, Chat ID, Webhook URL trong ví dụ/ảnh.
+
+## Tạo PDF
+
+Các đoạn trong kịch bản nằm giữa `<!-- PDF: TenFile | Tiêu đề | Phụ đề [| chieu] -->` và `<!-- /PDF -->` được xuất thành PDF. `| chieu` = khổ ngang, chữ to, mỗi mục `###` một trang.
+
+```bash
+~/AppData/Roaming/fnm/node-versions/v24.22.3/installation/node.exe N8N/TaiLieu_HocVien/nguon/build_phuluc_b1.js
+```
+
+- `node` **không có trên PATH**, phải gọi đường dẫn fnm như trên. Máy **không có Python**.
+- Script dùng Microsoft Edge headless để in PDF; style giống `TaiLieu_HocVien/nguon/huong_dan_cai_dat_n8n.html`.
+- Sửa nội dung → sửa trong file `.md` → chạy lại script → mở PDF xem lại bố cục (tránh trang trống, bảng bị cắt).
+- Ngày "Cập nhật" in trên PDF nằm ở hằng `UPDATED` trong script.
+
+## Việc còn mở
+
+- **Buổi 5 gọi Dify:** chưa chốt là bài bắt buộc (theo đề cương/giáo án B5 cũ) hay chỉ demo (theo Lá Nhỏ Store: Mức Lõi dùng AI Agent + Gemini). Đoạn "Dify làm bộ não" ở slide 2 kịch bản B1 và Phụ lục A cần sửa theo quyết định này.
+- **Phụ lục I** còn ~16 điểm chưa kiểm chứng trên 2.48.7 (Unpublish, mục tải JSON, Include Other Input Fields, tên tùy chọn Append n8n Attribution, lệnh `n8n user-management:reset`, ...).
+- **Lỗi slide 6:** tiêu đề "3 Lỗi Phổ Biến Khi Đồng Bộ Dữ Liệu" không khớp nội dung "0 ĐỒNG" — cần báo người làm slide.
+- **n8n 3.0:** Migration Report trên máy GV: workflow `01_ThongBao` tương thích; tab Instance issues có 4 mục chưa xem.
+- Buổi 2–6 chưa có kịch bản đầy đủ và PDF phụ lục như Buổi 1.
+- Chưa commit các tài liệu mới vào git (chỉ commit khi người dùng yêu cầu).
+
+## Cách làm việc với người dùng
+
+- Trả lời bằng tiếng Việt.
+- Người dùng muốn: kịch bản rất chi tiết để luyện trước khi đứng lớp; phần gửi học viên tách thành **từng file PDF riêng**; bảng chiếu song song với slide.

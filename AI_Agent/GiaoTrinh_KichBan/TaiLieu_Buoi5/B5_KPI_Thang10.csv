@@ -1,0 +1,13 @@
+phong_ban,nhan_vien,chi_tieu,trong_so,muc_tieu,thuc_hien,ky_truoc
+Kinh doanh,An,Doanh số (triệu đồng),60,500,450,480
+Kinh doanh,An,Khách hàng mới,40,20,22,18
+Kinh doanh,Bình,Doanh số (triệu đồng),60,500,560,520
+Kinh doanh,Bình,Khách hàng mới,40,20,14,19
+CSKH,Chi,Tỷ lệ phản hồi trong 2 giờ (%),50,95,96,94
+CSKH,Chi,Số yêu cầu xử lý xong,50,300,270,310
+CSKH,Dũng,Tỷ lệ phản hồi trong 2 giờ (%),50,95,88,92
+CSKH,Dũng,Số yêu cầu xử lý xong,50,300,330,290
+Kho vận,Em,Đơn giao đúng hẹn (%),70,98,97,96
+Kho vận,Em,Số đơn xuất kho,30,1200,900,1150
+Kho vận,Giang,Đơn giao đúng hẹn (%),70,98,99,97
+Kho vận,Giang,Số đơn xuất kho,30,1200,1290,1250

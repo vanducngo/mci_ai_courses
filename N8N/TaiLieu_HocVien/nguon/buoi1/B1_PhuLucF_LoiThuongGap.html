@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục F · Lỗi thường gặp và cách tự sửa - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục F · Lỗi thường gặp và cách tự sửa</h1><div class="sub">Đọc thông báo lỗi trước, rồi tra bảng này</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>Ba thói quen khi gặp lỗi</h2>
+<ol><li><b>Đọc nguyên văn thông báo lỗi</b> màu đỏ. Nó thường nói thẳng nguyên nhân.</li><li><b>Ô nào có dấu cảnh báo đỏ thì sai ở ô đó.</b> Rê chuột lên để đọc chi tiết.</li><li><b>Xem cột INPUT</b> của node bị lỗi: dữ liệu đi vào có đúng như bạn nghĩ không?</li></ol>
+<h2>Trông giống lỗi nhưng không phải lỗi</h2>
+<table class="keep"><thead><tr><th>Bạn thấy</th><th>Nghĩa là gì</th><th>Cần làm gì</th></tr></thead><tbody><tr><td>Tam giác vàng ⚠ trên node, rê chuột thấy <i>"Node parameters have changed. Test node again to refresh output."</i></td><td>Bạn đã sửa thông số của node <b>sau</b> lần chạy trước. OUTPUT đang hiện là kết quả <b>cũ</b></td><td>Bấm <b>Execute step</b> (hoặc <b>Execute workflow</b>) để chạy lại, cảnh báo sẽ mất</td></tr><tr><td>Dưới node Discord ghi <code>sendLegacy: undefined</code></td><td>Tên nội bộ của thao tác gửi tin qua <b>Webhook</b>. Chế độ Webhook không có ô Resource nên hiện "undefined"</td><td>Không cần làm gì. Node có dấu ✓ xanh và tin đến kênh Discord là đúng</td></tr><tr><td>Cuối tin Telegram có dòng <i>"This message was sent automatically with n8n"</i></td><td>n8n tự thêm chữ ký vào tin nhắn</td><td>Trong node Telegram: <b>Additional Fields → Add Field → Append n8n Attribution</b>, tắt công tắc, rồi chạy lại. Mỗi node Telegram phải tắt riêng</td></tr><tr><td>Thanh thông báo <i>"Get ready for n8n 3.0… Settings &gt; Migration Report"</i></td><td>n8n nhắc trước về bản 3.0 sắp ra</td><td>Không ảnh hưởng bài học. Muốn kiểm tra: mở <b>Settings → Migration Report</b>; workflow <code>01_ThongBao</code> của lớp đã được báo tương thích</td></tr></tbody></table>
+<h2>Quên mật khẩu n8n local</h2>
+<p>Bạn không lấy lại được mật khẩu cũ, nhưng có thể <b>đặt lại tài khoản chủ</b> và tạo mật khẩu mới. Workflow, credential và lịch sử chạy <b>vẫn còn nguyên</b>.</p>
+<ol><li>Tắt n8n: bấm <b>Ctrl + C</b> trong cửa sổ PowerShell đang chạy n8n.</li><li>Sao lưu cho chắc: copy cả thư mục <code>C:\Users\&lt;tên bạn&gt;\.n8n</code> ra một chỗ khác.</li><li>Chạy lệnh đặt lại tài khoản (nếu PowerShell không nhận ra <code>n8n</code>, kích hoạt fnm trước như bảng "Lỗi khi chạy n8n"):</li></ol>
+<pre class="">n8n user-management:reset</pre>
+<ol start="4"><li>Khởi động lại bằng <code>n8n start</code>, rồi mở <code>http://localhost:5678</code>.</li><li>Màn hình <b>Set up owner account</b> hiện ra như lần đầu cài. Nhập email, tên và mật khẩu mới. Nếu trước đó đã nhập license key miễn phí, có thể phải nhập lại.</li></ol>
+<h2>Lỗi khi chạy n8n</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Chrome báo <code>ERR_CONNECTION_REFUSED</code></td><td>n8n chưa khởi động xong, hoặc chưa bật</td><td>Nhìn cửa sổ PowerShell, chờ dòng <code>Editor is now accessible via...</code> rồi tải lại trang (F5). Đừng nhấn Ctrl + C lúc đang khởi động</td></tr><tr><td><code>fnm</code>, <code>node</code> hoặc <code>n8n</code> không nhận ra</td><td>Cửa sổ PowerShell chưa kích hoạt fnm</td><td>Chạy <code>fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression</code>, rồi <code>fnm use 24</code>, rồi <code>n8n start</code></td></tr><tr><td>Báo cổng (port) đang được sử dụng</td><td>Một n8n khác đang chạy ở cửa sổ khác</td><td>Tắt cửa sổ đó (Ctrl + C), hoặc khởi động lại máy</td></tr><tr><td>Đóng PowerShell, n8n mất</td><td>n8n local chỉ chạy khi cửa sổ PowerShell mở</td><td>Mở lại PowerShell và chạy n8n. Dữ liệu vẫn còn</td></tr><tr><td>Quên mật khẩu đăng nhập n8n local</td><td>Bản local không gửi được email, nên nút "Forgot password" không dùng được</td><td>Xem mục <b>Quên mật khẩu n8n local</b> ở trang 1</td></tr></tbody></table>
+<h2>Lỗi trong Lab 01</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Kết quả hiện nguyên chữ <code>{{ $now... }}</code></td><td>Ô đang ở chế độ <b>Fixed</b></td><td>Rê chuột lên ô, bấm <b>Expression</b></td></tr><tr><td>Dòng xem trước báo lỗi cú pháp</td><td>Thiếu dấu <code>'</code>, thiếu <code>}}</code>, hoặc gõ sai chữ hoa thường</td><td>So từng ký tự với <code>{{ $now.toFormat('HH:mm dd/MM/yyyy') }}</code></td></tr><tr><td>Giờ ra sai (ví dụ tháng thành phút)</td><td>Nhầm <code>MM</code> (tháng) với <code>mm</code> (phút)</td><td>Sửa đúng chữ hoa, chữ thường</td></tr><tr><td>Lỗi "The include option '...' is not known"</td><td>Kéo thả trường vào nhầm ô cấu hình</td><td>Rê chuột lên ô bị lỗi, bấm <b>Fixed</b>, chọn lại <b>All</b></td></tr><tr><td>Dữ liệu cũ "biến mất" ở node sau</td><td>Công tắc <b>Include Other Input Fields</b> đang tắt</td><td>Bật công tắc</td></tr><tr><td>INPUT báo không có dữ liệu</td><td>Trigger bấm tay không mang dữ liệu; hoặc chưa chạy node trước</td><td>Bình thường với trigger. Với node khác: bấm Execute workflow</td></tr></tbody></table>
+<h2>Lỗi trong Lab 02</h2>
+<table><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>Bad Request: chat not found</code></td><td>Chưa nhắn tin cho bot, hoặc Chat ID sai</td><td>Mở bot, nhắn <code>hi</code>; lấy lại Chat ID ở @userinfobot</td></tr><tr><td><code>Unauthorized</code> (401)</td><td>Token sai, thiếu ký tự, thừa khoảng trắng</td><td>Mở credential <code>Telegram_LaNho</code>, dán lại token</td></tr><tr><td>Không tìm thấy "Send a text message"</td><td>Ô tìm kiếm không khớp hết</td><td>Xóa chữ tìm, gõ <code>text</code>, hoặc cuộn danh sách Actions</td></tr><tr><td>Tin Telegram có nguyên chữ <code>{{ $json... }}</code></td><td>Ô Text đang ở Fixed</td><td>Chuyển sang Expression</td></tr><tr><td>Giờ trong tin là giờ cũ</td><td>Chỉ bấm Execute step ở node Telegram, dùng lại dữ liệu cũ</td><td>Bấm <b>Execute workflow</b></td></tr><tr><td>Tin Discord chỉ có "Thông báo từ n8n:"</td><td>Node Discord nối sau Telegram, <code>$json</code> không có <code>loi_chao</code></td><td>Nối Discord từ Edit Fields, hoặc dùng <code>{{ $('Edit Fields').item.json.loi_chao }}</code></td></tr><tr><td>Discord báo lỗi xác thực</td><td>Connection Type còn là Bot Token, hoặc URL sai</td><td>Đổi Connection Type sang <b>Webhook</b>, dán lại URL</td></tr><tr><td>Không thấy mục Integrations trong Discord</td><td>Bạn không phải chủ server</td><td>Dùng server của riêng bạn</td></tr><tr><td>BotFather báo username đã có người dùng</td><td>Trùng tên</td><td>Thêm số hoặc tên riêng, nhớ kết thúc bằng <code>bot</code></td></tr></tbody></table>
+<h2>Lỗi khi thử lịch chạy (bài về nhà)</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Đã Publish nhưng không thấy tin</td><td>Chưa đến giờ hẹn, hoặc n8n đang tắt</td><td>Đặt thử mỗi 1 phút; kiểm tra PowerShell còn chạy</td></tr><tr><td>Tin đến liên tục mỗi phút</td><td>Quên tắt lịch thử</td><td>Bấm Publish/Unpublish để tắt ngay</td></tr><tr><td>Tin đến sai giờ</td><td>Múi giờ chưa đúng</td><td>Menu <code>...</code> → Settings của workflow → Timezone <code>Asia/Ho_Chi_Minh</code></td></tr><tr><td>Tắt máy thì không có tin</td><td>Giới hạn của bản local</td><td>Bình thường. Muốn chạy 24/7 cần Cloud hoặc máy chủ</td></tr></tbody></table>
+<h2>Lỡ lộ khóa</h2>
+<table class="keep"><thead><tr><th>Bị lộ</th><th>Làm ngay</th></tr></thead><tbody><tr><td>Token Telegram</td><td>Nhắn @BotFather lệnh <code>/revoke</code>, chọn bot, nhận token mới; mở credential <code>Telegram_LaNho</code> dán token mới</td></tr><tr><td>Webhook URL Discord</td><td>Server Settings → Integrations → Webhooks: xóa webhook cũ, tạo webhook mới; cập nhật credential <code>Discord_LaNho</code></td></tr></tbody></table>
+</body></html>

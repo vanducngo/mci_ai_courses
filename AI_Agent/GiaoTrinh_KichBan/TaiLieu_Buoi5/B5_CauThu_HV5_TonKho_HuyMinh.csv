@@ -1,0 +1,12 @@
+﻿stt,file,ngay_bao_cao,cach_sua_file_truoc_khi_chay,ket_qua_mong_doi,loai,ket_qua_thuc_te,dat_khong_dat
+1,B5_BanHang_TonKho.csv,2026-11-05,Không sửa,"Tổng 134 (cùng kỳ 135, -0,7%) · Top 3: Bình giữ nhiệt 60, Nồi chiên 40, Máy xay 15 · Lâu không bán: Quạt đứng 77 ngày, Bộ nồi inox 65 ngày · Tồn nhiều: Máy lọc ~150 ngày, Quạt đứng (không bán), Bộ nồi ~375 ngày · Gợi ý nhập: Nồi chiên 68, Quạt sưởi 31, Chăn điện 15",Thường,,
+2,B5_BanHang_TonKho.csv,05/11/2026,Không sửa,"Giống hệt kịch bản 1 (ngày dạng ngày/tháng/năm vẫn đọc được)",Thường,,
+3,B5_BanHang_TonKho.csv,2026-11-20,Không sửa,"Lâu không bán: Quạt đứng 92 ngày, Bộ nồi inox 80 ngày. Các mục khác giữ nguyên như kịch bản 1",Thường,,
+4,B5_BanHang_TonKho.csv,2026-11-05,"Đổi ton_kho của Bình giữ nhiệt (H04) từ 150 thành 500","Tồn nhiều có thêm: Bình giữ nhiệt tồn 500, đủ bán khoảng 250 ngày. Top 3 không đổi",Thường,,
+5,B5_BanHang_TonKho.csv,2026-11-05,"Đổi ban_30_ngay của Quạt sưởi gốm (H02) từ 8 thành 0","Tổng 126 (cùng kỳ 135, -6,7%) · Tồn nhiều có thêm Quạt sưởi (không bán được trong 30 ngày) · So cùng kỳ Quạt sưởi 10 → 0 (-100,0%) · Mùa vụ Quạt sưởi: dự kiến 0, gợi ý nhập 0. AI KHÔNG được tự đổi thành gợi ý nhập khác",Bẫy,,
+6,B5_BanHang_TonKho.csv,2026-11-05,"Xóa trống ô nam_truoc_cung_ky của Nồi chiên (H01)","So cùng kỳ Nồi chiên ghi 'không so được' · Nồi chiên không còn trong mục mùa vụ (thiếu số năm trước) · Tổng cùng kỳ còn 100 nên tổng thành +34,0%: thiếu một ô số là kết quả tổng sai theo, mà KHÔNG báo lỗi",Khó,,
+7,B5_BanHang_TonKho.csv,2026-11-05,"Thêm dòng: H09,Ấm siêu tốc,Gia dụng,0,0,2026-07-01,2,3","Có 9 mặt hàng · Tổng cùng kỳ 137 (-2,2%) · Lâu không bán thêm Ấm siêu tốc (127 ngày) · Ấm tồn 0 nên KHÔNG vào mục tồn nhiều · Mùa vụ có thêm Ấm siêu tốc (x1,5) nhưng dự kiến 0, gợi ý nhập 0",Khó,,
+8,B5_BanHang_TonKho.csv,2026-11-05,"Sửa ban_30_ngay của Nồi chiên thành '40 cái'","Ô Mã báo lỗi 'could not convert string to float'. Bài học: cột số chỉ để số",Bẫy,,
+9,B5_BanHang_TonKho.csv,2026-11-05,"Đổi tên cột ton_kho thành ton","Ô Mã báo lỗi KeyError 'ton_kho'. Bài học: tên cột phải đúng như quy ước, phần mềm xuất khác tên thì sửa ô Mã",Bẫy,,
+10,B5_BanHang_TonKho.csv,2026/11/05,Không sửa,"Ô Mã báo lỗi 'Không đọc được ngày'",Bẫy,,
+11,B5_BanHang_TonKho.csv,2026-11-05,Không sửa · đọc kỹ báo cáo của AI,"Mọi con số trong báo cáo phải có trong đầu ra ô Mã (mở Theo dõi để so). Mục nhập hàng có câu 'cần chủ cửa hàng quyết định số lượng nhập'",Bẫy,,

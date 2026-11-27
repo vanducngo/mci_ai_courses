@@ -1,0 +1,4 @@
+- Các quyết định trong buổi 1: Sử dụng [cloud.dify.ai](https://cloud.dify.ai/) xuyên suốt khóa học
+- Buổi 1 đã tạo được 1 chatbot: Dòng trò chuyện, và setup được persona.
+- Câu hỏi của học viên:
+  - Có thể hướng dẫn phần "Quy trình" thay vì chatbot hay không? Vì muốn học làm AI agent phục vụ công việc công ty. Không phải làm một con chatbot.

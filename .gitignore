@@ -1,0 +1,7 @@
+# Video bài giảng (dung lượng lớn, không đưa lên git)
+Vids/
+
+# Bí mật / API key
+.env
+.env.*
+*.env

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi đáp thường gặp · AI Agent trên Dify</title>
+<style>
+  :root { --ink:#1f2328; --muted:#57606a; --line:#d0d7de; --soft:#f6f8fa; --accent:#0b5cad; --warn:#9a3412; --warnbg:#fff4e5; --ok:#116329; --okbg:#eaf7ee; }
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background:#fff; font-size: 10.5pt; line-height: 1.5; margin: 0 auto; max-width: 820px; padding: 0 16px; }
+  h1 { font-size: 20pt; margin: 0 0 4px; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  h2 { font-size: 13.5pt; margin: 22px 0 8px; padding: 5px 10px; background: var(--accent); color:#fff; border-radius: 4px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; color: var(--accent); break-after: avoid; }
+  p { margin: 4px 0; }
+  ul, ol { margin: 4px 0 4px 0; padding-left: 22px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; overflow-wrap: anywhere; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; margin: 6px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9.8pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .q { break-inside: avoid; margin-bottom: 10px; }
+  .warn { background: var(--warnbg); border-left: 4px solid var(--warn); padding: 6px 10px; margin: 6px 0; border-radius: 3px; break-inside: avoid; }
+  .tip { background: var(--okbg); border-left: 4px solid var(--ok); padding: 6px 10px; margin: 6px 0; border-radius: 3px; break-inside: avoid; }
+  .toc { columns: 2; column-gap: 24px; font-size: 10pt; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; background: var(--soft); }
+  .toc div { break-inside: avoid; margin: 1px 0; }
+  .lvl { display:inline-block; font-size: 8.5pt; padding: 0 6px; border-radius: 8px; background:#e7eef8; color: var(--accent); margin-left: 4px; vertical-align: 1px; }
+  kbd { font-family: inherit; font-size: 9pt; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background:#fff; }
+  .foot { color: var(--muted); font-size: 9pt; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 6px; }
+  @media print { body { padding: 0; max-width: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+
+<h1>Hỏi đáp thường gặp: AI Agent trên Dify</h1>
+<p class="sub">Tài liệu phát sau Buổi 5 · Khóa AI Agent · MCI Academy · Viết cho người không làm IT: mỗi câu trả lời theo kiểu <b>bấm gì, điền gì, thấy gì là đúng</b>.</p>
+
+<div class="tip"><b>Cách dùng:</b> kẹt ở đâu, tìm câu hỏi gần nhất trong mục lục. Giao diện Dify có thể ghi tiếng Việt hoặc tiếng Anh; chữ tiếng Anh ghi trong ngoặc để dò. Nhãn <span class="lvl">cơ bản</span> <span class="lvl">vừa</span> <span class="lvl">nâng cao</span> cho biết độ khó.</div>
+
+<div class="toc">
+  <div><b>A. Bắt đầu: nhập 5 app về máy</b> (1–7)</div>
+  <div><b>B. Thao tác trên canvas</b> (8–15)</div>
+  <div><b>C. Ô AI và Agent tổng</b> (16–21)</div>
+  <div><b>D. Tài liệu (Kiến thức)</b> (22–24)</div>
+  <div><b>E. Ô Mã: không biết lập trình vẫn làm được</b> (25–31)</div>
+  <div><b>F. Ô Yêu cầu HTTP: nối với phần mềm khác</b> (32–39)</div>
+  <div><b>G. Google Sheet</b> (40–45)</div>
+  <div><b>H. Telegram</b> (46–51)</div>
+  <div><b>I. Chạy tự động theo lịch</b> (52–56)</div>
+  <div><b>J. Biểu đồ</b> (57–58)</div>
+  <div><b>K. Các loại biến</b> (59–61)</div>
+  <div><b>L. An toàn và dùng thật</b> (62–68)</div>
+</div>
+
+<!-- ============ A ============ -->
+<h2>A. Bắt đầu: nhập 5 app về máy</h2>
+
+<div class="q"><h3>1. Chatbot (Dòng trò chuyện) hay Quy trình: chọn loại nào? <span class="lvl">cơ bản</span></h3>
+<table>
+<tr><th></th><th>Dòng trò chuyện (Chatflow)</th><th>Quy trình (Workflow)</th></tr>
+<tr><td>Khi nào</td><td>Có <b>người nhắn</b>, bot trả lời, nói qua lại nhiều lượt</td><td><b>Tự chạy</b> một lần ra một sản phẩm: báo cáo, tin nhắn, file. Có thể chạy theo lịch</td></tr>
+<tr><td>Ô cuối</td><td><b>Trả lời</b> (Answer)</td><td><b>Đầu ra</b> (Output)</td></tr>
+<tr><td>Có sẵn</td><td>Biến <code>sys.query</code> (câu người dùng gõ), Biến hội thoại, Bộ nhớ</td><td>Tự khai báo đầu vào ở ô Bắt đầu, hoặc thay bằng ô Kích hoạt theo lịch</td></tr>
+<tr><td>App mẫu</td><td><code>1_Nam_Agent</code>, <code>3_Khoa</code></td><td><code>4_Phuoc</code>, <code>5_HuyMinh</code></td></tr>
+</table>
+<p>Mẹo: tự hỏi <i>"có ai nhắn tin vào không?"</i>. Có thì Dòng trò chuyện, không thì Quy trình.</p></div>
+
+<div class="q"><h3>2. Nhập file app (.ifpkg) thầy gửi thế nào? <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Đăng nhập Dify → thanh trên bấm <b>Studio</b>.</li>
+<li>Bấm <b>Tạo mới ▾</b> (Create) → <b>Nhập từ file</b> (Import).</li>
+<li>Chọn file <code>.ifpkg</code> → <b>Tạo</b>. App mới hiện trong Studio.</li>
+<li>Mở app, làm tiếp câu 3.</li>
+</ol>
+<p><b>Đúng khi:</b> mở app thấy canvas giống sơ đồ trên lớp. Nên nhập <code>5_HuyMinh</code> trước vì dễ nhất.</p></div>
+
+<div class="q"><h3>3. Nhập xong phải sửa gì thì mới chạy? <span class="lvl">cơ bản</span></h3>
+<p>File app <b>không mang theo</b> khóa, mật khẩu, tài liệu Kiến thức của thầy. Phải sửa:</p>
+<table>
+<tr><th>App</th><th>Phải sửa</th></tr>
+<tr><td><code>5_HuyMinh</code>, <code>5_HuyMinh_NangCao</code></td><td>Chọn mô hình Gemini của mình ở ô LLM</td></tr>
+<tr><td><code>1_Nam_Agent</code></td><td>Mô hình 3 ô AI · cài plugin <b>Tavily</b> và dán khóa Tavily (câu 35)</td></tr>
+<tr><td><code>3_Khoa</code></td><td>Mô hình 4 ô AI · <b>tạo lại Kiến thức</b> (câu 22) rồi chọn lại trong ô Truy xuất kiến thức</td></tr>
+<tr><td><code>4_Phuoc</code></td><td>Mô hình ô LLM · tự làm Google Sheet (câu 40) và bot Telegram (câu 46–47) · điền 4 biến ENV (câu 60) · <b>Xuất bản</b></td></tr>
+</table>
+<p>Cuối cùng mở <b>Danh sách kiểm tra</b> (câu 12) cho về <b>0</b>.</p></div>
+
+<div class="q"><h3>4. Dify báo đã đủ số app, không tạo thêm được? <span class="lvl">cơ bản</span></h3>
+<p>Gói miễn phí (Sandbox) cho tối đa <b>5 app</b>. Xóa app cũ không dùng: Studio → thẻ app → <b>⋯</b> → <b>Xóa</b>. Hoặc chỉ nhập app gần với việc của mình.</p></div>
+
+<div class="q"><h3>5. Gắn khóa Gemini ở đâu? Vì sao vẫn bị trừ credit? <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Ảnh đại diện góc trên phải → <b>Cài đặt</b> → <b>Nhà cung cấp mô hình</b> (Model Provider).</li>
+<li>Thẻ <b>Gemini</b> → dán khóa API lấy ở Google AI Studio → Lưu.</li>
+<li>Đặt <b>Usage Priority = API Key</b> (ưu tiên khóa của mình).</li>
+</ol>
+<p>Bị trừ credit: có ô AI nào đó vẫn đang chọn mô hình khác. Bấm lại <b>từng ô</b> LLM, Phân loại câu hỏi, Agent và chọn Gemini.</p></div>
+
+<div class="q"><h3>6. Lỗi 429 là gì? <span class="lvl">cơ bản</span></h3>
+<p>Gọi AI quá nhiều lần trong một phút (hạn mức gói miễn phí). <b>Đợi 1 phút</b> rồi chạy lại. Hay gặp lúc nạp tài liệu Kiến thức hoặc chạy thử liên tục.</p></div>
+
+<div class="q"><h3>7. Lưu, Xuất bản, Xuất file app khác nhau thế nào? <span class="lvl">cơ bản</span></h3>
+<table>
+<tr><th>Việc</th><th>Làm gì</th></tr>
+<tr><td>Tự lưu</td><td>Dify tự lưu bản nháp khi sửa canvas</td></tr>
+<tr><td><b>Xuất bản</b> (Publish)</td><td>Đưa bản nháp thành bản chạy thật: web app, API, và <b>lịch tự chạy</b> chỉ dùng bản đã xuất bản. Sửa xong phải xuất bản lại</td></tr>
+<tr><td><b>Xuất file app</b> (Export)</td><td>Studio → thẻ app → ⋯ → Xuất file (.ifpkg) để sao lưu hoặc gửi người khác. <b>Không tích</b> "bao gồm biến bí mật"</td></tr>
+</table></div>
+
+<!-- ============ B ============ -->
+<h2>B. Thao tác trên canvas</h2>
+
+<div class="q"><h3>8. Thêm ô mới thế nào? <span class="lvl">cơ bản</span></h3>
+<ul>
+<li><b>Cách 1:</b> rê chuột vào <b>chấm tròn ở mép phải</b> của ô trước → bấm <b>+</b> → chọn loại ô. Dây nối tự có.</li>
+<li><b>Cách 2 (dễ hơn):</b> bấm vào ô trước → kéo bảng cài đặt bên phải xuống cuối → mục <b>BƯỚC TIẾP THEO</b> → <b>+ Chọn bước tiếp theo</b>.</li>
+<li><b>Chèn vào giữa 2 ô đã nối:</b> rê chuột lên <b>dây</b> → bấm <b>+</b>.</li>
+</ul></div>
+
+<div class="q"><h3>9. Chèn biến vào ô chữ thế nào? Vì sao phải là "nhãn màu"? <span class="lvl">cơ bản</span></h3>
+<p>Trong ô chữ (prompt, URL, giá trị), gõ <kbd>/</kbd> (hoặc bấm nút <code>{x}</code>) → chọn biến trong danh sách. Biến đúng hiện thành <b>nhãn màu</b>. Gõ tay <code>{{sys.query}}</code> thì Dify coi là chữ thường, không thay bằng giá trị.</p>
+<div class="warn">Vì phím <kbd>/</kbd> mở bảng chọn biến, gõ tay đường link có <code>https://</code> trong ô URL sẽ bị mất ký tự. Cách chắc nhất: để cả đường link trong một biến ENV, ô URL chỉ chèn đúng nhãn đó (câu 39).</div></div>
+
+<div class="q"><h3>10. Đổi tên ô, xóa ô? <span class="lvl">cơ bản</span></h3>
+<p>Đổi tên: bấm vào ô → bấm vào <b>tên ô</b> ở đầu bảng cài đặt → gõ tên mới. Nên đặt tên theo việc (ví dụ <code>Agent tổng</code>, <code>Gửi Telegram</code>) để Theo dõi dễ đọc. Xóa: chọn ô → phím <kbd>Delete</kbd>, hoặc nút <b>⋯</b> trên ô → Xóa.</p></div>
+
+<div class="q"><h3>11. Thêm đầu vào (chữ, file) cho Quy trình? <span class="lvl">cơ bản</span></h3>
+<p>Bấm ô <b>Bắt đầu</b> → <b>+</b> ở mục biến đầu vào → chọn kiểu: <b>Văn bản ngắn</b>, <b>Đoạn văn</b>, <b>Tệp đơn</b> (một file), <b>Danh sách tệp</b>… Đặt tên viết liền không dấu, ví dụ <code>file_ban_hang</code>. File thì chọn loại <b>Tài liệu</b> và thêm ô <b>Trình trích xuất tài liệu</b> ngay sau để đổi file thành chữ.</p></div>
+
+<div class="q"><h3>12. Danh sách kiểm tra (Checklist) là gì? <span class="lvl">cơ bản</span></h3>
+<p>Nút góc trên phải, có con số bên cạnh. Mỗi dòng là một ô còn thiếu cài đặt. Bấm vào dòng, Dify đưa tới đúng ô để sửa. Phải về <b>0</b> mới xuất bản được.</p></div>
+
+<div class="q"><h3>13. Chạy thử thế nào? Chạy riêng một ô được không? <span class="lvl">cơ bản</span></h3>
+<ul>
+<li><b>Dòng trò chuyện:</b> nút <b>Xem trước</b> (Preview) → khung chat bên phải.</li>
+<li><b>Quy trình:</b> nút <b>Chạy</b> (Run) → điền đầu vào → Chạy.</li>
+<li><b>Chạy riêng một ô:</b> bấm nút <b>▷</b> trên ô đó, tự điền giá trị đầu vào. Rất tiện để thử ô Mã, ô HTTP mà không chạy cả app.</li>
+</ul></div>
+
+<div class="q"><h3>14. Theo dõi (Trace) và Nhật ký (Logs) xem ở đâu, đọc gì? <span class="lvl">vừa</span></h3>
+<ul>
+<li><b>Theo dõi:</b> dưới câu trả lời (hoặc sau khi chạy) bấm <b>Theo dõi</b> → danh sách các ô <b>đã chạy</b>, theo thứ tự. Bấm vào một ô để xem nó <b>nhận gì</b> (đầu vào) và <b>trả gì</b> (đầu ra).</li>
+<li><b>Nhật ký:</b> menu bên trái của app → <b>Nhật ký</b>: các lần chạy trước, kể cả lần lịch tự chạy.</li>
+</ul>
+<p>Sai ở đâu, xem ô đó: đầu vào đúng mà đầu ra sai thì lỗi tại ô đó; đầu vào đã sai thì lỗi ở ô trước.</p></div>
+
+<div class="q"><h3>15. Ô Trả lời và ô Đầu ra khác gì? Sao Đầu ra không gõ chữ được? <span class="lvl">vừa</span></h3>
+<p><b>Trả lời</b> (Dòng trò chuyện) gõ được chữ và chèn biến. <b>Đầu ra</b> (Quy trình) chỉ <b>chọn biến</b> của ô khác. Muốn ra một câu chữ riêng: thêm ô <b>Mẫu</b> (Template) trước, gõ câu vào ô Mẫu, rồi Đầu ra chọn <code>Mẫu / output</code>.</p></div>
+
+<!-- ============ C ============ -->
+<h2>C. Ô AI và Agent tổng</h2>
+
+<div class="q"><h3>16. Ô SYSTEM và ô USER trong ô LLM khác gì? <span class="lvl">cơ bản</span></h3>
+<p><b>SYSTEM</b> = bản mô tả công việc cố định: vai trò, quy tắc, định dạng. <b>USER</b> = dữ liệu của lần chạy này (câu khách hỏi, số liệu, danh sách việc), chèn bằng biến. Thêm ô USER: bấm <b>+ Thêm tin nhắn</b>.</p>
+<p>Khung prompt dùng suốt khóa:</p>
+<pre># VAI TRÒ
+Bạn là ... Viết cho ... đọc.
+
+# QUY TẮC
+- CHỈ dùng thông tin trong dữ liệu được đưa. Không bịa, không tự tính.
+- Không có thông tin thì nói "chưa có thông tin".
+
+# ĐỊNH DẠNG
+1. ...
+2. ...</pre></div>
+
+<div class="q"><h3>17. Bộ nhớ (Memory) là gì, khi nào bật? <span class="lvl">cơ bản</span></h3>
+<p>Bật thì AI đọc được vài lượt chat trước, nên hiểu "cái đó", "làm thêm" là nói về cái gì. Bật cho chatbot nói nhiều lượt (ví dụ <code>3_Khoa</code>). Quy trình chạy một lần thì không cần.</p></div>
+
+<div class="q"><h3>18. Khi nào cần Agent tổng? <span class="lvl">cơ bản</span></h3>
+<p>Chỉ khi có <b>một cửa vào</b> nhận <b>nhiều loại yêu cầu</b> khác nhau, mỗi loại cần cách xử lý riêng. Việc tự chạy theo giờ, hoặc chỉ một loại việc, thì <b>không cần</b>. Mỗi Agent thêm vào là thêm tiền, thêm chậm, thêm chỗ hỏng.</p></div>
+
+<div class="q"><h3>19. Tạo Agent tổng thế nào? <span class="lvl">vừa</span></h3>
+<ol>
+<li>Thêm ô <b>Phân loại câu hỏi</b> (Question Classifier). Đổi tên <code>Agent tổng</code>. Chọn Gemini. Đầu vào <code>sys.query</code>.</li>
+<li>Mỗi <b>lớp</b> là một nhánh. Bấm <b>+ Thêm lớp</b> cho đủ. Viết mô tả lớp <b>có ví dụ</b>: <code>Nhờ ghi nhớ một việc. Ví dụ: "ghi nhớ thứ Năm họp"</code>.</li>
+<li><b>Nhấp đúp</b> vào tiêu đề <code>CLASS 1</code> để đổi tên lớp (Tìm tin, Ghi nhớ…), Theo dõi sẽ hiện đúng tên.</li>
+<li>Cài đặt nâng cao → Hướng dẫn: <code>Chỉ chọn lớp, không trả lời.</code></li>
+<li>Mỗi chấm lớp ở mép phải → <b>+</b> → ô làm việc của nhánh đó.</li>
+</ol>
+<div class="tip">Luôn có một lớp <b>Khác</b> nối với ô Trả lời viết sẵn, để câu ngoài phạm vi không rơi vào nhánh nào.</div></div>
+
+<div class="q"><h3>20. Agent tổng giao nhầm nhánh thì sửa sao? <span class="lvl">vừa</span></h3>
+<ol>
+<li>Mở <b>Theo dõi</b> → ô Agent tổng → xem lớp đã chọn.</li>
+<li>Đọc lại mô tả các lớp: chữ nào khiến nó nhầm? Thêm <b>ví dụ</b> đúng câu bị nhầm vào lớp đúng.</li>
+<li>Chạy lại <b>cả bộ câu thử</b>, không chỉ câu vừa sửa.</li>
+</ol>
+<p>Không cần đổi sang AI đắt hơn: sửa mô tả công việc là đủ.</p></div>
+
+<div class="q"><h3>21. Ô LLM, ô Agent, ô Phân loại câu hỏi khác nhau thế nào? <span class="lvl">vừa</span></h3>
+<table>
+<tr><th>Ô</th><th>Làm gì</th><th>Dùng khi</th></tr>
+<tr><td>LLM</td><td>Đọc và viết một lần theo prompt</td><td>Hầu hết các việc: soạn tin, viết báo cáo, tóm tắt</td></tr>
+<tr><td>Phân loại câu hỏi</td><td>Chọn 1 trong các lớp, không viết gì</td><td>Agent tổng</td></tr>
+<tr><td>Agent</td><td>Tự quyết dùng công cụ nào, dùng mấy lần</td><td>Việc không biết trước cần mấy bước. Chậm và tốn hơn, ít khi cần</td></tr>
+</table></div>
+
+<!-- ============ D ============ -->
+<h2>D. Tài liệu (Kiến thức)</h2>
+
+<div class="q"><h3>22. Tạo Kiến thức từ file tài liệu? <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Thanh trên → <b>Kiến thức</b> → <b>Tạo Kiến thức</b> → <b>Nhập từ tệp</b> → tải file (gói miễn phí mỗi lần 1 file).</li>
+<li>Chia đoạn <b>Chung</b>, dấu tách <code>\n\n</code>, độ dài 500 · <b>Chất lượng cao</b> · mô hình nhúng <b>gemini-embedding-001</b> · Top K 3.</li>
+<li><b>Lưu và xử lý</b>. Thêm file khác: vào Kiến thức → <b>Thêm tệp</b>.</li>
+</ol>
+<p><b>Đúng khi:</b> trạng thái <b>Sẵn sàng</b>; mục <b>Kiểm tra truy vấn</b> gõ một câu ra đúng đoạn.</p></div>
+
+<div class="q"><h3>23. Cho AI đọc Kiến thức thế nào? <span class="lvl">vừa</span></h3>
+<ol>
+<li>Thêm ô <b>Truy xuất kiến thức</b>: truy vấn = <code>sys.query</code>, <b>+ Thêm</b> chọn Kiến thức.</li>
+<li>Ô LLM sau đó: mục <b>NGỮ CẢNH</b> chọn <code>Truy xuất kiến thức / result</code>.</li>
+<li>Trong SYSTEM, gõ <kbd>/</kbd> → chọn <b>Ngữ cảnh</b> (Context) để chèn nhãn.</li>
+</ol></div>
+
+<div class="q"><h3>24. AI trả lời sai giá, bịa thông tin không có trong tài liệu? <span class="lvl">vừa</span></h3>
+<ul>
+<li>Kiểm ô LLM đã có nhãn <b>Ngữ cảnh</b> trong SYSTEM và đã chọn NGỮ CẢNH chưa.</li>
+<li>Theo dõi → ô Truy xuất: đoạn tìm được có đúng không? Sai thì sửa tài liệu cho rõ (mỗi dịch vụ một đoạn, có tên và giá).</li>
+<li>Thêm quy tắc: <code>Chỉ dùng tên, giá có trong tài liệu; không có thì nói "chưa có thông tin này".</code></li>
+</ul></div>
+
+<!-- ============ E ============ -->
+<h2>E. Ô Mã: không biết lập trình vẫn làm được</h2>
+
+<div class="q"><h3>25. Khi nào dùng ô Mã thay cho ô AI? <span class="lvl">cơ bản</span></h3>
+<p>Nguyên tắc của khóa: <b>máy tính tính, AI viết</b>.</p>
+<table>
+<tr><th>Ô Mã (không AI)</th><th>Ô AI</th></tr>
+<tr><td>Cộng, trừ, xếp hạng, đếm, so ngày giờ, lọc theo luật, vẽ biểu đồ, đổi định dạng</td><td>Đọc hiểu câu chữ, phân loại ý định, viết câu trả lời, tóm tắt, viết báo cáo</td></tr>
+<tr><td>Luôn ra cùng kết quả, không tốn lượt AI</td><td>Viết hay nhưng <b>cộng trừ hay sai</b>, sai mà vẫn rất tự tin</td></tr>
+</table></div>
+
+<div class="q"><h3>26. Tạo ô Mã: bấm gì? <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Từ ô trước → <b>+</b> → <b>Mã</b> (Code). Đổi tên theo việc, ví dụ <code>Tính tồn kho</code>. Chọn <b>Python 3</b>.</li>
+<li><b>Biến đầu vào:</b> mỗi dòng một biến: đặt <b>tên</b> (ví dụ <code>noi_dung</code>) và <b>chọn</b> biến của ô trước (ví dụ <code>Trình trích xuất tài liệu / text</code>).</li>
+<li><b>Biến đầu ra:</b> xóa <code>result</code> mẫu, thêm biến của mình (ví dụ <code>so_lieu</code>), kiểu <b>String</b>.</li>
+<li>Xóa mã mẫu, dán mã (câu 27 để có mã).</li>
+<li>Bấm <b>▷</b> chạy thử riêng ô này.</li>
+</ol>
+<div class="warn"><b>Tên phải khớp:</b> tên biến đầu vào = tên trong <code>def main(noi_dung: str, ...)</code>; tên biến đầu ra = khóa trong <code>return {"so_lieu": ...}</code>. Lệch một chữ là lỗi.</div></div>
+
+<div class="q"><h3>27. Không biết lập trình thì lấy mã ở đâu? <span class="lvl">cơ bản</span></h3>
+<p>Nhờ ChatGPT, Claude hoặc Gemini viết. Chép câu lệnh dưới, điền phần trong ngoặc vuông:</p>
+<pre>Tôi dùng ô Mã Python 3 trong Dify. Hãy viết mã theo đúng yêu cầu:
+- Hàm tên main, nhận các biến: [noi_dung: str, ngay_bao_cao: str]
+- Trả về dict có khóa: [so_lieu] (kiểu str)
+- Chỉ dùng thư viện có sẵn của Python (csv, io, datetime, json...), không cài thêm.
+- noi_dung là chữ dạng CSV, dòng đầu là tiêu đề. Đây là tiêu đề và 3 dòng mẫu (dữ liệu giả):
+[dán dòng tiêu đề + 3 dòng]
+- Việc cần làm: [ví dụ: tính tổng cột ban_30_ngay; liệt kê mặt hàng có ngày bán gần nhất cách ngay_bao_cao từ 60 ngày trở lên]
+- Kết quả: viết thành chữ dễ đọc, mỗi mục một tiêu đề, để AI phía sau viết báo cáo.
+- Dữ liệu sai thì báo lỗi bằng tiếng Việt, nói rõ sai ở cột nào.</pre>
+<p>Chạy ▷ bị lỗi: <b>chép nguyên thông báo lỗi</b> dán lại cho AI kèm câu <i>"sửa giúp tôi"</i>.</p>
+<div class="warn">Chỉ dán <b>dữ liệu giả</b> vào ChatGPT. Đổi tên khách, số tiền thật trước khi dán.</div></div>
+
+<div class="q"><h3>28. Ô Mã đọc file Excel/CSV thế nào? <span class="lvl">vừa</span></h3>
+<p>Ô Mã không đọc thẳng file. Đặt ô <b>Trình trích xuất tài liệu</b> trước, ô Mã nhận <code>Trình trích xuất tài liệu / text</code>. Excel nên lưu thành <b>CSV UTF-8</b> để chữ có dấu không lỗi. Trình trích xuất có thể đổi bảng thành dạng có dấu <code>|</code>: nhắc AI viết mã đọc được cả hai dạng.</p></div>
+
+<div class="q"><h3>29. Các lỗi ô Mã hay gặp <span class="lvl">vừa</span></h3>
+<table>
+<tr><th>Lỗi</th><th>Nghĩa là</th><th>Sửa</th></tr>
+<tr><td><code>KeyError: 'ten_cot'</code></td><td>Không có cột tên đó</td><td>Tên cột trong file khác trong mã. Sửa dòng tiêu đề file hoặc sửa mã</td></tr>
+<tr><td><code>could not convert string to float</code></td><td>Ô số có chữ</td><td>Chỉ để số, ví dụ <code>40</code> chứ không phải <code>40 cái</code></td></tr>
+<tr><td>Ô sau không thấy biến</td><td>Chưa khai báo biến đầu ra</td><td>Thêm biến đầu ra đúng tên, đúng kiểu</td></tr>
+<tr><td><code>NameError</code>, <code>SyntaxError</code></td><td>Mã bị dán thiếu, sai thụt lề</td><td>Dán lại nguyên khối; hoặc gửi lỗi cho AI sửa</td></tr>
+<tr><td>Chạy quá lâu, hết giờ</td><td>Dữ liệu quá lớn</td><td>Lọc bớt dữ liệu trước khi đưa vào</td></tr>
+</table></div>
+
+<div class="q"><h3>30. Ô Mã có tốn tiền không? <span class="lvl">cơ bản</span></h3>
+<p>Không tốn lượt AI. Chạy bao nhiêu lần cũng được.</p></div>
+
+<div class="q"><h3>31. Ô Mã ra nhiều kết quả, ô sau chọn từng cái được không? <span class="lvl">vừa</span></h3>
+<p>Được. Khai báo nhiều biến đầu ra (ví dụ <code>danh_sach_nhac</code> và <code>co_viec</code> ở app <code>4_Phuoc</code>), <code>return</code> đủ các khóa. Ô NẾU dùng <code>co_viec</code>, ô LLM dùng <code>danh_sach_nhac</code>.</p></div>
+
+<!-- ============ F ============ -->
+<h2>F. Ô Yêu cầu HTTP: nối với phần mềm khác</h2>
+
+<div class="q"><h3>32. Ô Yêu cầu HTTP là gì? <span class="lvl">cơ bản</span></h3>
+<p>Ô để Dify <b>gọi một phần mềm khác qua Internet</b>: lấy dữ liệu (đọc Google Sheet, tra đơn hàng) hoặc ra lệnh (gửi tin Telegram, tạo ticket). Giống gọi điện cho phần mềm kia, nói đúng "ngôn ngữ" nó quy định.</p></div>
+
+<div class="q"><h3>33. Các thông tin điền vào ô HTTP lấy ở đâu? <span class="lvl">vừa</span></h3>
+<p>Lấy từ <b>tài liệu API</b> của phần mềm muốn nối. Tìm Google: <code>&lt;tên phần mềm&gt; API documentation</code>, hoặc hỏi bộ phận IT, nhà cung cấp phần mềm: <i>"Phần mềm có API không? Cho tôi tài liệu và khóa API."</i> Trong tài liệu, tìm đúng <b>5 thứ</b>:</p>
+<table>
+<tr><th>Cần</th><th>Tài liệu thường ghi</th><th>Điền vào ô HTTP</th><th>Ví dụ Telegram gửi tin</th></tr>
+<tr><td>1. Địa chỉ</td><td>Endpoint, URL, Base URL</td><td>URL</td><td><code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage</code></td></tr>
+<tr><td>2. Phương thức</td><td>GET, POST, PUT, DELETE</td><td>Phương thức</td><td>POST</td></tr>
+<tr><td>3. Xác thực</td><td>API key, Token, Authorization</td><td>Header, hoặc nằm trong URL</td><td>Token nằm trong URL</td></tr>
+<tr><td>4. Dữ liệu gửi đi</td><td>Parameters, Body, Payload</td><td>Tham số hoặc Nội dung (Body)</td><td><code>chat_id</code>, <code>text</code></td></tr>
+<tr><td>5. Kết quả trả về</td><td>Response</td><td>Đọc ở <code>body</code>, <code>status_code</code></td><td><code>"ok": true</code></td></tr>
+</table>
+<div class="tip">Tài liệu có ví dụ <b>cURL</b> (dòng bắt đầu bằng <code>curl</code>): nếu ô HTTP có nút <b>Nhập cURL</b> (Import cURL), dán vào là Dify tự điền. Hoặc dán tài liệu cho ChatGPT, hỏi: <i>"điền ô HTTP của Dify thế nào: URL, phương thức, header, body?"</i></div></div>
+
+<div class="q"><h3>34. Tạo ô HTTP: bấm gì, điền gì? <span class="lvl">vừa</span></h3>
+<ol>
+<li>Từ ô trước → <b>+</b> → <b>Yêu cầu HTTP</b> (HTTP Request). Đổi tên theo việc.</li>
+<li><b>Phương thức:</b> GET (lấy về) hoặc POST (gửi đi).</li>
+<li><b>URL:</b> chèn nhãn biến ENV chứa đường link (câu 39).</li>
+<li><b>Header</b> (nếu tài liệu yêu cầu): ví dụ khóa <code>Authorization</code>, giá trị <code>Bearer </code> + nhãn ENV chứa khóa.</li>
+<li><b>Nội dung (Body)</b> khi POST: chọn kiểu theo tài liệu: <b>x-www-form-urlencoded</b> (từng cặp khóa = giá trị, như Telegram) hoặc <b>JSON</b>.</li>
+<li>Bấm <b>▷</b> chạy thử, xem <code>status_code</code>.</li>
+</ol></div>
+
+<div class="q"><h3>35. Plugin (công cụ) và ô HTTP khác gì? Ví dụ Tavily <span class="lvl">cơ bản</span></h3>
+<p>Plugin là ô HTTP đã được đóng gói sẵn: chỉ cần dán khóa. Có plugin thì dùng plugin, không có mới tự làm ô HTTP. Cài Tavily: <b>Plugins</b> → <b>Marketplace</b> → tìm <code>Tavily</code> (của langgenius) → <b>Cài đặt</b> → bấm vào Tavily → <b>Ủy quyền</b> → dán khóa <code>tvly-…</code> lấy ở tavily.com (Dashboard → API Keys).</p></div>
+
+<div class="q"><h3>36. GET và POST khác gì? <span class="lvl">cơ bản</span></h3>
+<p><b>GET</b> = xin dữ liệu về (đọc Sheet, tra cứu). <b>POST</b> = gửi dữ liệu đi để làm một việc (gửi tin, tạo đơn). Tài liệu API ghi rõ dùng cái nào.</p></div>
+
+<div class="q"><h3>37. Đọc kết quả ô HTTP: status_code, body, files <span class="lvl">vừa</span></h3>
+<table>
+<tr><th><code>status_code</code></th><th>Nghĩa</th><th>Sửa</th></tr>
+<tr><td>200</td><td>Thành công</td><td>—</td></tr>
+<tr><td>400</td><td>Dữ liệu gửi đi sai</td><td>Kiểm tên khóa, giá trị (ví dụ chat_id sai)</td></tr>
+<tr><td>401, 403</td><td>Sai khóa hoặc không có quyền</td><td>Kiểm khóa, token; xin cấp quyền</td></tr>
+<tr><td>404</td><td>Sai địa chỉ</td><td>Kiểm URL từng ký tự</td></tr>
+<tr><td>409</td><td>Xung đột (Telegram: bot đang gắn webhook)</td><td>Dùng bot khác</td></tr>
+<tr><td>429</td><td>Gọi quá nhiều</td><td>Đợi rồi chạy lại</td></tr>
+<tr><td>500+</td><td>Phần mềm bên kia lỗi</td><td>Thử lại sau</td></tr>
+</table>
+<p><code>body</code> = nội dung trả về. <code>files</code> = khi bên kia trả về <b>một file tải về</b> (như Google Sheet dạng CSV): <code>body</code> rỗng là bình thường, thêm ô <b>Trình trích xuất tài liệu</b> đọc <code>files</code>.</p></div>
+
+<div class="q"><h3>38. Ô HTTP gửi tin nhiều lần, bị trùng? <span class="lvl">nâng cao</span></h3>
+<p>Ô HTTP có cài đặt <b>thử lại khi lỗi</b> (retry). Với ô gửi tin, giảm số lần thử lại để tránh gửi trùng khi mạng chậm.</p></div>
+
+<div class="q"><h3>39. Lỗi "url should start with http:// or https://" <span class="lvl">vừa</span></h3>
+<p>Gõ tay <code>https://</code> trong ô URL thì phím <kbd>/</kbd> mở bảng chọn biến và làm mất ký tự. Cách chắc nhất:</p>
+<ol>
+<li>Ghép sẵn cả đường link trong Notepad.</li>
+<li>Nút <b>ENV</b> trên canvas → <b>+ Thêm</b> biến, kiểu <b>Secret</b>, dán đường link.</li>
+<li>Ô URL xóa sạch, chỉ chèn <b>đúng một nhãn</b> biến đó.</li>
+</ol></div>
+
+<!-- ============ G ============ -->
+<h2>G. Google Sheet</h2>
+
+<div class="q"><h3>40. Cho Dify đọc Google Sheet: lấy link thế nào? <span class="lvl">vừa</span></h3>
+<ol>
+<li>Tạo tab, đặt tên không dấu, ví dụ <code>CongViecGio</code>. Dòng 1 là tiêu đề cột, không dấu, không cách.</li>
+<li><b>Cột ngày giờ:</b> bấm chữ cột → <b>Định dạng → Số → Văn bản thuần túy</b>, <b>trước khi</b> dán dữ liệu (câu 43).</li>
+<li><b>Chia sẻ</b> → Quyền truy cập chung → <b>Bất kỳ ai có đường liên kết</b> → <b>Người xem</b>.</li>
+<li>Lấy <b>ID</b> của Sheet: đoạn giữa <code>/d/</code> và <code>/edit</code> trên thanh địa chỉ.</li>
+<li>Ghép link CSV, thay <code>&lt;ID&gt;</code> và tên tab:</li>
+</ol>
+<pre>https://docs.google.com/spreadsheets/d/&lt;ID&gt;/gviz/tq?tqx=out:csv&amp;sheet=CongViecGio&amp;headers=1</pre>
+<p><b>Đúng khi:</b> dán link vào trình duyệt, ra (hoặc tải về) chữ dạng <code>"ma_viec","cong_viec",…</code>. Để link này trong biến ENV Secret <code>SHEET_URL</code>, ô HTTP dùng <b>GET</b>.</p></div>
+
+<div class="q"><h3>41. Ô HTTP trả về trang HTML (<code>&lt;html…</code>) dù đã chia sẻ? <span class="lvl">vừa</span></h3>
+<p>Đang dùng <b>link chia sẻ</b> <code>…/edit?usp=sharing</code>. Link đó mở trang web. Phải dùng <b>link CSV</b> ở câu 40. Có chữ "Sign in" trong HTML: Sheet chưa chia sẻ "Bất kỳ ai có đường liên kết".</p></div>
+
+<div class="q"><h3>42. Ô HTTP có status 200 mà body rỗng? <span class="lvl">vừa</span></h3>
+<p>Đúng rồi. Google gửi về <b>một file CSV</b>, Dify để ở <code>files</code>. Thêm ô <b>Trình trích xuất tài liệu</b> với đầu vào <code>files</code>, ô Mã đọc <code>Trình trích xuất / text</code>.</p></div>
+
+<div class="q"><h3>43. Vì sao cột ngày giờ phải là "Văn bản thuần túy"? <span class="lvl">vừa</span></h3>
+<p>Để Google tự nhận ngày giờ, nó có thể xuất ra kiểu Mỹ <code>11/6/2026 8:30:00</code> (tháng trước ngày). Ô Mã đọc nhầm ngày 6 tháng 11 thành ngày 11 tháng 6, <b>lọc sai mà không báo lỗi</b>. Thống nhất một dạng: <code>2026-11-06 08:30</code>.</p></div>
+
+<div class="q"><h3>44. Link "ai có link cũng xem" có an toàn không? <span class="lvl">vừa</span></h3>
+<p><b>Không</b>, ai có link đều đọc được. Chỉ dùng cho <b>dữ liệu giả</b> hoặc dữ liệu không nhạy cảm. Dữ liệu thật: dùng cổng <b>Apps Script</b> có khóa riêng (khóa để trong biến Secret), hoặc nhờ IT làm cổng tra cứu.</p></div>
+
+<div class="q"><h3>45. Dify ghi ngược vào Google Sheet được không? <span class="lvl">nâng cao</span></h3>
+<p>Được, qua một <b>Apps Script</b> trong Sheet (Tiện ích mở rộng → Apps Script), triển khai thành <b>Ứng dụng web</b>. Dify gọi bằng ô HTTP <b>POST</b> để thêm dòng, <b>GET</b> để đọc. Dùng khi muốn trợ lý nhớ lâu, mở khung chat nào cũng thấy. Hỏi thầy tài liệu "D0+ Google Sheet" nếu cần.</p></div>
+
+<!-- ============ H ============ -->
+<h2>H. Telegram</h2>
+
+<div class="q"><h3>46. Tạo bot Telegram, lấy token <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Telegram → tìm <b>@BotFather</b> (có tích xanh) → <b>Start</b>.</li>
+<li>Gõ <code>/newbot</code> → đặt tên hiển thị → đặt username không dấu, <b>kết thúc bằng <code>bot</code></b>.</li>
+<li>BotFather gửi một <b>token</b> dạng <code>123456789:AAH…</code>. Lưu vào Notepad, <b>không gửi cho ai</b>.</li>
+<li>Ghép link gửi tin: <code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage</code> (chữ <code>bot</code> đứng liền trước token) → để vào ENV Secret <code>TELEGRAM_SEND_URL</code>.</li>
+</ol></div>
+
+<div class="q"><h3>47. Lấy chat_id (gửi tin cho ai) <span class="lvl">cơ bản</span></h3>
+<ol>
+<li>Mở bot vừa tạo → <b>Start</b> → nhắn <code>xin chào</code>.</li>
+<li>Trình duyệt mở: <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+<li>Tìm đoạn <code>"chat":{"id":123456789</code>. Con số đó là <b>chat_id</b>.</li>
+</ol>
+<table>
+<tr><th>Gặp</th><th>Sửa</th></tr>
+<tr><td><code>"result":[]</code></td><td>Chưa nhắn bot. Nhắn lại rồi tải lại trang</td></tr>
+<tr><td><code>409 Conflict</code></td><td>Bot đang gắn webhook (đã dùng ở ô Kích hoạt Telegram). Tạo bot mới</td></tr>
+<tr><td><code>404</code></td><td>Token sai, hoặc thiếu chữ <code>bot</code> trước token</td></tr>
+</table></div>
+
+<div class="q"><h3>48. Gửi vào nhóm Telegram? <span class="lvl">vừa</span></h3>
+<p>Thêm bot vào nhóm → trong nhóm nhắn <code>/start@ten_bot</code> → mở lại <code>getUpdates</code>. chat_id của nhóm là số <b>âm</b>, thường bắt đầu bằng <code>-100</code>.</p></div>
+
+<div class="q"><h3>49. Gửi riêng cho từng người? <span class="lvl">nâng cao</span></h3>
+<p>Mỗi người tự bấm Start với bot để lấy chat_id riêng. Thêm cột <code>chat_id</code> vào Sheet. Ô Mã gom việc theo người, dùng ô <b>Lặp</b> (Iteration) gửi từng tin. Đơn giản hơn: gửi vào <b>một nhóm</b> của đội, mỗi người một khối.</p></div>
+
+<div class="q"><h3>50. Lỡ để lộ token (chụp màn hình, chia sẻ màn hình)? <span class="lvl">cơ bản</span></h3>
+<p>@BotFather → <code>/revoke</code> → chọn bot → nhận token mới → sửa biến ENV. Token cũ hết tác dụng ngay. Phòng tránh: token chỉ nằm trong biến <b>Secret</b>, không gõ vào ô nào trên canvas.</p></div>
+
+<div class="q"><h3>51. Tin Telegram hiện các dấu <code>* # |</code> lạ? <span class="lvl">cơ bản</span></h3>
+<p>AI viết kiểu Markdown. Thêm vào SYSTEM của ô LLM: <code>Đây là tin Telegram: chỉ dùng chữ thường và xuống dòng, KHÔNG dùng ký hiệu Markdown (*, #, |), tối đa 1200 ký tự.</code></p></div>
+
+<!-- ============ I ============ -->
+<h2>I. Chạy tự động theo lịch</h2>
+
+<div class="q"><h3>52. Cho Quy trình tự chạy mỗi giờ, mỗi sáng <span class="lvl">vừa</span></h3>
+<ol>
+<li>App loại <b>Quy trình</b>. Xóa ô Bắt đầu → chuột phải chỗ trống → <b>Thêm khối</b> → <b>Kích hoạt theo lịch</b> (Schedule).</li>
+<li>Chọn tần suất: <b>Hằng giờ</b> (phút mấy), <b>Hằng ngày</b> (giờ mấy)… Múi giờ <b>Asia/Ho_Chi_Minh</b>.</li>
+<li><b>Xuất bản.</b> Bản nháp không tự chạy.</li>
+</ol></div>
+
+<div class="q"><h3>53. Chỉ chạy giờ hành chính, ngày thường? <span class="lvl">nâng cao</span></h3>
+<p>Chọn chế độ <b>Cron</b>, nhập một dòng 5 phần: <code>phút giờ ngày tháng thứ</code>.</p>
+<table>
+<tr><th>Muốn</th><th>Cron</th></tr>
+<tr><td>Mỗi giờ đúng, 8h–17h, mọi ngày</td><td><code>0 8-17 * * *</code></td></tr>
+<tr><td>8h sáng thứ Hai đến thứ Sáu</td><td><code>0 8 * * 1-5</code></td></tr>
+<tr><td>17h30 mỗi ngày</td><td><code>30 17 * * *</code></td></tr>
+</table></div>
+
+<div class="q"><h3>54. Làm sao biết lịch đã chạy? <span class="lvl">cơ bản</span></h3>
+<p>Menu trái của app → <b>Nhật ký</b>: có một lần chạy mỗi lần lịch kích hoạt. Bấm vào xem từng ô.</p></div>
+
+<div class="q"><h3>55. Tắt lịch? <span class="lvl">cơ bản</span></h3>
+<p>Tắt ô Kích hoạt theo lịch rồi xuất bản lại, hoặc <b>gỡ xuất bản</b>. Nhớ tắt app demo, kẻo nó chạy mỗi giờ tới hết dữ liệu.</p></div>
+
+<div class="q"><h3>56. Giờ không có việc mà vẫn gửi tin, vẫn tốn AI? <span class="lvl">vừa</span></h3>
+<p>Thêm ô <b>NẾU/NGƯỢC LẠI</b> sau ô Mã: ô Mã trả thêm biến <code>co_viec</code> (<code>co</code>/<code>khong</code>); NẾU <code>co_viec</code> <b>là</b> <code>co</code> mới đi tiếp vào ô AI và ô gửi tin, ngược lại ra thẳng Đầu ra. Ô NẾU không tốn AI.</p></div>
+
+<!-- ============ J ============ -->
+<h2>J. Biểu đồ</h2>
+
+<div class="q"><h3>57. Báo cáo có biểu đồ được không? <span class="lvl">nâng cao</span></h3>
+<p>Được. Nguyên tắc: <b>ô Mã vẽ</b> từ đúng con số nó tính, AI không đụng tới số, nên biểu đồ luôn khớp báo cáo.</p>
+<ol>
+<li>Ô Mã thêm biến đầu ra <code>bieu_do</code> (String): một khối chữ bắt đầu bằng <code>```echarts</code>, chứa cấu hình biểu đồ, kết thúc bằng <code>```</code>. Dify tự vẽ khi hiển thị.</li>
+<li>Thêm ô <b>Mẫu</b> ghép <code>bao_cao</code> và <code>bieu_do</code> → Đầu ra.</li>
+</ol>
+<p>Xem mẫu trong app <code>5_HuyMinh_NangCao</code>. Muốn biểu đồ khác: nhờ ChatGPT <i>"viết cấu hình ECharts biểu đồ [cột / đường / tròn] cho dữ liệu này, xuất bằng json.dumps trong Python"</i>.</p>
+<p>Chỉ hiện chữ, không ra hình: mở bằng web app của app (sau khi xuất bản) hoặc dùng app Dòng trò chuyện.</p></div>
+
+<div class="q"><h3>58. Gửi ảnh biểu đồ qua Telegram? <span class="lvl">nâng cao</span></h3>
+<p>Ô Mã tạo link ảnh từ dịch vụ vẽ biểu đồ (ví dụ QuickChart), ô HTTP gọi <code>sendPhoto</code> của Telegram với khóa <code>photo</code> = link đó.</p>
+<div class="warn">Số liệu nằm ngay trong link gửi cho dịch vụ bên ngoài. <b>Chỉ dùng dữ liệu giả.</b></div></div>
+
+<!-- ============ K ============ -->
+<h2>K. Các loại biến</h2>
+
+<div class="q"><h3>59. Biến Bắt đầu, Biến hội thoại, Biến môi trường (ENV) khác gì? <span class="lvl">vừa</span></h3>
+<table>
+<tr><th>Loại</th><th>Sống bao lâu</th><th>Dùng cho</th><th>Ví dụ</th></tr>
+<tr><td>Biến ô Bắt đầu</td><td>Một lần chạy</td><td>Đầu vào người dùng nhập</td><td><code>file_ban_hang</code>, <code>sys.query</code></td></tr>
+<tr><td>Biến hội thoại</td><td>Một cuộc trò chuyện (chỉ Dòng trò chuyện)</td><td>Sổ ghi nhớ trong lúc chat</td><td><code>ghi_nho</code></td></tr>
+<tr><td>Biến môi trường (ENV)</td><td>Cố định cho cả app</td><td>Đường link, khóa, cấu hình</td><td><code>SHEET_URL</code>, <code>TELEGRAM_CHAT_ID</code></td></tr>
+</table>
+<p>Ghi vào biến hội thoại: ô <b>Trình gán biến</b>. Thêm một dòng vào danh sách: chọn <b>Nối thêm</b> (Append), không chọn Mở rộng hay Ghi đè.</p></div>
+
+<div class="q"><h3>60. Tạo biến ENV, biến Secret <span class="lvl">vừa</span></h3>
+<p>Nút <b>ENV</b> góc trên canvas → <b>+ Thêm</b> → tên viết hoa không dấu (ví dụ <code>SHEET_URL</code>) → kiểu <b>Secret</b> cho khóa, token, link riêng; <b>String</b> cho giá trị thường → dán giá trị → Lưu. Secret hiện <code>•••</code>, <b>không đi theo file xuất</b>: người nhập app phải tự điền lại.</p></div>
+
+<div class="q"><h3>61. Biến hội thoại bị trắng khi mở cuộc trò chuyện mới? <span class="lvl">vừa</span></h3>
+<p>Đúng như thiết kế: biến hội thoại chỉ sống trong một cuộc trò chuyện. Muốn nhớ lâu: ghi ra Google Sheet hoặc cơ sở dữ liệu qua ô HTTP (câu 45).</p></div>
+
+<!-- ============ L ============ -->
+<h2>L. An toàn và dùng thật</h2>
+
+<div class="q"><h3>62. Đưa dữ liệu công ty lên Gemini có an toàn không? <span class="lvl">cơ bản</span></h3>
+<p>Gói miễn phí: chỉ dùng <b>dữ liệu giả</b> hoặc đã ẩn danh (bỏ tên khách, số điện thoại, số tiền thật). Dùng thật: gói trả phí, đọc điều khoản dữ liệu, hỏi công ty trước. Cẩm nang mục 10.5 và 7.6.</p></div>
+
+<div class="q"><h3>63. Che thông tin cá nhân trước khi đưa cho AI? <span class="lvl">nâng cao</span></h3>
+<p>Thêm ô <b>Mã</b> trước ô AI, thay email, số điện thoại, số tài khoản bằng <code>[EMAIL]</code>, <code>[SĐT]</code>. Nhờ ChatGPT viết mã theo câu 27, việc cần làm: <i>"thay email và số điện thoại Việt Nam trong noi_dung bằng nhãn che"</i>.</p></div>
+
+<div class="q"><h3>64. Cho người duyệt trước khi gửi khách, trước khi làm việc quan trọng? <span class="lvl">nâng cao</span></h3>
+<p>Dùng ô <b>Đầu vào của con người</b> (Human Input): quy trình dừng lại chờ người xem và bấm đồng ý mới đi tiếp. Nên có cho mọi việc có hậu quả: gửi khách, đánh giá người, đụng tiền, đụng hệ thống.</p></div>
+
+<div class="q"><h3>65. Lấy dữ liệu từ Gmail, Google Calendar? <span class="lvl">vừa</span></h3>
+<p>Được, có plugin trong Marketplace. Cẩn thận: Agent đọc được <b>cả hộp thư</b>. Thử bằng hộp thư phụ trước.</p></div>
+
+<div class="q"><h3>66. Đọc thẳng phần mềm bán hàng (KiotViet…), phần mềm công ty? <span class="lvl">nâng cao</span></h3>
+<p>Nếu phần mềm có <b>API</b>: dùng ô HTTP (câu 33), cần chủ tài khoản cấp khóa API. Không có API: xuất file Excel/CSV, đưa vào ô Bắt đầu hoặc Google Sheet như app <code>5_HuyMinh</code>.</p></div>
+
+<div class="q"><h3>67. Dify hay n8n? <span class="lvl">cơ bản</span></h3>
+<p>Quy trình thì cả hai đều làm được. <b>Dify mạnh truy xuất dữ liệu</b>, tài liệu và chatbot; <b>n8n mạnh kết nối hệ thống</b>, có sẵn rất nhiều kết nối. Quan trọng nhất là <b>vẽ được sơ đồ quy trình</b> trước; có sơ đồ rồi thì dựng trên nền tảng nào cũng được.</p></div>
+
+<div class="q"><h3>68. Chạy Dify trong máy chủ công ty (local) được không? <span class="lvl">nâng cao</span></h3>
+<p>Được: Dify cài bằng Docker, mô hình chạy nội bộ (ví dụ Ollama). Cần người làm hạ tầng IT, ngoài phạm vi khóa.</p></div>
+
+<div class="tip" style="margin-top:16px"><b>Muốn thầy góp ý Agent của mình?</b> Nộp 1 file PDF (1–3 trang): trả lời 6 câu mô tả Agent + ảnh sơ đồ (chụp canvas hoặc vẽ draw.io). Đặt tên <code>TuVanAgent_HoTen.pdf</code>. Không đưa dữ liệu thật, token, link Sheet vào file. Đề bài chi tiết: <code>B5_BaiTap_NopTuVan</code>.</div>
+
+<p class="foot">Khóa AI Agent · MCI Academy · Buổi 5 · Giao diện Dify thay đổi theo phiên bản: tên nút có thể khác đôi chút, dò theo chữ tiếng Anh trong ngoặc.</p>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục B · Câu hỏi thường gặp - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục B · Câu hỏi thường gặp</h1><div class="sub">Những câu học viên hay hỏi ở Buổi 1</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1 · Nhập môn n8n</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>27/11/2026</div></div>
+<h2>Về n8n nói chung</h2>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>n8n là gì?</td><td>Nền tảng tự động hóa quy trình: nối các ứng dụng và xử lý dữ liệu bằng luồng kéo thả. Nó nhận việc (Trigger), xử lý dữ liệu, rồi làm hành động (gửi tin, lưu dữ liệu)</td></tr><tr><td>n8n có miễn phí không?</td><td>Bản tự cài (Community) không thu phí phần mềm khi dùng cho công việc nội bộ. n8n Cloud trả theo gói (từ 20€/tháng, trả theo năm, theo trang giá ngày 23/11/2026) và có bản dùng thử 14 ngày. Tự cài vẫn tốn tiền máy chủ và công quản trị</td></tr><tr><td>n8n có phải mã nguồn mở không?</td><td>n8n công khai mã nguồn theo mô hình <b>fair-code</b> (giấy phép Sustainable Use License). Bạn xem được mã nguồn, tự cài được, dùng nội bộ miễn phí; nhưng có hạn chế khi bán lại n8n như một sản phẩm, nên không phải mã nguồn mở theo định nghĩa OSI</td></tr><tr><td>Có cần biết lập trình không?</td><td>Buổi 1–2 không cần. Buổi 3 có một đoạn code nhỏ, giảng viên cung cấp mẫu</td></tr><tr><td>Có dùng được ChatGPT, Gemini trong n8n không?</td><td>Có, từ Buổi 4. Bạn cần khóa API của hãng AI tương ứng</td></tr></tbody></table>
+<h2>So sánh với công cụ khác</h2>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>n8n khác Zapier, Make ở đâu?</td><td>Ba điểm chính: (1) n8n Cloud tính phí theo <b>lần chạy cả workflow</b>, không theo từng bước; (2) n8n <b>tự cài được</b> trên máy chủ riêng; (3) n8n cho <b>viết code</b> JavaScript, Python ngay trong luồng. Zapier dễ nhất cho người mới và quy trình ngắn</td></tr><tr><td>n8n khác Dify ở đâu?</td><td>Dify xây <b>bộ não AI</b>: chatbot, kho tri thức, hội thoại. n8n xây <b>đường ống</b>: nhận tin, xử lý dữ liệu, gửi kết quả, chạy theo lịch. Hai công cụ ghép được với nhau (Buổi 5)</td></tr><tr><td>Khi nào nên dùng Zapier thay vì n8n?</td><td>Quy trình 2–3 bước, không cần code, cần chạy ngay trong vài phút, đội ngũ không rành kỹ thuật</td></tr></tbody></table>
+<h2>Cloud, local và dữ liệu</h2>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>Vì sao lớp không dùng Cloud ngay từ đầu?</td><td>Bản dùng thử chỉ 14 ngày, khóa học kéo dài 6 tuần. Bản local miễn phí và không hết hạn</td></tr><tr><td>Vì sao không dùng local cho cả khóa?</td><td>Máy cá nhân không có địa chỉ công khai, nên Telegram, Facebook không gọi vào được (Buổi 5 cần). Local cũng tắt là dừng, không chạy lịch 24/7 được</td></tr><tr><td>Tắt máy thì workflow có chạy tiếp không?</td><td><b>Không</b>, với bản local. Muốn chạy 24/7 cần máy luôn bật: n8n Cloud hoặc máy chủ riêng</td></tr><tr><td>Dữ liệu của tôi nằm ở đâu?</td><td>Bản local: trong thư mục <code>C:\Users\&lt;tên bạn&gt;\.n8n</code>. Bản Cloud: trên máy chủ của n8n. Nội dung tin nhắn gửi qua Telegram, Discord thì nằm trên máy chủ của Telegram, Discord</td></tr><tr><td>Tôi lỡ mất workflow thì sao?</td><td>Nếu đã tải file JSON: tạo workflow mới, menu <code>...</code> → Import from file. Vì vậy cuối mỗi buổi hãy tải file JSON. Sao lưu cả thư mục <code>.n8n</code> nếu muốn giữ mọi thứ</td></tr><tr><td>Tôi có thể bán dịch vụ dựng n8n cho khách không?</td><td>Dựng workflow cho khách dùng nội bộ thường không vướng; đóng gói n8n thành sản phẩm để bán lại thì có hạn chế. Đọc kỹ giấy phép Sustainable Use License trên GitHub của n8n</td></tr></tbody></table>
+<h2>Bảo mật</h2>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>Credential là gì?</td><td>"Tủ khóa" của n8n: nơi cất token, mật khẩu, API key. Workflow chỉ ghi tên credential, không chứa giá trị khóa</td></tr><tr><td>Tôi lỡ chụp màn hình có token thì sao?</td><td>Đổi ngay. Telegram: nhắn @BotFather lệnh <code>/revoke</code>, chọn bot, lấy token mới, cập nhật vào credential. Discord: xóa webhook cũ, tạo webhook mới, cập nhật credential</td></tr><tr><td>File JSON tôi tải về có chứa token không?</td><td>Không. File chỉ có tên và mã định danh của credential. Bạn có thể tự kiểm tra: mở file bằng Notepad và tìm token</td></tr></tbody></table>
+<h2>Giao diện</h2>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>Slide ghi "Activate", màn hình ghi "Publish"?</td><td>Cùng một việc: bật workflow chạy thật theo trigger. n8n đổi tên nút giữa các phiên bản</td></tr><tr><td>Slide ghi Executions ở thanh bên, tôi không thấy?</td><td>Trên bản 2.48.7, Executions là một tab bên trong từng workflow (cạnh tab Editor)</td></tr><tr><td>Nút "Ask n8n Assistant" không chạy?</td><td>Trợ lý AI của n8n không hoạt động trên bản cài bằng npm. Khóa học không dùng tính năng này</td></tr><tr><td>Nên bấm "Create workflow" hay "Build an agent", tab Agents?</td><td><b>Create workflow</b> (trang trống: Build a workflow). Khóa học dạy workflow; tab Agents chưa dùng</td></tr></tbody></table>
+</body></html>
