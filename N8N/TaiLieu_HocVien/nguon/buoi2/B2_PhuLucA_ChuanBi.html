@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục A · Chuẩn bị trước Buổi 2 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục A · Chuẩn bị trước Buổi 2</h1><div class="sub">Làm trước buổi học khoảng 10 phút</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Buổi 2 làm gì?</h2>
+<p>Bạn sẽ dựng workflow <b><code>02_DangKy</code></b>: khách điền form đăng ký ưu đãi của Lá Nhỏ Store, n8n làm sạch họ tên, số điện thoại, email, lưu vào <b>Google Sheets</b>, báo cho shop qua <b>Telegram</b> (nhắn riêng và vào nhóm), và gửi <b>email cảm ơn</b> cho khách qua <b>Gmail</b>. Nếu còn giờ: gửi cả <b>Zalo</b>.</p>
+<pre class="diagram">                        ┌──► Google Sheets  (lưu khách)
+[Form] ──► [Làm sạch] ──┼──► Telegram       (báo shop)
+                        └──► Gmail          (cảm ơn khách)</pre>
+<h2>Việc cần làm trước buổi học</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Việc</th><th>Mất khoảng</th></tr></thead><tbody><tr><td>☐</td><td><b>Gửi email Google cho giảng viên</b> qua form giảng viên gửi trong nhóm lớp, <b>trước hạn chót</b>. Dùng một tài khoản Gmail <b>cá nhân</b> (tài khoản công ty có thể bị chặn). Đây là email bạn sẽ dùng suốt khóa</td><td>1 phút</td></tr><tr><td>☐</td><td>Bật n8n, kiểm tra địa chỉ trên trình duyệt là đúng <b><code>http://localhost:5678</code></b>. Nếu bạn thấy số khác 5678, báo giảng viên trước buổi học</td><td>1 phút</td></tr><tr><td>☐</td><td><b>Chưa cài được n8n trên máy?</b> Nhắn giảng viên ngay, để nhận hướng dẫn làm trên <b>n8n Cloud</b> (Phụ lục E2) và đăng ký trước buổi học</td><td>2 phút</td></tr><tr><td>☐</td><td>Mở <code>01_ThongBao</code>, bấm <b>Execute workflow</b>: Telegram còn nhận tin</td><td>3 phút</td></tr><tr><td>☐</td><td>Nếu Buổi 1 bạn đã thử lịch chạy: kiểm tra workflow <b>đã tắt</b> (không còn Publish), để điện thoại không rung mỗi phút</td><td>1 phút</td></tr><tr><td>☐</td><td>Đã gửi file <code>01_ThongBao.json</code> cho giảng viên</td><td>1 phút</td></tr></tbody></table>
+<div class="box"><p><b>Vì sao cần email của bạn?</b> n8n cài trên máy muốn dùng Google Sheets, Gmail thì phải đi qua một "hồ sơ ứng dụng" trên Google. Giảng viên tạo sẵn một hồ sơ cho cả lớp, đang ở chế độ thử nghiệm: chỉ những email có trong danh sách mới đăng nhập được. Giảng viên <b>không</b> xem được Sheet hay email của bạn.</p></div>
+<h2>Trong ngày học</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Việc</th></tr></thead><tbody><tr><td>☐</td><td>Bật n8n trước giờ học ít nhất <b>10 phút</b></td></tr><tr><td>☐</td><td>Trên trình duyệt, đăng nhập sẵn <b>đúng tài khoản Google đã gửi giảng viên</b>. Nếu trình duyệt có nhiều tài khoản Google, đăng xuất bớt hoặc dùng một cửa sổ riêng</td></tr><tr><td>☐</td><td>Mở sẵn Telegram (điện thoại hoặc máy tính). Mang theo <b>điện thoại có Zalo</b> (nếu lớp làm phần Zalo)</td></tr><tr><td>☐</td><td>Nhớ Chat ID Telegram của bạn (lấy lại ở node Telegram trong <code>01_ThongBao</code> nếu quên)</td></tr></tbody></table>
+<div class="box"><p>Quên gửi email hoặc gửi trễ? Nhắn giảng viên ngay khi vào lớp. Giảng viên thêm được trong vài phút.</p></div>
+</body></html>

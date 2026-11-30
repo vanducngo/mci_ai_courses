@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục G · Tóm tắt Buổi 2 và bài về nhà - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục G · Tóm tắt Buổi 2 và bài về nhà</h1><div class="sub">Ôn lại kiến thức và hoàn thành bài trước Buổi 3</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>5 điểm cần nhớ</h2>
+<ol><li><b>Data mapping</b> là chép phiếu: nguồn nói kiểu của khách, đích nói kiểu của máy. Ba việc: <b>đổi tên, đổi định dạng, thêm trường</b>.</li><li><b>Edit Fields</b> là bàn làm sạch, và với Google Sheets nó là <b>người gác cửa</b>: tắt <i>Include Other Input Fields</i> để bỏ trường thừa; đặt tên trường <b>trùng tên cột</b>; số điện thoại là <b>chữ (String)</b>; ngày lưu <b>ISO</b> (<code>2026-12-05</code>).</li><li><b>CRUD</b>: Create, Read, Update, Delete. <b>Update và Delete phải biết dòng nào</b>: cột khóa như <code>email</code> (Column to match on). <b>Append or update</b> chống trùng.</li><li><b>OAuth</b>: không đưa mật khẩu; Google cấp thẻ có quyền giới hạn và có hạn. Thẻ hết hạn hay bị thu hồi thì <b>Sign in with Google</b> lại.</li><li><b>Nối các nhánh từ một chỗ làm sạch</b> (<code>Chuan_Hoa</code>) để mọi nhánh dùng <code>$json</code> an toàn. <b>Đổi nhãn form là gãy mapping.</b> Muốn gửi cho ai khác (nhóm Telegram): <b>đổi Chat ID</b>. Ứng dụng không có node sẵn (Zalo): <b>HTTP Request</b>.</li></ol>
+<h2>Bảng làm sạch của <code>02_DangKy</code></h2>
+<table class="keep"><thead><tr><th>Form (nguồn)</th><th>Khách gõ</th><th>Đích</th><th>Lưu thành</th></tr></thead><tbody><tr><td><code>Họ</code> + <code>Tên</code></td><td><code>  nguyễn</code> + <code>thị LAN </code></td><td><code>fullName</code></td><td><code>Nguyễn Thị Lan</code></td></tr><tr><td><code>Email</code></td><td><code>  Lan.Nguyen@Gmail.com</code></td><td><code>email</code></td><td><code>lan.nguyen@gmail.com</code></td></tr><tr><td><code>Số điện thoại</code></td><td><code>090.123.4567</code></td><td><code>phone</code></td><td><code>0901234567</code></td></tr><tr><td><code>Sản phẩm quan tâm</code></td><td><code>Bộ ấm trà</code></td><td><code>sanPham</code></td><td><code>Bộ ấm trà</code></td></tr><tr><td><code>Ngày nhận ưu đãi</code></td><td>chọn trên lịch</td><td><code>ngayUuDai</code></td><td><code>2026-12-05</code></td></tr><tr><td>(không có)</td><td></td><td><code>createdAt</code></td><td>giờ xử lý, chuẩn ISO</td></tr><tr><td>(không có)</td><td></td><td><code>trangThai</code></td><td><code>Mới</code></td></tr></tbody></table>
+<h2>CRUD trong Google Sheets</h2>
+<table class="keep"><thead><tr><th>CRUD</th><th>Thao tác trong node Google Sheets</th></tr></thead><tbody><tr><td>Create</td><td>Append row in sheet</td></tr><tr><td>Read</td><td>Get row(s) in sheet</td></tr><tr><td>Update</td><td>Update row in sheet (Column to match on)</td></tr><tr><td>Delete</td><td>Delete rows or columns</td></tr><tr><td>Chống trùng</td><td>Append or update row in sheet</td></tr></tbody></table>
+<h2>Tự kiểm tra (trả lời không nhìn tài liệu)</h2>
+<ol><li>Data mapping là gì? Cho một ví dụ trong <code>02_DangKy</code>.</li><li>Vì sao <code>phone</code> là String, và cột phone trên Sheet phải định dạng Văn bản thuần túy?</li><li>Muốn sửa một khách trong Google Sheets, n8n cần biết gì?</li><li>OAuth khác việc đưa mật khẩu ở chỗ nào?</li><li>Vì sao các nhánh nối từ <code>Chuan_Hoa</code> thay vì nối tiếp nhau?</li><li>Muốn tin Telegram vào nhóm thay vì nhắn riêng, đổi gì?</li></ol>
+<h2>Bài về nhà</h2>
+<table class="keep"><thead><tr><th>#</th><th>Việc</th><th>Bắt buộc</th></tr></thead><tbody><tr><td>1</td><td>Làm lại <code>02_DangKy</code> một mình: form, <code>Chuan_Hoa</code>, Google Sheets (chống trùng theo email), Telegram riêng <b>và nhóm</b>, Gmail (Phụ lục E, L)</td><td>Có</td></tr><tr><td>2</td><td><b>Bài của slide 20:</b> nhận phản hồi Google Form, ghi sang một tab khác, gửi thư cảm ơn (hướng dẫn bên dưới)</td><td>Khuyến khích</td></tr><tr><td>3</td><td>Tạo <b>Zalo Bot</b> (trên app điện thoại) và thêm nhánh <code>Gui_Zalo</code> (Phụ lục L, Phần 2)</td><td>Khuyến khích</td></tr><tr><td>4</td><td>Tự tạo hồ sơ ứng dụng Google của riêng bạn theo <b>Phụ lục K</b>, để dùng tiếp n8n trên máy sau khóa học (hồ sơ của lớp đóng sau Buổi 4)</td><td>Tùy chọn</td></tr><tr><td>5</td><td>Tải <code>02_DangKy.json</code> (và <code>02_PhanHoi.json</code> nếu làm bài 2), gửi giảng viên. Có nhánh Zalo: <b>xóa token trong URL trước khi tải</b></td><td>Có</td></tr></tbody></table>
+<h2>Hướng dẫn bài 2: phản hồi từ Google Form</h2>
+<h3 class="step">Sơ đồ:</h3>
+<pre class="diagram">Google Form ──ghi──► Sheet "LaNho_PhanHoi"
+                          │  (n8n hỏi mỗi phút: có dòng mới không?)
+                          ▼
+[Google Sheets Trigger] ──► [Chuan_Hoa_PhanHoi] ──┬──► Google Sheets: tab PhanHoi của LaNho_KhachHang (file KHÁC)
+                                                  └──► Gmail: thư cảm ơn</pre>
+<ol><li>Mở Google Forms, tạo form <b>Phản hồi Lá Nhỏ Store</b> với 4 câu: <code>Họ tên</code> (Trả lời ngắn), <code>Email</code> (Trả lời ngắn), <code>Mức hài lòng</code> (Phạm vi tuyến tính 1–5), <code>Góp ý</code> (Đoạn).</li><li>Tab <b>Câu trả lời</b> → <b>Liên kết với Trang tính</b> → tạo bảng tính mới <code>LaNho_PhanHoi</code>. Điền thử form 1 lần.</li><li>Trong file <code>LaNho_KhachHang</code>, thêm tab <code>PhanHoi</code>, hàng 1: <code>tenKhach</code>, <code>email</code>, <code>diem</code>, <code>gopY</code>, <code>createdAt</code>.</li><li>n8n: tạo credential loại <b>Google Sheets Trigger OAuth2 API</b>, dùng <b>cùng Client ID, Client Secret</b> như Bước 1 Phụ lục E. Đặt tên <code>GoogleSheetsTrigger_LaNho</code>.</li><li>Workflow mới <code>02_PhanHoi</code>. Trigger: <b>On app event</b> → <b>Google Sheets</b> → <b>On row added</b>. Credential vừa tạo. Document <code>LaNho_PhanHoi</code>, sheet câu trả lời. Poll: <b>Every Minute</b>.</li><li>Bấm nút lấy sự kiện thử (Fetch Test Event) để thấy dòng đã điền. Để ý: tên trường chính là <b>tiêu đề câu hỏi</b> (có dấu), cộng cột thời gian Google tự thêm.</li><li><b>Edit Fields</b> <code>Chuan_Hoa_PhanHoi</code>: <code>tenKhach</code>, <code>email</code> (trim, chữ thường), <code>diem</code> (Type <b>Number</b>), <code>gopY</code>, <code>createdAt</code> = <code>{{ $now.toISO() }}</code>.</li><li>Hai nhánh từ <code>Chuan_Hoa_PhanHoi</code>: Google Sheets <b>Append row</b> vào tab <code>PhanHoi</code> của file <b><code>LaNho_KhachHang</code></b>; Gmail gửi thư cảm ơn có tên khách.</li><li>Chạy thử bằng Execute workflow. Đạt rồi thì <b>Publish</b>, điền Google Form lần nữa, chờ 1–2 phút xem tab Executions.</li><li>Thử xong <b>Unpublish</b> nếu không muốn n8n hỏi Google mỗi phút.</li></ol>
+<div class="box"><p><b>Cạm bẫy vòng lặp:</b> <b>không</b> ghi vào chính file <code>LaNho_PhanHoi</code>. Nếu ghi vào đó, n8n thấy "có dòng mới" do chính nó ghi, lại chạy, lại ghi, không bao giờ dừng.</p></div>
+<div class="box"><p>Bài này dùng kiểu <b>polling</b>: n8n hỏi Google mỗi phút, nên chậm hơn form của n8n. Bản local chỉ hỏi khi máy bật và n8n đang chạy.</p></div>
+<div class="box"><p>Để ý cột <code>diem</code>: lần này là <b>Number</b>, vì điểm hài lòng có thể tính trung bình. Ngược với số điện thoại.</p></div>
+<div class="box"><p>Slide 20 ghi "ghi đồng thời vào Google Sheets &amp; Airtable". Lớp mình không dùng Airtable, nên chỉ ghi Google Sheets.</p></div>
+<h2>Chuẩn bị cho Buổi 3</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Việc</th></tr></thead><tbody><tr><td>☐</td><td>Bật n8n trước giờ học ít nhất <b>10 phút</b></td></tr><tr><td>☐</td><td><code>02_DangKy</code> chạy được, đã gửi file JSON</td></tr><tr><td>☐</td><td>Thẻ Google hết hạn sau khoảng 7 ngày: trước giờ học mở <code>GoogleSheets_LaNho</code>, bấm <b>Sign in with Google</b> lại nếu báo lỗi</td></tr><tr><td>☐</td><td>Tải file dữ liệu 50 đơn hàng giảng viên gửi trong nhóm lớp</td></tr><tr><td>☐</td><td><b>Chưa</b> đăng ký n8n Cloud (đăng ký sát Buổi 5)</td></tr></tbody></table>
+</body></html>

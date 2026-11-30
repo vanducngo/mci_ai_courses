@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục D · Thuật ngữ Buổi 2 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục D · Thuật ngữ Buổi 2</h1><div class="sub">Các từ mới của buổi học dữ liệu và kết nối</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Dữ liệu và ánh xạ</h2>
+<table><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th><th>Ví dụ trong Buổi 2</th></tr></thead><tbody><tr><td><b>Data mapping (ánh xạ dữ liệu)</b></td><td>Gán trường nguồn vào trường đích, đổi tên và định dạng nếu cần</td><td><code>Họ</code> + <code>Tên</code> → <code>fullName</code></td></tr><tr><td><b>Nguồn (source)</b></td><td>Nơi dữ liệu đi ra</td><td>Form đăng ký</td></tr><tr><td><b>Đích (target)</b></td><td>Nơi dữ liệu đi vào</td><td>Tab <code>DangKy</code> của Sheet <code>LaNho_KhachHang</code></td></tr><tr><td><b>Payload</b></td><td>Gói dữ liệu trigger mang vào workflow</td><td>Những gì khách vừa điền vào form</td></tr><tr><td><b>Schema</b></td><td>Danh sách các cột và luật của từng cột</td><td>7 tiêu đề ở hàng 1 của tab <code>DangKy</code></td></tr><tr><td><b>Chuẩn hóa</b></td><td>Đưa dữ liệu về một kiểu thống nhất</td><td><code>090.123.4567</code> → <code>0901234567</code></td></tr><tr><td><b>Kiểu dữ liệu (type)</b></td><td>Chữ (String), số (Number), đúng/sai (Boolean), ngày (Date)</td><td><code>phone</code> là String</td></tr><tr><td><b>Ép kiểu</b></td><td>Đổi một giá trị sang kiểu khác</td><td>Chọn Type trong Edit Fields</td></tr><tr><td><b>ISO (ngày)</b></td><td>Cách viết ngày năm-tháng-ngày, máy đọc không nhầm</td><td><code>2026-12-05</code></td></tr><tr><td><b>Timestamp</b></td><td>Mốc thời gian ghi lại lúc xử lý</td><td><code>createdAt</code> = <code>{{ $now.toISO() }}</code></td></tr></tbody></table>
+<h2>Biểu thức hay dùng</h2>
+<table><thead><tr><th>Biểu thức</th><th>Làm gì</th></tr></thead><tbody><tr><td><code>$json['Số điện thoại']</code></td><td>Lấy trường có dấu hoặc có khoảng trắng (ngoặc vuông)</td></tr><tr><td><code>$json.Email</code></td><td>Lấy trường tên đơn giản (dấu chấm)</td></tr><tr><td><code>.trim()</code></td><td>Cắt khoảng trắng thừa ở hai đầu</td></tr><tr><td><code>.toLowerCase()</code></td><td>Đổi sang chữ thường</td></tr><tr><td><code>.toTitleCase()</code></td><td>Viết hoa chữ cái đầu mỗi từ (hàm của n8n)</td></tr><tr><td><code>.replace(/\D/g, '')</code></td><td>Xóa mọi ký tự không phải chữ số</td></tr><tr><td><code>|| ''</code></td><td>Nếu trống thì dùng chuỗi rỗng</td></tr><tr><td><code>$now.toISO()</code></td><td>Giờ hiện tại, chuẩn ISO</td></tr><tr><td><code>DateTime.fromISO(x).toFormat('dd/MM/yyyy')</code></td><td>Đọc ngày ISO, viết lại kiểu Việt Nam</td></tr></tbody></table>
+<h2>Google Sheets và CRUD</h2>
+<table><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th></tr></thead><tbody><tr><td><b>Bản ghi (record)</b></td><td>Một dòng trong bảng: một khách, một đơn</td></tr><tr><td><b>CRUD</b></td><td>Create (thêm), Read (đọc), Update (sửa), Delete (xóa)</td></tr><tr><td><b>Document</b> (trong node Google Sheets)</td><td>Một file bảng tính, ví dụ <code>LaNho_KhachHang</code></td></tr><tr><td><b>Sheet</b> (trong node Google Sheets)</td><td>Một tab trong file, ví dụ <code>DangKy</code></td></tr><tr><td><b>Hàng tiêu đề</b></td><td>Hàng 1 của tab, chứa tên cột; n8n đọc hàng này để biết có những cột nào</td></tr><tr><td><b>Văn bản thuần túy</b></td><td>Định dạng ô trong Sheets: giữ nguyên giá trị như chữ, không tự đổi thành số hay ngày</td></tr><tr><td><b>Cột khóa</b></td><td>Cột mỗi dòng một giá trị không trùng (email, mã đơn), dùng để tìm đúng dòng</td></tr><tr><td><b>Column to match on</b></td><td>Ô trong node Google Sheets: chọn cột khóa để tìm dòng cần sửa</td></tr><tr><td><b>Append</b></td><td>Thêm một dòng vào cuối bảng</td></tr><tr><td><b>Append or update (upsert)</b></td><td>Có rồi thì sửa, chưa có thì thêm; dùng để chống trùng</td></tr><tr><td><b>Map Each Column Manually / Map Automatically</b></td><td>Tự chọn trường cho từng cột / để n8n tự khớp theo tên</td></tr><tr><td><b>Airtable</b></td><td>Công cụ cơ sở dữ liệu trực tuyến, kiểu cột chặt; slide có nhắc, lớp không dùng</td></tr><tr><td><b>Data table</b></td><td>Bảng dữ liệu ngay trong n8n, không cần tài khoản ngoài</td></tr></tbody></table>
+<h2>Kết nối và bảo mật</h2>
+<table><thead><tr><th>Thuật ngữ</th><th>Nghĩa ngắn</th></tr></thead><tbody><tr><td><b>OAuth2</b></td><td>Cách cho phép ứng dụng dùng tài khoản của bạn mà không đưa mật khẩu</td></tr><tr><td><b>Scope (phạm vi quyền)</b></td><td>Những việc thẻ OAuth được phép làm, ví dụ "đọc ghi Google Sheets", "gửi Gmail"</td></tr><tr><td><b>Quyền tối thiểu</b></td><td>Chỉ cấp đúng quyền cần dùng, không cấp thừa</td></tr><tr><td><b>Google Cloud project</b></td><td>"Hồ sơ ứng dụng" trên Google, nơi bật API và tạo OAuth client</td></tr><tr><td><b>OAuth Client ID / Client Secret</b></td><td>Mã định danh và mật khẩu của hồ sơ ứng dụng đó</td></tr><tr><td><b>Redirect URI</b></td><td>Địa chỉ Google gửi "thẻ" về sau khi bạn bấm Cho phép; với n8n trên máy là <code>http://localhost:5678/rest/oauth2-credential/callback</code></td></tr><tr><td><b>Test users</b></td><td>Danh sách email được phép đăng nhập khi hồ sơ ứng dụng ở chế độ Testing</td></tr><tr><td><b>Thu hồi quyền</b></td><td>Hủy thẻ đã cấp cho một ứng dụng, làm ở trang quyền của tài khoản Google</td></tr><tr><td><b>Chat ID</b></td><td>Mã người nhận. Người: số dương; nhóm Telegram: số âm (thường <code>-100...</code>)</td></tr><tr><td><b>HTTP Request</b></td><td>Node "tự viết phiếu" gọi API của một ứng dụng không có node sẵn: địa chỉ (URL), cách gửi (POST), nội dung</td></tr><tr><td><b>Zalo Bot</b></td><td>Bot chính chủ của Zalo, tạo qua Official Account "Zalo Bot Manager" trên app điện thoại</td></tr><tr><td><b>getUpdates</b></td><td>Lệnh "hỏi bot có tin mới không", dùng để lấy Chat ID (Telegram và Zalo đều có)</td></tr><tr><td><b>Webhook</b></td><td>Cách "chuông cửa": hệ thống kia gọi vào n8n ngay khi có dữ liệu</td></tr><tr><td><b>Polling</b></td><td>Cách "đi hỏi": n8n định kỳ hỏi xem có dữ liệu mới không</td></tr><tr><td><b>Test URL / Production URL</b></td><td>Địa chỉ form để chạy thử / để chạy thật khi đã Publish</td></tr></tbody></table>
+</body></html>

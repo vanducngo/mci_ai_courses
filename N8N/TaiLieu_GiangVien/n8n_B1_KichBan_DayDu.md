@@ -1213,6 +1213,22 @@ Cách chuyển sang Expression: rê chuột lên ô Value, bấm chữ **Express
 
 🖥 Nhắc **Ctrl + S**.
 
+### ❓ Học viên hỏi: "Gửi tin về Zalo được không?" (trả lời 1 phút, khi được hỏi)
+
+Câu này **lớp đầu tiên đã hỏi thật**. Học viên Việt Nam dùng Zalo nhiều hơn Telegram, nên trả lời thẳng, đừng né:
+
+> Được, nhưng n8n **không có node Zalo có sẵn** như Telegram. Ngoài đời có ba đường:
+>
+> **Một, Zalo Bot**: cách giống Telegram nhất. Nhắn OA "Zalo Bot Manager" trên Zalo để tạo bot, nhận một token, rồi gọi lệnh `sendMessage`. Trong n8n mình dùng node **HTTP Request**, học ở Buổi 3. Học xong Buổi 3 các bạn tự nối được, cách làm gần y hệt Telegram hôm nay.
+>
+> **Hai, Zalo Official Account và ZNS**: đây là cách các shop, ngân hàng gửi tin "xác nhận đơn hàng" tới **số điện thoại** khách. Phải là tài khoản doanh nghiệp đã xác thực, mẫu tin phải được Zalo duyệt, và **mất phí từng tin**.
+>
+> **Ba, Zalo cá nhân**: Zalo **không có API chính thức**. Mấy công cụ "tự động Zalo cá nhân" trên mạng là giả lập, vi phạm điều khoản, có thể bị khóa nick. Lớp mình không làm.
+>
+> Hôm nay mình học Telegram vì miễn phí, một phút có bot, không cần giấy phép kinh doanh. Cái các bạn học được là **khuôn**: trigger → dữ liệu → node gửi tin. Đổi Telegram sang Zalo chỉ là đổi node cuối.
+
+⚠ Không hứa con số giá ZNS trên lớp: giá đổi theo thông báo của Zalo (Phụ lục I). Chỉ nói "vài trăm đồng một tin, xem bảng giá Zalo hiện hành". Có thể hứa với lớp: **có làm gửi tin Zalo Bot**, ở Buổi 2 (Lab D, nếu còn giờ) hoặc muộn nhất Buổi 3 (giáo án B3 mục 6b). Giảng viên đã chạy thật 30/11/2026. **Không hứa gửi vào nhóm Zalo**: tính năng bot trong nhóm của Zalo còn Beta.
+
 ### ⏩ Co giãn
 
 - **Trễ ở mốc 01:55** (chưa xong Telegram): giao Discord về nhà, đi thẳng sang demo lịch. **Không cắt Telegram.**
@@ -1547,6 +1563,23 @@ Project chỉ là phương tiện. Thứ bạn mang về là kỹ năng:
 | Slide ghi Executions ở thanh bên, tôi không thấy?        | Trên bản 2.48.7, Executions là một tab bên trong từng workflow (cạnh tab Editor)                      |
 | Nút "Ask n8n Assistant" không chạy?                        | Trợ lý AI của n8n không hoạt động trên bản cài bằng npm. Khóa học không dùng tính năng này |
 | Nên bấm "Create workflow" hay "Build an agent", tab Agents? | **Create workflow** (trang trống: Build a workflow). Khóa học dạy workflow; tab Agents chưa dùng |
+
+### Gửi tin nhắn Zalo
+
+n8n **không có node Zalo có sẵn** như Telegram. Ngoài thực tế có ba đường, chọn theo mục đích:
+
+| Đường | Dùng khi | Điều kiện | Chi phí |
+| --- | --- | --- | --- |
+| **Zalo Bot** (Zalo Bot Platform) | Báo tin nội bộ cho shop; trả lời người đã nhắn cho bot | Tài khoản Zalo. Tạo bot bằng cách nhắn OA "Zalo Bot Manager", nhận token | Xem chính sách hiện hành của Zalo |
+| **Zalo Official Account + ZNS** | Gửi xác nhận đơn, nhắc lịch tới **số điện thoại** khách | Tài khoản doanh nghiệp đã xác thực; mẫu tin phải được Zalo duyệt | Tính phí từng tin (vài trăm đồng/tin), có thể kèm phí gói OA |
+| Zalo cá nhân | Không khuyến khích | Zalo **không có API chính thức** cho tài khoản cá nhân | Công cụ giả lập vi phạm điều khoản, dễ bị khóa tài khoản |
+
+| Câu hỏi | Trả lời |
+| --- | --- |
+| Làm Zalo Bot trong n8n thế nào? | Giống Telegram ở Lab 02: cất token vào credential, rồi gửi lệnh `sendMessage` kèm chat ID và nội dung. Vì không có node sẵn, bạn dùng node **HTTP Request** (học ở Buổi 3). Cũng có node cộng đồng do người dùng tự viết; chỉ cài khi hiểu rõ nguồn gốc |
+| Bot có tự nhắn cho khách bất kỳ được không? | Không. Khách phải nhắn cho bot trước, bot mới biết chat ID để trả lời. Muốn nhắn tới số điện thoại thì dùng ZNS |
+| Vì sao lớp học Telegram mà không học Zalo? | Telegram miễn phí, tạo bot một phút, không cần doanh nghiệp. Cái bạn học được là **khuôn** "trigger → dữ liệu → node gửi tin"; đổi sang Zalo chỉ là đổi node cuối |
+| n8n local có **nhận** được tin khách nhắn vào Zalo không? | Không, cùng lý do với Messenger: Zalo cần gọi vào một địa chỉ công khai. Cần n8n Cloud hoặc máy chủ riêng (Buổi 5). Gửi tin **đi** thì local vẫn làm được |
 
 <!-- /PDF -->
 
@@ -2184,6 +2217,8 @@ Trả lời được hết các câu sau **không nhìn tài liệu** thì sẵn
 | ☐ | Khóa mã hóa credential nằm ở file `config` trong `.n8n`                                                                     | Tài liệu chính thức n8n                        | Slide 12–15 (C2)         |
 | ☐ | Lệnh `n8n user-management:reset` chạy được trên 2.48.7 và giữ nguyên workflow, credential                                 | Sao lưu `.n8n`, chạy thử lệnh                | Phụ lục F               |
 | ☐ | Quy trình cài trên máy Windows sạch theo PDF cài đặt                                                                         | Làm trên một máy mới                          | Slide 10                  |
+| ☐ | Zalo Bot: cách tạo bot qua OA "Zalo Bot Manager", định dạng token, địa chỉ API (`bot-api.zaloplatforms.com`), lệnh `sendMessage`, có miễn phí không | Tự tạo một bot, gửi thử bằng HTTP Request | Slide 19 (❓ Zalo), Phụ lục B |
+| ☐ | Giá ZNS và phí gói Zalo OA hiện hành (nguồn thứ cấp tháng 6/2026: ZNS 300–400đ/tin chưa VAT; tin tư vấn trong 48 giờ miễn phí) | Mở trang oa.zalo.me, mục bảng giá | Slide 19 (❓ Zalo), Phụ lục B |
 | ☐ | Toàn bộ mốc thời gian                                                                                                            | Tổng duyệt bấm giờ (Phụ lục H)               | Cả buổi                 |
 
 ---

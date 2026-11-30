@@ -14,7 +14,7 @@ Sau 6 buổi, học viên:
 
 1. **Hiểu** n8n khác gì Zapier/Make/Dify, và biết **khi nào dùng cái nào**.
 2. **Dựng** được workflow thật: nhận dữ liệu → xử lý → rẽ nhánh → hành động.
-3. **Nối** được Google Sheets, Gmail, Airtable, Telegram, Discord và **AI (LLM)**.
+3. **Nối** được Google Sheets, Gmail, Telegram, Discord và **AI (LLM)**.
 4. **Nhận** tin theo thời gian thực bằng **Webhook**, nối **chatbot Dify** vào kênh nhắn tin.
 5. **Vận hành** workflow không chết âm thầm: Retry, Error Workflow, lịch chạy, bàn giao.
 
@@ -33,7 +33,7 @@ Sau 6 buổi, học viên:
 | Buổi | Chủ đề | Câu hỏi trả lời | Học viên làm được | Lab chính |
 |---|---|---|---|---|
 | **1** | Nền tảng, cài đặt, workspace | n8n là gì, bắt đầu thế nào? | Chạy workflow đầu tiên, gửi tin Telegram/Discord | Hello World; thông báo ra ngoài |
-| **2** | Data mapping, CRUD, Google/Airtable | Dữ liệu đi từ A sang B thế nào? | Form → lưu Sheets + Airtable → email xác nhận | Luồng xử lý biểu mẫu khách hàng |
+| **2** | Data mapping, CRUD, Google Sheets | Dữ liệu đi từ A sang B thế nào? | Form → lưu Google Sheets (chống trùng) → Telegram + email xác nhận | Luồng xử lý biểu mẫu khách hàng |
 | **3** | Array/JSON, IF/Switch, Code, Loop | Xử lý hàng loạt và rẽ nhánh ra sao? | Phân loại 50 đơn hàng, tính hoa hồng, báo đúng người | Luồng 50 đơn hàng |
 | **4** | Tích hợp LLM | Đưa AI vào luồng thế nào? | Phân tích email phàn nàn, đầu ra JSON, cảnh báo khẩn | Hệ thống phân loại khiếu nại |
 | **5** | Webhook, AI Agent, đa kênh | Nhận tin thời gian thực, trả lời 24/7? | Webhook → lọc → gọi Dify → trả lời khách | Chatbot Fanpage/Telegram |
@@ -63,13 +63,13 @@ Sau 6 buổi, học viên:
 |---|---|---|
 | 1 | Chữa bài B1, mở bài | 10 |
 | 2 | Data mapping và node Edit Fields | 25 |
-| 3 | CRUD; so sánh Google Sheets với Airtable | 20 |
-| 4 | Kết nối Google (OAuth2), Airtable PAT | 20 |
+| 3 | CRUD; so sánh Google Sheets với Airtable (chỉ giới thiệu, lớp dùng Sheets) | 20 |
+| 4 | Kết nối Google (OAuth2) bằng client chung của lớp; học viên tự làm | 20 |
 | ☕ | Giải lao | 10 |
-| 5 | **Lab** Form → Edit Fields → Sheets → Airtable → Gmail | 50 |
+| 5 | **Lab** Form → Edit Fields → Google Sheets (Append or update) + Telegram + Gmail | 50 |
 | 6 | Ba lỗi phổ biến, tổng kết | 15 |
 
-**Bài về nhà:** luồng nhận phản hồi form, ghi Sheets + Airtable, gửi thư cảm ơn.
+**Bài về nhà:** luồng nhận phản hồi Google Form, ghi sang Google Sheets, gửi thư cảm ơn. (Từ 30/11/2026 khóa **không dùng Airtable**: tốn phí, ít người dùng ở Việt Nam.)
 
 ### Buổi 3. Xử lý dữ liệu thực chiến và rẽ nhánh thông minh
 
@@ -158,7 +158,7 @@ Bảng ánh xạ **khái niệm** (Bắt đầu ↔ Trigger, Mã ↔ Code, NẾU
 
 ## 7. Chuẩn bị chung của giảng viên
 
-- Tài khoản: n8n Cloud, Telegram + BotFather, Discord, Google (riêng cho khóa), Airtable, Google AI Studio (Gemini), Dify Cloud + chatbot đã xuất bản, Meta Developer (demo).
+- Tài khoản: n8n Cloud, Telegram + BotFather, Discord, Google (riêng cho khóa), Google AI Studio (Gemini), Dify Cloud + chatbot đã xuất bản, Meta Developer (demo).
 - Học viên đăng ký n8n Cloud **sát Buổi 1** (bản thử có thời hạn và giới hạn lần chạy).
 - Làm **thử toàn bộ lab** trước (kế hoạch 7 ngày ở mục C của cẩm nang).
 - Mỗi buổi in/gửi: phiếu lab + bộ dữ liệu giả + đáp án (chỉ giảng viên).

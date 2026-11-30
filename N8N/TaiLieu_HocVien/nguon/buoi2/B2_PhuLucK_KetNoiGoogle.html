@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục K · Tự tạo hồ sơ ứng dụng Google cho n8n - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục K · Tự tạo hồ sơ ứng dụng Google cho n8n</h1><div class="sub">Bài tùy chọn, khoảng 30 phút, làm một lần trên n8n cài trên máy bạn</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Khi nào bạn cần phần này?</h2>
+<p>Trên lớp, bạn kết nối Google bằng <b>hồ sơ ứng dụng của lớp</b> do giảng viên tạo. Hồ sơ đó sẽ <b>đóng sau Buổi 4</b> (Buổi 5 lớp chuyển lên n8n Cloud). Nếu sau đó bạn vẫn muốn n8n <b>cài trên máy</b> đọc ghi Google Sheets và gửi Gmail, bạn tự tạo một hồ sơ riêng theo hướng dẫn này. Miễn phí, chỉ làm <b>một lần</b>.</p>
+<pre class="diagram"> ① Tạo project ─► ② Bật 3 API ─► ③ Màn hình đồng ý + Test users
+                                              │
+ ⑥ n8n: Sign in with Google ◄─ ⑤ Copy Client ID, Secret ◄─ ④ Tạo OAuth client + Redirect URI</pre>
+<div class="box"><p>Giao diện Google Cloud thay đổi thường xuyên. Nếu tên nút khác hướng dẫn, tìm chữ gần giống. Kẹt quá 10 phút ở một bước: chụp <b>thông báo lỗi</b> (che email) gửi nhóm lớp.</p></div>
+<h2>Trước khi bắt đầu</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Cần có</th></tr></thead><tbody><tr><td>☐</td><td>Tài khoản Google của bạn, đã đăng nhập trên trình duyệt</td></tr><tr><td>☐</td><td>n8n đang chạy ở <code>http://localhost:5678</code></td></tr></tbody></table>
+<h2>① Tạo project</h2>
+<ol><li>Mở <code>console.cloud.google.com</code>. Lần đầu: đồng ý điều khoản.</li><li>Bấm ô chọn project ở thanh trên cùng → <b>New project</b> (Dự án mới).</li><li>Project name: <code>n8n-LaNho</code> → <b>Create</b>. Chờ vài giây, chọn project vừa tạo (tên hiện ở thanh trên cùng).</li></ol>
+<h2>② Bật 3 API</h2>
+<ol><li>Menu ☰ → <b>APIs &amp; Services</b> → <b>Library</b>.</li><li>Tìm và bấm <b>Enable</b> cho từng API: <b>Google Sheets API</b>, <b>Google Drive API</b>, <b>Gmail API</b>.</li></ol>
+<div class="box"><p>Drive API cần để n8n hiện <b>danh sách file Sheet</b> cho bạn chọn.</p></div>
+<h2>③ Màn hình đồng ý và Test users</h2>
+<ol><li>Menu ☰ → <b>APIs &amp; Services</b> → <b>OAuth consent screen</b> (giao diện mới có thể tên <b>Google Auth Platform</b>) → <b>Get started</b>.</li><li><b>App name:</b> <code>n8n LaNho</code>. <b>User support email:</b> email của bạn. → Next.</li><li><b>Audience:</b> chọn <b>External</b> → Next.</li><li><b>Contact information:</b> email của bạn → Next → đồng ý chính sách → <b>Create</b>.</li><li>Vào mục <b>Audience</b> → <b>Test users</b> → <b>Add users</b> → nhập <b>email Google của bạn</b> → Save.</li></ol>
+<div class="box"><p>Bước 5 rất hay bị quên. Thiếu nó, lúc đăng nhập sẽ bị chặn (<code>access_blocked</code>).</p></div>
+<h2>④ Tạo OAuth client và khai Redirect URI</h2>
+<ol><li>Mở n8n ở tab khác: <b>Overview → Credentials → Create credential</b> → tìm <code>google sheets</code> → chọn <b>Google Sheets OAuth2 API</b>. Cửa sổ credential có dòng <b>OAuth Redirect URL</b>, thường là <code>http://localhost:5678/rest/oauth2-credential/callback</code>. Bấm để <b>copy</b>. Để cửa sổ này mở.</li><li>Quay lại Google Cloud: mục <b>Clients</b> (hoặc <b>APIs &amp; Services → Credentials → Create credentials → OAuth client ID</b>).</li><li><b>Application type:</b> <b>Web application</b>. Name: <code>n8n local</code>.</li><li><b>Authorized redirect URIs</b> → <b>Add URI</b> → <b>dán</b> địa chỉ vừa copy. Không gõ tay.</li><li>Bấm <b>Create</b>.</li></ol>
+<h2>⑤ Copy Client ID và Client Secret</h2>
+<ol><li>Google hiện <b>Client ID</b> và <b>Client Secret</b>. Copy cả hai (có thể chỉ hiện Secret <b>một lần</b>: bấm tải file JSON để giữ, cất ở chỗ riêng tư).</li><li>Không chụp màn hình, không dán vào nhóm chat.</li></ol>
+<h2>⑥ Chuyển credential sang hồ sơ của bạn</h2>
+<ol><li>Mở credential <code>GoogleSheets_LaNho</code> đang có trong n8n. Thay <b>Client ID</b> và <b>Client Secret</b> của lớp bằng của bạn.</li><li>Bấm <b>Sign in with Google</b> → chọn tài khoản → <i>"Google hasn't verified this app"</i> bấm <b>Continue</b> (ứng dụng là của chính bạn) → tick quyền → <b>Continue</b>.</li><li><b>Save</b>. Làm y hệt với <code>Gmail_LaNho</code> (và <code>GoogleSheetsTrigger_LaNho</code> nếu đã làm bài 2).</li></ol>
+<div class="box"><p>Một hồ sơ ứng dụng, nhiều credential. Workflow không cần sửa gì: chúng vẫn dùng đúng tên credential cũ.</p></div>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>redirect_uri_mismatch</code></td><td>Redirect URI ở Google khác n8n. Copy lại từ cửa sổ credential n8n, dán vào client</td></tr><tr><td><code>access_blocked</code></td><td>Thêm email vào <b>Test users</b> (bước ③.5)</td></tr><tr><td>"API has not been used in project..."</td><td>Bật đủ 3 API (bước ②), chờ 1–2 phút</td></tr><tr><td>Ô Document hoặc ô Sheet báo <b>403 - Forbidden</b>, <i>"Google ... API has not been used..."</i></td><td>Bật <b>đúng API có tên trong thông báo</b> (ô Document: Drive API; ô Sheet: Sheets API; node Gmail: Gmail API). Bấm link trong thông báo → Enable, chờ 1–2 phút, mở lại node</td></tr><tr><td><code>invalid_grant</code> sau khoảng 7 ngày</td><td>Hồ sơ ở chế độ Testing nên thẻ hết hạn. Mở credential, Sign in with Google lại</td></tr></tbody></table>
+</body></html>

@@ -69,8 +69,8 @@ Thư mục `N8N/DuAn_CuaHang/DuLieu/`:
 
 | | **Mức Lõi** (làm trước) | **Mức Đầy đủ** (nâng cấp theo từng tuần) |
 |---|---|---|
-| Tài khoản | Telegram, Discord, khóa Gemini (Google AI Studio) | Thêm Google (Sheets, Gmail), Airtable, Dify, Meta |
-| Nơi lưu dữ liệu | Data table của n8n, hoặc không lưu (chỉ gửi Telegram) | Google Sheets, Airtable |
+| Tài khoản | Telegram, Discord, khóa Gemini (Google AI Studio) | Thêm Google (Sheets, Gmail), Dify, Meta |
+| Nơi lưu dữ liệu | Data table của n8n, hoặc không lưu (chỉ gửi Telegram) | Google Sheets |
 | Đưa dữ liệu vào | Dán JSON vào node Edit Fields/Code | Đọc từ Google Sheets |
 | Chatbot B5 | Webhook + curl, AI Agent của n8n | Thêm gọi Dify; Messenger |
 | Lưu ý | Chạy được trên local và Cloud | Cần OAuth, chờ duyệt |
@@ -107,7 +107,7 @@ On form submission → Edit Fields (chuẩn hóa) → [Lưu] → [Gửi xác nh�
 | Form | `ho`, `ten`, `email`, `sdt`, `san_pham_quan_tam` (Dropdown), `ngay_nhan_uu_dai` (Date). Nhãn không dấu |
 | Edit Fields | `fullName` ghép họ tên; `phone` bỏ khoảng trắng; `ngayUuDai` đổi sang ISO; `createdAt` = `{{ $now.toISO() }}` |
 | Mức Lõi | Form → Edit Fields → Telegram báo "có khách mới". Lưu vào Data table nếu có |
-| Mức Đầy đủ | Thêm Google Sheets (Append), Airtable (Create), Gmail xác nhận |
+| Mức Đầy đủ | Thêm Google Sheets (Append or update, chống trùng theo email), Gmail xác nhận. Khóa không dùng Airtable (chốt 30/11/2026) |
 | Khái niệm | Data mapping, CRUD, Test URL |
 | Lỗi nên cho gặp | Nhãn form có dấu (`$json['Họ']`); trường trống; (Đầy đủ) OAuth `redirect_uri_mismatch` |
 | Đạt khi | Điền form xong có tin Telegram với đúng `fullName`; (Đầy đủ) có dòng trong Sheets |
@@ -141,7 +141,7 @@ Email/Form/dữ liệu mẫu → Code (làm sạch HTML, bỏ chữ ký, bỏ tr
 | Mục | Nội dung |
 |---|---|
 | Mức Lõi | Dữ liệu từ `khieu_nai_10.json` (dán vào Code/Edit Fields), AI node với khóa Gemini, báo qua Telegram |
-| Mức Đầy đủ | Gmail Trigger thật, lưu Sheets/Airtable |
+| Mức Đầy đủ | Gmail Trigger thật, lưu Google Sheets |
 | Khái niệm | HTTP Request vs AI node, system message, prompt template, ép đầu ra JSON, rate limit, timeout, retry, che dữ liệu nhạy cảm |
 | Lỗi nên cho gặp | Không làm sạch HTML (token tăng); AI trả JSON kèm chữ thừa; Rate limit 429 (khi chạy cả 10 email liên tiếp) |
 | Đạt khi | Khớp tương đối với bảng ở mục 3; không có số thẻ trong dữ liệu gửi AI |

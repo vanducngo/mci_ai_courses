@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng chiếu Buổi 2 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+
+  @page { size: A4 landscape; margin: 10mm 14mm 14mm 14mm; }
+  body { font-size: 14pt; line-height: 1.4; }
+  .head { padding: 10px 18px; }
+  .head h1 { font-size: 18pt; margin: 2px 0; }
+  .meta { display: none; }
+  h2 { font-size: 21pt; margin: 0 0 10px; }
+  h2 ~ h2 { break-before: page; }
+  .head + .meta + h2 { margin-top: 12px; }
+  table { font-size: 13.5pt; }
+  th, td { padding: 7px 12px; }
+  code { font-size: 12.5pt; }
+  pre { font-size: 15pt; }
+  pre.diagram { font-size: 16pt; }
+  .box { font-size: 13.5pt; padding: 8px 14px; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Bảng chiếu Buổi 2</h1><div class="sub">Các bảng chiếu song song với slide</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Slide 4 · Data mapping: chép phiếu của khách sang sổ của shop</h2>
+<table class="keep"><thead><tr><th>Form (nguồn)</th><th>Khách gõ</th><th>Sổ (đích)</th><th>Lưu thành</th><th>Việc phải làm</th></tr></thead><tbody><tr><td><code>Họ</code> + <code>Tên</code></td><td><code>  nguyễn</code> + <code>thị LAN </code></td><td><code>fullName</code></td><td><code>Nguyễn Thị Lan</code></td><td><b>Ghép</b>, bỏ khoảng trắng, viết hoa chữ đầu</td></tr><tr><td><code>Email</code></td><td><code>  Lan.Nguyen@Gmail.com</code></td><td><code>email</code></td><td><code>lan.nguyen@gmail.com</code></td><td>Bỏ khoảng trắng, <b>chữ thường</b></td></tr><tr><td><code>Số điện thoại</code></td><td><code>090.123.4567</code></td><td><code>phone</code></td><td><code>0901234567</code></td><td><b>Chỉ giữ chữ số</b></td></tr><tr><td><code>Sản phẩm quan tâm</code></td><td><code>Bộ ấm trà</code></td><td><code>sanPham</code></td><td><code>Bộ ấm trà</code></td><td><b>Đổi tên</b></td></tr><tr><td><code>Ngày nhận ưu đãi</code></td><td>chọn trên lịch</td><td><code>ngayUuDai</code></td><td><code>2026-12-05</code></td><td>Giữ <b>ISO</b></td></tr><tr><td>(không có)</td><td></td><td><code>createdAt</code></td><td>giờ xử lý</td><td><b>Thêm</b></td></tr><tr><td>(không có)</td><td></td><td><code>trangThai</code></td><td><code>Mới</code></td><td><b>Thêm</b></td></tr></tbody></table>
+<div class="box"><p><b>Quy tắc ngày:</b> cất vào sổ thì dùng <b>ISO</b> <code>2026-12-05</code>; viết cho người đọc thì dùng <code>05/12/2026</code>.</p></div>
+<h2>Slide 6 · Edit Fields làm 4 việc</h2>
+<table class="keep"><thead><tr><th>Việc</th><th>Làm thế nào</th><th>Ví dụ</th></tr></thead><tbody><tr><td><b>Bỏ trường thừa</b></td><td><b>Tắt</b> <i>Include Other Input Fields</i></td><td>Bỏ <code>submittedAt</code>, <code>formMode</code></td></tr><tr><td><b>Đổi tên</b></td><td>Trường mới, tên theo đích, giá trị kéo từ trường cũ</td><td><code>Sản phẩm quan tâm</code> → <code>sanPham</code></td></tr><tr><td><b>Ghép, tính</b></td><td>Biểu thức <code>{{ }}</code></td><td><code>fullName</code> = Họ + Tên</td></tr><tr><td><b>Ép kiểu</b></td><td>Chọn <b>Type</b>: String, Number, Boolean...</td><td><code>phone</code> là <b>String</b></td></tr></tbody></table>
+<div class="box"><p><b>Số điện thoại là chữ, không phải số.</b> Lưu kiểu số sẽ mất số 0 đầu. Thứ gì không cộng trừ nhân chia thì lưu là chữ.</p></div>
+<h2>Slide 8 · CRUD trong Google Sheets</h2>
+<table class="keep"><thead><tr><th>CRUD</th><th>Node Google Sheets</th><th>Cần biết "dòng nào"?</th></tr></thead><tbody><tr><td><b>Create</b> (thêm)</td><td>Append row in sheet</td><td>Không: thêm vào cuối</td></tr><tr><td><b>Read</b> (đọc)</td><td>Get row(s) in sheet</td><td>Lọc theo điều kiện</td></tr><tr><td><b>Update</b> (sửa)</td><td>Update row in sheet</td><td><b>Có</b>: cột khóa (Column to match on)</td></tr><tr><td><b>Delete</b> (xóa)</td><td>Delete rows or columns</td><td><b>Có</b></td></tr><tr><td>Chống trùng</td><td>Append or update row in sheet</td><td><b>Có</b>: cột so trùng (<code>email</code>)</td></tr></tbody></table>
+<div class="box"><p><b>Cột khóa:</b> cột mà mỗi dòng một giá trị, không trùng: email, số điện thoại, mã đơn. Sửa theo tên là sửa nhầm.</p></div>
+<h2>Slide 9 · Google Sheets hay Airtable?</h2>
+<table class="keep"><thead><tr><th></th><th>Google Sheets</th><th>Airtable</th></tr></thead><tbody><tr><td>Giống</td><td>Tờ giấy kẻ ô</td><td>Cuốn sổ có mẫu in sẵn</td></tr><tr><td>Kiểu cột</td><td>Lỏng, ghi gì cũng được</td><td><b>Chặt</b>: sai kiểu là báo lỗi</td></tr><tr><td>Liên kết bảng</td><td>VLOOKUP</td><td>Linked Record</td></tr><tr><td>Chi phí</td><td><b>Miễn phí</b></td><td>Bản miễn phí có giới hạn; gói trả phí theo người dùng mỗi tháng</td></tr><tr><td>Ai dùng được</td><td><b>Ai cũng quen</b></td><td>Ở Việt Nam ít người biết</td></tr><tr><td>Kết nối n8n</td><td>OAuth Google</td><td>Token</td></tr><tr><td>Hợp với</td><td>Shop nhỏ, ghi nhanh, báo cáo, chia sẻ</td><td>Đội làm dữ liệu, nhiều bảng</td></tr></tbody></table>
+<div class="box"><p><b>Lá Nhỏ Store dùng Google Sheets.</b> Sheets lỏng, nên <b>n8n gác cửa</b>: làm sạch ở <code>Chuan_Hoa</code> trước khi ghi.</p></div>
+<h2>Slide 15 · Sơ đồ 02_DangKy</h2>
+<pre class="diagram">                                  ┌──► [Luu_Sheets]         Sheets
+                                  ├──► [Bao_Telegram]       Telegram riêng
+[Form_DangKy] ──► [Chuan_Hoa] ────┼──► [Bao_Nhom_Telegram]  Telegram nhóm
+                                  ├──► [Gui_Email]          Gmail
+                                  └──► [Gui_Zalo]           Zalo (Lab D)</pre>
+<table class="keep"><thead><tr><th>Slide vẽ</th><th>Lớp mình làm</th><th>Vì sao</th></tr></thead><tbody><tr><td>Google Form</td><td><b>Form của n8n</b></td><td>n8n không có trigger riêng cho Google Forms. Google Form là bài về nhà</td></tr><tr><td>Lưu trữ đôi: Sheets và Airtable</td><td><b>Chỉ Google Sheets</b>, có chống trùng</td><td>Miễn phí, ai cũng quen; Airtable tốn phí, ít người dùng</td></tr><tr><td>Nối thành một hàng</td><td><b>Song song từ <code>Chuan_Hoa</code></b></td><td><code>$json</code> là node ngay trước; mọi nhánh nhận cùng dữ liệu sạch</td></tr><tr><td>Chỉ email cho khách</td><td>Thêm <b>Telegram</b> (riêng, nhóm) và <b>Zalo</b> cho shop</td><td>Shop cần biết có khách mới; cả đội thấy trong nhóm</td></tr></tbody></table>
+<h2>Ngoài đời: chọn form nào?</h2>
+<table class="keep"><thead><tr><th></th><th><b>Google Form</b></th><th><b>Form của n8n</b></th></tr></thead><tbody><tr><td>Hợp với</td><td><b>Khách bên ngoài</b>: đăng ký, khảo sát, phản hồi</td><td><b>Việc nội bộ</b>: báo cáo, đề xuất, báo sự cố, xin nghỉ</td></tr><tr><td>n8n nhận dữ liệu</td><td>Qua Google Sheet, chậm khoảng <b>1 phút</b></td><td><b>Ngay lập tức</b></td></tr><tr><td>Khi n8n tắt</td><td>Câu trả lời <b>vẫn lưu</b> vào Sheet</td><td>Form không mở được</td></tr><tr><td>Trả kết quả ngay sau khi nộp</td><td>Không</td><td><b>Có</b></td></tr><tr><td>Cần tài khoản Google</td><td>Có</td><td>Không</td></tr><tr><td>Chạy trên n8n cài ở máy</td><td>Được (bài về nhà số 2)</td><td>Được, nhưng chỉ máy bạn mở form</td></tr></tbody></table>
+<h3 class="step">Khách bên ngoài → Google Form. Việc nội bộ cần chạy ngay → form n8n. Phần xử lý phía sau giống hệt nhau.</h3>
+<h2>Lab D · Zalo: HTTP Request điền 3 thứ</h2>
+<table class="keep"><thead><tr><th>Lá thư</th><th>Ô trong node HTTP Request</th><th>Gửi Zalo</th></tr></thead><tbody><tr><td><b>Địa chỉ</b></td><td>URL</td><td><code>https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</code></td></tr><tr><td><b>Cách gửi</b></td><td>Method</td><td><code>POST</code></td></tr><tr><td><b>Gửi cho ai</b></td><td>Body: <code>chat_id</code></td><td>Mã của người đã nhắn bot</td></tr><tr><td><b>Gửi gì</b></td><td>Body: <code>text</code></td><td>Nội dung như tin Telegram</td></tr></tbody></table>
+<div class="box"><p><b>Không có node sẵn thì tự viết phiếu.</b> Nhóm Zalo: tính năng còn thử nghiệm (Beta). Gói miễn phí: 3 bot, 50 người dùng mỗi bot, 3.000 tin/tháng. Token nằm trong URL: file JSON có token.</p></div>
+</body></html>

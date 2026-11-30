@@ -17,12 +17,13 @@
 | `Slide/n8n - Buổi N.pdf` | Slide gốc 6 buổi (không sửa được, chỉ đọc) |
 | `TaiLieu_GiangVien/00_DeCuong_n8n.md` | Đề cương cả khóa |
 | `TaiLieu_GiangVien/n8n_B1_KichBan_DayDu.md` | **Kịch bản Buổi 1 bản chính** (thay cho TheoSlide, ChiTiet, ChiTiet_2, Note). Chứa luôn các phụ lục A–J |
-| `TaiLieu_GiangVien/n8n_B{2..6}_GiaoAn.md` | Giáo án Buổi 2–6 (bản cũ, chưa viết kịch bản đầy đủ) |
+| `TaiLieu_GiangVien/n8n_B2_KichBan_DayDu.md` | **Kịch bản Buổi 2 bản chính** (cùng khuôn B1, viết lại 30/11/2026): Phần 0 (0.3 lý do bỏ Airtable, 0.4 Zalo) + slide 1–20 + **Lab D Zalo (có điều kiện, mốc 02:10)** + phụ lục A–L (E2 = Lab trên n8n Cloud, L = nhóm Telegram + Zalo Bot). 5 nhánh: `Luu_Sheets`, `Bao_Telegram`, `Bao_Nhom_Telegram`, `Gui_Email`, `Gui_Zalo`. Workflow `02_DangKy`: Form → `Chuan_Hoa` → Google Sheets (Append or update theo `email`) + Telegram + Gmail, **mọi học viên làm trên lớp**. **Không dùng Airtable** (chốt 30/11/2026). OAuth Google bằng **client chung của lớp** do GV tạo (thêm email học viên vào Test users trước buổi); Phụ lục K = học viên tự tạo client riêng (tùy chọn), GV đóng client lớp sau Buổi 4 |
+| `TaiLieu_GiangVien/n8n_B{2..6}_GiaoAn.md` | Giáo án Buổi 2–6 (bản cũ; B2 đã có kịch bản đầy đủ) |
 | `TaiLieu_GiangVien/n8n_DuAn_LaNhoStore.md` | Thiết kế dự án Lá Nhỏ Store, hai mức Lõi / Đầy đủ |
 | `TaiLieu_GiangVien/n8n_HuongDan_TuDau_Project.md` | Hướng dẫn làm từng workflow đã chạy thật |
 | `TaiLieu_GiangVien/n8n_CamNang_GiangVien.md` | Cẩm nang kiến thức nền |
 | `DuAn_CuaHang/DuLieu/` | Dữ liệu giả cho lab (đơn hàng, khiếu nại, bài viết) |
-| `TaiLieu_HocVien/Buoi1/*.pdf` | PDF gửi học viên Buổi 1 (tạo bằng script, **không sửa tay**) |
+| `TaiLieu_HocVien/Buoi1/*.pdf`, `Buoi2/*.pdf` | PDF gửi học viên Buổi 1, 2 (tạo bằng script, **không sửa tay**) |
 | `TaiLieu_HocVien/nguon/` | Nguồn HTML + script tạo PDF |
 
 ## Kịch bản Buổi 1: cấu trúc
@@ -45,7 +46,8 @@ Nguyên tắc nội dung:
 Các đoạn trong kịch bản nằm giữa `<!-- PDF: TenFile | Tiêu đề | Phụ đề [| chieu] -->` và `<!-- /PDF -->` được xuất thành PDF. `| chieu` = khổ ngang, chữ to, mỗi mục `###` một trang.
 
 ```bash
-~/AppData/Roaming/fnm/node-versions/v24.22.3/installation/node.exe N8N/TaiLieu_HocVien/nguon/build_phuluc_b1.js
+~/AppData/Roaming/fnm/node-versions/v24.22.3/installation/node.exe N8N/TaiLieu_HocVien/nguon/build_phuluc_b1.js   # Buổi 1
+~/AppData/Roaming/fnm/node-versions/v24.22.3/installation/node.exe N8N/TaiLieu_HocVien/nguon/build_phuluc_b2.js   # Buổi 2
 ```
 
 - `node` **không có trên PATH**, phải gọi đường dẫn fnm như trên. Máy **không có Python**.
@@ -59,8 +61,16 @@ Các đoạn trong kịch bản nằm giữa `<!-- PDF: TenFile | Tiêu đề | 
 - **Phụ lục I** còn ~16 điểm chưa kiểm chứng trên 2.48.7 (Unpublish, mục tải JSON, Include Other Input Fields, tên tùy chọn Append n8n Attribution, lệnh `n8n user-management:reset`, ...).
 - **Lỗi slide 6:** tiêu đề "3 Lỗi Phổ Biến Khi Đồng Bộ Dữ Liệu" không khớp nội dung "0 ĐỒNG" — cần báo người làm slide.
 - **n8n 3.0:** Migration Report trên máy GV: workflow `01_ThongBao` tương thích; tab Instance issues có 4 mục chưa xem.
-- Buổi 2–6 chưa có kịch bản đầy đủ và PDF phụ lục như Buổi 1.
+- Buổi 3–6 chưa có kịch bản đầy đủ và PDF phụ lục. Kịch bản B2 viết 27/11/2026, **chưa dạy thử**; Phụ lục I của B2 liệt kê ~27 điểm cần xác nhận trên 2.48.7 (client OAuth chung chạy được với tài khoản học viên, Cell Format mặc định của node Sheets, tên thao tác Append or update / Column to match on, toTitleCase tiếng Việt, giao diện Google Cloud). Chưa có `02_DangKy_Mau.json`.
 - Chưa commit các tài liệu mới vào git (chỉ commit khi người dùng yêu cầu).
+
+## Phản hồi từ lớp học (lớp đầu, ghi 28/11/2026)
+
+- **Học viên muốn học công cụ hay dùng ngoài đời thật** (Zalo, Google Form, ...). Khi viết kịch bản B3–B6: mỗi lần dùng công cụ "lớp học" (Telegram, form n8n) thì nói rõ ngoài đời người ta dùng gì, nối vào n8n thế nào, và để đường đi thực tế làm demo hoặc bài về nhà.
+- B1 hỏi "gửi tin về Zalo": đã trả lời ở slide 19 (❓) + Phụ lục B (Zalo Bot / OA + ZNS / Zalo cá nhân). **Đã chốt (28/11/2026): demo Zalo Bot bằng HTTP Request ở Buổi 3**, mục 6b của `n8n_B3_GiaoAn.md` (01:40–01:45, lấy 5' từ phần Loop; workflow `03_DemoZalo` giảng viên làm sẵn). Đây là lần đầu học viên gặp HTTP Request; B4 slide 4 nối lại. Khi viết kịch bản đầy đủ B3 phải giữ phần này. Lưu ý: token Zalo Bot nằm trong URL nên file JSON có token.
+- **Zalo: giảng viên chưa từng làm, muốn thử trước khi hứa.** Tài liệu thử: `TaiLieu_GiangVien/n8n_B2_B3_Zalo_Try.md` → `TaiLieu_GiangVien/B2_B3_Zalo_Try.pdf` (build bằng `build_phuluc_b2.js <md> <pdfDir> <htmlDir> "<nhãn Buổi>"`, lệnh đầy đủ ở đầu file md). Đề xuất: demo B3 thành nhánh thứ 4 `Gui_Zalo` của `02_DangKy`; chỉ sửa giáo án B3 sau khi GV thử xong và ghi bảng kết quả.
+- **30/11/2026: GV đã thử thành công** tạo Zalo Bot (trên app điện thoại; Zalo PC không tìm được OA) và gửi tin bằng HTTP Request `sendMessage` từ n8n local. getUpdates trả `408 Request timeout` nếu không có tin mới trong ~30 giây (bấm Execute trước rồi nhắn bot). Còn chưa thử: gửi vào nhóm, gửi cho người chưa nhắn bot, nhánh `Gui_Zalo` trong `02_DangKy`.
+- B2 hỏi "form n8n ngoài đời dùng làm gì, thay Google Form được không": đã thêm phần "Ngoài đời" ở slide 15 (slide 15 thành 5 phút, slide 20 còn 8 phút, lab dời 2 phút), bảng chiếu trang 6, Phụ lục B.
 
 ## Cách làm việc với người dùng
 

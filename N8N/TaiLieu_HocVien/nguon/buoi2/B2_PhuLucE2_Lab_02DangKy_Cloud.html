@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục E2 · Làm Lab 02_DangKy trên n8n Cloud - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục E2 · Làm Lab 02_DangKy trên n8n Cloud</h1><div class="sub">Dành cho bạn chưa cài được n8n trên máy</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Trước hết: hạn dùng thử</h2>
+<p>n8n Cloud cho <b>dùng thử 14 ngày</b>, tối đa <b>1.000 lần chạy</b> (theo trang giá n8n ngày 23/11/2026). Khóa học dự kiến dùng Cloud ở Buổi 5–6, nên nếu bạn đăng ký từ bây giờ, <b>bản dùng thử sẽ hết trước Buổi 5</b>.</p>
+<table class="keep"><thead><tr><th>Lựa chọn</th><th>Nên làm khi</th></tr></thead><tbody><tr><td><b>Dùng Cloud cho Buổi 2, đồng thời nhờ giảng viên cài n8n trên máy trước Buổi 3</b></td><td>Khuyến khích. Gửi giảng viên ảnh chụp lỗi lúc cài (che thông tin cá nhân)</td></tr><tr><td>Tiếp tục Cloud, trả gói <b>Starter</b> khi hết hạn (khoảng 20€/tháng, trả theo năm)</td><td>Bạn định dùng n8n lâu dài cho công việc</td></tr></tbody></table>
+<div class="box"><p>Workflow làm trên Cloud <b>tải về được</b> (file JSON) và <b>mở lại được</b> trên n8n cài ở máy sau này. Cuối mỗi buổi nhớ tải file.</p></div>
+<h2>Khác gì so với n8n trên máy?</h2>
+<table class="keep"><thead><tr><th></th><th>n8n trên máy (Phụ lục E)</th><th><b>n8n Cloud (phụ lục này)</b></th></tr></thead><tbody><tr><td>Địa chỉ</td><td><code>http://localhost:5678</code></td><td><code>https://&lt;tên-của-bạn&gt;.app.n8n.cloud</code></td></tr><tr><td>Kết nối Google</td><td>Hồ sơ ứng dụng của lớp: dán Client ID, Client Secret</td><td>Thường chỉ cần bấm <b>Sign in with Google</b> <code>[chưa kiểm chứng]</code></td></tr><tr><td>Link form</td><td>Chỉ máy bạn mở được</td><td><b>Ai có link cũng mở được</b>, kể cả điện thoại</td></tr><tr><td>Tắt máy tính</td><td>Workflow dừng</td><td>Workflow đã Publish <b>vẫn chạy</b></td></tr><tr><td>Giới hạn</td><td>Không giới hạn số lần chạy</td><td>14 ngày, 1.000 lần chạy</td></tr><tr><td>Dữ liệu nằm ở</td><td>Máy của bạn</td><td>Máy chủ của n8n</td></tr><tr><td>Telegram, Gmail, Sheets, Zalo</td><td>Như nhau</td><td>Như nhau</td></tr></tbody></table>
+<h2>Bước 0 · Đăng ký và vào n8n Cloud</h2>
+<ol><li>Vào trang <code>n8n.io</code> → nút đăng ký dùng thử (<b>Get started</b> / <b>Start free trial</b>) <code>[chưa kiểm chứng tên nút]</code>.</li><li>Nhập email (dùng <b>đúng Gmail</b> bạn dùng cho khóa học), mật khẩu, và <b>tên workspace</b>: tên này thành địa chỉ <code>https://&lt;tên&gt;.app.n8n.cloud</code>. Đặt ngắn, không dấu, ví dụ <code>lanho-lan</code>.</li><li>Xác nhận email, đăng nhập. Màn hình chính giống trang Overview của Buổi 1.</li><li>Nếu Buổi 1 bạn chưa có <code>01_ThongBao</code>: làm lại theo Phụ lục E Buổi 1 (credential <code>Telegram_LaNho</code>) trước khi vào Lab này.</li></ol>
+<div class="box"><p>Đặt múi giờ Việt Nam để giờ trong dữ liệu không bị lệch: trong workflow, menu <code>...</code> → <b>Settings</b> → <b>Timezone</b> → <code>Asia/Ho_Chi_Minh</code> <code>[chưa kiểm chứng: trên Cloud có thể đặt chung cho cả workspace ở trang quản trị]</code>.</p></div>
+<h2>Bước 1 · Kết nối Google Sheets (Cloud)</h2>
+<ol><li><b>Overview</b> → <b>Credentials</b> → <b>Create credential</b> → tìm <code>google sheets</code> → <b>Google Sheets OAuth2 API</b>.</li><li>Trường hợp A (thường gặp trên Cloud): cửa sổ chỉ có nút <b>Sign in with Google</b>. Bấm → chọn tài khoản → <b>Continue</b> → tick quyền → <b>Continue</b>.</li><li>Trường hợp B: cửa sổ đòi <b>Client ID</b> và <b>Client Secret</b>. Hồ sơ ứng dụng của lớp chỉ khai địa chỉ <code>localhost</code>, nên <b>không dùng được</b> cho Cloud. Chép dòng <b>OAuth Redirect URL</b> trong cửa sổ (dạng <code>https://&lt;tên&gt;.app.n8n.cloud/rest/oauth2-credential/callback</code>) gửi giảng viên để được thêm vào hồ sơ của lớp; hoặc tự tạo hồ sơ riêng theo Phụ lục K, ở bước ④ dán địa chỉ này.</li><li>Đổi tên credential: <code>GoogleSheets_LaNho</code> → <b>Save</b>.</li></ol>
+<h2>Bước 2 · Kết nối Gmail (Cloud)</h2>
+<p>Như Bước 1, chọn loại <b>Gmail OAuth2 API</b>, đặt tên <code>Gmail_LaNho</code>.</p>
+<h2>Bước 3 · Tạo Sheet LaNho_KhachHang</h2>
+<p>Giống hệt Phụ lục E <b>Bước 2</b>: tạo bản sao Sheet mẫu (hoặc tự tạo), tab <code>DangKy</code>, hàng 1 có 7 tiêu đề <code>fullName</code>, <code>email</code>, <code>phone</code>, <code>sanPham</code>, <code>ngayUuDai</code>, <code>createdAt</code>, <code>trangThai</code>; cột C và E định dạng <b>Văn bản thuần túy</b>.</p>
+<h2>Bước 4 đến 10 · Dựng workflow</h2>
+<p>Làm <b>giống hệt Phụ lục E</b> từ Bước 4 (workflow và form) đến Bước 10 (chạy trọn luồng), và Phụ lục L nếu thêm nhóm Telegram, Zalo. Chỉ khác mấy chỗ sau:</p>
+<table class="keep"><thead><tr><th>Ở bước</th><th>Trên Cloud</th></tr></thead><tbody><tr><td>Bước 4 · Form, Execute step</td><td>Form mở ở địa chỉ <code>https://&lt;tên&gt;.app.n8n.cloud/form-test/...</code>. <b>Mở được trên điện thoại</b>: copy Test URL gửi sang điện thoại, điền thử bằng điện thoại cho giống khách thật</td></tr><tr><td>Bước 5 · <code>createdAt</code></td><td>Giờ theo múi giờ đã đặt ở Bước 0</td></tr><tr><td>Bước 6 · Node Google Sheets</td><td>Nếu ô Document hoặc ô Sheet báo <b>403 - Forbidden</b>: xem bảng lỗi bên dưới</td></tr><tr><td>Bước 10 · Chạy trọn luồng</td><td>Mỗi lần chạy có thể tính vào hạn mức 1.000 lần. Thử vài lần là đủ</td></tr><tr><td>Phụ lục L · Zalo</td><td>Như trên máy: n8n Cloud gọi ra máy chủ Zalo bình thường</td></tr></tbody></table>
+<h2>Bước 11 · Lưu, tải file, và thử chạy thật (tùy chọn)</h2>
+<ol><li><b>Ctrl + S</b>. Menu <code>...</code> → <b>Download</b> → <code>02_DangKy.json</code>. Gửi giảng viên (có nhánh Zalo thì xóa token trong URL trước).</li><li>Thử chạy thật: bấm <b>Publish</b> → mở node <code>Form_DangKy</code>, copy <b>Production URL</b> → gửi cho bạn bè điền thử. Mở tab <b>Executions</b>: có lần chạy mà bạn không cần bấm gì.</li><li>Thử xong bấm <b>Unpublish</b>. Link chạy thật <b>ai có cũng gửi được</b>; để mở là người lạ có thể gửi rác vào Sheet của bạn và tiêu hạn mức lần chạy.</li></ol>
+<h2>Lỗi thường gặp trên Cloud</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Credential Google đòi Client ID, Secret</td><td>Workspace không có kết nối Google sẵn</td><td>Bước 1, trường hợp B</td></tr><tr><td><code>redirect_uri_mismatch</code></td><td>Dùng hồ sơ ứng dụng chưa khai địa chỉ Cloud của bạn</td><td>Gửi giảng viên dòng OAuth Redirect URL; hoặc tự tạo theo Phụ lục K</td></tr><tr><td><code>access_blocked</code></td><td>Dùng hồ sơ của lớp mà email chưa có trong danh sách</td><td>Nhắn giảng viên</td></tr><tr><td>Ô Document / ô Sheet báo <b>403 - Forbidden</b>, <i>"Google ... API has not been used in project"</i></td><td>Hồ sơ ứng dụng chưa bật API đó (thường chỉ gặp ở trường hợp B)</td><td>Hồ sơ của lớp: nhắn giảng viên. Hồ sơ riêng: bấm link trong thông báo → Enable</td></tr><tr><td>Gmail báo <i>"Forbidden - perhaps check your credentials?"</i> kèm <i>"Gmail API has not been used"</i></td><td>Như dòng trên, thiếu Gmail API</td><td>Như dòng trên</td></tr><tr><td>Không đăng nhập được Cloud sau 14 ngày</td><td>Hết hạn dùng thử</td><td>Xem mục đầu: cài n8n trên máy, hoặc trả gói</td></tr><tr><td>Có lần chạy lạ trong Executions</td><td>Form đang Publish, người khác gửi vào</td><td>Unpublish</td></tr></tbody></table>
+</body></html>

@@ -48,6 +48,8 @@ Mở bài: 🗣 *"Từ đầu khóa mình chưa dùng AI. Hôm nay đưa AI vào
 
 🗣 *"HTTP Request giống tự viết phiếu gửi nhà máy. Node AI giống có sẵn mẫu phiếu. Phần lớn dùng node AI."*
 
+↩ **Nối Buổi 3:** học viên đã thấy HTTP Request ở demo Zalo Bot (B3 mục 6b). 🗣 *"Nhớ Zalo tuần trước không? Không có node sẵn thì tự viết phiếu: địa chỉ, cách gửi, nội dung. Gọi AI bằng HTTP Request cũng y vậy, chỉ khác địa chỉ và nội dung."*
+
 **Slide 5 (3 mắt xích):** vẽ cái cây: **AI Agent** ở giữa, cắm **Chat Model** (bộ não), **Memory** (trí nhớ), **Tools** (tay chân).
 
 **Nối khóa Dify:** Chat Model ↔ chọn model ở ô LLM · Memory ↔ công tắc Bộ nhớ · Tools ↔ công cụ của ô Agent · Function Calling y hệt.

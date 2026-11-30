@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục E · Hướng dẫn Lab 02_DangKy - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 2"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục E · Hướng dẫn Lab 02_DangKy</h1><div class="sub">Tự làm lại workflow nhận form, làm sạch, lưu Google Sheets, báo Telegram, gửi Gmail</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>2 · Đồng bộ dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>30/11/2026</div></div>
+<h2>Trước khi bắt đầu</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Cần có</th></tr></thead><tbody><tr><td>☐</td><td>n8n đang chạy, mở được <code>http://localhost:5678</code></td></tr><tr><td>☐</td><td>Credential <code>Telegram_LaNho</code> (Buổi 1) và Chat ID của bạn</td></tr><tr><td>☐</td><td>Tài khoản Google đã gửi giảng viên, đăng nhập sẵn trên trình duyệt</td></tr><tr><td>☐</td><td><b>Client ID</b> và <b>Client Secret</b> của lớp (giảng viên gửi trong nhóm lớp), hoặc của riêng bạn nếu đã làm Phụ lục K</td></tr></tbody></table>
+<h3 class="step">Bạn sẽ làm ra:</h3>
+<pre class="diagram">                                  ┌──► [Luu_Sheets]     Google Sheets: lưu khách, chống trùng theo email
+[Form_DangKy] ──► [Chuan_Hoa] ────┼──► [Bao_Telegram]   Telegram: báo shop
+                                  └──► [Gui_Email]      Gmail: cảm ơn khách</pre>
+<h2>Bước 1 · Kết nối Google Sheets</h2>
+<ol><li>n8n → <b>Overview</b> → tab <b>Credentials</b> → <b>Create credential</b> → tìm <code>google sheets</code> → chọn <b>Google Sheets OAuth2 API</b>.</li><li>Kiểm tra dòng <b>OAuth Redirect URL</b> là <code>http://localhost:5678/rest/oauth2-credential/callback</code>.</li><li>Dán <b>Client ID</b> và <b>Client Secret</b>.</li><li>Bấm <b>Sign in with Google</b> → chọn đúng tài khoản → gặp <i>"Google hasn't verified this app"</i> bấm <b>Continue</b> → tick các quyền → <b>Continue</b>.</li><li>Đổi tên credential: <code>GoogleSheets_LaNho</code> → <b>Save</b>.</li></ol>
+<div class="box"><p>Bị <code>access_blocked</code>: email của bạn chưa có trong danh sách của lớp, hoặc bạn chọn nhầm tài khoản. Nhắn giảng viên.</p></div>
+<h2>Bước 2 · Tạo Sheet LaNho_KhachHang</h2>
+<ol><li>Mở link <b>Sheet mẫu</b> giảng viên gửi trong nhóm lớp → <b>Tệp → Tạo bản sao</b> → đặt tên <code>LaNho_KhachHang</code>.</li><li>Không có link mẫu: tạo bảng tính mới <code>LaNho_KhachHang</code>, đổi tên tab thành <code>DangKy</code>, gõ hàng 1 như bảng dưới.</li><li>Hàng 1 của tab <code>DangKy</code>, <b>gõ đúng từng chữ, kể cả chữ hoa</b>:</li></ol>
+<table class="keep"><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td><code>fullName</code></td><td><code>email</code></td><td><code>phone</code></td><td><code>sanPham</code></td><td><code>ngayUuDai</code></td><td><code>createdAt</code></td><td><code>trangThai</code></td></tr></tbody></table>
+<ol start="4"><li>Chọn cả cột <b>C</b> → <b>Định dạng → Số → Văn bản thuần túy</b>. Làm tương tự với cột <b>E</b>.</li></ol>
+<div class="box"><p>Không định dạng cột C thì Google Sheets tự xóa số 0 đầu của số điện thoại, không báo lỗi.</p></div>
+<h2>Bước 3 · Kết nối Gmail</h2>
+<ol><li><b>Credentials</b> → <b>Create credential</b> → tìm <code>gmail</code> → chọn <b>Gmail OAuth2 API</b>.</li><li>Dán <b>cùng Client ID và Client Secret</b> như Bước 1.</li><li><b>Sign in with Google</b> → cùng tài khoản → Continue → tick quyền → Continue.</li><li>Đổi tên: <code>Gmail_LaNho</code> → <b>Save</b>.</li></ol>
+<h2>Bước 4 · Workflow và form</h2>
+<ol><li>Overview → <b>Create workflow</b> → đổi tên <code>02_DangKy</code> → Ctrl + S.</li><li><b>Add first step</b> → <b>On form submission</b>.</li><li><b>Form Title:</b> <code>Đăng ký nhận ưu đãi Lá Nhỏ Store</code>. <b>Form Description:</b> <code>Để lại thông tin, Lá Nhỏ gửi bạn mã giảm 10% cho lần mua đầu.</code></li><li><b>Form Elements</b>, thêm 6 ô:</li></ol>
+<table class="keep"><thead><tr><th>Field Label</th><th>Element Type</th><th>Required</th></tr></thead><tbody><tr><td><code>Họ</code></td><td>Text</td><td>Bật</td></tr><tr><td><code>Tên</code></td><td>Text</td><td>Bật</td></tr><tr><td><code>Email</code></td><td>Email</td><td>Bật</td></tr><tr><td><code>Số điện thoại</code></td><td>Text</td><td>Tắt</td></tr><tr><td><code>Sản phẩm quan tâm</code></td><td>Dropdown List: <code>Bình gốm men lam</code>, <code>Bộ ấm trà</code>, <code>Trà lá xanh</code>, <code>Hộp quà tặng</code> (mỗi lựa chọn một ô)</td><td>Bật</td></tr><tr><td><code>Ngày nhận ưu đãi</code></td><td>Date</td><td>Bật</td></tr></tbody></table>
+<ol start="5"><li>Đổi tên node thành <code>Form_DangKy</code>.</li><li>Mở node, bấm <b>Execute step</b>. Form mở ở tab mới (nếu không: copy <b>Test URL</b> dán vào tab mới).</li><li>Điền thử, cố ý lộn xộn: Họ <code>  nguyễn</code>, Tên <code>thị LAN </code>, Email <b>của bạn</b> có chữ hoa, Số điện thoại <code>090.123.4567</code>. Submit.</li><li>Quay lại n8n: OUTPUT có 1 item với đúng 6 trường bạn vừa điền.</li></ol>
+<div class="box"><p>Nhãn ô form chính là <b>tên trường</b> trong dữ liệu. Đã làm các bước sau rồi thì đừng đổi nhãn.</p></div>
+<h2>Bước 5 · Node Chuan_Hoa (làm sạch)</h2>
+<ol><li>Bấm <code>+</code> sau <code>Form_DangKy</code> → <b>Edit Fields (Set)</b>. Đổi tên node: <code>Chuan_Hoa</code>.</li><li>Mode <b>Manual Mapping</b>. Để <b>tắt</b> <i>Include Other Input Fields</i>.</li><li>Thêm 7 trường (Type đều là <b>String</b>). Có thể kéo trường từ cột INPUT vào ô Value rồi sửa lại cho giống bảng:</li></ol>
+<table class="keep"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td><code>fullName</code></td><td><code>{{ ($json['Họ'] + ' ' + $json['Tên']).trim().toTitleCase() }}</code></td></tr><tr><td><code>email</code></td><td><code>{{ $json.Email.trim().toLowerCase() }}</code></td></tr><tr><td><code>phone</code></td><td><code>{{ ($json['Số điện thoại'] || '').replace(/\D/g, '') }}</code></td></tr><tr><td><code>sanPham</code></td><td><code>{{ $json['Sản phẩm quan tâm'] }}</code></td></tr><tr><td><code>ngayUuDai</code></td><td><code>{{ $json['Ngày nhận ưu đãi'] }}</code></td></tr><tr><td><code>createdAt</code></td><td><code>{{ $now.toISO() }}</code></td></tr><tr><td><code>trangThai</code></td><td><code>Mới</code> (chế độ <b>Fixed</b>)</td></tr></tbody></table>
+<ol start="4"><li>Bấm <b>Execute step</b>. OUTPUT phải là: <code>Nguyễn Thị Lan</code>, email chữ thường, <code>0901234567</code>, và <b>không còn</b> <code>submittedAt</code>, <code>formMode</code>.</li></ol>
+<div class="box"><p>Nếu <code>toTitleCase()</code> làm hỏng chữ có dấu, bỏ phần <code>.toTitleCase()</code>, giữ <code>.trim()</code>.</p></div>
+<h2>Bước 6 · Node Luu_Sheets</h2>
+<ol><li>Bấm <code>+</code> bên phải <code>Chuan_Hoa</code> → <b>Google Sheets</b> → <b>Append row in sheet</b>. Node mở ra với <b>Resource: Sheet Within Document</b>, <b>Operation: Append Row</b>: giữ nguyên.</li><li>Credential <code>GoogleSheets_LaNho</code>. <b>Document:</b> From list → <code>LaNho_KhachHang</code>. <b>Sheet:</b> <code>DangKy</code>.</li><li><b>Mapping Column Mode:</b> <b>Map Each Column Manually</b>. Kéo từng trường của <code>Chuan_Hoa</code> vào ô cùng tên.</li><li>Đổi tên node: <code>Luu_Sheets</code>. <b>Execute step</b>. Mở Sheet: có một dòng mới, số điện thoại còn số 0 đầu.</li></ol>
+<div class="box"><p>Ô Document hoặc ô Sheet báo <b>Could not load list · 403 - Forbidden</b>, <i>"Google Drive API has not been used..."</i> hoặc <i>"Google Sheets API has not been used..."</i>: hồ sơ ứng dụng Google chưa bật <b>đúng API có tên trong thông báo</b> (ô Document cần Drive API, ô Sheet cần Sheets API). Dùng hồ sơ của lớp: nhắn giảng viên. Dùng hồ sơ riêng (Phụ lục K): bấm đường link trong thông báo → <b>Enable</b>, chờ 1–2 phút rồi mở lại node.</p></div>
+<div class="box"><p>Thử đổi sang <b>Map Automatically</b>: vẫn đúng cột, vì tên trường trùng tên cột. Xóa dòng thừa trên Sheet sau khi thử.</p></div>
+<h2>Bước 7 · Chống trùng theo email</h2>
+<ol><li>Mở <code>Luu_Sheets</code>, đổi <b>Operation</b> sang <b>Append or Update Row</b>.</li><li><b>Column to match on:</b> <code>email</code>. Kiểm tra lại mapping 7 cột.</li><li>Bấm <b>Execute workflow</b>, điền form với <b>cùng email</b> như lần trước nhưng <b>số điện thoại khác</b>. Submit.</li><li>Mở Sheet: <b>không</b> có dòng mới; dòng cũ đã đổi số điện thoại.</li></ol>
+<div class="box"><p>Có rồi thì sửa (Update), chưa có thì thêm (Create). Cột khóa <code>email</code> phải mỗi người một giá trị.</p></div>
+<h2>Bước 8 · Node Bao_Telegram</h2>
+<ol><li>Bấm <code>+</code> bên phải <b><code>Chuan_Hoa</code></b> (không phải sau <code>Luu_Sheets</code>) → <b>Telegram</b> → <b>Send a text message</b>.</li><li>Credential <code>Telegram_LaNho</code>. <b>Chat ID</b>: số của bạn.</li><li><b>Text</b> chuyển sang <b>Expression</b>, gõ:</li></ol>
+<pre class="">Lá Nhỏ: khách mới đăng ký ưu đãi
+Tên: {{ $json.fullName }}
+SĐT: {{ $json.phone }}
+Quan tâm: {{ $json.sanPham }}
+Nhận ưu đãi ngày: {{ DateTime.fromISO($json.ngayUuDai).toFormat('dd/MM/yyyy') }}</pre>
+<ol start="4"><li>Đổi tên node: <code>Bao_Telegram</code>. <b>Execute step</b>. Telegram nhận tin.</li></ol>
+<div class="box"><p>Muốn báo vào <b>nhóm Telegram</b> của shop: làm <b>Phụ lục L, Phần 1</b> (khoảng 10 phút). Muốn gửi <b>Zalo</b>: <b>Phụ lục L, Phần 2</b>.</p></div>
+<h2>Bước 9 · Node Gui_Email</h2>
+<ol><li>Bấm <code>+</code> bên phải <b><code>Chuan_Hoa</code></b> → <b>Gmail</b> → <b>Send a message</b>. Node mở ra với <b>Resource: Message</b>, <b>Operation: Send</b>: giữ nguyên. Credential <code>Gmail_LaNho</code>.</li><li><b>To</b> (Expression): <code>{{ $json.email }}</code></li><li><b>Subject:</b> <code>Lá Nhỏ Store đã nhận đăng ký ưu đãi của bạn</code></li><li><b>Email Type:</b> HTML. <b>Message</b> (Expression):</li></ol>
+<pre class="">&lt;p&gt;Chào &lt;b&gt;{{ $json.fullName }}&lt;/b&gt;,&lt;/p&gt;
+&lt;p&gt;Cảm ơn bạn đã quan tâm &lt;b&gt;{{ $json.sanPham }}&lt;/b&gt; của Lá Nhỏ Store.&lt;/p&gt;
+&lt;p&gt;Mã giảm 10% của bạn: &lt;b&gt;LANHO10&lt;/b&gt;, dùng từ ngày &lt;b&gt;{{ DateTime.fromISO($json.ngayUuDai).toFormat('dd/MM/yyyy') }}&lt;/b&gt;.&lt;/p&gt;
+&lt;p&gt;Hẹn gặp bạn,&lt;br&gt;Lá Nhỏ Store&lt;/p&gt;</pre>
+<ol start="5"><li>Muốn bỏ dòng chữ ký tự động của n8n ở cuối email: <b>Options → Add option → Append n8n Attribution</b>, tắt.</li><li>Đổi tên node: <code>Gui_Email</code>. <b>Execute step</b>. Mở hộp thư của bạn (xem cả mục Thư rác).</li></ol>
+<div class="box"><p>Khi thử, chỉ gửi tới email của bạn. Gmail cá nhân có giới hạn số thư mỗi ngày, không dùng để gửi hàng loạt.</p></div>
+<div class="box"><p>Báo đỏ <b>"Forbidden - perhaps check your credentials?"</b> kèm <i>"Gmail API has not been used in project..."</i>: credential không sai; hồ sơ ứng dụng chưa bật <b>Gmail API</b>. Hồ sơ của lớp: nhắn giảng viên. Hồ sơ riêng: bấm link trong thông báo → Enable, chờ 1–2 phút, chạy lại.</p></div>
+<h2>Vì sao nối mọi nhánh từ Chuan_Hoa?</h2>
+<p><code>$json</code> là dữ liệu của node <b>ngay trước</b>. Nếu nối Telegram <b>sau</b> <code>Luu_Sheets</code>, node ngay trước là Google Sheets, và kết quả của nó có thể khác dữ liệu bạn cần. Nối mọi nhánh từ <code>Chuan_Hoa</code> thì nhánh nào cũng nhận cùng dữ liệu sạch. Nếu buộc phải nối tiếp, dùng <code>{{ $('Chuan_Hoa').item.json.fullName }}</code>.</p>
+<h2>Bước 10 · Chạy trọn luồng</h2>
+<ol><li>Ngoài canvas, bấm <b>Execute workflow</b>. Form mở.</li><li>Điền một khách khác, ví dụ Họ <code>trần</code>, Tên <code>minh  khoa</code>, Số điện thoại <code>0912 345 678</code>, email của bạn thêm <code>+khoa</code> trước chữ @ (ví dụ <code>ten.ban+khoa@gmail.com</code>). Submit.</li><li>Kiểm tra: Sheet thêm dòng <code>Trần Minh Khoa</code>, Telegram nhận tin, hộp thư nhận email.</li><li>Mở tab <b>Executions</b> của workflow, xem lần chạy mất bao nhiêu giây.</li></ol>
+<h2>Bước 11 · Lưu và nộp</h2>
+<ol><li><b>Ctrl + S</b>.</li><li>Menu <code>...</code> cạnh tên workflow → <b>Download</b> → lưu <code>02_DangKy.json</code>. File không chứa token hay Client Secret.</li><li>Gửi file cho giảng viên.</li></ol>
+<h2>Tự kiểm tra</h2>
+<table><thead><tr><th>☐</th><th>Đạt khi</th></tr></thead><tbody><tr><td>☐</td><td>Form có 6 ô, nhãn đúng như bảng</td></tr><tr><td>☐</td><td><code>Chuan_Hoa</code> ra đúng 7 trường sạch, không còn trường thừa</td></tr><tr><td>☐</td><td>Sheet có dòng mới, <code>phone</code> còn số 0 đầu, ngày dạng <code>2026-12-05</code></td></tr><tr><td>☐</td><td>Gửi form hai lần cùng email: Sheet vẫn một dòng</td></tr><tr><td>☐</td><td>Telegram nhận tin, ngày dạng <code>dd/MM/yyyy</code></td></tr><tr><td>☐</td><td>(Phụ lục L) Tin vào nhóm Telegram; Zalo nhận tin</td></tr><tr><td>☐</td><td>Email cảm ơn có tên riêng của khách</td></tr><tr><td>☐</td><td>Gửi form bỏ trống số điện thoại: luồng vẫn chạy</td></tr><tr><td>☐</td><td>Giải thích được: vì sao <code>phone</code> là String; vì sao nối nhánh từ <code>Chuan_Hoa</code>; vì sao chọn <code>email</code> làm cột khóa</td></tr></tbody></table>
+<p>Gặp lỗi? Xem <b>Phụ lục F · Lỗi thường gặp và cách tự sửa</b>.</p>
+</body></html>
