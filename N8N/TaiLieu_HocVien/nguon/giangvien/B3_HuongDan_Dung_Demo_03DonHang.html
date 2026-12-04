@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dựng và demo workflow 03_DonHang - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Dựng và demo workflow 03_DonHang</h1><div class="sub">Sơ đồ nối dây, cấu hình từng node, kịch bản demo</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>3 · Xử lý dữ liệu</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>03/12/2026</div></div>
+<h2>1. Sơ đồ</h2>
+<p>Bản vẽ đầy đủ, có số thứ tự node và số item trên dây: mở <code>So_do_03DonHang.pdf</code> (trang 1 toàn cảnh, trang 2–5 phóng to).</p>
+<pre class="diagram">CHẶNG A                         CHẶNG C            CHẶNG D
+1 Bat_Dau ─► 2 Doc_DonHang ─► 3 Chuan_Hoa_Don ─► 10 Tinh_Hoa_Hong ─┬─► 11 Du_Lieu_Hop_Le (If)
+   │          ▲                                                    │        │ true ─► 12 Phan_Loai (Switch)
+   │        4 Hang_Ngay_18h (tắt)                                  │        │ false ─► 13 Ghi_DonLoi
+   │                                                               │        └ false ─► 14 Gom_DonLoi
+   │                                                               │
+   │                                    CHẶNG F                    └─► 23 Tong_Theo_NV ─► 24 Soan_Bao_Cao
+   │                                                                      ├─► 25 Bao_Cao_Nhom
+   │                                                                      └─► 26 Gui_Zalo (tắt)
+   │  CHẶNG B
+   └─► 5 Don_Mau_3_Mon ─► 6 Xe_Mon ─► 7 Tinh_Tien_Mon ─┬─► 8 Gom_Lai
+                                                       └─► 9 Tong_Don</pre>
+<pre class="diagram">CHẶNG E · từ 12 Phan_Loai
+ cổng 0 Cho_CK    (8)  ─► 16 Gom_ChoCK ─► 17 Email_KeToan
+ cổng 1 Hoan_Tien (2)  ─► 18 Bao_HoanTien
+ cổng 2 VIP       (6)  ─► 19 Bao_VIP
+ cổng 3 Thuong    (31) ─► 20 Chia_Lo ─(loop)─► 21 Bao_Sale_Discord ─► 22 Nghi_2s ─┐
+                            ▲                                                     │
+                            └─────────────────── quay lại ────────────────────────┘
+ cổng 4 Khong_Ro  (0)  ─► 14 Gom_DonLoi ─► 15 Bao_DonLoi</pre>
+<h2>2. Chuẩn bị trước khi dựng</h2>
+<table class="keep"><thead><tr><th>#</th><th>Cần có</th><th>Cách làm</th></tr></thead><tbody><tr><td>1</td><td>Google Sheet <code>LaNho_DonHang</code>, tab <code>DonHang</code></td><td>File → Import → Upload <code>don_hang_50.csv</code> → Replace current sheet, <b>bỏ tick</b> "Convert text to numbers, dates, and formulas"</td></tr><tr><td>2</td><td>Tab <code>DonLoi</code> trong cùng file</td><td>Hàng 1: <code>maDon</code>, <code>tenKhach</code>, <code>sdt</code>, <code>tongTien</code>, <code>lyDoLoi</code>, <code>nhanVien</code>, <code>ngayGhi</code> (mỗi tên một ô)</td></tr><tr><td>3</td><td>Credential</td><td><code>GoogleSheets_LaNho</code>, <code>Gmail_LaNho</code>, <code>Telegram_LaNho</code>, <code>Discord_LaNho</code> (webhook)</td></tr><tr><td>4</td><td>Chat ID cá nhân (số dương), Chat ID nhóm (số âm)</td><td>Như Buổi 1, 2</td></tr><tr><td>5</td><td>Email nhận thử</td><td>Email của chính bạn</td></tr><tr><td>6</td><td>Zalo token và <code>chat_id</code> (nếu demo Zalo)</td><td>Ghi vào Notepad, không chiếu</td></tr></tbody></table>
+<h2>3. Cách nhanh: import file (5 phút)</h2>
+<ol><li>n8n → Overview → <b>Create workflow</b>.</li><li>Menu <code>...</code> góc trên phải → <b>Import from file</b> → chọn <code>03_DonHang_Mau.json</code>. Đặt tên <code>03_DonHang</code> → <b>Ctrl + S</b>.</li><li>Mở lần lượt các node trong bảng dưới, chọn credential và điền chỗ trống.</li></ol>
+<table class="keep"><thead><tr><th>Node</th><th>Credential</th><th>Phải điền</th></tr></thead><tbody><tr><td><code>Doc_DonHang</code></td><td><code>GoogleSheets_LaNho</code></td><td>Document = <code>LaNho_DonHang</code>; Sheet = <code>DonHang</code></td></tr><tr><td><code>Ghi_DonLoi</code></td><td><code>GoogleSheets_LaNho</code></td><td>Document = <code>LaNho_DonHang</code>; Sheet = <code>DonLoi</code>; xem lại 7 cột và Column to match on = <code>maDon</code></td></tr><tr><td><code>Email_KeToan</code></td><td><code>Gmail_LaNho</code></td><td>To: thay <code>DAN_EMAIL_CUA_BAN@gmail.com</code></td></tr><tr><td><code>Bao_DonLoi</code></td><td><code>Telegram_LaNho</code></td><td>Chat ID: thay <code>DAN_CHAT_ID_CA_NHAN</code></td></tr><tr><td><code>Bao_VIP</code>, <code>Bao_HoanTien</code>, <code>Bao_Cao_Nhom</code></td><td><code>Telegram_LaNho</code></td><td>Chat ID: thay <code>DAN_CHAT_ID_NHOM</code></td></tr><tr><td><code>Bao_Sale_Discord</code></td><td><code>Discord_LaNho</code></td><td>Connection Type = Webhook</td></tr><tr><td><code>Gui_Zalo</code> (đang tắt)</td><td>không có</td><td>URL: thay <code>&lt;DAN_TOKEN&gt;</code>; <code>chat_id</code>: thay <code>DAN_CHAT_ID_ZALO</code>; chọn node bấm <code>D</code> để bật</td></tr></tbody></table>
+<p>File này không chứa khóa, Chat ID hay token nào, nên <b>gửi thẳng cho lớp được</b>. Bản của bạn sau khi điền thì không gửi.</p>
+<h2>4. Cách dựng tay từng node (khoảng 60–90 phút lần đầu)</h2>
+<p>Quy tắc: bấm <code>+</code> ở bên phải node nguồn để thêm node, đổi tên ngay (bấm vào tên), <b>Execute step</b>, so cột "Phải thấy". Ô có <code>{{ }}</code> phải để chế độ <b>Expression</b>. Trong ô Expression không gõ thêm dấu <code>=</code> ở đầu.</p>
+<h2>Chặng A · Cổng vào và dữ liệu</h2>
+<table class="keep"><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>1</td><td><code>Bat_Dau</code></td><td>Trigger manually</td><td>(node đầu)</td><td>không</td><td></td></tr><tr><td>2</td><td><code>Doc_DonHang</code></td><td>Google Sheets → Get row(s) in sheet</td><td><code>Bat_Dau</code></td><td>Resource: Sheet Within Document; Operation: <b>Get Row(s)</b>; Document; Sheet <code>DonHang</code>; không đặt Filters</td><td>50 item</td></tr><tr><td>3</td><td><code>Chuan_Hoa_Don</code></td><td>Edit Fields (Set)</td><td><code>Doc_DonHang</code></td><td>Mode: Manual Mapping; bật <b>Include Other Input Fields</b>; 4 trường ở khung 4.1</td><td>50 item, có <code>ngayDatVN</code></td></tr><tr><td>4</td><td><code>Hang_Ngay_18h</code></td><td>Schedule Trigger</td><td>nối <b>vào</b> <code>Doc_DonHang</code></td><td>Trigger Interval: Days; Trigger at Hour: 6pm. Chọn node, bấm <code>D</code> để <b>tắt</b></td><td>node xám</td></tr></tbody></table>
+<p><b>4.1. Bốn trường của <code>Chuan_Hoa_Don</code></b> (đều là String):</p>
+<pre class="">tenKhach    {{ ($json.tenKhach || '').trim() }}
+sdt         {{ String($json.sdt || '').replace(/\D/g, '') }}
+email       {{ ($json.email || '').trim().toLowerCase() }}
+ngayDatVN   {{ DateTime.fromISO($json.ngayDat).toFormat('dd/MM/yyyy') }}</pre>
+<h2>Chặng B · Phòng thí nghiệm mảng</h2>
+<table class="keep"><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>5</td><td><code>Don_Mau_3_Mon</code></td><td>Edit Fields (Set)</td><td><code>Bat_Dau</code> (kéo thêm dây thứ hai)</td><td>Mode: <b>JSON</b>; dán khung 4.2</td><td>1 item</td></tr><tr><td>6</td><td><code>Xe_Mon</code></td><td>Split Out</td><td><code>Don_Mau_3_Mon</code></td><td>Fields To Split Out: <code>items</code>; Include: <b>All Other Fields</b></td><td>3 item; món nằm trong <code>items</code>, ví dụ <code>items.sp</code></td></tr><tr><td>7</td><td><code>Tinh_Tien_Mon</code></td><td>Edit Fields (Set)</td><td><code>Xe_Mon</code></td><td>bật Include Other Input Fields; 3 trường ở khung 4.3</td><td>3 item; <code>thanhTien</code> 500000, 180000, 360000</td></tr><tr><td>8</td><td><code>Gom_Lai</code></td><td>Aggregate</td><td><code>Tinh_Tien_Mon</code></td><td>Aggregate: <b>All Item Data (Into a Single List)</b>; Put Output in Field: <code>data</code></td><td>1 item</td></tr><tr><td>9</td><td><code>Tong_Don</code></td><td>Summarize</td><td><code>Tinh_Tien_Mon</code></td><td>Fields to Summarize: Sum <code>thanhTien</code>; Add Field: Sum <code>sl</code></td><td><code>sum_thanhTien</code> 1040000; <code>sum_sl</code> 6</td></tr></tbody></table>
+<h3 class="step">4.2. JSON của đơn mẫu</h3>
+<pre class="">{
+  "maDon": "DH-MAU",
+  "tenKhach": "Nguyễn Thị Lan",
+  "items": [
+    { "sp": "Kem dưỡng", "sl": 2, "gia": 250000 },
+    { "sp": "Sữa rửa mặt", "sl": 1, "gia": 180000 },
+    { "sp": "Toner", "sl": 3, "gia": 120000 }
+  ]
+}</pre>
+<h3 class="step">4.3. Ba trường của <code>Tinh_Tien_Mon</code></h3>
+<pre class="">sp          (String)  {{ $json.items.sp }}
+sl          (Number)  {{ $json.items.sl }}
+thanhTien   (Number)  {{ $json.items.sl * $json.items.gia }}</pre>
+<div class="box"><p>Sau Split Out với All Other Fields, mỗi item giữ tên <code>items</code> và bên trong là một món. Viết <code>$json.sl</code> sẽ ra lỗi <code>'thanhTien' expects a number but we got 'NaN'</code>. Đây cũng là ví dụ "đối tượng lồng" để dạy.</p></div>
+<h2>Chặng C · Code</h2>
+<table class="keep"><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>10</td><td><code>Tinh_Hoa_Hong</code></td><td>Code</td><td><code>Chuan_Hoa_Don</code></td><td>Mode: <b>Run Once for Each Item</b>; Language: JavaScript; xóa mã mẫu, dán khung 4.4</td><td>50 item, có <code>tongTienSo</code>, <code>loiDuLieu</code>, <code>commission</code>, <code>isHighValue</code></td></tr></tbody></table>
+<h3 class="step">4.4. Mã <code>Tinh_Hoa_Hong</code></h3>
+<pre class="">// Mode: Run Once for Each Item
+const NGUONG_VIP        = 10000000;   // đơn từ 10 triệu là VIP
+const NGUONG_MIEN_SHIP  = 5000000;    // đơn trên 5 triệu miễn ship
+const TY_LE_HOA_HONG    = 0.05;       // hoa hồng 5%
+
+const don = $input.item.json;
+
+// 1) Ép tiền về SỐ. Sheets trả CHỮ; ô trống hoặc "3.450.000" sẽ thành 0
+const tongTienSo = Number(don.tongTien) || 0;
+
+// 2) Đánh dấu dòng lỗi
+const thieuTien = tongTienSo &lt;= 0;
+const thieuSdt  = !don.sdt;
+
+return {
+  json: {
+    ...don,
+    tongTienSo,
+    loiDuLieu: thieuTien || thieuSdt,
+    lyDoLoi: thieuTien
+      ? 'Tiền trống hoặc sai định dạng'
+      : (thieuSdt ? 'Thiếu số điện thoại' : ''),
+    shippingFee: tongTienSo &gt; NGUONG_MIEN_SHIP ? 0 : 30000,
+    commission: Math.round(tongTienSo * TY_LE_HOA_HONG),
+    isHighValue: tongTienSo &gt;= NGUONG_VIP
+  }
+};</pre>
+<h2>Chặng D · If và Switch</h2>
+<table class="keep"><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>11</td><td><code>Du_Lieu_Hop_Le</code></td><td>If</td><td><code>Tinh_Hoa_Hong</code></td><td><code>{{ $json.loiDuLieu }}</code> · kiểu Boolean · <b>is false</b></td><td>true 47, false 3</td></tr><tr><td>12</td><td><code>Phan_Loai</code></td><td>Switch</td><td>cổng <b>true</b> của If</td><td>Mode: <b>Rules</b>; 4 quy tắc ở khung 4.5; Options → <b>Fallback Output</b> = Extra Output; Options → <b>Rename Fallback Output</b> = <code>Khong_Ro</code></td><td>8 / 2 / 6 / 31 / 0</td></tr></tbody></table>
+<p><b>4.5. Bốn quy tắc, đúng thứ tự này.</b> Mỗi quy tắc bật <b>Rename Output</b> và gõ tên cổng.</p>
+<table class="keep"><thead><tr><th>Cổng</th><th>Rename Output</th><th>Điều kiện</th></tr></thead><tbody><tr><td>0</td><td><code>Cho_CK</code></td><td><code>{{ $json.trangThai }}</code> · String · is equal to · <code>Chờ chuyển khoản</code></td></tr><tr><td>1</td><td><code>Hoan_Tien</code></td><td><code>{{ $json.trangThai }}</code> · String · is equal to · <code>Đã hoàn tiền</code></td></tr><tr><td>2</td><td><code>VIP</code></td><td><code>{{ $json.isHighValue }}</code> · Boolean · <b>is true</b></td></tr><tr><td>3</td><td><code>Thuong</code></td><td><code>{{ $json.trangThai }}</code> · String · is equal to · <code>Đã thanh toán</code></td></tr></tbody></table>
+<p>Không bật <b>Send data to all matching outputs</b>. Chép chữ trạng thái từ Sheet để đúng dấu.</p>
+<div class="box"><p>Quy tắc <code>VIP</code> chỉ hỏi <code>isHighValue</code>. Đơn DH0015 (11,9 triệu, chờ chuyển khoản) khớp cả <code>Cho_CK</code> lẫn <code>VIP</code>, và <code>Cho_CK</code> thắng vì đứng trên. Kéo <code>VIP</code> lên đầu thì VIP thành 7, <code>Cho_CK</code> còn 7.</p></div>
+<h2>Chặng E · Hành động theo nhánh</h2>
+<table><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>13</td><td><code>Ghi_DonLoi</code></td><td>Google Sheets → Append or update row</td><td>cổng <b>false</b> của If</td><td>Operation: <b>Append or Update Row</b>; Sheet <code>DonLoi</code>; Column to match on: <code>maDon</code>; map 6 cột cùng tên, <code>ngayGhi</code> = <code>{{ $now.toISO() }}</code></td><td>tab <code>DonLoi</code> 3 dòng</td></tr><tr><td>14</td><td><code>Gom_DonLoi</code></td><td>Aggregate</td><td>cổng <b>false</b> của If <b>và</b> cổng <code>Khong_Ro</code> của Switch</td><td>All Item Data; field <code>data</code></td><td>1 item</td></tr><tr><td>15</td><td><code>Bao_DonLoi</code></td><td>Telegram → Send a text message</td><td><code>Gom_DonLoi</code></td><td>Chat ID cá nhân; Text: khung 4.6</td><td>1 tin, 3 đơn</td></tr><tr><td>16</td><td><code>Gom_ChoCK</code></td><td>Aggregate</td><td>cổng <code>Cho_CK</code></td><td>All Item Data; field <code>data</code></td><td>1 item (8 đơn)</td></tr><tr><td>17</td><td><code>Email_KeToan</code></td><td>Gmail → Send a message</td><td><code>Gom_ChoCK</code></td><td>To: email của bạn; Subject và Message: khung 4.7; Email Type: <b>HTML</b></td><td>1 email</td></tr><tr><td>18</td><td><code>Bao_HoanTien</code></td><td>Telegram → Send a text message</td><td>cổng <code>Hoan_Tien</code></td><td>Chat ID nhóm; Text: khung 4.8</td><td>2 tin</td></tr><tr><td>19</td><td><code>Bao_VIP</code></td><td>Telegram → Send a text message</td><td>cổng <code>VIP</code></td><td>Chat ID nhóm; Text: khung 4.9</td><td>6 tin</td></tr><tr><td>20</td><td><code>Chia_Lo</code></td><td>Loop Over Items (Split in Batches)</td><td>cổng <code>Thuong</code></td><td>Batch Size: <b>5</b>. Xóa node "Replace Me" n8n tự thêm</td><td></td></tr><tr><td>21</td><td><code>Bao_Sale_Discord</code></td><td>Discord → Send a message (Webhook)</td><td>cổng <b>loop</b> của <code>Chia_Lo</code></td><td>Connection Type: Webhook; Message: khung 4.10</td><td>31 tin</td></tr><tr><td>22</td><td><code>Nghi_2s</code></td><td>Wait</td><td><code>Bao_Sale_Discord</code></td><td>Resume: After Time Interval; Wait Amount: 2; Wait Unit: Seconds. <b>Kéo dây từ <code>Nghi_2s</code> ngược về đầu vào <code>Chia_Lo</code></b></td><td>7 vòng (6 vòng 5 đơn, 1 vòng 1 đơn)</td></tr></tbody></table>
+<p>Với mọi node Telegram: Additional Fields → <b>Append n8n Attribution</b> = tắt. Gmail: Options → <b>Append n8n Attribution</b> = tắt.</p>
+<h3 class="step">4.6. Text <code>Bao_DonLoi</code></h3>
+<pre class="">⚠ {{ $json.data.length }} đơn có dữ liệu lỗi, cần xem lại:
+{{ $json.data.map(d =&gt; '• ' + d.maDon + ' (' + d.tenKhach + '): ' + (d.lyDoLoi || ('trạng thái lạ: ' + d.trangThai))).join('\n') }}</pre>
+<h3 class="step">4.7. Subject và Message <code>Email_KeToan</code></h3>
+<pre class="">Lá Nhỏ: có {{ $json.data.length }} đơn chờ chuyển khoản</pre>
+<pre class="">&lt;p&gt;Chào kế toán,&lt;/p&gt;
+&lt;p&gt;Có &lt;b&gt;{{ $json.data.length }}&lt;/b&gt; đơn đang chờ chuyển khoản:&lt;/p&gt;
+&lt;ul&gt;
+{{ $json.data.map(d =&gt; '&lt;li&gt;' + d.maDon + ' · ' + d.tenKhach + ' · ' + d.tongTienSo.toLocaleString('vi-VN') + 'đ · NV ' + d.nhanVien + '&lt;/li&gt;').join('') }}
+&lt;/ul&gt;
+&lt;p&gt;Tổng tiền chờ về: &lt;b&gt;{{ $json.data.reduce((s, d) =&gt; s + d.tongTienSo, 0).toLocaleString('vi-VN') }}đ&lt;/b&gt;&lt;/p&gt;</pre>
+<h3 class="step">4.8. Text <code>Bao_HoanTien</code></h3>
+<pre class="">↩ Hoàn tiền {{ $json.maDon }} · {{ $json.tenKhach }} · {{ $json.tongTienSo.toLocaleString('vi-VN') }}đ · NV {{ $json.nhanVien }}</pre>
+<h3 class="step">4.9. Text <code>Bao_VIP</code></h3>
+<pre class="">🌟 Đơn VIP {{ $json.maDon }} · {{ $json.tenKhach }} · {{ $json.tongTienSo.toLocaleString('vi-VN') }}đ · Hoa hồng {{ $json.commission.toLocaleString('vi-VN') }}đ · NV {{ $json.nhanVien }}</pre>
+<h3 class="step">4.10. Message <code>Bao_Sale_Discord</code></h3>
+<pre class="">Đơn {{ $json.maDon }} · {{ $json.tenKhach }} · NV {{ $json.nhanVien }}: nhớ xác nhận giao hàng</pre>
+<h2>Chặng F · Báo cáo và Zalo</h2>
+<table class="keep"><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình</th><th>Phải thấy</th></tr></thead><tbody><tr><td>23</td><td><code>Tong_Theo_NV</code></td><td>Summarize</td><td><code>Tinh_Hoa_Hong</code> (dây thứ hai)</td><td>Sum <code>tongTienSo</code>; Sum <code>commission</code>; ô chia nhóm (Fields to Split By hoặc Fields to Group By): <code>nhanVien</code></td><td>4 item, trường <code>sum_tongTienSo</code>, <code>sum_commission</code></td></tr><tr><td>24</td><td><code>Soan_Bao_Cao</code></td><td>Code</td><td><code>Tong_Theo_NV</code></td><td>Mode: <b>Run Once for All Items</b>; dán khung 4.11</td><td>1 item; <code>tong</code> 278980000; <code>hoaHong</code> 13949000; <code>soVIP</code> 7</td></tr><tr><td>25</td><td><code>Bao_Cao_Nhom</code></td><td>Telegram → Send a text message</td><td><code>Soan_Bao_Cao</code></td><td>Chat ID nhóm; Text: <code>{{ $json.noiDung }}</code></td><td>1 tin</td></tr><tr><td>26</td><td><code>Gui_Zalo</code></td><td>HTTP Request</td><td><code>Soan_Bao_Cao</code></td><td>Method: POST; URL <code>https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</code>; bật Send Body; Body Content Type: JSON; Specify Body: Using Fields Below; <code>chat_id</code> = mã của bạn; <code>text</code> = <code>{{ $json.noiDung }}</code></td><td><code>ok: true</code></td></tr></tbody></table>
+<h3 class="step">4.11. Mã <code>Soan_Bao_Cao</code></h3>
+<pre class="">// Mode: Run Once for All Items
+const vnd = n =&gt; Number(n).toLocaleString('vi-VN') + 'đ';
+
+// 4 dòng từ Summarize, xếp theo doanh thu giảm dần
+const theoNV = $input.all()
+  .map(i =&gt; i.json)
+  .sort((a, b) =&gt; b.sum_tongTienSo - a.sum_tongTienSo);
+
+const tong    = theoNV.reduce((s, r) =&gt; s + r.sum_tongTienSo, 0);
+const hoaHong = theoNV.reduce((s, r) =&gt; s + r.sum_commission, 0);
+
+// Lấy lại 50 đơn từ node Tinh_Hoa_Hong để đếm
+const tatCa       = $('Tinh_Hoa_Hong').all().map(i =&gt; i.json);
+const soDon       = tatCa.length;
+const soDonCoTien = tatCa.filter(d =&gt; d.tongTienSo &gt; 0).length;
+const soLoi       = tatCa.filter(d =&gt; d.loiDuLieu).length;
+const soVIP       = tatCa.filter(d =&gt; d.isHighValue).length;
+
+const bangXepHang = theoNV
+  .map((r, i) =&gt; `${i + 1}. ${r.nhanVien}: ${vnd(r.sum_tongTienSo)}`)
+  .join('\n');
+
+const noiDung =
+`📊 Báo cáo đơn hàng Lá Nhỏ Store
+Tổng ${soDon} đơn (${soLoi} đơn lỗi dữ liệu cần xem lại)
+Doanh thu (${soDonCoTien} đơn có tiền): ${vnd(tong)}
+Hoa hồng 5%: ${vnd(hoaHong)}
+Đơn VIP: ${soVIP}
+
+Xếp hạng nhân viên:
+${bangXepHang}`;
+
+return [{ json: { soDon, soDonCoTien, soLoi, soVIP, tong, hoaHong, noiDung } }];</pre>
+<h2>Cài đặt workflow và Sticky Note</h2>
+<ol><li>Menu <code>...</code> → <b>Settings</b> → Timezone: <code>Asia/Ho_Chi_Minh</code> (file import đã đặt sẵn).</li><li>Thêm Sticky Note cho từng chặng theo màu và tiêu đề trên sơ đồ.</li><li><b>Ctrl + S</b>. Không bấm Publish.</li></ol>
+<h2>5. Nghiệm thu sau khi dựng</h2>
+<p>Bấm <b>Execute workflow</b> một lần, so từng dòng.</p>
+<table class="keep"><thead><tr><th>☐</th><th>Phải thấy</th></tr></thead><tbody><tr><td>☐</td><td><code>Doc_DonHang</code> 50; If 47 / 3; Switch 8 / 2 / 6 / 31 / 0</td></tr><tr><td>☐</td><td>Telegram nhóm: 2 tin hoàn tiền, 6 tin VIP, 1 tin báo cáo. Telegram cá nhân: 1 tin đơn lỗi</td></tr><tr><td>☐</td><td>Gmail: 1 email, 8 đơn, tổng chờ về 34.490.000đ</td></tr><tr><td>☐</td><td>Discord: 31 tin, ra theo đợt</td></tr><tr><td>☐</td><td>Tab <code>DonLoi</code>: DH0013, DH0027, DH0041. Chạy lần hai vẫn 3 dòng</td></tr><tr><td>☐</td><td>Báo cáo: 278.980.000đ; hoa hồng 13.949.000đ; VIP 7; Tuấn, Linh, Mai, Huy</td></tr></tbody></table>
+<p>Nếu số khác: mở node đầu tiên có số sai, đọc OUTPUT. Hay gặp: Sheet nhập chưa bỏ tick chuyển kiểu (mất số 0 đầu ở <code>sdt</code>); gõ sai dấu ở quy tắc Switch; quên dây quay lại.</p>
+<h2>6. Demo trên lớp</h2>
+<h2>6.1. Một ngày trước</h2>
+<ol><li>Chạy mục 5 trên đúng máy sẽ đứng lớp.</li><li>Chụp màn hình tin ở Telegram, Discord, Gmail, Zalo để dự phòng.</li><li>Giữ hai workflow: <code>03_DonHang</code> (đã điền, để demo) và file <code>03_DonHang_Mau.json</code> (gửi lớp).</li></ol>
+<h2>6.2. 15 phút trước demo</h2>
+<table class="keep"><thead><tr><th>#</th><th>Việc</th></tr></thead><tbody><tr><td>1</td><td>Xóa các dòng dữ liệu trong tab <code>DonLoi</code>, <b>giữ hàng 1</b> (để lớp thấy 3 dòng xuất hiện)</td></tr><tr><td>2</td><td>Kiểm tab <code>DonHang</code>: DH0002 là <code>Đã thanh toán</code>, không còn sửa thử</td></tr><tr><td>3</td><td>Dọn tin cũ ở nhóm Telegram và kênh Discord</td></tr><tr><td>4</td><td>Mở sẵn: n8n, Telegram nhóm, Telegram cá nhân, Discord web, Gmail, tab <code>DonLoi</code>, Zalo PC</td></tr><tr><td>5</td><td>Bật <code>Gui_Zalo</code> nếu demo Zalo (chọn node, bấm <code>D</code>). Không mở ô URL khi đang chiếu</td></tr><tr><td>6</td><td>Canvas thu vừa khung, đóng cửa sổ node. Tắt thông báo riêng tư trên máy</td></tr></tbody></table>
+<h2>6.3. Bấm và nói (khoảng 4 phút)</h2>
+<p>n8n chạy từng nhánh, nhánh <b>trên trước</b>. Thứ tự dưới đây là thứ tự đã thấy khi chạy thử.</p>
+<table><thead><tr><th>Bước</th><th>Bạn làm</th><th>Lớp thấy</th><th>Bạn nói</th></tr></thead><tbody><tr><td>1</td><td>Mở tab Sheet <code>DonHang</code>, cuộn 50 dòng, chỉ dòng DH0027 và DH0041</td><td>Dữ liệu thô, có dòng bẩn</td><td><i>"50 đơn, có vài dòng nhập sai. Việc của shop: mỗi đơn đến đúng người."</i></td></tr><tr><td>2</td><td>Về n8n, chỉ 6 vùng màu</td><td>Toàn cảnh</td><td><i>"Đừng đọc hết. Nhìn từ trái sang phải: lấy đơn, tính, chia, báo."</i></td></tr><tr><td>3</td><td>Bấm <b>Execute workflow</b></td><td>Số chạy trên dây</td><td>Im 3 giây cho lớp nhìn</td></tr><tr><td>4</td><td>Chuyển sang Gmail</td><td>1 email 8 đơn</td><td><i>"Kế toán nhận một email gom 8 đơn chờ tiền."</i></td></tr><tr><td>5</td><td>Telegram nhóm</td><td>2 tin hoàn tiền, 6 tin VIP</td><td><i>"Đơn VIP mỗi đơn một tin để chăm từng khách."</i></td></tr><tr><td>6</td><td>Discord</td><td>31 tin theo đợt 5, mỗi đợt cách 2 giây</td><td><i>"31 đơn thường nhắc nhân viên. Gửi từng đợt để không bị chặn vì quá nhanh."</i></td></tr><tr><td>7</td><td>Telegram cá nhân, rồi tab <code>DonLoi</code></td><td>1 tin, 3 dòng mới</td><td><i>"Dòng bẩn không làm sập hệ thống. Nó được ghi lại cho người xử lý."</i></td></tr><tr><td>8</td><td>Telegram nhóm, Zalo PC</td><td>Báo cáo tổng hợp, xếp hạng</td><td><i>"Cuối cùng là báo cáo. Cùng nội dung, hai kênh."</i></td></tr><tr><td>9</td><td>Về n8n, đổ chuột lên các dây</td><td>47 / 3, 8 / 2 / 6 / 31 / 0</td><td><i>"Cộng lại đủ 50. Không đơn nào mất. Giờ mình mở từng node."</i></td></tr></tbody></table>
+<p>Phần Discord mất khoảng 14 giây. Dùng thời gian đó để nói bước 4 và 5.</p>
+<p>Chặng B cũng chạy trong lần bấm này (sau cùng) nhưng không gửi gì ra ngoài.</p>
+<h2>6.4. Dự phòng</h2>
+<table class="keep"><thead><tr><th>Sự cố</th><th>Làm</th></tr></thead><tbody><tr><td>Một kênh không nhận tin</td><td>Mở OUTPUT node đó, chiếu ảnh chụp dự phòng, đi tiếp</td></tr><tr><td>Một node đỏ làm dừng cả luồng</td><td>Tắt node đó (<code>D</code>), chạy lại. Xóa tab <code>DonLoi</code> nếu muốn diễn lại</td></tr><tr><td>Mất mạng</td><td>Chiếu <code>So_do_03DonHang.pdf</code> và ảnh chụp; mở tab Executions xem lần chạy hôm trước</td></tr></tbody></table>
+<h2>6.5. Bốn màn "phá cho lớp xem" (đã chạy thử)</h2>
+<p>Chỉ dùng <b>Execute step</b> ở node ghi trong cột 2. Làm xong đặt lại.</p>
+<table class="keep"><thead><tr><th>Phá</th><th>Execute step ở</th><th>Kết quả</th><th>Đặt lại</th></tr></thead><tbody><tr><td>Đổi <code>NGUONG_VIP</code> thành <code>15000000</code></td><td><code>Soan_Bao_Cao</code></td><td><code>soVIP</code> còn 3</td><td>10000000</td></tr><tr><td>Sửa <code>don.tongTien</code> thành <code>don.tongtien</code></td><td><code>Soan_Bao_Cao</code></td><td>Không báo lỗi; <code>tong</code> = 0, <code>soLoi</code> = 50</td><td>sửa lại chữ T</td></tr><tr><td>Kéo quy tắc <code>VIP</code> lên đầu <code>Phan_Loai</code></td><td><code>Phan_Loai</code></td><td>VIP 7, <code>Cho_CK</code> 7</td><td>kéo về vị trí thứ ba</td></tr><tr><td>DH0002 đổi trạng thái thành <code>Đã huỷ</code> trong Sheet</td><td><code>Phan_Loai</code> (chạy lại cả <code>Doc_DonHang</code>)</td><td><code>Thuong</code> 30, <code>Khong_Ro</code> 1</td><td><code>Đã thanh toán</code></td></tr></tbody></table>
+<p>Nếu chạy cả flow khi còn đơn <code>Đã huỷ</code>, <code>Bao_DonLoi</code> gửi <b>2 tin</b> (một từ cổng <code>Khong_Ro</code>, một từ cổng false của If). Nếu chạy cả flow khi còn lỗi <code>tongtien</code>, <code>Ghi_DonLoi</code> sẽ ghi cả 50 đơn vào <code>DonLoi</code>.</p>
+</body></html>

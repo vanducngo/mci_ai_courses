@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục F · Lỗi thường gặp và cách tự sửa - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa Claude AI thực chiến · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục F · Lỗi thường gặp và cách tự sửa</h1><div class="sub">Xem triệu chứng rồi sửa đúng chỗ</div></div>
+<div class="meta"><div><b>Khóa học</b>Claude AI thực chiến</div><div><b>Buổi</b>1 · Tổng quan Claude và viết prompt</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Cập nhật</b>01/12/2026</div></div>
+<table><thead><tr><th>Triệu chứng</th><th>Nguyên nhân thường gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Kết quả chung chung</td><td>Thiếu bối cảnh, người nhận</td><td>Bổ sung ai đọc, để làm gì</td></tr><tr><td>Có thông tin lạ</td><td>Thiếu dữ liệu, không dặn cách xử lý phần thiếu</td><td>Ghi "chỉ dùng dữ liệu dưới đây; thiếu thì ghi cần xác nhận", rồi <b>vẫn kiểm lại</b></td></tr><tr><td>Dài quá</td><td>Chưa quy định đầu ra</td><td>Nêu số từ, số mục, dạng trình bày</td></tr><tr><td>Sai giọng</td><td>Chỉ tả giọng, không có mẫu</td><td>Đưa một, hai mẫu đã duyệt</td></tr><tr><td>Sửa một chỗ, hỏng chỗ khác</td><td>Yêu cầu sửa chung chung</td><td>"Chỉ sửa ..., giữ nguyên phần còn lại, liệt kê thay đổi"</td></tr><tr><td>Trả lời lẫn việc cũ</td><td>Một chat làm nhiều việc</td><td>Mở chat mới</td></tr><tr><td>Project không theo hướng dẫn</td><td>Chat nằm ngoài Project, hoặc hướng dẫn mâu thuẫn</td><td>Kiểm tra chat ở trong Project; đọc lại hướng dẫn</td></tr><tr><td>Cộng giờ, cộng số sai</td><td>Tính trong câu trả lời</td><td>Yêu cầu trình bày phép tính hoặc tính bằng công cụ, rồi tự kiểm</td></tr><tr><td>Hết lượt dùng</td><td>Giới hạn của gói</td><td>Chờ lượt mở lại; gộp yêu cầu rõ ràng ngay từ đầu</td></tr></tbody></table>
+</body></html>

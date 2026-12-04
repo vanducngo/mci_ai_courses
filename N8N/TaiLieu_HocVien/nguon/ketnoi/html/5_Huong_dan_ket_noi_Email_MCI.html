@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối n8n để gửi Email - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1–3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Kết nối n8n để gửi Email</h1><div class="sub">Gmail bằng OAuth, soạn email HTML, và cách dùng SMTP với mật khẩu ứng dụng</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1–3 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Chọn cách nào</h2>
+<table class="keep"><thead><tr><th></th><th>Cách 1 · Node <b>Gmail</b> (lớp dùng)</th><th>Cách 2 · Node <b>Send Email</b> (SMTP)</th></tr></thead><tbody><tr><td>Đăng nhập</td><td>OAuth: Sign in with Google</td><td>Địa chỉ email và <b>mật khẩu ứng dụng</b></td></tr><tr><td>Cần Google Cloud</td><td>Có (hồ sơ ứng dụng)</td><td>Không</td></tr><tr><td>Dùng cho</td><td>Gmail, Google Workspace</td><td>Gmail và nhiều dịch vụ email khác</td></tr><tr><td>Điều cần lưu ý</td><td>Hồ sơ ở chế độ Testing: đăng nhập lại sau khoảng 7 ngày</td><td>Cần bật xác minh 2 bước</td></tr></tbody></table>
+<p>Chọn <b>một</b> trong hai là đủ.</p>
+<h2>Cách 1 · Gmail bằng OAuth</h2>
+<p><b>1. Chuẩn bị hồ sơ ứng dụng Google.</b> Dùng <b>cùng Client ID và Client Secret</b> như phần Google Sheets. Nếu tự tạo hồ sơ riêng, nhớ bật <b>Gmail API</b>. Cách tạo từng bước: tài liệu <i>Kết nối n8n với Google Sheets</i>, Phần B.</p>
+<h3 class="step">2. Tạo credential</h3>
+<ol><li>n8n → <b>Overview</b> → tab <b>Credentials</b> → <b>Create credential</b> → tìm <code>gmail</code> → <b>Gmail OAuth2 API</b>.</li><li>Dán <b>Client ID</b>, <b>Client Secret</b>.</li><li><b>Sign in with Google</b> → chọn tài khoản sẽ <b>đứng tên người gửi</b> → gặp <i>"Google hasn't verified this app"</i> bấm <b>Continue</b> → tick quyền → <b>Continue</b>.</li><li>Đổi tên: <code>Gmail_LaNho</code> → <b>Save</b>.</li></ol>
+<div class="box"><p><b>Vì sao Gmail cần credential riêng dù đã có credential Sheets?</b> Mỗi credential là một thẻ với quyền riêng: thẻ Sheets không gửi được email, thẻ Gmail không ghi được Sheet. Đây là nguyên tắc <b>quyền tối thiểu</b>.</p></div>
+<div class="box"><p>Quyền này cho phép n8n <b>gửi email thay bạn</b>. Chỉ cấp cho ứng dụng bạn tin.</p></div>
+<h3 class="step">3. Gửi thử</h3>
+<ol><li><code>+</code> → <b>Gmail</b> → <b>Send a message</b>.</li><li>Điền:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th><th>Giải thích</th></tr></thead><tbody><tr><td>Credential</td><td><code>Gmail_LaNho</code></td><td>Gửi từ tài khoản nào</td></tr><tr><td>Resource / Operation</td><td>Message / Send</td><td>Gửi một email</td></tr><tr><td>To</td><td><b>Email của chính bạn</b></td><td>Khi thử, luôn gửi cho mình. Nhiều người: cách nhau bằng dấu phẩy</td></tr><tr><td>Subject</td><td><code>Thử gửi từ n8n</code></td><td>Tiêu đề</td></tr><tr><td>Email Type</td><td>HTML</td><td>Cho phép in đậm, danh sách</td></tr><tr><td>Message</td><td><code>&lt;p&gt;Xin chào &lt;b&gt;Lá Nhỏ&lt;/b&gt;&lt;/p&gt;</code></td><td>Nội dung</td></tr></tbody></table>
+<ol start="3"><li><b>Options → Add option → Append n8n Attribution</b>: tắt, để bỏ dòng chữ ký tự động của n8n.</li><li><b>Execute step</b>. Kiểm hộp thư, cả mục <b>Thư rác</b>.</li></ol>
+<table class="keep"><thead><tr><th>Tùy chọn khác trong Options</th><th>Dùng khi</th></tr></thead><tbody><tr><td>Sender Name</td><td>Hiện tên "Lá Nhỏ Store" thay vì tên tài khoản</td></tr><tr><td>CC, BCC</td><td>Gửi bản sao. BCC thì người nhận khác không thấy</td></tr><tr><td>Attachments</td><td>Đính kèm file</td></tr><tr><td>Send Replies To</td><td>Thư trả lời đi về địa chỉ khác</td></tr></tbody></table>
+<h2>HTML đủ dùng</h2>
+<table class="keep"><thead><tr><th>Viết</th><th>Ra</th></tr></thead><tbody><tr><td><code>&lt;p&gt;...&lt;/p&gt;</code></td><td>Một đoạn văn</td></tr><tr><td><code>&lt;b&gt;...&lt;/b&gt;</code></td><td>In đậm</td></tr><tr><td><code>&lt;br&gt;</code></td><td>Xuống dòng</td></tr><tr><td><code>&lt;ul&gt;&lt;li&gt;A&lt;/li&gt;&lt;li&gt;B&lt;/li&gt;&lt;/ul&gt;</code></td><td>Danh sách gạch đầu dòng</td></tr></tbody></table>
+<div class="box"><p>Trong email HTML, nhấn Enter <b>không</b> tạo dòng mới. Phải dùng <code>&lt;p&gt;</code> hoặc <code>&lt;br&gt;</code>.</p></div>
+<h2>Gửi một email gom nhiều đơn (node <code>Email_KeToan</code>)</h2>
+<p>Nếu nối thẳng 8 đơn vào node Gmail, kế toán nhận <b>8 email</b>. Muốn <b>1 email</b> thì đặt node <b>Aggregate</b> phía trước:</p>
+<pre class="diagram"> (8 đơn) ──► Gom_ChoCK (Aggregate: All Item Data) ──► 1 item có danh sách "data" ──► Email_KeToan</pre>
+<p>Subject:</p>
+<pre class="">Lá Nhỏ: có {{ $json.data.length }} đơn chờ chuyển khoản</pre>
+<p>Message:</p>
+<pre class="">&lt;p&gt;Chào kế toán,&lt;/p&gt;
+&lt;p&gt;Có &lt;b&gt;{{ $json.data.length }}&lt;/b&gt; đơn đang chờ chuyển khoản:&lt;/p&gt;
+&lt;ul&gt;
+{{ $json.data.map(d =&gt; '&lt;li&gt;' + d.maDon + ' · ' + d.tenKhach + ' · ' + d.tongTienSo.toLocaleString('vi-VN') + 'đ · NV ' + d.nhanVien + '&lt;/li&gt;').join('') }}
+&lt;/ul&gt;
+&lt;p&gt;Tổng tiền chờ về: &lt;b&gt;{{ $json.data.reduce((s, d) =&gt; s + d.tongTienSo, 0).toLocaleString('vi-VN') }}đ&lt;/b&gt;&lt;/p&gt;</pre>
+<table class="keep"><thead><tr><th>Đoạn</th><th>Nghĩa</th></tr></thead><tbody><tr><td><code>$json.data</code></td><td>Danh sách đơn do Aggregate gom lại</td></tr><tr><td><code>.length</code></td><td>Số đơn</td></tr><tr><td><code>.map(d =&gt; ...)</code></td><td>Biến mỗi đơn <code>d</code> thành một dòng <code>&lt;li&gt;</code></td></tr><tr><td><code>.join('')</code></td><td>Nối các dòng lại thành một đoạn chữ</td></tr><tr><td><code>.reduce((s, d) =&gt; s + d.tongTienSo, 0)</code></td><td>Cộng dồn tiền, bắt đầu từ 0</td></tr><tr><td><code>.toLocaleString('vi-VN')</code></td><td>Viết số kiểu Việt Nam: <code>34.490.000</code></td></tr></tbody></table>
+<p>Với dữ liệu 50 đơn của lớp: 8 đơn, tổng chờ về <b>34.490.000đ</b>.</p>
+<h2>Cách 2 · SMTP với mật khẩu ứng dụng</h2>
+<div class="box"><p><b>Mật khẩu ứng dụng</b> là mật khẩu 16 ký tự Google tạo riêng cho một phần mềm. Nó <b>không phải</b> mật khẩu đăng nhập của bạn, và xóa được bất cứ lúc nào.</p></div>
+<h3 class="step">1. Tạo mật khẩu ứng dụng (Gmail)</h3>
+<ol><li>Vào <code>myaccount.google.com</code> → <b>Security</b> (Bảo mật) → bật <b>2-Step Verification</b> (Xác minh 2 bước).</li><li>Vào <code>myaccount.google.com/apppasswords</code> → đặt tên <code>n8n</code> → <b>Create</b>.</li><li>Copy 16 ký tự (chỉ hiện một lần).</li></ol>
+<div class="box"><p>Không thấy mục mật khẩu ứng dụng: chưa bật xác minh 2 bước, hoặc tài khoản công ty bị quản trị khóa tính năng này.</p></div>
+<h3 class="step">2. Tạo credential SMTP trong n8n</h3>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th></tr></thead><tbody><tr><td>User</td><td>Địa chỉ Gmail đầy đủ</td></tr><tr><td>Password</td><td>Mật khẩu ứng dụng vừa tạo</td></tr><tr><td>Host</td><td><code>smtp.gmail.com</code></td></tr><tr><td>Port</td><td><code>465</code></td></tr><tr><td>SSL/TLS</td><td>Bật</td></tr></tbody></table>
+<p><b>3. Node Send Email</b> (thao tác <b>Send</b>)</p>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th></tr></thead><tbody><tr><td>From Email</td><td>Địa chỉ Gmail của bạn</td></tr><tr><td>To Email</td><td>Người nhận</td></tr><tr><td>Subject</td><td>Tiêu đề</td></tr><tr><td>Email Format</td><td>HTML</td></tr><tr><td>HTML</td><td>Nội dung như phần trên</td></tr></tbody></table>
+<div class="box"><p>Dịch vụ khác (Outlook, email tên miền công ty): hỏi người quản trị Host, Port, kiểu mã hóa.</p></div>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>access_blocked</code></td><td>Email chưa có trong Test users</td><td>Xem hướng dẫn Google Sheets</td></tr><tr><td><i>Forbidden</i> kèm <i>"Gmail API has not been used"</i></td><td>Chưa bật Gmail API</td><td>Bật API, chờ 1–2 phút</td></tr><tr><td><code>invalid_grant</code> sau khoảng 7 ngày</td><td>Thẻ OAuth hết hạn</td><td>Mở credential, Sign in with Google lại</td></tr><tr><td>SMTP: <code>Invalid login</code>, mã 535</td><td>Dùng mật khẩu đăng nhập thay vì mật khẩu ứng dụng</td><td>Tạo mật khẩu ứng dụng</td></tr><tr><td>Không thấy email</td><td>Vào Thư rác, hoặc sai địa chỉ To</td><td>Kiểm hộp thư Đã gửi của tài khoản gửi</td></tr><tr><td>Email hiện cả thẻ <code>&lt;p&gt;</code></td><td>Email Type đang là Text</td><td>Đổi sang HTML</td></tr><tr><td>Nội dung dính liền một dòng</td><td>HTML bỏ qua dấu Enter</td><td>Dùng <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code></td></tr><tr><td>Nhận rất nhiều email giống nhau</td><td>Node chạy một lần cho mỗi item</td><td>Đặt Aggregate phía trước</td></tr></tbody></table>
+<h2>Quy tắc an toàn và lịch sự</h2>
+<ol><li>Khi thử, <b>chỉ gửi cho chính mình</b>. Gửi nhầm email thì không thu hồi được.</li><li>Gmail có giới hạn số email mỗi ngày. Không dùng để gửi thư quảng cáo hàng loạt.</li><li>Chỉ gửi cho người đã đồng ý nhận.</li><li>Lỡ lộ mật khẩu ứng dụng: xóa nó trong tài khoản Google, tạo cái mới.</li></ol>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đã làm được</th></tr></thead><tbody><tr><td>☐</td><td>Gửi được email thử cho chính mình</td></tr><tr><td>☐</td><td>Email hiển thị đúng định dạng, không có dòng chữ ký n8n</td></tr><tr><td>☐</td><td>Giải thích được vì sao cần Aggregate trước khi gửi email tổng hợp</td></tr></tbody></table>
+</body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối n8n với Telegram - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1–3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Kết nối n8n với Telegram</h1><div class="sub">Tạo bot, lấy Chat ID cá nhân và nhóm, gửi tin từ workflow</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1–3 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Bạn sẽ làm được gì</h2>
+<pre class="diagram"> n8n  ──(Token: "tôi là bot nào")──►  Telegram  ──(Chat ID: "gửi cho ai")──►  Bạn hoặc Nhóm</pre>
+<table class="keep"><thead><tr><th>Khái niệm</th><th>Là gì</th><th>Ví dụ đời thường</th><th>Vì sao cần</th></tr></thead><tbody><tr><td><b>Bot</b></td><td>Một tài khoản Telegram do chương trình điều khiển</td><td>Nhân viên trực tổng đài tự động</td><td>n8n không đăng nhập bằng tài khoản cá nhân của bạn. Nó nói chuyện qua bot</td></tr><tr><td><b>BotFather</b></td><td>Bot chính thức của Telegram, dùng để tạo bot khác</td><td>Quầy cấp thẻ nhân viên</td><td>Chỉ nơi này cấp được Token</td></tr><tr><td><b>Token</b></td><td>Chuỗi bí mật điều khiển bot, dạng <code>1234567890:AAH...</code></td><td>Chìa khóa của bot</td><td>Ai có Token là gửi tin nhân danh bot được</td></tr><tr><td><b>Chat ID</b></td><td>Dãy số chỉ một người hoặc một nhóm</td><td>Địa chỉ nhà người nhận</td><td>Có bot mà không có Chat ID thì không biết gửi đi đâu</td></tr><tr><td><b>Credential</b></td><td>Chỗ n8n cất Token</td><td>Tủ khóa</td><td>Token không nằm lộ trong workflow, tạo một lần dùng cho nhiều node</td></tr></tbody></table>
+<div class="box"><p><b>Câu cần nhớ: Token cho biết bot nào gửi. Chat ID cho biết gửi cho ai.</b></p></div>
+<h2>Phần 1 · Tạo bot (khoảng 5 phút)</h2>
+<ol><li>Mở Telegram (điện thoại hoặc máy tính). Ở ô tìm kiếm gõ <code>@BotFather</code>.</li><li>Chọn tài khoản <b>có dấu tích xanh</b>. Có nhiều bot giả tên gần giống: gửi Token cho bot giả là mất bot.</li><li>Bấm <b>Start</b>, gõ lệnh <code>/newbot</code> rồi gửi.</li><li>BotFather hỏi <b>tên hiển thị</b>. Đây là tên người nhận nhìn thấy, đặt tự do, ví dụ <code>La Nho Thong Bao</code>.</li><li>BotFather hỏi <b>username</b>. Bắt buộc <b>kết thúc bằng <code>bot</code></b> và chưa ai dùng, ví dụ <code>lanho_tenban_bot</code>. Bị trùng thì thêm số.</li><li>BotFather trả về <b>Token</b>. Copy và dán tạm vào Notepad.</li><li>Bấm đường link <code>t.me/...</code> trong tin của BotFather để mở bot vừa tạo, bấm <b>Start</b> (hoặc nhắn <code>hi</code>).</li></ol>
+<div class="box"><p><b>Vì sao bắt buộc bước 7?</b> Telegram không cho bot chủ động nhắn người chưa từng nói chuyện với nó, để chống tin rác. Bỏ bước này, khi gửi sẽ gặp lỗi <code>chat not found</code>.</p></div>
+<div class="box"><p><b>Nên tạo bot riêng cho n8n.</b> Nếu bot đang gắn với hệ thống khác (ví dụ Dify) và bạn dùng thêm n8n để <b>nhận</b> tin, hai bên sẽ giành nhau, vì mỗi bot chỉ nhận tin về một nơi.</p></div>
+<h2>Phần 2 · Lấy Chat ID cá nhân</h2>
+<ol><li>Ở ô tìm kiếm Telegram gõ <code>@userinfobot</code>, mở và bấm <b>Start</b>.</li><li>Bot trả về dòng <code>Id: 123456789</code>. Đó là Chat ID của bạn. Copy lại.</li></ol>
+<table class="keep"><thead><tr><th>Loại</th><th>Dạng Chat ID</th></tr></thead><tbody><tr><td>Cá nhân</td><td>Số <b>dương</b>, ví dụ <code>123456789</code></td></tr><tr><td>Nhóm</td><td>Số <b>âm</b>, ví dụ <code>-5123456789</code></td></tr><tr><td>Nhóm lớn (supergroup), kênh</td><td>Số âm bắt đầu bằng <code>-100</code>, ví dụ <code>-1001234567890</code></td></tr></tbody></table>
+<div class="box"><p><code>@userinfobot</code> là bot của bên thứ ba. Chỉ cần bấm Start, <b>không gửi Token</b> hay thông tin gì khác cho nó.</p></div>
+<h2>Phần 3 · Cất Token vào Credential trong n8n</h2>
+<ol><li>Mở n8n (<code>http://localhost:5678</code>) → trang <b>Overview</b> → tab <b>Credentials</b> → <b>Create credential</b>.</li><li>Gõ <code>telegram</code>, chọn <b>Telegram API</b>.</li><li>Ô <b>Access Token</b>: dán Token. Ô <b>Base URL</b> giữ nguyên.</li><li>Bấm vào tên ở góc trên cửa sổ, đổi thành <code>Telegram_LaNho</code>.</li><li>Bấm <b>Save</b>. n8n kiểm tra Token và báo kết nối thành công.</li></ol>
+<div class="box"><p><b>Vì sao dùng Credential thay vì dán Token vào node?</b> (1) Token được mã hóa và không hiện lại trên màn hình. (2) File workflow tải về <b>không chứa</b> Token, gửi cho người khác an toàn hơn. (3) Đổi Token chỉ sửa một chỗ.</p></div>
+<h2>Phần 4 · Gửi tin thử</h2>
+<ol><li>Tạo workflow mới → <b>Add first step</b> → <b>Trigger manually</b>.</li><li>Bấm <code>+</code> → gõ <code>telegram</code> → chọn <b>Telegram</b> → hành động <b>Send a text message</b>.</li><li>Điền theo bảng:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th><th>Giải thích</th></tr></thead><tbody><tr><td>Credential</td><td><code>Telegram_LaNho</code></td><td>Bot nào gửi</td></tr><tr><td>Resource</td><td>Message</td><td>Làm việc với tin nhắn</td></tr><tr><td>Operation</td><td>Send Message</td><td>Gửi tin</td></tr><tr><td>Chat ID</td><td>Chat ID của bạn</td><td>Gửi cho ai</td></tr><tr><td>Text</td><td><code>Xin chào từ n8n</code></td><td>Nội dung</td></tr></tbody></table>
+<ol start="4"><li>Bấm <b>Execute step</b>. Điện thoại nhận tin. OUTPUT của node có <code>ok: true</code> và <code>message_id</code>.</li></ol>
+<h2>Phần 5 · Gửi vào nhóm</h2>
+<h3 class="step">5.1. Tạo nhóm và thêm bot</h3>
+<ol><li>Telegram → <b>New Group</b> (Nhóm mới) → đặt tên, ví dụ <code>Lá Nhỏ · Đơn hàng</code>.</li><li>Thêm thành viên: gõ <b>username của bot</b> (đuôi <code>bot</code>) → tạo nhóm.</li><li>Mở thông tin nhóm → <b>Administrators</b> (Quản trị viên) → <b>Add Admin</b> → chọn bot → lưu.</li><li>Gửi một tin bất kỳ trong nhóm, ví dụ <code>chào bot</code>.</li></ol>
+<div class="box"><p><b>Vì sao cho bot làm quản trị viên?</b> Nhiều nhóm hạn chế quyền gửi của thành viên. Làm quản trị viên thì bot chắc chắn gửi được.</p></div>
+<h3 class="step">5.2. Lấy Chat ID của nhóm, cách 1 (dễ nhất)</h3>
+<ol><li>Trên máy tính mở <code>web.telegram.org</code>, đăng nhập, bấm vào nhóm.</li><li>Nhìn thanh địa chỉ: dãy số sau dấu <code>#</code>, <b>kể cả dấu trừ</b>, là Chat ID. Ví dụ <code>#-1001234567890</code> thì Chat ID là <code>-1001234567890</code>.</li></ol>
+<h3 class="step">5.3. Cách 2: getUpdates (dùng khi cách 1 không ra)</h3>
+<ol><li>Làm trên máy riêng, <b>không chia sẻ màn hình</b>, vì địa chỉ này chứa Token.</li><li>Trong nhóm gõ <code>/start@username_cua_bot</code>.</li><li>Mở trình duyệt, vào <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>, thay <code>&lt;TOKEN&gt;</code> bằng Token (giữ chữ <code>bot</code> đứng trước).</li><li>Tìm đoạn <code>"chat":{"id":-100...</code>. Số đó là Chat ID.</li></ol>
+<div class="box"><p><b>Vì sao phải gõ <code>/start@...</code>?</b> Mặc định bot trong nhóm chỉ nhìn thấy lệnh và tin nhắc đến nó, nên tin thường có thể không xuất hiện trong getUpdates.</p></div>
+<p><b>5.4. Gửi thử:</b> đổi ô <b>Chat ID</b> của node Telegram thành số âm vừa lấy → <b>Execute step</b> → tin hiện trong nhóm.</p>
+<h2>Phần 6 · Soạn nội dung tin</h2>
+<table class="keep"><thead><tr><th>Việc</th><th>Cách làm</th><th>Vì sao</th></tr></thead><tbody><tr><td>Chèn dữ liệu vào tin</td><td>Chuyển ô Text sang <b>Expression</b>, viết <code>{{ $json.tenKhach }}</code> hoặc kéo trường từ cột INPUT thả vào</td><td>Ô <b>Fixed</b> gửi nguyên chữ <code>{{ ... }}</code></td></tr><tr><td>Xuống dòng</td><td>Nhấn Enter trong ô Text</td><td></td></tr><tr><td>Bỏ dòng <i>"This message was sent automatically with n8n"</i></td><td><b>Additional Fields → Add Field → Append n8n Attribution</b>, tắt</td><td>Mặc định n8n tự gắn dòng này</td></tr><tr><td>Tin có dấu <code>_</code> hoặc <code>*</code> bị lỗi</td><td><b>Additional Fields → Add Field → Parse Mode → HTML</b></td><td>Nếu không chọn gì, n8n gửi theo kiểu Markdown, hai ký tự đó bị hiểu là lệnh định dạng</td></tr><tr><td>In đậm</td><td>Chọn Parse Mode HTML rồi viết <code>&lt;b&gt;chữ đậm&lt;/b&gt;</code></td><td></td></tr></tbody></table>
+<h2>Phần 7 · Dùng trong workflow đơn hàng (Buổi 3)</h2>
+<table class="keep"><thead><tr><th>Node</th><th>Gửi tới</th><th>Chat ID</th><th>Số tin mỗi lần chạy</th></tr></thead><tbody><tr><td><code>Bao_DonLoi</code></td><td>Cá nhân (người xử lý lỗi)</td><td>Số dương</td><td>1</td></tr><tr><td><code>Bao_HoanTien</code></td><td>Nhóm</td><td>Số âm</td><td>2</td></tr><tr><td><code>Bao_VIP</code></td><td>Nhóm</td><td>Số âm</td><td>6</td></tr><tr><td><code>Bao_Cao_Nhom</code></td><td>Nhóm</td><td>Số âm</td><td>1</td></tr></tbody></table>
+<p>Mở từng node: chọn credential <code>Telegram_LaNho</code>, thay <code>&lt;Your_Chat_ID_Ca_Nhan&gt;</code> hoặc <code>&lt;Your_Chat_ID_Nhom&gt;</code> bằng số thật. Chưa có nhóm thì dán Chat ID cá nhân vào cả bốn node.</p>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Thông báo hoặc hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>Bad Request: chat not found</code></td><td>Chưa nhắn cho bot; Chat ID sai; thiếu dấu trừ; bot chưa ở trong nhóm</td><td>Kiểm lần lượt bốn điều đó</td></tr><tr><td><code>Unauthorized</code> (401)</td><td>Token sai, thiếu ký tự, thừa dấu cách</td><td>Mở credential, dán lại Token</td></tr><tr><td><i>"group chat was upgraded to a supergroup chat"</i></td><td>Nhóm được nâng cấp, Chat ID đổi sang dạng <code>-100...</code></td><td>Lấy lại Chat ID</td></tr><tr><td><code>can't parse entities</code></td><td>Tin có ký tự định dạng bị lẻ</td><td>Đặt Parse Mode = HTML</td></tr><tr><td><code>Too Many Requests</code> (429)</td><td>Gửi quá nhiều tin trong thời gian ngắn</td><td>Chờ rồi chạy lại; chia đợt bằng <b>Loop Over Items</b> và <b>Wait</b></td></tr><tr><td>Tin có nguyên chữ <code>{{ $json... }}</code></td><td>Ô Text đang ở Fixed</td><td>Chuyển sang Expression</td></tr><tr><td>Tin có chữ <code>undefined</code></td><td>Sai tên trường (kể cả chữ hoa, chữ thường)</td><td>So với cột INPUT</td></tr><tr><td>Không lỗi nhưng nhóm không thấy tin</td><td>Bot bị hạn chế quyền</td><td>Cho bot làm quản trị viên</td></tr></tbody></table>
+<h2>Bảo mật</h2>
+<ol><li>Không chụp màn hình có Token hoặc Chat ID. Không dán Token vào nhóm chat.</li><li>Lỡ lộ Token: mở <code>@BotFather</code> → gõ <code>/revoke</code> → chọn bot → dán Token mới vào credential <code>Telegram_LaNho</code>.</li><li>Chat ID nằm <b>trong node</b>, nên file workflow tải về <b>có chứa Chat ID</b>. Xóa trước khi gửi file cho người khác.</li></ol>
+<h2>Ngoài đời dùng làm gì</h2>
+<p>Báo đơn mới cho nhóm bán hàng, báo lỗi hệ thống cho người trực, gửi báo cáo cuối ngày cho quản lý. Đổi người nhận chỉ là đổi Chat ID, phần còn lại của workflow giữ nguyên.</p>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đã làm được</th></tr></thead><tbody><tr><td>☐</td><td>Có bot riêng, Token đã nằm trong credential <code>Telegram_LaNho</code></td></tr><tr><td>☐</td><td>Có Chat ID cá nhân và đã nhận được tin thử</td></tr><tr><td>☐</td><td>Có nhóm, bot trong nhóm, đã nhận được tin thử</td></tr><tr><td>☐</td><td>Đã xóa Token khỏi Notepad</td></tr></tbody></table>
+</body></html>

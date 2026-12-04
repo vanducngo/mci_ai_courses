@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục D · Thuật ngữ Buổi 1 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa Claude AI thực chiến · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục D · Thuật ngữ Buổi 1</h1><div class="sub">Các từ bạn sẽ gặp suốt khóa</div></div>
+<div class="meta"><div><b>Khóa học</b>Claude AI thực chiến</div><div><b>Buổi</b>1 · Tổng quan Claude và viết prompt</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Cập nhật</b>01/12/2026</div></div>
+<table><thead><tr><th>Từ</th><th>Nghĩa dễ hiểu</th></tr></thead><tbody><tr><td>Prompt</td><td>Yêu cầu bạn giao cho Claude</td></tr><tr><td>Ngữ cảnh</td><td>Mọi thứ Claude đang xét khi trả lời: hướng dẫn, hội thoại, tài liệu</td></tr><tr><td>Model</td><td>"Bộ não" tạo câu trả lời; có nhiều loại khác nhau</td></tr><tr><td>Bịa (hallucination)</td><td>Câu trả lời nghe hợp lý nhưng sai hoặc không có căn cứ</td></tr><tr><td>Project</td><td>Không gian làm việc có hướng dẫn và tài liệu riêng</td></tr><tr><td>Instructions</td><td>Hướng dẫn cách làm, áp cho các chat trong Project</td></tr><tr><td>Knowledge</td><td>Tài liệu của Project để Claude tra cứu</td></tr><tr><td>Artifacts</td><td>Khung riêng hiển thị sản phẩm như tài liệu, bảng, trang</td></tr><tr><td>API</td><td>Cửa để phần mềm gọi Claude, tính tiền riêng</td></tr><tr><td>Tiêu chí đạt</td><td>Điều kiện kiểm được để chấp nhận kết quả</td></tr><tr><td>CTA</td><td>Lời kêu gọi hành động: người đọc cần làm gì tiếp</td></tr><tr><td>P1, P2, P3</td><td>Mức ưu tiên công việc, định nghĩa theo quy trình của từng nơi</td></tr><tr><td>Cần xác nhận</td><td>Nội dung còn thiếu hoặc chưa được người có thẩm quyền chốt</td></tr></tbody></table>
+</body></html>

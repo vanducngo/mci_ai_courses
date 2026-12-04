@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gửi tin Zalo từ n8n bằng Zalo Bot - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1–3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Gửi tin Zalo từ n8n bằng Zalo Bot</h1><div class="sub">Tạo bot trên điện thoại, lấy chat_id, gửi tin bằng node HTTP Request</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1–3 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Có ba "đường Zalo", đừng nhầm</h2>
+<table class="keep"><thead><tr><th>Đường</th><th>Gửi cho ai</th><th>Điều kiện</th><th>Tài liệu này</th></tr></thead><tbody><tr><td><b>Zalo Bot</b></td><td>Người đã nhắn cho bot</td><td>Tạo miễn phí trên app Zalo</td><td><b>Có</b></td></tr><tr><td><b>Zalo OA + ZNS</b></td><td>Số điện thoại khách hàng</td><td>Official Account doanh nghiệp, mẫu tin được duyệt, trả phí từng tin</td><td>Không</td></tr><tr><td><b>Zalo cá nhân</b></td><td>Bạn bè</td><td>Không có API chính thức; công cụ giả lập vi phạm điều khoản, dễ bị khóa tài khoản</td><td>Không dùng</td></tr></tbody></table>
+<h2>Vì sao dùng HTTP Request</h2>
+<p>n8n có sẵn node Telegram, Gmail, Google Sheets, nhưng <b>không có node Zalo</b>. Khi một ứng dụng không có node sẵn mà có <b>API</b>, ta dùng node <b>HTTP Request</b> và tự điền, như viết một lá thư:</p>
+<table class="keep"><thead><tr><th>Phần của lá thư</th><th>Trong node</th><th>Với Zalo</th></tr></thead><tbody><tr><td>Địa chỉ</td><td>URL</td><td><code>https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</code></td></tr><tr><td>Cách gửi</td><td>Method</td><td><code>POST</code> (gửi dữ liệu đi)</td></tr><tr><td>Gửi cho ai</td><td>Body <code>chat_id</code></td><td>Mã cuộc trò chuyện</td></tr><tr><td>Nội dung</td><td>Body <code>text</code></td><td>Tin nhắn</td></tr></tbody></table>
+<div class="box"><p>Học được node này là bạn nối được với <b>bất kỳ dịch vụ nào có API</b>.</p></div>
+<h2>Bước 1 · Tạo bot (BẮT BUỘC trên app Zalo điện thoại)</h2>
+<div class="box"><p>Zalo trên máy tính không tìm được Zalo Bot Manager. Hãy dùng điện thoại.</p></div>
+<ol><li>App Zalo điện thoại → ô tìm kiếm gõ <b>Zalo Bot Manager</b> (chọn tab Official Account nếu có) → chọn tài khoản có dấu xác thực → <b>Quan tâm</b>.</li><li>Mở khung chat, bấm menu <b>Tạo bot</b>. Ứng dụng nhỏ <b>Zalo Bot Creator</b> mở ra.</li><li>Đặt tên bot, <b>bắt buộc bắt đầu bằng "Bot"</b>, ví dụ <code>Bot LaNho Lan</code> → <b>Tạo Bot</b>.</li><li>Zalo nhắn cho bạn <b>Bot Token</b> dạng <code>123456789:abc-xyz</code>. Tin này hiện cả trên Zalo PC: copy vào Notepad.</li></ol>
+<h2>Bước 2 · Nhắn cho bot một câu</h2>
+<p>Tìm bot vừa tạo trên Zalo, mở khung chat, gửi <code>xin chào</code>. Bot chỉ biết <code>chat_id</code> của bạn sau khi bạn nhắn cho nó.</p>
+<h2>Bước 3 · Lấy chat_id bằng n8n</h2>
+<ol><li>Tạo workflow nháp <code>99_ThuZalo</code> → <b>Trigger manually</b> → <code>+</code> → <b>HTTP Request</b>.</li><li><b>Method:</b> <code>POST</code>. <b>URL:</b> <code>https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/getUpdates</code>. Thay <code>&lt;TOKEN&gt;</code> bằng token, <b>dán liền sau chữ <code>bot</code></b>, không dấu cách, không giữ dấu <code>&lt;</code> <code>&gt;</code>. <b>Send Body:</b> tắt.</li><li>Bấm <b>Execute step</b>, rồi <b>trong vòng 30 giây</b> nhắn cho bot một câu mới (ví dụ <code>test</code>).</li><li>Mở OUTPUT dạng <b>JSON</b>, tìm <code>result</code> → <code>message</code> → <code>chat</code> → <code>id</code>. Đó là <code>chat_id</code>.</li></ol>
+<pre class="">{
+  "ok": true,
+  "result": {
+    "message": {
+      "chat": { "id": "abc.xyz...", "chat_type": "PRIVATE" },
+      "text": "test"
+    }
+  }
+}</pre>
+<div class="box"><p>Ra <code>"ok": false</code>, <code>"Request timeout"</code>, <code>error_code</code> 408: <b>không phải lỗi token</b>. <code>getUpdates</code> ngồi chờ khoảng 30 giây; không có tin <b>mới</b> thì báo hết giờ. Bấm Execute trước, rồi mới nhắn.</p></div>
+<div class="box"><p>Nếu <code>result</code> là một danh sách, <code>chat_id</code> nằm ở <code>result[0].message.chat.id</code>.</p></div>
+<h2>Bước 4 · Gửi tin</h2>
+<ol><li>Thêm node <b>HTTP Request</b> mới, điền:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th></tr></thead><tbody><tr><td>Method</td><td><code>POST</code></td></tr><tr><td>URL</td><td><code>https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</code></td></tr><tr><td>Authentication</td><td>None</td></tr><tr><td>Send Body</td><td>Bật</td></tr><tr><td>Body Content Type</td><td>JSON</td></tr><tr><td>Specify Body</td><td>Using Fields Below</td></tr><tr><td>Body Parameters → <code>chat_id</code></td><td><code>chat_id</code> của bạn (Fixed)</td></tr><tr><td>Body Parameters → <code>text</code></td><td><code>Xin chào từ n8n</code></td></tr></tbody></table>
+<ol start="2"><li><b>Execute step</b>. Zalo nhận tin. OUTPUT có <code>"ok": true</code> và <code>message_id</code>.</li><li>Xong thì <b>xóa workflow nháp</b> <code>99_ThuZalo</code>, vì URL chứa token.</li></ol>
+<h2>Bước 5 · Dùng trong workflow đơn hàng (Buổi 3)</h2>
+<p>Node gửi Zalo trong file demo tên <b>HTTP Request</b> (nên đổi thành <code>Gui_Zalo</code>), nối từ <code>Soan_Bao_Cao</code>.</p>
+<table class="keep"><thead><tr><th>Việc</th><th>Cách làm</th></tr></thead><tbody><tr><td>Thay token</td><td>URL: thay <code>&lt;Your_Bot_Token&gt;</code></td></tr><tr><td>Thay người nhận</td><td>Body <code>chat_id</code>: thay <code>&lt;Your_Zalo_Chat_ID&gt;</code></td></tr><tr><td>Nội dung</td><td>Body <code>text</code> đã đặt sẵn <code>{{ $json.noiDung }}</code> (bản báo cáo)</td></tr><tr><td>Chưa có Zalo Bot</td><td>Chọn node, bấm phím <code>D</code> để tắt, workflow vẫn chạy</td></tr></tbody></table>
+<p>Mỗi tin dài tối đa <b>2.000 ký tự</b>.</p>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>"ok": false</code></td><td>Đọc ô <code>description</code> trong OUTPUT</td></tr><tr><td>Lỗi 404</td><td>URL sai: thiếu chữ <code>bot</code> trước token, hoặc sai <code>sendMessage</code> (phân biệt hoa thường)</td></tr><tr><td>Báo sai token</td><td>Dán lại, không thừa dấu cách, không còn dấu <code>&lt;</code> <code>&gt;</code></td></tr><tr><td>Lỗi 408 khi lấy chat_id</td><td>Bấm Execute trước, nhắn bot trong 30 giây</td></tr><tr><td>Lỗi 410</td><td><code>chat_id</code> không hợp lệ</td></tr><tr><td>Lỗi 422</td><td>Bot không được phép gửi tới <code>chat_id</code> này</td></tr><tr><td>Lỗi 429</td><td>Hết hạn mức tin của bot</td></tr></tbody></table>
+<h2>Giới hạn và câu hỏi thường gặp</h2>
+<p>Thông tin theo tài liệu chính thức <code>bot.zaloplatforms.com</code>, đọc ngày 30/11/2026. Hạn mức có thể thay đổi, hãy kiểm lại trước khi dùng cho công việc.</p>
+<table class="keep"><thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead><tbody><tr><td>Gói miễn phí được gì?</td><td>Tối đa 3 bot; mỗi bot tối đa 50 người dùng; 3.000 tin/tháng</td></tr><tr><td>Gửi vào nhóm Zalo được không?</td><td>Tính năng bot trong nhóm đang thử nghiệm, chưa ổn định</td></tr><tr><td>Nhắn cho người chưa từng nhắn bot?</td><td>Tài liệu không nói rõ. Chắc nhất: người nhận nhắn bot trước</td></tr><tr><td>Gửi theo số điện thoại khách?</td><td>Đó là ZNS qua Official Account, có phí</td></tr><tr><td>n8n cài trên máy có gửi được không?</td><td>Được, vì n8n <b>gọi ra</b> máy chủ Zalo. Muốn <b>nhận</b> tin tự động mới cần địa chỉ công khai</td></tr></tbody></table>
+<h2>Bảo mật: token nằm ngay trong URL</h2>
+<ol><li>Khác Telegram, token Zalo Bot nằm trong đường link của node, nên <b>file workflow tải về có chứa token</b>.</li><li>Trước khi gửi file cho ai: mở node, xóa token khỏi URL, <b>rồi mới</b> Download.</li><li>Không chiếu hoặc chụp ô URL.</li><li>Lỡ lộ: vào Zalo Bot Creator → reset token → dán token mới.</li></ol>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đã làm được</th></tr></thead><tbody><tr><td>☐</td><td>Có bot Zalo và token</td></tr><tr><td>☐</td><td>Lấy được <code>chat_id</code></td></tr><tr><td>☐</td><td>Nhận được tin gửi từ n8n</td></tr><tr><td>☐</td><td>Đã xóa workflow nháp chứa token</td></tr></tbody></table>
+</body></html>

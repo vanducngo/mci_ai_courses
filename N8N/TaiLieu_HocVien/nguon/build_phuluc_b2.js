@@ -19,7 +19,7 @@ const SRC = argSrc ? path.resolve(argSrc) : path.join(ROOT, "TaiLieu_GiangVien",
 const HTML_DIR = argHtml ? path.resolve(argHtml) : path.join(__dirname, "buoi2");
 const PDF_DIR = argPdf ? path.resolve(argPdf) : path.join(ROOT, "TaiLieu_HocVien", "Buoi2");
 const BUOI = argBuoi || "2 · Đồng bộ dữ liệu";
-const UPDATED = "30/11/2026";
+const UPDATED = process.env.PDF_UPDATED || "30/11/2026";
 
 const BROWSERS = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -225,6 +225,12 @@ function main() {
       `--user-data-dir=${profile}`, `--print-to-pdf=${pdfPath}`,
       pathToFileURL(htmlPath).href,
     ], { stdio: "ignore" });
+    // Edge headless có lúc trả về trước khi ghi xong file: chờ tối đa 30 giây
+    for (let t = 0; t < 60; t++) {
+      if (fs.existsSync(pdfPath) && fs.statSync(pdfPath).mtimeMs >= before - 2000) break;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
     const st = fs.existsSync(pdfPath) ? fs.statSync(pdfPath) : null;
     if (!st || st.mtimeMs < before - 2000) {
       console.warn(`⚠ ${name}.pdf KHÔNG được ghi lại (file đang mở trong trình đọc PDF?). Đóng file rồi chạy lại.`);
@@ -234,7 +240,7 @@ function main() {
     console.log(`${name}.pdf  (${Math.round(st.size / 1024)} KB)`);
     count++;
   }
-  fs.rmSync(profile, { recursive: true, force: true });
+  try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* trình duyệt còn giữ file tạm */ }
   console.log(`Đã tạo ${count} file PDF trong ${PDF_DIR}` + (failed ? ` · ${failed} file lỗi` : ""));
 }
 

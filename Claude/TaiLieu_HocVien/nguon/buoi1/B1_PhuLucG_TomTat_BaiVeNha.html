@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục G · Tóm tắt Buổi 1 và bài về nhà - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa Claude AI thực chiến · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục G · Tóm tắt Buổi 1 và bài về nhà</h1><div class="sub">Ôn lại và hoàn thành trước Buổi 2</div></div>
+<div class="meta"><div><b>Khóa học</b>Claude AI thực chiến</div><div><b>Buổi</b>1 · Tổng quan Claude và viết prompt</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Cập nhật</b>01/12/2026</div></div>
+<h2>Năm điều cần nhớ</h2>
+<ol><li>Giao việc, đừng chỉ hỏi.</li><li>Sáu ô: Vai trò, Mục tiêu, Bối cảnh, Dữ liệu, Đầu ra, Tiêu chí.</li><li>Đầu ra là trông thế nào; tiêu chí là thế nào thì được nhận.</li><li>Thiếu thì ghi thiếu, không để Claude tự điền.</li><li>AI làm nháp; bạn kiểm và chịu trách nhiệm.</li></ol>
+<h2>Tự kiểm tra (không nhìn tài liệu)</h2>
+<ol><li>Claude lấy thông tin để trả lời từ những nguồn nào?</li><li>Năm loại thông tin nào luôn phải kiểm?</li><li>Cho một ví dụ về "đầu ra" và một ví dụ về "tiêu chí".</li><li>Instructions khác Knowledge thế nào?</li><li>Vì sao bảo Claude tự kiểm vẫn chưa đủ?</li></ol>
+<h2>Bài về nhà</h2>
+<table class="keep"><thead><tr><th>#</th><th>Việc</th><th>Nộp gì</th></tr></thead><tbody><tr><td>1</td><td>Hoàn thiện 3 sản phẩm thực hành, tự kiểm theo bảng ở phụ lục E</td><td>3 sản phẩm + bảng tự kiểm</td></tr><tr><td>2</td><td>Chạy các phép thử 1, 2, 4 (và phép chưa làm)</td><td>Bảng 5 phép thử</td></tr><tr><td>3</td><td>Tạo một Project cho một việc thật của bạn, <b>dùng dữ liệu không nhạy cảm</b></td><td>Đoạn hướng dẫn + 1 kết quả + 1 điều đã sửa</td></tr></tbody></table>
+<h2>Chuẩn bị cho Buổi 2</h2>
+<p>Buổi 2 làm việc với tài liệu PDF và Word dài. Nghĩ trước: tuần này bạn phải đọc tài liệu nào, và cần <b>quyết định</b> gì sau khi đọc.</p>
+</body></html>

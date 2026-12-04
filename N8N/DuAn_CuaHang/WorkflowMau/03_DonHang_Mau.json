@@ -1,0 +1,1075 @@
+{
+  "id": "B3DonHang0000001",
+  "name": "03_DonHang",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 03_DonHang · Lá Nhỏ Store\n🔵 Buổi 1 · 🟢 Buổi 2 · 🟠 Buổi 3 (mới)\nThử nghiệm bằng **Execute step**, đừng bấm chạy cả flow.",
+        "height": 200,
+        "width": 760,
+        "color": 7
+      },
+      "id": "b3000000-0000-4000-8000-000000000039",
+      "name": "Chu_Giai",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG A · CỔNG VÀO & DỮ LIỆU\n🔵 Trigger · 🟢 Sheets, Edit Fields",
+        "height": 560,
+        "width": 740,
+        "color": 4
+      },
+      "id": "b3000000-0000-4000-8000-000000000040",
+      "name": "Chang_A",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG B · MẢNG & ITEM\n🟠 Split Out · Aggregate · Summarize",
+        "height": 480,
+        "width": 1060,
+        "color": 2
+      },
+      "id": "b3000000-0000-4000-8000-000000000041",
+      "name": "Chang_B",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        1380
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG C · CODE\n🟠 Each Item",
+        "height": 440,
+        "width": 280,
+        "color": 2
+      },
+      "id": "b3000000-0000-4000-8000-000000000042",
+      "name": "Chang_C",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG D · IF & SWITCH\n🟠 Rẽ nhánh",
+        "height": 440,
+        "width": 540,
+        "color": 2
+      },
+      "id": "b3000000-0000-4000-8000-000000000043",
+      "name": "Chang_D",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG E · HÀNH ĐỘNG THEO NHÁNH\n🔵 Telegram, Discord · 🟢 Sheets, Gmail · 🟠 Aggregate, Loop",
+        "height": 1460,
+        "width": 800,
+        "color": 5
+      },
+      "id": "b3000000-0000-4000-8000-000000000044",
+      "name": "Chang_E",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1660,
+        -620
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## CHẶNG F · BÁO CÁO & ZALO\n🟠 Summarize · Code All Items · HTTP Request",
+        "height": 420,
+        "width": 960,
+        "color": 2
+      },
+      "id": "b3000000-0000-4000-8000-000000000045",
+      "name": "Chang_F",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        860
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b3000000-0000-4000-8000-000000000001",
+      "name": "Bat_Dau",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000002",
+      "name": "Hang_Ngay_18h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DonHang",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000003",
+      "name": "Doc_DonHang",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3000000-0000-4000-8000-000000000004",
+              "name": "tenKhach",
+              "value": "={{ ($json.tenKhach || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "b3000000-0000-4000-8000-000000000005",
+              "name": "sdt",
+              "value": "={{ String($json.sdt || '').replace(/\\D/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "b3000000-0000-4000-8000-000000000006",
+              "name": "email",
+              "value": "={{ ($json.email || '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "b3000000-0000-4000-8000-000000000007",
+              "name": "ngayDatVN",
+              "value": "={{ DateTime.fromISO($json.ngayDat).toFormat('dd/MM/yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000008",
+      "name": "Chuan_Hoa_Don",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"maDon\": \"DH-MAU\",\n  \"tenKhach\": \"Nguyễn Thị Lan\",\n  \"items\": [\n    { \"sp\": \"Kem dưỡng\", \"sl\": 2, \"gia\": 250000 },\n    { \"sp\": \"Sữa rửa mặt\", \"sl\": 1, \"gia\": 180000 },\n    { \"sp\": \"Toner\", \"sl\": 3, \"gia\": 120000 }\n  ]\n}",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000009",
+      "name": "Don_Mau_3_Mon",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        1580
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000010",
+      "name": "Xe_Mon",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        480,
+        1580
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3000000-0000-4000-8000-000000000011",
+              "name": "sp",
+              "value": "={{ $json.items.sp }}",
+              "type": "string"
+            },
+            {
+              "id": "b3000000-0000-4000-8000-000000000012",
+              "name": "sl",
+              "value": "={{ $json.items.sl }}",
+              "type": "number"
+            },
+            {
+              "id": "b3000000-0000-4000-8000-000000000013",
+              "name": "thanhTien",
+              "value": "={{ $json.items.sl * $json.items.gia }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000014",
+      "name": "Tinh_Tien_Mon",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        1580
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "data",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000015",
+      "name": "Gom_Lai",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        960,
+        1500
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "thanhTien"
+            },
+            {
+              "aggregation": "sum",
+              "field": "sl"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000016",
+      "name": "Tong_Don",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Mode: Run Once for Each Item\nconst NGUONG_VIP        = 10000000;   // đơn từ 10 triệu là VIP\nconst NGUONG_MIEN_SHIP  = 5000000;    // đơn trên 5 triệu miễn ship\nconst TY_LE_HOA_HONG    = 0.05;       // hoa hồng 5%\n\nconst don = $input.item.json;\n\n// 1) Ép tiền về SỐ. Sheets trả CHỮ; ô trống hoặc \"3.450.000\" sẽ thành 0\nconst tongTienSo = Number(don.tongTien) || 0;\n\n// 2) Đánh dấu dòng lỗi\nconst thieuTien = tongTienSo <= 0;\nconst thieuSdt  = !don.sdt;\n\nreturn {\n  json: {\n    ...don,\n    tongTienSo,\n    loiDuLieu: thieuTien || thieuSdt,\n    lyDoLoi: thieuTien\n      ? 'Tiền trống hoặc sai định dạng'\n      : (thieuSdt ? 'Thiếu số điện thoại' : ''),\n    shippingFee: tongTienSo > NGUONG_MIEN_SHIP ? 0 : 30000,\n    commission: Math.round(tongTienSo * TY_LE_HOA_HONG),\n    isHighValue: tongTienSo >= NGUONG_VIP\n  }\n};"
+      },
+      "id": "b3000000-0000-4000-8000-000000000017",
+      "name": "Tinh_Hoa_Hong",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b3000000-0000-4000-8000-000000000018",
+              "leftValue": "={{ $json.loiDuLieu }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000019",
+      "name": "Du_Lieu_Hop_Le",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b3000000-0000-4000-8000-000000000020",
+                    "leftValue": "={{ $json.trangThai }}",
+                    "rightValue": "Chờ chuyển khoản",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cho_CK"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b3000000-0000-4000-8000-000000000021",
+                    "leftValue": "={{ $json.trangThai }}",
+                    "rightValue": "Đã hoàn tiền",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Hoan_Tien"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b3000000-0000-4000-8000-000000000022",
+                    "leftValue": "={{ $json.isHighValue }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "VIP"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b3000000-0000-4000-8000-000000000023",
+                    "leftValue": "={{ $json.trangThai }}",
+                    "rightValue": "Đã thanh toán",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Thuong"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Khong_Ro"
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000024",
+      "name": "Phan_Loai",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "data",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000025",
+      "name": "Gom_ChoCK",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "DAN_EMAIL_CUA_BAN@gmail.com",
+        "subject": "=Lá Nhỏ: có {{ $json.data.length }} đơn chờ chuyển khoản",
+        "emailType": "html",
+        "message": "=<p>Chào kế toán,</p>\n<p>Có <b>{{ $json.data.length }}</b> đơn đang chờ chuyển khoản:</p>\n<ul>\n{{ $json.data.map(d => '<li>' + d.maDon + ' · ' + d.tenKhach + ' · ' + d.tongTienSo.toLocaleString('vi-VN') + 'đ · NV ' + d.nhanVien + '</li>').join('') }}\n</ul>\n<p>Tổng tiền chờ về: <b>{{ $json.data.reduce((s, d) => s + d.tongTienSo, 0).toLocaleString('vi-VN') }}đ</b></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000026",
+      "name": "Email_KeToan",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2020,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM",
+        "text": "=↩ Hoàn tiền {{ $json.maDon }} · {{ $json.tenKhach }} · {{ $json.tongTienSo.toLocaleString('vi-VN') }}đ · NV {{ $json.nhanVien }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000027",
+      "name": "Bao_HoanTien",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM",
+        "text": "=🌟 Đơn VIP {{ $json.maDon }} · {{ $json.tenKhach }} · {{ $json.tongTienSo.toLocaleString('vi-VN') }}đ · Hoa hồng {{ $json.commission.toLocaleString('vi-VN') }}đ · NV {{ $json.nhanVien }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000028",
+      "name": "Bao_VIP",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000029",
+      "name": "Chia_Lo",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=Đơn {{ $json.maDon }} · {{ $json.tenKhach }} · NV {{ $json.nhanVien }}: nhớ xác nhận giao hàng",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000030",
+      "name": "Bao_Sale_Discord",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        2020,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "id": "b3000000-0000-4000-8000-000000000031",
+      "name": "Nghi_2s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2280,
+        260
+      ],
+      "webhookId": "b3000000-0000-4000-8000-00000000aaaa"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "data",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000032",
+      "name": "Gom_DonLoi",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_CA_NHAN",
+        "text": "=⚠ {{ $json.data.length }} đơn có dữ liệu lỗi, cần xem lại:\n{{ $json.data.map(d => '• ' + d.maDon + ' (' + d.tenKhach + '): ' + (d.lyDoLoi || ('trạng thái lạ: ' + d.trangThai))).join('\\n') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000033",
+      "name": "Bao_DonLoi",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2020,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "DonLoi",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "maDon": "={{ $json.maDon }}",
+            "tenKhach": "={{ $json.tenKhach }}",
+            "sdt": "={{ $json.sdt }}",
+            "tongTien": "={{ $json.tongTien }}",
+            "lyDoLoi": "={{ $json.lyDoLoi }}",
+            "nhanVien": "={{ $json.nhanVien }}",
+            "ngayGhi": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "maDon"
+          ],
+          "schema": [
+            {
+              "id": "maDon",
+              "displayName": "maDon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tenKhach",
+              "displayName": "tenKhach",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sdt",
+              "displayName": "sdt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tongTien",
+              "displayName": "tongTien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lyDoLoi",
+              "displayName": "lyDoLoi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nhanVien",
+              "displayName": "nhanVien",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ngayGhi",
+              "displayName": "ngayGhi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000034",
+      "name": "Ghi_DonLoi",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "tongTienSo"
+            },
+            {
+              "aggregation": "sum",
+              "field": "commission"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "nhanVien",
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000035",
+      "name": "Tong_Theo_NV",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        1000
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mode: Run Once for All Items\nconst vnd = n => Number(n).toLocaleString('vi-VN') + 'đ';\n\n// 4 dòng từ Summarize, xếp theo doanh thu giảm dần\nconst theoNV = $input.all()\n  .map(i => i.json)\n  .sort((a, b) => b.sum_tongTienSo - a.sum_tongTienSo);\n\nconst tong    = theoNV.reduce((s, r) => s + r.sum_tongTienSo, 0);\nconst hoaHong = theoNV.reduce((s, r) => s + r.sum_commission, 0);\n\n// Lấy lại 50 đơn từ node Tinh_Hoa_Hong để đếm\nconst tatCa       = $('Tinh_Hoa_Hong').all().map(i => i.json);\nconst soDon       = tatCa.length;\nconst soDonCoTien = tatCa.filter(d => d.tongTienSo > 0).length;\nconst soLoi       = tatCa.filter(d => d.loiDuLieu).length;\nconst soVIP       = tatCa.filter(d => d.isHighValue).length;\n\nconst bangXepHang = theoNV\n  .map((r, i) => `${i + 1}. ${r.nhanVien}: ${vnd(r.sum_tongTienSo)}`)\n  .join('\\n');\n\nconst noiDung =\n`📊 Báo cáo đơn hàng Lá Nhỏ Store\nTổng ${soDon} đơn (${soLoi} đơn lỗi dữ liệu cần xem lại)\nDoanh thu (${soDonCoTien} đơn có tiền): ${vnd(tong)}\nHoa hồng 5%: ${vnd(hoaHong)}\nĐơn VIP: ${soVIP}\n\nXếp hạng nhân viên:\n${bangXepHang}`;\n\nreturn [{ json: { soDon, soDonCoTien, soLoi, soVIP, tong, hoaHong, noiDung } }];"
+      },
+      "id": "b3000000-0000-4000-8000-000000000036",
+      "name": "Soan_Bao_Cao",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        1000
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_NHOM",
+        "text": "={{ $json.noiDung }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b3000000-0000-4000-8000-000000000037",
+      "name": "Bao_Cao_Nhom",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bot-api.zaloplatforms.com/bot<DAN_TOKEN>/sendMessage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "DAN_CHAT_ID_ZALO"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.noiDung }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3000000-0000-4000-8000-000000000038",
+      "name": "Gui_Zalo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        1120
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Bat_Dau": {
+      "main": [
+        [
+          {
+            "node": "Doc_DonHang",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Don_Mau_3_Mon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hang_Ngay_18h": {
+      "main": [
+        [
+          {
+            "node": "Doc_DonHang",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc_DonHang": {
+      "main": [
+        [
+          {
+            "node": "Chuan_Hoa_Don",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chuan_Hoa_Don": {
+      "main": [
+        [
+          {
+            "node": "Tinh_Hoa_Hong",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Don_Mau_3_Mon": {
+      "main": [
+        [
+          {
+            "node": "Xe_Mon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xe_Mon": {
+      "main": [
+        [
+          {
+            "node": "Tinh_Tien_Mon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tinh_Tien_Mon": {
+      "main": [
+        [
+          {
+            "node": "Gom_Lai",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tong_Don",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tinh_Hoa_Hong": {
+      "main": [
+        [
+          {
+            "node": "Du_Lieu_Hop_Le",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tong_Theo_NV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Du_Lieu_Hop_Le": {
+      "main": [
+        [
+          {
+            "node": "Phan_Loai",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gom_DonLoi",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ghi_DonLoi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phan_Loai": {
+      "main": [
+        [
+          {
+            "node": "Gom_ChoCK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bao_HoanTien",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bao_VIP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chia_Lo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gom_DonLoi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom_ChoCK": {
+      "main": [
+        [
+          {
+            "node": "Email_KeToan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chia_Lo": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Bao_Sale_Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bao_Sale_Discord": {
+      "main": [
+        [
+          {
+            "node": "Nghi_2s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nghi_2s": {
+      "main": [
+        [
+          {
+            "node": "Chia_Lo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom_DonLoi": {
+      "main": [
+        [
+          {
+            "node": "Bao_DonLoi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tong_Theo_NV": {
+      "main": [
+        [
+          {
+            "node": "Soan_Bao_Cao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soan_Bao_Cao": {
+      "main": [
+        [
+          {
+            "node": "Bao_Cao_Nhom",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Gui_Zalo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "pinData": {}
+}

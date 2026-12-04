@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối n8n với Google Sheets - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1–3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Kết nối n8n với Google Sheets</h1><div class="sub">Đăng nhập Google (OAuth), chuẩn bị bảng đơn hàng, đọc và ghi dữ liệu</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1–3 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Bạn sẽ làm được gì</h2>
+<pre class="diagram"> Google Sheets (đơn hàng)  ──đọc──►  n8n xử lý  ──ghi──►  Google Sheets (đơn lỗi)</pre>
+<table class="keep"><thead><tr><th>Trong Google Sheets</th><th>n8n gọi là</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Một file bảng tính</td><td><b>Document</b></td><td><code>LaNho_DonHang</code></td></tr><tr><td>Một tab ở đáy màn hình</td><td><b>Sheet</b></td><td><code>DonHang</code>, <code>DonLoi</code></td></tr><tr><td>Hàng 1 (tiêu đề)</td><td>Tên các trường</td><td><code>maDon</code>, <code>tongTien</code></td></tr><tr><td>Một hàng dữ liệu</td><td><b>Một item</b></td><td>Một đơn hàng</td></tr></tbody></table>
+<h2>Hiểu trước: OAuth là gì</h2>
+<p>Bạn <b>không đưa mật khẩu Google</b> cho n8n. Bạn đăng nhập ở trang của Google, Google hỏi bạn có cho phép không, rồi đưa n8n một <b>thẻ ra vào</b>: chỉ đúng quyền bạn đồng ý, có hạn dùng, và bạn thu hồi được.</p>
+<table class="keep"><thead><tr><th>Thành phần</th><th>Ví như</th><th>Ai tạo</th></tr></thead><tbody><tr><td><b>OAuth client</b> (Client ID, Client Secret)</td><td>Hồ sơ đăng ký của ứng dụng</td><td>Giảng viên (hồ sơ của lớp) hoặc bạn tự tạo</td></tr><tr><td><b>Redirect URL</b></td><td>Địa chỉ Google gửi thẻ về</td><td>n8n hiện sẵn trong cửa sổ credential</td></tr><tr><td><b>Sign in with Google</b></td><td>Bạn ký đồng ý</td><td>Bạn</td></tr></tbody></table>
+<h2>Phần A · Kết nối bằng hồ sơ ứng dụng của lớp (khoảng 5 phút)</h2>
+<p><b>Cần có:</b> Client ID và Client Secret giảng viên gửi; email Google của bạn đã nằm trong danh sách của lớp.</p>
+<ol><li>n8n → <b>Overview</b> → tab <b>Credentials</b> → <b>Create credential</b>.</li><li>Tìm <code>google sheets</code> → chọn <b>Google Sheets OAuth2 API</b>.</li><li>Kiểm tra dòng <b>OAuth Redirect URL</b>: <code>http://localhost:5678/rest/oauth2-credential/callback</code>.</li><li>Dán <b>Client ID</b> và <b>Client Secret</b>.</li><li>Bấm <b>Sign in with Google</b> → chọn <b>đúng tài khoản</b> đã gửi giảng viên.</li><li>Màn hình <i>"Google hasn't verified this app"</i> → <b>Continue</b>. Ứng dụng này là của lớp, đang ở chế độ thử nghiệm.</li><li>Tick các quyền được hỏi → <b>Continue</b>.</li><li>Đổi tên credential thành <code>GoogleSheets_LaNho</code> → <b>Save</b>.</li></ol>
+<div class="box"><p>Hồ sơ của lớp có thể bị đóng sau khóa học. Khi đó làm Phần B để có hồ sơ riêng. Gặp màn hình "chưa xác minh" ở một ứng dụng <b>bạn không rõ của ai</b> thì dừng lại, đừng bấm Continue.</p></div>
+<h2>Phần B · Tự tạo hồ sơ ứng dụng (tùy chọn, khoảng 30 phút, làm một lần)</h2>
+<pre class="diagram"> ① Tạo project ─► ② Bật 3 API ─► ③ Màn hình đồng ý + Test users
+                                              │
+ ⑥ n8n: Sign in with Google ◄─ ⑤ Copy ID, Secret ◄─ ④ Tạo OAuth client + Redirect URI</pre>
+<div class="box"><p>Giao diện Google Cloud thay đổi thường xuyên. Tên nút có thể khác một chút, hãy tìm chữ gần giống.</p></div>
+<p><b>① Tạo project</b> (chỗ gom mọi cài đặt của ứng dụng)</p>
+<ol><li>Mở <code>console.cloud.google.com</code>, đồng ý điều khoản nếu được hỏi.</li><li>Ô chọn project ở thanh trên → <b>New project</b> → tên <code>n8n-LaNho</code> → <b>Create</b> → chọn project vừa tạo.</li></ol>
+<p><b>② Bật 3 API</b> (khai báo ứng dụng được dùng dịch vụ nào)</p>
+<ol><li>Menu → <b>APIs &amp; Services</b> → <b>Library</b>.</li><li>Bấm <b>Enable</b> cho từng cái: <b>Google Sheets API</b> (đọc ghi ô), <b>Google Drive API</b> (hiện danh sách file), <b>Gmail API</b> (gửi email).</li></ol>
+<h3 class="step">③ Màn hình đồng ý và Test users</h3>
+<ol><li><b>APIs &amp; Services → OAuth consent screen</b> (giao diện mới: <b>Google Auth Platform</b>) → <b>Get started</b>.</li><li>App name <code>n8n LaNho</code>, User support email: email của bạn → Next.</li><li>Audience: <b>External</b> → Next. Điền email liên hệ → đồng ý → <b>Create</b>.</li><li>Mục <b>Audience → Test users → Add users</b> → thêm <b>email của chính bạn</b> → Save.</li></ol>
+<div class="box"><p>Bước 4 hay bị quên. Thiếu nó, lúc đăng nhập bị chặn với lỗi <code>access_blocked</code>.</p></div>
+<h3 class="step">④ Tạo OAuth client</h3>
+<ol><li>Mở cửa sổ credential Google Sheets trong n8n, copy dòng <b>OAuth Redirect URL</b>.</li><li>Google Cloud → <b>Clients</b> (hoặc <b>Credentials → Create credentials → OAuth client ID</b>).</li><li>Application type: <b>Web application</b>. Name: <code>n8n local</code>.</li><li><b>Authorized redirect URIs → Add URI</b> → dán địa chỉ vừa copy (đừng gõ tay) → <b>Create</b>.</li></ol>
+<p><b>⑤ Copy Client ID và Client Secret.</b> Secret có thể chỉ hiện một lần: tải file JSON về, cất chỗ riêng.</p>
+<p><b>⑥ Quay lại n8n</b>, làm Phần A từ bước 4 bằng Client ID và Secret của bạn.</p>
+<h2>Phần C · Chuẩn bị bảng đơn hàng</h2>
+<h3 class="step">C1. Tạo file và nhập 50 đơn</h3>
+<ol><li>Mở <code>sheets.google.com</code> (<b>cùng tài khoản</b> đã đăng nhập ở Phần A) → tạo bảng tính trống → đặt tên <code>LaNho_DonHang</code>.</li><li><b>File (Tệp) → Import (Nhập) → Upload (Tải lên)</b> → chọn <code>don_hang_50.csv</code> giảng viên gửi.</li><li>Import location: <b>Replace current sheet</b> (Thay thế trang tính hiện tại).</li><li><b>Bỏ tick</b> <i>Convert text to numbers, dates, and formulas</i> (Chuyển đổi văn bản thành số, ngày và công thức).</li><li>Bấm <b>Import data</b>. Đổi tên tab thành <code>DonHang</code>.</li></ol>
+<div class="box"><p><b>Vì sao bỏ tick?</b> Nếu để Google tự chuyển: số điện thoại <code>0900100137</code> mất số 0 đầu, ngày <code>2026-11-01</code> đổi dạng làm node làm sạch ra <code>Invalid DateTime</code>, và vài dòng lỗi cố ý để học bị "sửa" mất.</p></div>
+<h3 class="step">C2. Tạo tab ghi đơn lỗi</h3>
+<ol><li>Bấm dấu <code>+</code> ở đáy → đổi tên tab thành <code>DonLoi</code>.</li><li>Gõ hàng 1, mỗi tên một ô từ A1 đến G1, <b>đúng từng chữ, kể cả chữ hoa</b>:</li></ol>
+<table class="keep"><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td><code>maDon</code></td><td><code>tenKhach</code></td><td><code>sdt</code></td><td><code>tongTien</code></td><td><code>lyDoLoi</code></td><td><code>nhanVien</code></td><td><code>ngayGhi</code></td></tr></tbody></table>
+<div class="box"><p>Chọn cột C → <b>Format → Number → Plain text</b> (Định dạng → Số → Văn bản thuần túy) để số điện thoại giữ số 0 đầu.</p></div>
+<p><b>Kiểm tra:</b> tab <code>DonHang</code> có 9 cột <code>maDon</code>, <code>ngayDat</code>, <code>tenKhach</code>, <code>sdt</code>, <code>email</code>, <code>tongTien</code>, <code>trangThai</code>, <code>kenhBan</code>, <code>nhanVien</code> và 50 dòng dữ liệu.</p>
+<h2>Phần D · Đọc dữ liệu (node <code>Doc_DonHang</code>)</h2>
+<ol><li><code>+</code> → <b>Google Sheets</b> → <b>Get row(s) in sheet</b>.</li><li>Điền:</li></ol>
+<table class="keep"><thead><tr><th>Ô</th><th>Giá trị</th><th>Giải thích</th></tr></thead><tbody><tr><td>Credential</td><td><code>GoogleSheets_LaNho</code></td><td>Thẻ ra vào</td></tr><tr><td>Resource</td><td>Sheet Within Document</td><td>Làm việc với một tab</td></tr><tr><td>Operation</td><td>Get Row(s)</td><td>Đọc các hàng</td></tr><tr><td>Document</td><td>From list → <code>LaNho_DonHang</code></td><td>File nào</td></tr><tr><td>Sheet</td><td><code>DonHang</code></td><td>Tab nào</td></tr><tr><td>Filters</td><td>Để trống</td><td>Đọc hết</td></tr></tbody></table>
+<ol start="3"><li><b>Execute step</b>. OUTPUT có <b>50 item</b>.</li></ol>
+<p>Mỗi item có thêm <code>row_number</code> là số hàng trên Sheet. Số tiền đọc về có thể là <b>chữ</b> (<code>"2120000"</code>), nên workflow cần ép sang số bằng <code>Number()</code> trước khi tính.</p>
+<h2>Phần E · Ghi dữ liệu không bị trùng (node <code>Ghi_DonLoi</code>)</h2>
+<table class="keep"><thead><tr><th>Thao tác</th><th>Làm gì</th><th>Chạy hai lần</th></tr></thead><tbody><tr><td>Append Row</td><td>Luôn thêm hàng mới</td><td>Bị trùng</td></tr><tr><td>Update Row</td><td>Chỉ sửa hàng đã có</td><td>Không thêm được đơn mới</td></tr><tr><td><b>Append or Update Row</b></td><td>Có rồi thì sửa, chưa có thì thêm</td><td><b>Không trùng</b></td></tr></tbody></table>
+<ol><li><code>+</code> → <b>Google Sheets</b> → <b>Append or update row in sheet</b>.</li><li>Credential <code>GoogleSheets_LaNho</code>; Document <code>LaNho_DonHang</code>; Sheet <code>DonLoi</code>.</li><li><b>Mapping Column Mode:</b> Map Each Column Manually.</li><li><b>Column to match on:</b> <code>maDon</code>. Đây là <b>cột khóa</b>: giá trị mỗi đơn một khác, n8n dựa vào nó để biết đơn đã có chưa.</li><li>Điền các cột (chế độ Expression):</li></ol>
+<table class="keep"><thead><tr><th>Cột</th><th>Giá trị</th></tr></thead><tbody><tr><td><code>maDon</code></td><td><code>{{ $json.maDon }}</code></td></tr><tr><td><code>tenKhach</code></td><td><code>{{ $json.tenKhach }}</code></td></tr><tr><td><code>sdt</code></td><td><code>{{ $json.sdt }}</code></td></tr><tr><td><code>tongTien</code></td><td><code>{{ $json.tongTien }}</code></td></tr><tr><td><code>lyDoLoi</code></td><td><code>{{ $json.lyDoLoi }}</code></td></tr><tr><td><code>nhanVien</code></td><td><code>{{ $json.nhanVien }}</code></td></tr><tr><td><code>ngayGhi</code></td><td><code>{{ $now.toISO() }}</code></td></tr></tbody></table>
+<ol start="6"><li>Chạy workflow hai lần. Tab <code>DonLoi</code> vẫn chỉ có 3 dòng.</li></ol>
+<h2>Dùng n8n Cloud thì khác gì</h2>
+<p>Địa chỉ Redirect URL là <code>https://&lt;tên-của-bạn&gt;.app.n8n.cloud/rest/oauth2-credential/callback</code>. Nhiều workspace Cloud chỉ cần bấm <b>Sign in with Google</b>. Nếu bị đòi Client ID: hồ sơ của lớp chỉ khai địa chỉ <code>localhost</code>, bạn gửi giảng viên địa chỉ Cloud để thêm, hoặc tự tạo hồ sơ theo Phần B với địa chỉ đó.</p>
+<h2>Lỗi thường gặp</h2>
+<table><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>access_blocked</code></td><td>Email chưa có trong Test users, hoặc đăng nhập nhầm tài khoản</td><td>Thêm email vào Test users (hoặc nhắn giảng viên)</td></tr><tr><td><code>redirect_uri_mismatch</code></td><td>Redirect URL ở Google khác n8n (khác cổng, hoặc mở bằng <code>127.0.0.1</code>)</td><td>Mở n8n bằng <code>localhost</code>; copy lại URL vào client</td></tr><tr><td><code>invalid_client</code></td><td>Client ID hoặc Secret dán thiếu</td><td>Dán lại, không thừa dấu cách</td></tr><tr><td><code>invalid_grant</code>, hoặc đang chạy được thì báo lỗi sau khoảng 7 ngày</td><td>Hồ sơ ở chế độ Testing nên thẻ hết hạn</td><td>Mở credential, <b>Sign in with Google</b> lại</td></tr><tr><td><b>403 Forbidden</b>, <i>"... API has not been used"</i></td><td>Chưa bật API có tên trong thông báo</td><td>Bấm link trong thông báo → Enable, chờ 1–2 phút</td></tr><tr><td>Không thấy file trong danh sách Document</td><td>Đăng nhập credential bằng tài khoản khác tài khoản tạo file</td><td>Dùng một tài khoản cho cả hai</td></tr><tr><td>Số điện thoại mất số 0</td><td>Quên bỏ tick khi nhập, hoặc cột chưa để Plain text</td><td>Nhập lại CSV</td></tr><tr><td>Không đọc được dòng nào, hoặc tên trường lạ</td><td>Hàng 1 không phải tiêu đề, hoặc chọn nhầm tab</td><td>Kiểm tab và hàng 1</td></tr><tr><td>Ghi vào bị trùng</td><td>Đang dùng Append Row, hoặc chọn sai cột khóa</td><td>Đổi sang Append or Update Row, khóa <code>maDon</code></td></tr></tbody></table>
+<h2>Bảo mật</h2>
+<ol><li>Không chia sẻ Client Secret, không chụp màn hình nó.</li><li>Muốn thu hồi quyền của n8n: vào trang tài khoản Google → mục quản lý ứng dụng bên thứ ba → xóa quyền.</li><li>File workflow tải về có chứa <b>mã file Sheet</b>. Mã đó không tự mở được file riêng tư, nhưng nên xóa trước khi chia sẻ.</li></ol>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đã làm được</th></tr></thead><tbody><tr><td>☐</td><td>Credential <code>GoogleSheets_LaNho</code> kết nối thành công</td></tr><tr><td>☐</td><td>Sheet có tab <code>DonHang</code> (50 dòng, giữ số 0 đầu) và <code>DonLoi</code> (7 tiêu đề)</td></tr><tr><td>☐</td><td>Node đọc ra 50 item</td></tr><tr><td>☐</td><td>Ghi đơn lỗi hai lần không bị trùng</td></tr></tbody></table>
+</body></html>

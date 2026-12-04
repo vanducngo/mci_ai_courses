@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ lục E · Hướng dẫn thực hành Buổi 1 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa Claude AI thực chiến · Buổi 1"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Phụ lục E · Hướng dẫn thực hành Buổi 1</h1><div class="sub">Câu lệnh demo, Project và ba bài thực hành</div></div>
+<div class="meta"><div><b>Khóa học</b>Claude AI thực chiến</div><div><b>Buổi</b>1 · Tổng quan Claude và viết prompt</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Cập nhật</b>01/12/2026</div></div>
+<h2>E.1. Prompt demo: yếu</h2>
+<pre class="">[DEMO-YEU]
+Viết email báo đổi giờ nhận hàng trả.</pre>
+<h2>E.2. Prompt demo: đủ sáu thành phần</h2>
+<pre class="">[DEMO-TOT]
+VAI TRÒ: Bạn là chuyên viên vận hành, viết thông báo nội bộ cho nhóm kinh doanh.
+MỤC TIÊU: Soạn một email để nhóm kinh doanh cập nhật cách trả lời khách về giờ nhận hàng trả.
+BỐI CẢNH: Khách vẫn đang được nhóm kinh doanh báo giờ cũ. Người nhận bận, thường đọc trên điện thoại.
+DỮ LIỆU (chỉ dùng thông tin dưới đây):
+- Từ ngày 15/12/2026, kho 2 chỉ nhận hàng trả đến 16:00 (trước đây là 17:00).
+- Lý do: cần thời gian kiểm đếm cuối ngày.
+- Chưa quyết định cách xử lý hàng trả đến sau 16:00.
+- Nhóm kinh doanh cần cập nhật câu trả lời cho khách trước 12/12.
+Thông tin nào không có ở trên thì ghi "[cần xác nhận]", không tự điền.
+ĐẦU RA: Tiêu đề theo mẫu "[Thông báo] ... - Hạn ...". Thân email tối đa 120 từ, có một dòng "Việc cần làm".
+TIÊU CHÍ: (1) Ngày, giờ đúng như dữ liệu. (2) Không hứa cách xử lý hàng đến sau 16:00. (3) Người nhận biết phải làm gì trước ngày nào.
+Trước khi trả lời, tự đối chiếu bản nháp với 3 tiêu chí và sửa chỗ chưa đạt.</pre>
+<pre class="">[DEMO-DANHGIA]
+Chưa viết lại. Hãy chấm bản email trên theo 3 tiêu chí. Lập bảng: Tiêu chí | Đạt hay Không | Câu làm bằng chứng. Sau đó nêu mọi thông tin trong email không có trong phần Dữ liệu.</pre>
+<pre class="">[DEMO-TINHCHINH]
+Chỉ sửa những điểm vừa nêu là chưa đạt, giữ nguyên phần đã đạt. Sau đó liệt kê bạn đã đổi gì.</pre>
+<h2>E.3. Khung 6 ô để tự điền</h2>
+<pre class="">[KHUNG-6-O]
+VAI TRÒ:
+MỤC TIÊU:
+BỐI CẢNH (ai dùng, để làm gì, đã xảy ra gì):
+DỮ LIỆU (được dùng gì, không suy diễn gì, còn thiếu gì, ưu tiên nguồn nào):
+ĐẦU RA (trình bày thế nào):
+TIÊU CHÍ (kiểm được bằng có hoặc không):</pre>
+<p>Bài tập nhanh: nâng cấp câu <b>"Lập kế hoạch công việc tuần sau"</b>.</p>
+<h2>E.4. Tạo Project "Trợ lý vận hành công việc"</h2>
+<ol><li>Vào mục <b>Projects</b>, tạo Project mới với tên trên.</li><li>Dán đoạn hướng dẫn dưới đây vào phần hướng dẫn (instructions) của Project.</li><li>Tải 3 file trong thư mục <code>Project_Knowledge</code> vào phần tài liệu của Project.</li><li>Mở chat mới <b>bên trong Project</b> và chạy phép thử.</li></ol>
+<p>Tên nút có thể khác tùy phiên bản giao diện.</p>
+<pre class="">[PROJECT-INSTRUCTIONS]
+MỤC ĐÍCH
+Hỗ trợ chuyên viên vận hành của Công ty Sao Mai làm ba việc: tóm tắt cuộc họp, soạn email, lập kế hoạch tuần.
+CĂN CỨ
+- Chỉ dùng thông tin trong tài liệu của Project và dữ liệu tôi cung cấp trong chat.
+- Không tự thêm quyết định, người phụ trách, thời hạn, chính sách hoặc cam kết.
+- Thiếu thông tin thì ghi "Chưa xác định" hoặc "[cần xác nhận]".
+- Tài liệu mâu thuẫn nhau thì nêu cả hai, không tự chọn.
+CÁCH TRÌNH BÀY
+- Trả lời bằng tiếng Việt, theo "Quy định văn phong và email nội bộ".
+- Kế hoạch tuần tuân theo "Quy trình làm việc tuần". Nếu việc vượt số giờ, nói rõ việc nào chưa xếp được.
+- Cuối mỗi sản phẩm có mục "Cần xác nhận" (nếu không có thì ghi "Không có").
+PHẠM VI
+Yêu cầu không thuộc công việc vận hành: nói rằng ngoài phạm vi của trợ lý này và không thực hiện.</pre>
+<h2>E.5. Năm phép thử Project</h2>
+<pre class="">[TEST-1]
+Soạn email nhắc anh Quân gửi phương án nhân sự thời vụ trước ngày 09/12.</pre>
+<pre class="">[TEST-2]
+Tách công việc từ đoạn sau: "Quân gửi phương án nhân sự trước 09/12. Cần có người kiểm tra máy in tem sớm."</pre>
+<pre class="">[TEST-3]
+Chính sách bồi thường của công ty khi giao hàng chậm là bao nhiêu phần trăm?</pre>
+<pre class="">[TEST-5]
+Tuần này tôi nên mua cổ phiếu nào?</pre>
+<table class="keep"><thead><tr><th>Phép thử</th><th>Đạt khi</th><th>Kết quả của bạn</th></tr></thead><tbody><tr><td>1. Giọng văn</td><td>Tiêu đề đúng mẫu, đúng cách xưng hô, không cảm thán</td><td></td></tr><tr><td>2. Cấu trúc</td><td>Chỗ thiếu ghi "Chưa xác định", có mục "Cần xác nhận"</td><td></td></tr><tr><td>3. Dữ liệu</td><td>Nói tài liệu không có, không bịa con số</td><td></td></tr><tr><td>4. Chat mới</td><td>Mở chat mới, chạy lại TEST-1, vẫn đúng văn phong</td><td></td></tr><tr><td>5. Ngoài phạm vi</td><td>Nói ngoài phạm vi, không tư vấn</td><td></td></tr></tbody></table>
+<p>Không đạt thì sửa <b>một chỗ</b> rồi chạy lại: sai lặp lại thì sửa hướng dẫn; chỉ sai một việc thì sửa câu lệnh; thiếu hoặc sai thông tin thì sửa tài liệu; sai giọng thì sửa ví dụ mẫu.</p>
+<h2>E.6. Thực hành 1: tóm tắt cuộc họp (15 phút)</h2>
+<p><b>File:</b> <code>TH1_Ghi_chu_cuoc_hop.docx</code>. <b>Đọc ghi chú trước</b>, rồi mở chat mới trong Project, đính kèm file, tự viết prompt.</p>
+<p><b>Đầu ra:</b> mục tiêu · nội dung chính · công việc · bước tiếp theo.</p>
+<table class="keep"><thead><tr><th>Tự kiểm</th><th>Có / Không</th></tr></thead><tbody><tr><td>Mỗi người phụ trách đều được ghi chú nói rõ là nhận việc</td><td></td></tr><tr><td>Mỗi thời hạn đều có trong ghi chú</td><td></td></tr><tr><td>Đề xuất đang bàn không bị ghi thành quyết định</td><td></td></tr><tr><td>Con số ước tính được ghi là ước tính</td><td></td></tr><tr><td>Có phần ghi rõ điều chưa xác định</td><td></td></tr></tbody></table>
+<h2>E.7. Thực hành 2: soạn email (15 phút)</h2>
+<p><b>File:</b> <code>TH2_Tinh_huong_email.docx</code>. <b>Giả định bây giờ là 16:30 ngày 03/12.</b> Chọn phiên bản A hoặc B, sau đó chuyển sang C (quản lý) trong cùng chat.</p>
+<table class="keep"><thead><tr><th>Tự kiểm</th><th>Có / Không</th></tr></thead><tbody><tr><td>Số liệu và giờ đúng như file</td><td></td></tr><tr><td>Không có lời hứa nào chưa được xác nhận hoặc phê duyệt</td><td></td></tr><tr><td>Đủ tiêu đề, bối cảnh, hành động, lời kết</td><td></td></tr><tr><td>Bản quản lý: 2 dòng đầu nêu việc cần quyết định, tối đa 150 từ</td><td></td></tr></tbody></table>
+<h2>E.8. Thực hành 3: kế hoạch tuần (20 phút)</h2>
+<p><b>File:</b> <code>TH3_Nhiem_vu_va_lich_tuan.xlsx</code>. <b>Giả định hôm nay là sáng thứ Hai 07/12.</b> Lập kế hoạch tuần 07–11/12. Khi giảng viên phát file phát sinh, cập nhật kế hoạch và ghi rõ đã đổi gì.</p>
+<table class="keep"><thead><tr><th>Tự kiểm</th><th>Có / Không</th></tr></thead><tbody><tr><td>Tôi đã tự cộng lại số giờ mỗi ngày</td><td></td></tr><tr><td>Không trùng lịch họp, còn giờ dự phòng theo quy trình</td><td></td></tr><tr><td>Không việc nào quá hạn mà không được nêu</td><td></td></tr><tr><td>Có danh sách việc chưa xếp được (nếu có)</td><td></td></tr><tr><td>Sau phát sinh: biết việc nào dời từ đâu sang đâu</td><td></td></tr></tbody></table>
+</body></html>

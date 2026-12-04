@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối n8n với Discord - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 1–3"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Kết nối n8n với Discord</h1><div class="sub">Tạo server, tạo Webhook, gửi tin và gửi nhiều tin theo đợt</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>1–3 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Bạn sẽ làm được gì</h2>
+<pre class="diagram"> n8n  ──►  Webhook URL (một địa chỉ bí mật)  ──►  Đúng một kênh trong server Discord</pre>
+<table class="keep"><thead><tr><th>Khái niệm</th><th>Là gì</th><th>Vì sao cần biết</th></tr></thead><tbody><tr><td><b>Server</b></td><td>"Công ty" của bạn trên Discord, chứa nhiều kênh</td><td>Webhook thuộc về một server</td></tr><tr><td><b>Channel</b> (kênh)</td><td>Phòng chat trong server, ví dụ <code>#don-hang</code></td><td>Mỗi Webhook gửi vào một kênh</td></tr><tr><td><b>Webhook URL</b></td><td>Địa chỉ bí mật; ai gọi vào là đăng được tin lên kênh</td><td>Đây là thứ duy nhất n8n cần</td></tr></tbody></table>
+<table class="keep"><thead><tr><th></th><th>Telegram Bot</th><th>Discord Webhook (tài liệu này)</th></tr></thead><tbody><tr><td>Cần gì</td><td>Bot, Token, Chat ID</td><td>Chỉ một URL</td></tr><tr><td>Địa chỉ nhận</td><td>Nằm ở ô Chat ID</td><td>Nằm sẵn trong URL</td></tr><tr><td>Đổi nơi nhận</td><td>Đổi Chat ID</td><td>Tạo Webhook khác, đổi credential</td></tr><tr><td>Nhận tin người khác gửi</td><td>Được</td><td>Không, chỉ gửi đi</td></tr></tbody></table>
+<div class="box"><p><b>Vì sao dùng Webhook mà không dùng Bot Token?</b> Gửi thông báo một chiều thì Webhook đơn giản nhất: không phải tạo ứng dụng, không phải cấp quyền cho bot.</p></div>
+<h2>Phần 1 · Tạo server và kênh (bỏ qua nếu đã có)</h2>
+<ol><li>Mở Discord (ứng dụng hoặc <code>discord.com</code>), đăng nhập.</li><li>Cột trái, bấm dấu <code>+</code> (<b>Add a Server</b>) → <b>Create My Own</b> → <b>For me and my friends</b>.</li><li>Đặt tên, ví dụ <code>La Nho Store</code> → <b>Create</b>.</li><li>Tạo kênh riêng cho thông báo: dấu <code>+</code> cạnh <b>Text Channels</b> → đặt tên <code>don-hang</code> → <b>Create Channel</b>.</li></ol>
+<div class="box"><p>Dùng server <b>của bạn</b>. Ở server người khác, thường bạn không có quyền tạo Webhook.</p></div>
+<h2>Phần 2 · Tạo Webhook</h2>
+<ol><li>Bấm vào tên server ở góc trên trái → <b>Server Settings</b>.</li><li>Chọn <b>Integrations</b> → <b>Webhooks</b> → <b>New Webhook</b>.</li><li>Bấm vào webhook vừa tạo. Đổi tên, ví dụ <code>n8n-LaNho</code>. Ô <b>Channel</b> chọn <code>#don-hang</code>.</li><li>Bấm <b>Save Changes</b> nếu có, rồi <b>Copy Webhook URL</b>.</li></ol>
+<p>URL có dạng <code>https://discord.com/api/webhooks/&lt;mã số&gt;/&lt;chuỗi bí mật&gt;</code>.</p>
+<div class="box"><p>Bấm <b>New Webhook</b> hai lần là có hai webhook. Chỉ giữ một, xóa cái thừa.</p></div>
+<h2>Phần 3 · Tạo node và Credential trong n8n</h2>
+<ol><li>Trong workflow, bấm <code>+</code> → gõ <code>discord</code> → chọn <b>Discord</b> → hành động gửi tin của <b>Webhook</b> (<b>Send a message</b>).</li><li><b>Quan trọng:</b> ô <b>Connection Type</b> chọn <b>Webhook</b>. Mặc định là <i>Bot Token</i>, để nguyên sẽ không dán được URL.</li><li>Ô credential → <b>Create new credential</b> → loại <b>Discord Webhook</b>.</li><li>Ô <b>Webhook URL</b>: dán URL. Đổi tên credential thành <code>Discord_LaNho</code> → <b>Save</b>.</li><li>Ô <b>Message</b>: gõ <code>Xin chào từ n8n</code> → <b>Execute step</b>. Mở kênh <code>#don-hang</code>: có tin.</li></ol>
+<div class="box"><p><b>Không thấy ô nhập "server" hay "channel" trong node?</b> Đúng vậy. Server và kênh đã nằm trong Webhook URL, mà URL cất trong credential.</p></div>
+<table class="keep"><thead><tr><th>Ô</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Connection Type</td><td>Cách n8n kết nối: chọn Webhook</td></tr><tr><td>Message</td><td>Nội dung tin, tối đa 2.000 ký tự</td></tr><tr><td>Options → Username</td><td>Tên người gửi hiển thị, ghi đè tên webhook</td></tr><tr><td>Options → Avatar URL</td><td>Đường link ảnh đại diện</td></tr></tbody></table>
+<h2>Phần 4 · Chèn dữ liệu vào tin</h2>
+<p>Chuyển ô <b>Message</b> sang <b>Expression</b>:</p>
+<pre class="">Đơn {{ $json.maDon }} · {{ $json.tenKhach }} · NV {{ $json.nhanVien }}: nhớ xác nhận giao hàng</pre>
+<p>Node chạy <b>một lần cho mỗi item</b>: vào 31 đơn thì gửi 31 tin.</p>
+<p>Định dạng Discord hiểu được: <code>**đậm**</code>, <code>*nghiêng*</code>, <code>&gt; trích dẫn</code>.</p>
+<h2>Phần 5 · Gửi nhiều tin: chia đợt bằng Loop</h2>
+<p>Gửi hàng chục tin liên tục có thể bị Discord từ chối vì <b>quá nhanh</b> (lỗi 429). Cách xử lý là chia đợt và nghỉ giữa các đợt:</p>
+<pre class="diagram"> (31 đơn) ──► Loop Over Items ──cổng loop──► Discord ──► Wait (2 giây) ──┐
+              Batch Size 5                                                │
+                   ▲                                                      │
+                   └──────────────────── quay lại ────────────────────────┘
+              cổng done ──► (để trống, chạy khi đã hết đơn)</pre>
+<table class="keep"><thead><tr><th>Bước</th><th>Làm</th><th>Vì sao</th></tr></thead><tbody><tr><td>1</td><td>Thêm <b>Loop Over Items</b>, <b>Batch Size</b> = 5. Nếu n8n tự thêm node <i>Replace Me</i> thì xóa</td><td>Mỗi đợt 5 đơn</td></tr><tr><td>2</td><td>Nối cổng <b>loop</b> (không phải done) vào node Discord</td><td>Chỉ cổng loop mới đưa ra từng đợt</td></tr><tr><td>3</td><td>Sau Discord thêm <b>Wait</b>: After Time Interval, 2, Seconds</td><td>Nghỉ giữa các đợt</td></tr><tr><td>4</td><td>Kéo dây từ <b>Wait</b> quay về <b>đầu vào Loop Over Items</b></td><td>Để lấy đợt tiếp theo</td></tr></tbody></table>
+<div class="box"><p><b>Quên bước 4:</b> chỉ 5 tin đầu được gửi, và <b>không có thông báo lỗi</b>.</p></div>
+<div class="box"><p><b>Node Loop hiện khung vàng "You may not need this node"?</b> Đó là lời nhắc chung: n8n tự chạy cho từng item. Ở đây ta dùng Loop để <b>điều khiển nhịp gửi</b>, nên vẫn cần.</p></div>
+<div class="box"><p>Chỉ thêm Wait mà không có Loop thì n8n chờ 2 giây <b>một lần</b> cho cả 31 đơn, rồi vẫn gửi liên tục.</p></div>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Thông báo hoặc hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Không có chỗ dán Webhook URL</td><td>Connection Type đang là Bot Token</td><td>Đổi sang Webhook</td></tr><tr><td><code>Unknown Webhook</code> hoặc lỗi 404</td><td>Webhook đã bị xóa, hoặc URL dán thiếu</td><td>Copy lại URL, sửa credential</td></tr><tr><td>Báo tin rỗng (<code>Cannot send an empty message</code>)</td><td>Ô Message trống, hoặc biểu thức ra rỗng</td><td>Xem cột INPUT, kiểm tên trường</td></tr><tr><td>Tin có chỗ trống</td><td><code>$json</code> là dữ liệu của node <b>ngay trước</b>; node ngay trước không có trường đó</td><td>Nối từ đúng node, hoặc viết <code>{{ $('Tên_Node').item.json.truong }}</code></td></tr><tr><td>Lỗi 429</td><td>Gửi quá nhanh</td><td>Giảm Batch Size hoặc tăng thời gian Wait</td></tr><tr><td>Chỉ nhận 5 tin</td><td>Thiếu dây quay lại Loop</td><td>Nối Wait về Loop Over Items</td></tr><tr><td>Không thấy mục Integrations</td><td>Bạn không có quyền quản lý webhook ở server đó</td><td>Dùng server của bạn</td></tr></tbody></table>
+<h2>Bảo mật</h2>
+<ol><li><b>Webhook URL giống chìa khóa</b>: ai có là đăng tin vào kênh được. Không chụp, không dán vào chat.</li><li>Lỡ lộ: Server Settings → Integrations → Webhooks → <b>Delete Webhook</b>, tạo cái mới, cập nhật credential <code>Discord_LaNho</code>.</li><li>Cất URL trong credential, đừng dán vào ô ghi chú trên canvas.</li></ol>
+<h2>Tự kiểm tra</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Đã làm được</th></tr></thead><tbody><tr><td>☐</td><td>Có server, kênh và Webhook riêng</td></tr><tr><td>☐</td><td>Credential <code>Discord_LaNho</code> gửi được tin thử</td></tr><tr><td>☐</td><td>Giải thích được vì sao cần dây từ Wait quay về Loop</td></tr></tbody></table>
+</body></html>

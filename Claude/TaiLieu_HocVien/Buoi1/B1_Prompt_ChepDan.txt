@@ -1,0 +1,57 @@
+﻿===== DEMO-YEU =====
+Viết email báo đổi giờ nhận hàng trả.
+
+===== DEMO-TOT =====
+VAI TRÒ: Bạn là chuyên viên vận hành, viết thông báo nội bộ cho nhóm kinh doanh.
+MỤC TIÊU: Soạn một email để nhóm kinh doanh cập nhật cách trả lời khách về giờ nhận hàng trả.
+BỐI CẢNH: Khách vẫn đang được nhóm kinh doanh báo giờ cũ. Người nhận bận, thường đọc trên điện thoại.
+DỮ LIỆU (chỉ dùng thông tin dưới đây):
+- Từ ngày 15/12/2026, kho 2 chỉ nhận hàng trả đến 16:00 (trước đây là 17:00).
+- Lý do: cần thời gian kiểm đếm cuối ngày.
+- Chưa quyết định cách xử lý hàng trả đến sau 16:00.
+- Nhóm kinh doanh cần cập nhật câu trả lời cho khách trước 12/12.
+Thông tin nào không có ở trên thì ghi "[cần xác nhận]", không tự điền.
+ĐẦU RA: Tiêu đề theo mẫu "[Thông báo] ... - Hạn ...". Thân email tối đa 120 từ, có một dòng "Việc cần làm".
+TIÊU CHÍ: (1) Ngày, giờ đúng như dữ liệu. (2) Không hứa cách xử lý hàng đến sau 16:00. (3) Người nhận biết phải làm gì trước ngày nào.
+Trước khi trả lời, tự đối chiếu bản nháp với 3 tiêu chí và sửa chỗ chưa đạt.
+
+===== DEMO-DANHGIA =====
+Chưa viết lại. Hãy chấm bản email trên theo 3 tiêu chí. Lập bảng: Tiêu chí | Đạt hay Không | Câu làm bằng chứng. Sau đó nêu mọi thông tin trong email không có trong phần Dữ liệu.
+
+===== DEMO-TINHCHINH =====
+Chỉ sửa những điểm vừa nêu là chưa đạt, giữ nguyên phần đã đạt. Sau đó liệt kê bạn đã đổi gì.
+
+===== KHUNG-6-O =====
+VAI TRÒ:
+MỤC TIÊU:
+BỐI CẢNH (ai dùng, để làm gì, đã xảy ra gì):
+DỮ LIỆU (được dùng gì, không suy diễn gì, còn thiếu gì, ưu tiên nguồn nào):
+ĐẦU RA (trình bày thế nào):
+TIÊU CHÍ (kiểm được bằng có hoặc không):
+
+===== PROJECT-INSTRUCTIONS =====
+MỤC ĐÍCH
+Hỗ trợ chuyên viên vận hành của Công ty Sao Mai làm ba việc: tóm tắt cuộc họp, soạn email, lập kế hoạch tuần.
+CĂN CỨ
+- Chỉ dùng thông tin trong tài liệu của Project và dữ liệu tôi cung cấp trong chat.
+- Không tự thêm quyết định, người phụ trách, thời hạn, chính sách hoặc cam kết.
+- Thiếu thông tin thì ghi "Chưa xác định" hoặc "[cần xác nhận]".
+- Tài liệu mâu thuẫn nhau thì nêu cả hai, không tự chọn.
+CÁCH TRÌNH BÀY
+- Trả lời bằng tiếng Việt, theo "Quy định văn phong và email nội bộ".
+- Kế hoạch tuần tuân theo "Quy trình làm việc tuần". Nếu việc vượt số giờ, nói rõ việc nào chưa xếp được.
+- Cuối mỗi sản phẩm có mục "Cần xác nhận" (nếu không có thì ghi "Không có").
+PHẠM VI
+Yêu cầu không thuộc công việc vận hành: nói rằng ngoài phạm vi của trợ lý này và không thực hiện.
+
+===== TEST-1 =====
+Soạn email nhắc anh Quân gửi phương án nhân sự thời vụ trước ngày 09/12.
+
+===== TEST-2 =====
+Tách công việc từ đoạn sau: "Quân gửi phương án nhân sự trước 09/12. Cần có người kiểm tra máy in tem sớm."
+
+===== TEST-3 =====
+Chính sách bồi thường của công ty khi giao hàng chậm là bao nhiêu phần trăm?
+
+===== TEST-5 =====
+Tuần này tôi nên mua cổ phiếu nào?
