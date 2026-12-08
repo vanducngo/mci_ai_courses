@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tóm tắt Buổi 4 và bài về nhà - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Tóm tắt Buổi 4 và bài về nhà</h1><div class="sub">Tích hợp AI vào quy trình tự động hóa</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Tích hợp AI</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Bức tranh một dòng</h2>
+<pre class="diagram"> Email thô ─► Làm sạch, che ─► AI đọc ─► JSON ─► Kiểm lại ─► Lưu, báo, soạn nháp ─► Người quyết</pre>
+<h2>6 điều cần nhớ</h2>
+<table class="keep"><thead><tr><th>#</th><th>Điều</th><th>Cách làm trong n8n</th></tr></thead><tbody><tr><td>1</td><td>Làm sạch và che <b>trước</b> khi gửi AI</td><td>Node Code</td></tr><tr><td>2</td><td>Việc cố định dùng Chain; việc linh hoạt mới dùng Agent</td><td>Basic LLM Chain, AI Agent</td></tr><tr><td>3</td><td>Bắt AI trả JSON</td><td>Structured Output Parser</td></tr><tr><td>4</td><td>Đúng khuôn chưa chắc đúng giá trị</td><td>Kiểm bằng Code hoặc IF</td></tr><tr><td>5</td><td>Giãn nhịp, thử lại, có đường lỗi</td><td>Batch Processing, Retry On Fail, On Error</td></tr><tr><td>6</td><td>AI đề xuất, người quyết</td><td>Gmail Create draft, báo Telegram</td></tr></tbody></table>
+<h2>Trước khi gửi dữ liệu thật cho AI, tự hỏi</h2>
+<ul><li>[ ] Dữ liệu này có được phép gửi ra ngoài không?</li><li>[ ] Gói mình dùng có dùng dữ liệu để cải thiện sản phẩm không?</li><li>[ ] Đã che số thẻ, giấy tờ, mật khẩu chưa?</li><li>[ ] AI sai thì thiệt hại gì, ai phát hiện?</li></ul>
+<h2>Bài về nhà</h2>
+<ol><li>Dựng lại <b>từ canvas trống</b>: dữ liệu → làm sạch → Basic LLM Chain + Gemini + Output Parser → kiểm lại → IF điểm ≥ 8 → Telegram.</li><li>Ghi kết quả vào Google Sheets. Thêm 2 email giả của riêng bạn, trong đó 1 email bẫy.</li><li>Nâng cao: dùng Gmail Trigger (tắt Simplify, lọc <code>subject:KhieuNai</code>) với thư giả tự gửi. Thử xong thì Unpublish.</li><li>Nộp: ảnh canvas, ảnh Sheet, 3 dòng "AI chấm sai ca nào".</li></ol>
+<h2>Thang chấm (10 điểm)</h2>
+<table class="keep"><thead><tr><th>Tiêu chí</th><th>Điểm</th></tr></thead><tbody><tr><td>Có làm sạch và che dữ liệu</td><td>2</td></tr><tr><td>AI trả JSON đúng khuôn</td><td>2</td></tr><tr><td>Có kiểm lại giá trị</td><td>2</td></tr><tr><td>Có đường cho trường hợp AI lỗi hoặc trả sai</td><td>2</td></tr><tr><td>Cảnh báo điểm ≥ 8 chạy được</td><td>1</td></tr><tr><td>Không lộ khóa trong ảnh, file</td><td>1</td></tr></tbody></table>
+<div class="box"><p>Trước khi gửi file JSON cho người khác: xóa Chat ID, Sheet ID, địa chỉ email.</p></div>
+</body></html>

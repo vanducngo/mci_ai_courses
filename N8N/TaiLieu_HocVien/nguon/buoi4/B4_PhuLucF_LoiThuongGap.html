@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lỗi thường gặp Buổi 4 - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Lỗi thường gặp Buổi 4</h1><div class="sub">Gặp lỗi thì tra bảng này trước</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Tích hợp AI</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Khóa và model</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Credential báo không kết nối</td><td>Dán thiếu ký tự hoặc thừa dấu cách; khóa đã xóa</td><td>Tạo khóa mới, dán lại</td></tr><tr><td>Lỗi không tìm thấy model, 404</td><td>Tên model đã đổi hoặc bị ngừng</td><td>Chọn model khác trong danh sách; sửa cả URL ở <code>Hoi_Bang_HTTP</code></td></tr><tr><td><code>429</code>, <code>exhausted</code>, <code>quota</code></td><td>Gọi quá nhanh hoặc hết hạn mức</td><td>Chờ; tăng Delay Between Batches; thử ít email hơn</td></tr><tr><td><code>503</code>, <code>overloaded</code></td><td>Máy chủ AI quá tải</td><td>Thử lại sau</td></tr></tbody></table>
+<h2>Kết quả AI</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td><code>Model output doesn't fit required format</code></td><td>AI trả không đúng khuôn</td><td>Làm rõ prompt; hạ nhiệt độ; chạy lại ca đó</td></tr><tr><td>Mọi email đều "cần người xem"</td><td>Tắt Require Specific Output Format hoặc đứt dây Output Parser</td><td>Bật lại, nối lại</td></tr><tr><td>AI trả lời như chưa đọc email</td><td>Ô Prompt đang ở Fixed</td><td>Chuyển sang Expression</td></tr><tr><td>Điểm mỗi lần một khác</td><td>Đặc tính của AI</td><td>Hạ nhiệt độ, viết thang điểm rõ, người kiểm ca quan trọng</td></tr><tr><td><code>urgencyScore</code> so sánh sai</td><td>Giá trị đang là chữ</td><td>Để kiểu Number</td></tr></tbody></table>
+<h2>Chạy chậm hoặc dừng</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Node AI quay rất lâu</td><td>Đang tự thử lại vì 429; Delay quá lớn</td><td>Dừng, đợi, chạy lại với ít email</td></tr><tr><td>Đặt Batch Size 1 mà vẫn bị 429</td><td>Batch Size 1 thì không nghỉ giữa các lượt</td><td>Đặt Batch Size 2 và Delay</td></tr><tr><td>Một email lỗi làm dừng cả luồng</td><td>On Error đang là Stop Workflow</td><td>Settings → On Error → Continue (using error output), nối cổng lỗi</td></tr></tbody></table>
+<h2>Gmail, Sheets, Telegram</h2>
+<table class="keep"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td>Gmail Trigger không có nội dung thư</td><td>Simplify đang bật</td><td>Tắt Simplify</td></tr><tr><td>Gmail Trigger không thấy thư</td><td>Bộ lọc sai; gửi nhầm hộp thư</td><td>Bỏ bộ lọc thử lại</td></tr><tr><td>Sheet không ghi hoặc ghi lệch cột</td><td>Sai tab, sai tiêu đề</td><td>Kiểm hàng 1, chọn lại Sheet</td></tr><tr><td><code>chat not found</code></td><td>Sai Chat ID, chưa bấm Start bot</td><td>Xem hướng dẫn Telegram</td></tr></tbody></table>
+</body></html>

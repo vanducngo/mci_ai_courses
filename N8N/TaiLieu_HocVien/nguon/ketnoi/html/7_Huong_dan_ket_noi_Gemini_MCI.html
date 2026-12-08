@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối n8n với Google Gemini - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Kết nối n8n với Google Gemini</h1><div class="sub">Tạo khóa API, cất vào Credential, hỏi AI câu đầu tiên</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Kết nối ứng dụng</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Bạn sẽ làm được gì</h2>
+<pre class="diagram"> n8n  ──(API Key: "tôi là ai, tính vào hạn mức nào")──►  Gemini  ──►  câu trả lời quay về workflow</pre>
+<table class="keep"><thead><tr><th>Khái niệm</th><th>Là gì</th><th>Ví dụ đời thường</th></tr></thead><tbody><tr><td><b>API</b></td><td>Cửa để chương trình nói chuyện với dịch vụ</td><td>Quầy tiếp nhận</td></tr><tr><td><b>API Key</b></td><td>Chuỗi bí mật chứng minh bạn là ai</td><td>Thẻ ra vào kiêm thẻ tính tiền</td></tr><tr><td><b>Google AI Studio</b></td><td>Trang tạo và quản lý khóa Gemini</td><td>Phòng cấp thẻ</td></tr><tr><td><b>Credential</b></td><td>Chỗ n8n cất khóa</td><td>Tủ khóa</td></tr><tr><td><b>Model</b></td><td>Phiên bản AI bạn chọn</td><td>Nhân viên nào nhận việc</td></tr></tbody></table>
+<h2>Đọc trước khi làm</h2>
+<table class="keep"><thead><tr><th>Điều</th><th>Nội dung</th></tr></thead><tbody><tr><td>Độ tuổi</td><td>Điều khoản API Gemini yêu cầu người dùng <b>từ 18 tuổi</b></td></tr><tr><td>Dữ liệu ở gói miễn phí</td><td>Google dùng nội dung gửi lên và câu trả lời để cải thiện sản phẩm; <b>người đánh giá có thể đọc</b></td></tr><tr><td>Vì vậy</td><td><b>Không gửi</b> thông tin nhạy cảm, bí mật, thông tin cá nhân của khách hàng vào gói miễn phí. Khi học chỉ dùng dữ liệu giả</td></tr><tr><td>Hạn mức</td><td>Gói miễn phí giới hạn số lượt gọi theo phút và theo ngày. Xem con số hiện tại trong Google AI Studio</td></tr></tbody></table>
+<div class="box"><p>Thông tin điều khoản đọc ngày 04/12/2026. Điều khoản có thể thay đổi, hãy đọc bản mới nhất.</p></div>
+<h2>Phần 1 · Tạo khóa (khoảng 5 phút)</h2>
+<ol><li>Mở <code>https://aistudio.google.com/apikey</code>, đăng nhập tài khoản Google.</li><li>Lần đầu: đọc và đồng ý điều khoản.</li><li>Bấm <b>Create API key</b>. Nếu được hỏi project, chọn project mặc định.</li><li>Bấm biểu tượng <b>copy</b> để chép khóa, dán tạm vào Notepad.</li></ol>
+<div class="box"><p>Khóa mới tạo trong AI Studio được giới hạn sẵn cho Gemini API. Nếu bạn dùng khóa cũ mà trang báo <b>Unrestricted</b> hoặc <b>Blocked</b>, hãy tạo khóa mới.</p></div>
+<div class="box"><p>Tài khoản công ty hoặc trường học có thể bị quản trị viên chặn. Khi đó dùng tài khoản Gmail cá nhân.</p></div>
+<h2>Phần 2 · Cất khóa vào Credential trong n8n</h2>
+<ol><li>n8n → <b>Overview</b> → tab <b>Credentials</b> → <b>Create credential</b>.</li><li>Gõ <code>gemini</code>, chọn <b>Google Gemini(PaLM) Api</b>.</li><li>Ô <b>Host</b> giữ nguyên <code>https://generativelanguage.googleapis.com</code>.</li><li>Ô <b>API Key</b>: dán khóa.</li><li>Đổi tên credential (góc trên) thành <code>Gemini_LaNho</code>.</li><li>Bấm <b>Save</b>. n8n kiểm tra và báo kết nối thành công.</li><li>Xóa dòng khóa trong Notepad.</li></ol>
+<h2>Phần 3 · Hỏi AI câu đầu tiên</h2>
+<ol><li>Tạo workflow mới → <b>Add first step</b> → <b>Trigger manually</b>.</li><li>Bấm <code>+</code> → tìm <b>Basic LLM Chain</b> → chọn.</li><li>Ô <b>Source for Prompt</b>: chọn <b>Define below</b>. Ô <b>Prompt</b>: gõ <code>Chào bạn, giới thiệu bản thân trong 1 câu.</code></li><li>Dưới node, bấm <code>+</code> ở cổng <b>Model</b> → chọn <b>Google Gemini Chat Model</b>.</li><li>Trong node model: Credential <code>Gemini_LaNho</code>; ô <b>Model</b> chọn một model tên có chữ <b>flash</b> trong danh sách.</li><li>Quay ra, bấm <b>Execute workflow</b>.</li></ol>
+<table class="keep"><thead><tr><th>Phải thấy</th><th>Giải thích</th></tr></thead><tbody><tr><td>Node Basic LLM Chain xanh</td><td>Gọi thành công</td></tr><tr><td>OUTPUT có trường <code>text</code></td><td>Câu trả lời của AI</td></tr></tbody></table>
+<div class="box"><p>Tên model thay đổi theo thời gian. Chọn từ danh sách n8n tải về, đừng gõ theo tài liệu cũ.</p></div>
+<h2>Phần 4 · Giữ khóa an toàn</h2>
+<table class="keep"><thead><tr><th>Nên</th><th>Không nên</th></tr></thead><tbody><tr><td>Chỉ dán khóa vào Credential</td><td>Dán vào ô thường trong node</td></tr><tr><td>Mỗi mục đích một khóa</td><td>Dùng chung khóa với người khác</td></tr><tr><td>Lộ khóa thì xóa ngay, tạo khóa mới</td><td>Chụp màn hình, gửi khóa qua chat</td></tr><tr><td>Bật trả phí thì đặt hạn mức, theo dõi chi tiêu</td><td>Chạy vòng lặp lớn khi chưa biết giá</td></tr></tbody></table>
+<h2>Lỗi thường gặp</h2>
+<table class="keep"><thead><tr><th>Lỗi</th><th>Nguyên nhân hay gặp</th><th>Cách sửa</th></tr></thead><tbody><tr><td>API key not valid</td><td>Dán thiếu, thừa dấu cách, khóa đã xóa</td><td>Tạo khóa mới</td></tr><tr><td>Permission denied, 403</td><td>Khóa bị chặn hoặc không giới hạn đúng</td><td>Tạo khóa mới trong AI Studio</td></tr><tr><td>429, quota, exhausted</td><td>Gọi quá nhanh hoặc hết hạn mức</td><td>Chờ rồi thử lại; gọi ít hơn</td></tr><tr><td>Model not found, 404</td><td>Model đã ngừng</td><td>Chọn model khác trong danh sách</td></tr><tr><td>Không tạo được khóa</td><td>Tài khoản bị quản trị chặn, chưa đủ tuổi, khu vực chưa hỗ trợ</td><td>Đổi tài khoản; hỏi giảng viên</td></tr></tbody></table>
+<h2>Dùng OpenAI hoặc Claude thay thế</h2>
+<table class="keep"><thead><tr><th>Nhà cung cấp</th><th>Nơi tạo khóa</th><th>Credential trong n8n</th><th>Lưu ý</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>platform.openai.com</code></td><td>OpenAI Api</td><td>Thường phải nạp tiền; đặt hạn mức</td></tr><tr><td>Anthropic (Claude)</td><td><code>console.anthropic.com</code></td><td>Anthropic Api</td><td>Thường phải nạp tiền; đặt hạn mức</td></tr></tbody></table>
+</body></html>

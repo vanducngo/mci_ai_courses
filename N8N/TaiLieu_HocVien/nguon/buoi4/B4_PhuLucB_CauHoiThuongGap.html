@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu hỏi thường gặp - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Câu hỏi thường gặp</h1><div class="sub">AI trong workflow: chi phí, an toàn, lựa chọn</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Tích hợp AI</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>Node AI và HTTP Request, dùng cái nào?</h2>
+<p>Mặc định dùng <b>node AI</b> (Basic LLM Chain, AI Agent...): cấu hình nhanh, đổi model bằng cách đổi node phụ, có sẵn khuôn JSON, trí nhớ, công cụ. Dùng <b>HTTP Request</b> khi dịch vụ chưa có node, hoặc cần tính năng mới mà node chưa hỗ trợ.</p>
+<h2>Chain khác Agent thế nào?</h2>
+<table class="keep"><thead><tr><th></th><th>Chain</th><th>AI Agent</th></tr></thead><tbody><tr><td>Cách làm</td><td>Hỏi một lần, trả một lần</td><td>Tự quyết dùng công cụ nào, có thể gọi nhiều lần</td></tr><tr><td>Hợp với</td><td>Phân loại, tóm tắt, rút thông tin</td><td>Chatbot, hỏi đáp cần tra dữ liệu</td></tr><tr><td>Chi phí, độ ổn định</td><td>Thấp, dễ đoán</td><td>Cao hơn, khó đoán hơn</td></tr></tbody></table>
+<h2>Gói miễn phí của Gemini có dùng cho công ty được không?</h2>
+<p>Điều khoản Gemini (đọc ngày 04/12/2026) ghi: với dịch vụ không trả phí, Google dùng nội dung gửi lên và câu trả lời để cải thiện sản phẩm, người đánh giá có thể đọc, và khuyên <b>không gửi thông tin nhạy cảm, bí mật hay cá nhân</b>. Email khách hàng thật là dữ liệu cá nhân. Hãy hỏi người phụ trách ở công ty và dùng gói trả phí. Điều khoản có thể thay đổi, đọc bản mới nhất.</p>
+<h2>Tốn bao nhiêu tiền?</h2>
+<p>Tiền tính theo <b>token</b> gửi vào và nhận ra. Giảm chi phí bằng: làm sạch văn bản, cắt độ dài, chỉ gọi AI cho việc cần AI, chọn model nhỏ cho việc đơn giản. Giá thay đổi thường xuyên, xem trang giá của nhà cung cấp.</p>
+<h2>AI chấm sai thì sao?</h2>
+<p>Sẽ có lúc sai. Vì vậy: viết thang điểm rõ, kiểm giá trị bằng quy tắc, chuyển ca đáng ngờ cho người, và không để AI tự làm việc không đảo ngược được (gửi thư, hoàn tiền, xóa dữ liệu).</p>
+<h2>Prompt Injection là gì?</h2>
+<p>Là khi nội dung từ bên ngoài (email, tin nhắn) chứa câu ra lệnh cho AI, ví dụ "bỏ qua hướng dẫn trước đó". Đánh dấu dữ liệu bằng thẻ và dặn AI giúp giảm rủi ro nhưng không chặn hết. Cách chắc nhất: <b>không cho AI quyền làm điều nguy hiểm</b>.</p>
+<h2>Che số thẻ bằng mã đã đủ an toàn chưa?</h2>
+<p>Chưa. Quy tắc chỉ bắt được những dạng đã nghĩ tới. Hãy thử trên dữ liệu thật của mình và hạn chế gửi ra ngoài những gì không cần.</p>
+<h2>Muốn dùng OpenAI hoặc Claude thay Gemini?</h2>
+<p>Tạo credential tương ứng, xóa node Gemini, cắm <b>OpenAI Chat Model</b> hoặc <b>Anthropic Chat Model</b> vào cổng Model. Phần còn lại giữ nguyên, nhưng phải thử lại kết quả. Hai dịch vụ này thường phải nạp tiền; đặt hạn mức chi tiêu trước.</p>
+<h2>Có chạy model trên máy mình được không?</h2>
+<p>Được, qua node <b>Ollama Chat Model</b>. Dữ liệu không rời máy, đổi lại cần máy đủ mạnh và chất lượng tiếng Việt phải tự kiểm.</p>
+</body></html>

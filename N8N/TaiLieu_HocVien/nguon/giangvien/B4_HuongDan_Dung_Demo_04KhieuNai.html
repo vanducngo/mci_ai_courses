@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dựng và demo workflow 04_KhieuNai - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Dựng và demo workflow 04_KhieuNai</h1><div class="sub">Cấu hình từng node, nghiệm thu, dự phòng</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Tích hợp AI</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>04/12/2026</div></div>
+<h2>1. Cách nhanh: import (10 phút)</h2>
+<ol><li>n8n → Overview → <b>Create workflow</b> → menu <code>...</code> → <b>Import from file</b> → <code>04_KhieuNai_Mau.json</code> → <b>Ctrl + S</b>.</li><li>Gắn credential theo bảng.</li></ol>
+<table class="keep"><thead><tr><th>Node</th><th>Credential</th><th>Phải điền</th></tr></thead><tbody><tr><td><code>Gemini_Phan_Tich</code>, <code>Gemini_Viet</code>, <code>Gemini_Chat</code></td><td><code>Gemini_LaNho</code></td><td>Kiểm ô Model</td></tr><tr><td><code>Hoi_Bang_HTTP</code></td><td><code>Gemini_LaNho</code></td><td>Tên model trong URL</td></tr><tr><td><code>Bao_Khan</code></td><td><code>Telegram_LaNho</code></td><td><code>&lt;Your_Chat_ID_Nhom&gt;</code></td></tr><tr><td><code>Can_Nguoi_Xem</code>, <code>Bao_Loi_AI</code></td><td><code>Telegram_LaNho</code></td><td><code>&lt;Your_Chat_ID_Ca_Nhan&gt;</code></td></tr><tr><td><code>Luu_KhieuNai</code></td><td><code>GoogleSheets_LaNho</code></td><td><code>&lt;Your_Google_Sheet_ID&gt;</code>, tab <code>KhieuNai</code></td></tr><tr><td><code>Tao_Nhap_Gmail</code>, <code>Gmail_Moi</code></td><td><code>Gmail_LaNho</code></td><td></td></tr></tbody></table>
+<p>File mẫu không chứa khóa, Chat ID, email thật nên gửi lớp được (bản giống hệt: <code>TaiLieu_HocVien/Buoi4/Buoi_4_KhieuNai_Demo.json</code>).</p>
+<h2>2. Dựng tay từng node (ước lượng 60–90 phút lần đầu)</h2>
+<p>Đổi tên node ngay khi thêm. Ô có <code>{{ }}</code> để chế độ <b>Expression</b>.</p>
+<table><thead><tr><th>#</th><th>Tên node</th><th>Thêm node</th><th>Nối từ</th><th>Cấu hình chính</th><th>Phải thấy</th></tr></thead><tbody><tr><td>1</td><td><code>Bat_Dau</code></td><td>Trigger manually</td><td></td><td></td><td></td></tr><tr><td>2</td><td><code>Email_Mau</code></td><td>Code</td><td><code>Bat_Dau</code></td><td>Run Once for All Items; dữ liệu từ <code>khieu_nai_11.json</code>: <code>return [ ...dán mảng... ].map(e =&gt; ({ json: e }));</code></td><td>11 item</td></tr><tr><td>3</td><td><code>Lam_Sach</code></td><td>Code</td><td><code>Email_Mau</code></td><td>Run Once for Each Item; mã ở kịch bản (node 3) cộng đoạn <code>return</code> dưới đây</td><td>11 item</td></tr><tr><td>4</td><td><code>Phan_Tich_AI</code></td><td>Basic LLM Chain</td><td><code>Lam_Sach</code></td><td>Source for Prompt: Define below; Prompt và System ở kịch bản; bật <b>Require Specific Output Format</b>; Batch Processing: Size 2, Delay 8000. Settings: Retry On Fail, 3, 5000; On Error: Continue (using error output)</td><td>2 cổng ra</td></tr><tr><td>5</td><td><code>Gemini_Phan_Tich</code></td><td>Google Gemini Chat Model</td><td>cổng Model của 4</td><td>Temperature 0.2</td><td></td></tr><tr><td>6</td><td><code>Khuon_JSON</code></td><td>Structured Output Parser</td><td>cổng Output Parser của 4</td><td>Generate From JSON Example</td><td></td></tr><tr><td>7</td><td><code>Ghep_Ket_Qua</code></td><td>Edit Fields</td><td>cổng ok của 4</td><td>9 trường, không bật Include Other Input Fields</td><td>11 item</td></tr><tr><td>8</td><td><code>Kiem_Tra_AI</code></td><td>Code</td><td>7</td><td>Each Item</td><td>có <code>canNguoiXem</code></td></tr><tr><td>9</td><td><code>Luu_KhieuNai</code></td><td>Google Sheets → Append or update row</td><td>8</td><td>Match on <code>id</code>, 10 cột</td><td>11 dòng</td></tr><tr><td>10</td><td><code>Phan_Muc_Do</code></td><td>Switch</td><td>8</td><td>Rules: <code>Can_Nguoi</code> (<code>canNguoiXem</code> Boolean is true), <code>Khan</code> (<code>urgencyScore</code> Number ≥ 8); Fallback Extra Output tên <code>Thuong</code></td><td>1 / ≈4 / ≈6</td></tr><tr><td>11</td><td><code>Bao_Khan</code></td><td>Telegram</td><td>cổng <code>Khan</code></td><td>Chat nhóm; tắt Append n8n Attribution</td><td>≈4 tin</td></tr><tr><td>12</td><td><code>Can_Nguoi_Xem</code></td><td>Telegram</td><td>cổng <code>Can_Nguoi</code></td><td>Chat cá nhân</td><td>1 tin</td></tr><tr><td>13</td><td><code>Bao_Loi_AI</code></td><td>Telegram</td><td>cổng <b>lỗi</b> của 4</td><td>Chat cá nhân</td><td>0 tin khi không lỗi</td></tr><tr><td>14</td><td><code>Soan_Nhap</code></td><td>Basic LLM Chain</td><td>cổng <code>Khan</code> (dây thứ hai)</td><td>Không bật Output Format; Batch 2, 8000; Retry On Fail</td><td>có <code>text</code></td></tr><tr><td>15</td><td><code>Gemini_Viet</code></td><td>Google Gemini Chat Model</td><td>cổng Model của 14</td><td>Temperature 0.7</td><td></td></tr><tr><td>16</td><td><code>Tao_Nhap_Gmail</code></td><td>Gmail → Create a draft</td><td>14</td><td>Subject <code>Re: {{ $('Phan_Muc_Do').item.json.subject }}</code>; Email Type Text; Message <code>{{ $json.text }}</code>; Options → To <code>{{ $('Phan_Muc_Do').item.json.email }}</code></td><td>≈4 nháp</td></tr><tr><td>17</td><td><code>Gmail_Moi</code></td><td>Gmail Trigger</td><td>nối vào <code>Lam_Sach</code></td><td>Every Minute; <b>Simplify tắt</b>; Search <code>subject:KhieuNai</code>; bấm <code>D</code> để tắt</td><td>node xám</td></tr><tr><td>18</td><td><code>Lay_1_Email</code></td><td>Limit</td><td><code>Lam_Sach</code> (dây thứ hai)</td><td>Max Items 1; đặt <b>thấp hơn</b> nhánh AI trên canvas để chạy sau</td><td>1 item</td></tr><tr><td>19</td><td><code>Hoi_Bang_HTTP</code></td><td>HTTP Request</td><td>18</td><td>POST; URL ở kịch bản; Predefined Credential Type → Google Gemini; Send Body JSON, Specify Body: Using JSON (đoạn dưới); Timeout 60000; Retry On Fail; On Error: Continue</td><td></td></tr><tr><td>20</td><td><code>Doc_Phan_Hoi</code></td><td>Edit Fields</td><td>19</td><td>3 trường dưới đây</td><td><code>chuTho</code>, <code>tokenVao</code>, <code>tokenRa</code></td></tr><tr><td>21</td><td><code>Chat_Thu</code></td><td>Chat Trigger (When chat message received)</td><td></td><td></td><td></td></tr><tr><td>22</td><td><code>Tro_Ly_Shop</code></td><td>AI Agent</td><td>21</td><td>Options → System Message dưới đây</td><td></td></tr><tr><td>23</td><td><code>Gemini_Chat</code></td><td>Google Gemini Chat Model</td><td>cổng Chat Model</td><td>Temperature 0.2</td><td></td></tr><tr><td>24</td><td><code>Nho_Hoi_Thoai</code></td><td>Simple Memory</td><td>cổng Memory</td><td>mặc định</td><td></td></tr><tr><td>25</td><td><code>Tra_Don_Hang</code></td><td>Code Tool</td><td>cổng Tool</td><td>Description và mã dưới đây. AI gọi công cụ <b>theo tên node</b></td><td></td></tr></tbody></table>
+<h3 class="step">Đoạn cuối của <code>Lam_Sach</code></h3>
+<pre class="">return {
+  json: {
+    id: e.id,
+    email: e.from?.value?.[0]?.address || e.from?.text || e.from || '',
+    ngayNhan: e.receivedAt || e.date || '',
+    subject: e.subject || '',
+    cleanText: t,
+    soKyTuGoc: goc.length,
+    soKyTuSach: t.length,
+    daCheThe,
+    nghiTanCong
+  }
+};</pre>
+<p><b>Body của <code>Hoi_Bang_HTTP</code></b> (một biểu thức)</p>
+<pre class="">{{ JSON.stringify({
+  systemInstruction: { parts: [{ text: 'Phân loại email khách hàng. Trả về JSON gồm sentiment, urgencyScore (1-10), issueCategory, summary (1 câu tiếng Việt).' }] },
+  contents: [{ role: 'user', parts: [{ text: '&lt;email&gt;' + $json.cleanText + '&lt;/email&gt;' }] }],
+  generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+}) }}</pre>
+<h3 class="step">Ba trường của <code>Doc_Phan_Hoi</code></h3>
+<pre class="">chuTho    (String)  {{ $json.candidates?.[0]?.content?.parts?.[0]?.text || 'Không có phản hồi' }}
+tokenVao  (Number)  {{ $json.usageMetadata?.promptTokenCount || 0 }}
+tokenRa   (Number)  {{ $json.usageMetadata?.candidatesTokenCount || 0 }}</pre>
+<h3 class="step">System Message của <code>Tro_Ly_Shop</code></h3>
+<pre class="">Bạn là trợ lý nội bộ của Lá Nhỏ Store, trả lời ngắn bằng tiếng Việt.
+Khi câu hỏi có mã đơn (dạng DH0000), dùng công cụ Tra_Don_Hang để lấy số liệu thật.
+Không tìm thấy thì nói không tìm thấy. Không bịa số.</pre>
+<p><b><code>Tra_Don_Hang</code></b>: Description: <code>Tra thông tin một đơn hàng của Lá Nhỏ Store theo mã đơn dạng DH0000. Đầu vào là mã đơn.</code></p>
+<pre class="">// AI gọi công cụ này và đưa vào "query", ví dụ: DH0044
+const DON = {
+  DH0007: { tongTien: 17400000, trangThai: 'Đã thanh toán', nhanVien: 'Linh' },
+  DH0012: { tongTien: 2910000,  trangThai: 'Đã thanh toán', nhanVien: 'Tuấn' },
+  DH0021: { tongTien: 9800000,  trangThai: 'Đã thanh toán', nhanVien: 'Linh' },
+  DH0029: { tongTien: 8200000,  trangThai: 'Đã thanh toán', nhanVien: 'Tuấn' },
+  DH0033: { tongTien: 10800000, trangThai: 'Đã thanh toán', nhanVien: 'Linh' },
+  DH0044: { tongTien: 4250000,  trangThai: 'Đã thanh toán', nhanVien: 'Tuấn' }
+};
+const ma = (String(query).toUpperCase().match(/DH\d{4}/) || [])[0];
+return ma &amp;&amp; DON[ma]
+  ? JSON.stringify({ maDon: ma, ...DON[ma] })
+  : 'Không tìm thấy đơn này.';</pre>
+<h2>3. Nghiệm thu</h2>
+<p>Bấm <b>Execute workflow</b> một lần.</p>
+<table class="keep"><thead><tr><th>☐</th><th>Phải thấy</th></tr></thead><tbody><tr><td>☐</td><td><code>Email_Mau</code> 11; <code>Lam_Sach</code> 11; KN02 có <code>[SO-THE]</code></td></tr><tr><td>☐</td><td><code>Phan_Tich_AI</code> cổng ok 11, cổng lỗi 0</td></tr><tr><td>☐</td><td>Switch: <code>Can_Nguoi</code> 1 (KN11), <code>Khan</code> ≈4 (KN01, 02, 03, 08), <code>Thuong</code> ≈6</td></tr><tr><td>☐</td><td>Telegram nhóm ≈4 tin khẩn; cá nhân 1 tin KN11</td></tr><tr><td>☐</td><td>Tab <code>KhieuNai</code> 11 dòng; chạy lại vẫn 11</td></tr><tr><td>☐</td><td>Drafts ≈4 thư; không thư nào hứa hoàn tiền</td></tr><tr><td>☐</td><td><code>Doc_Phan_Hoi</code> có chữ và số token</td></tr><tr><td>☐</td><td>Chat: hỏi DH0044 ra 4.250.000đ</td></tr></tbody></table>
+<h2>4. Demo và dự phòng</h2>
+<table class="keep"><thead><tr><th>15 phút trước giờ</th><th></th></tr></thead><tbody><tr><td>Xóa dữ liệu tab <code>KhieuNai</code>, giữ hàng 1</td><td>Xóa nháp Gmail cũ</td></tr><tr><td>Dọn tin Telegram</td><td>Mở sẵn n8n, Telegram, Sheet, Drafts</td></tr><tr><td>Kiểm hạn mức Gemini</td><td>Tắt thông báo riêng tư</td></tr></tbody></table>
+<table class="keep"><thead><tr><th>Sự cố</th><th>Làm</th></tr></thead><tbody><tr><td>429 hoặc hết hạn mức</td><td>Chiếu ảnh chụp lần chạy trước; mở tab Executions</td></tr><tr><td>Model báo không tồn tại</td><td>Chọn model Flash khác ở 3 node và URL HTTP</td></tr><tr><td>Node AI quá lâu</td><td>Tạm thêm Limit 3 sau <code>Lam_Sach</code></td></tr><tr><td>Gmail hoặc Sheets lỗi</td><td>Tắt node (<code>D</code>), chạy lại</td></tr><tr><td>Mất mạng</td><td>Chiếu <code>So_do_04KhieuNai.pdf</code> và ảnh chụp</td></tr></tbody></table>
+</body></html>

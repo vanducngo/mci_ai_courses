@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài n8n Assistant trên máy của bạn - Học Viện Đào Tạo Công Nghệ MCI Việt Nam</title>
+<style>
+  @page {
+    size: A4; margin: 12mm 15mm 16mm 15mm;
+    @bottom-left  { content: "Học Viện Đào Tạo Công Nghệ MCI Việt Nam · Khóa n8n Mastery · Buổi 4"; font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+    @bottom-right { content: "Trang " counter(page) " / " counter(pages); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #5b6b7a; }
+  }
+  :root { --ink:#1b2733; --muted:#5b6b7a; --brand:#0f3d5e; --accent:#e8590c; --line:#d9e1e8; --soft:#f3f6f9; --info:#1c5d99; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); margin: 0; }
+  .head { background: var(--brand); color: #fff; padding: 16px 22px 14px; border-radius: 8px; border-bottom: 4px solid var(--accent); }
+  .head .org { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .head h1 { margin: 6px 0 4px; font-size: 19pt; line-height: 1.2; }
+  .head .sub { font-size: 10.5pt; opacity: .92; }
+  .meta { display: flex; margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .meta div { flex: 1; padding: 7px 12px; border-right: 1px solid var(--line); font-size: 9.5pt; }
+  .meta div:last-child { border-right: 0; }
+  .meta b { display: block; color: var(--muted); font-weight: 600; font-size: 8pt; text-transform: uppercase; letter-spacing: .03em; }
+  h2 { font-size: 13.5pt; color: var(--brand); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; color: var(--brand); margin: 12px 0 4px; break-after: avoid; }
+  h3.step { background: var(--soft); border-left: 4px solid var(--accent); padding: 5px 10px; border-radius: 0 6px 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
+  pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
+  th code { background: rgba(255,255,255,.15); color: #fff; }
+  .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .box p { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; }
+  table.keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 8px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+</style></head>
+<body>
+<div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>Cài n8n Assistant trên máy của bạn</h1><div class="sub">Docker, Daytona, OpenAI. Phần tự chọn, ngoài chương trình chính</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>4 · Tích hợp AI</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>05/12/2026</div></div>
+<h2>Trước khi quyết định cài</h2>
+<p>n8n Assistant là công cụ AI dựng workflow ngay trong n8n. Đây là <b>phần tự chọn</b>: không dùng vẫn học đủ khóa.</p>
+<table class="keep"><thead><tr><th>Khoản</th><th>Chi phí</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Docker Desktop</td><td>Miễn phí cho cá nhân, học tập, doanh nghiệp nhỏ (dưới 250 người <b>và</b> doanh thu dưới 10 triệu USD)</td><td>Công ty lớn dùng cho công việc phải trả phí</td></tr><tr><td>OpenAI API (bộ não của Assistant)</td><td>Nạp <b>tối thiểu 5 USD</b></td><td>Dự trù khoảng <b>1 USD cho một workflow</b> nếu phải sửa nhiều lần. Một lần giảng viên dựng 3 module tốn khoảng 0,30 USD</td></tr><tr><td>Daytona (nơi Assistant chạy thử mã)</td><td>Tặng 200 USD cho tài khoản mới, không cần thẻ</td><td></td></tr><tr><td>Gemini (AI bên trong workflow)</td><td>Có gói miễn phí</td><td>Chỉ dùng dữ liệu giả</td></tr><tr><td>Telegram</td><td>Miễn phí</td><td></td></tr></tbody></table>
+<div class="box"><p>Tiền nạp OpenAI không hoàn lại và hết hạn sau một năm. Gói ChatGPT Plus <b>không</b> thay được tiền API.</p></div>
+<h2>Máy cần có</h2>
+<table class="keep"><thead><tr><th></th><th>Windows</th><th>macOS</th></tr></thead><tbody><tr><td>Phiên bản</td><td>Windows 11 từ 23H2, hoặc Windows 10 22H2</td><td>Bản macOS hiện tại hoặc hai bản liền trước</td></tr><tr><td>RAM</td><td>Từ 8 GB</td><td>Từ 4 GB, nên có 8 GB</td></tr><tr><td>Ổ đĩa trống</td><td>Nên từ 10 GB</td><td>Nên từ 10 GB</td></tr><tr><td>Khác</td><td>Bật ảo hóa trong BIOS; WSL 2 từ bản 2.1.5</td><td></td></tr></tbody></table>
+<p>Trang yêu cầu của Docker ghi các bản Windows Pro, Enterprise, Education. Máy giảng viên dùng <b>Windows 11 Home vẫn chạy được</b>. Máy công ty thường chặn cài đặt: hỏi bộ phận IT trước.</p>
+<p>Thời gian dự trù: 45–60 phút.</p>
+<h2>Bước 1 · Cài Docker Desktop</h2>
+<h3 class="step">Windows</h3>
+<ol><li>Kiểm ảo hóa: mở <b>Task Manager → Performance → CPU</b>, dòng <b>Virtualization</b> phải là <b>Enabled</b>. Nếu Disabled thì phải bật trong BIOS.</li><li>Mở <b>PowerShell bằng quyền Administrator</b> (chuột phải nút Start → Terminal (Admin)), chạy:</li></ol>
+<pre class="">wsl --install
+wsl --update</pre>
+<ol start="3"><li><b>Khởi động lại máy.</b></li><li>Tải <b>Docker Desktop for Windows</b> tại <code>docs.docker.com/desktop/setup/install/windows-install/</code> (đa số máy chọn bản x86_64).</li><li>Chạy file cài, chọn <b>Use WSL 2 instead of Hyper-V</b>, làm theo hướng dẫn rồi <b>Close</b>.</li><li>Mở <b>Docker Desktop</b> từ menu Start (nó không tự mở sau khi cài), bấm <b>Accept</b> điều khoản.</li><li>Đợi góc dưới báo Docker đang chạy.</li></ol>
+<h3 class="step">macOS</h3>
+<ol><li>Tải đúng bản <b>Apple silicon</b> hoặc <b>Intel</b> tại <code>docs.docker.com/desktop/setup/install/mac-install/</code>.</li><li>Mở <code>Docker.dmg</code>, kéo Docker vào <b>Applications</b>, mở lên, bấm <b>Accept</b>.</li></ol>
+<p>✅ <b>Kiểm:</b> mở PowerShell (Mac: Terminal), gõ <code>docker version</code>. Phải thấy cả hai phần <b>Client</b> và <b>Server</b>.</p>
+<h2>Bước 2 · Chạy n8n</h2>
+<p>Mở Docker Desktop trước. Chép lệnh trong file <code>Buoi_4_LenhVaPrompt.txt</code> (chép từ PDF dễ bị ngắt dòng), dán thành <b>một dòng</b> vào PowerShell hoặc Terminal:</p>
+<pre class="">docker run -d --name n8n-assistant -p 5680:5678 -e GENERIC_TIMEZONE=Asia/Ho_Chi_Minh -e TZ=Asia/Ho_Chi_Minh -e N8N_EDITOR_BASE_URL=http://localhost:5680 -e WEBHOOK_URL=http://localhost:5680/ -v n8n_assistant_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:2.48.7</pre>
+<p>Lần đầu phải tải khoảng 2 GB. Xong lệnh, đợi thêm nửa phút rồi mở <b><code>http://localhost:5680</code></b> và tạo tài khoản. Ghi lại email, mật khẩu.</p>
+<p>✅ <b>Kiểm:</b> <code>docker ps</code> có dòng <code>n8n-assistant</code> trạng thái <b>Up</b>, trang đăng nhập mở được.</p>
+<div class="box"><p>Đây là n8n <b>mới</b>, tách với n8n bạn cài trước đó (thường ở cổng 5678). Workflow và kết nối cũ không tự chuyển sang. Hai bản chạy cùng lúc được.</p></div>
+<h2>Bước 3 · Lấy khóa Daytona</h2>
+<ol><li>Đăng ký tại <code>app.daytona.io</code>.</li><li>Vào <code>app.daytona.io/dashboard/keys</code> → <b>Create Key</b>.</li><li>Đặt tên, chọn hạn dùng, chọn quyền <b>write:sandboxes</b> và <b>delete:sandboxes</b> → <b>Create</b>.</li><li>Bấm nút chép ngay. Khóa bắt đầu bằng <b><code>dtn_</code></b>.</li></ol>
+<h2>Bước 4 · Nạp tiền và lấy khóa OpenAI</h2>
+<ol><li>Đăng nhập <code>platform.openai.com</code>.</li><li>Vào <code>platform.openai.com/account/billing</code> → <b>Add payment details</b>, nạp <b>5 USD</b>.</li><li><b>Tắt "Use auto-reload"</b> (đang bật sẵn), nếu không tài khoản tự nạp thêm.</li><li>Vào <code>platform.openai.com/api-keys</code> → <b>Create new secret key</b> → chép khóa (bắt đầu bằng <code>sk-</code>).</li></ol>
+<div class="box"><p>Số dư nạp trước không phải công tắc ngắt tức thì: có thể bị trừ âm một ít. Thỉnh thoảng xem trang Usage.</p></div>
+<h2>Bước 5 · Thiết lập Assistant</h2>
+<p>Trong n8n (<code>localhost:5680</code>):</p>
+<ol><li>Mở <b>n8n Assistant</b> → <b>Finish setup</b>.</li><li><b>Model:</b> Provider <b>OpenAI</b>, dán khóa <code>sk-</code>, chọn <b>GPT-6 Luna</b> → <b>Continue</b>, đợi báo <code>The credential works</code>. <b>Không chọn bản Pro.</b></li><li><b>Code sandbox:</b> chọn <b>Daytona</b> (không chọn n8n Sandbox), dán khóa <code>dtn_</code>, đợi báo <code>The sandbox works</code>.</li><li><b>Web search:</b> chọn <b>Disable web search</b>.</li><li><b>Settings → Assistant → Permissions:</b> Run workflows, Execute a node = <b>Ask first</b>; Activate, Delete = <b>Block</b>.</li></ol>
+<h2>Bước 6 · Credential cho workflow</h2>
+<p>Vào tab <b>Credentials → Create credential</b>:</p>
+<table class="keep"><thead><tr><th>Tên đặt</th><th>Loại</th><th>Lấy khóa ở đâu</th></tr></thead><tbody><tr><td><code>Gemini_LaNho</code></td><td>Google Gemini(PaLM) Api</td><td><code>aistudio.google.com</code> → Get API key</td></tr><tr><td><code>Telegram_LaNho</code></td><td>Telegram API</td><td>Nhắn <b>@BotFather</b> → <code>/newbot</code> (hoặc dùng bot đã tạo)</td></tr></tbody></table>
+<p><b>Lấy Chat ID:</b> tạo một nhóm Telegram <b>chỉ có bạn và bot</b>, nhắn một tin trong nhóm, mở <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> trên trình duyệt, tìm số sau <code>"chat":{"id":</code> (nhóm thường bắt đầu bằng dấu trừ).</p>
+<div class="box"><p>Khóa và token là mật khẩu: chỉ dán vào ô credential, <b>không</b> gõ vào khung chat Assistant, không chụp ảnh, không gửi nhóm.</p></div>
+<h2>Bước 7 · Chạy thử</h2>
+<ol><li>Tạo workflow mới → menu <b>⋯</b> → <b>Import from File</b> → chọn <code>Buoi_4_Khung_Assistant.json</code> → <b>Ctrl+S</b> (Mac: Cmd+S).</li><li>Bấm chạy workflow. <code>Email_Mau</code> phải ra <b>11 item</b>.</li><li>Mở <b>Assistant ngay trong workflow đó</b>, gõ:</li></ol>
+<pre class="">Workflow này đang có những node nào? Chỉ trả lời, không thay đổi gì.</pre>
+<ol start="4"><li>Assistant phải trả lời đúng hai node <code>Bat_Dau</code>, <code>Email_Mau</code>.</li></ol>
+<h2>Ảnh gửi giảng viên</h2>
+<table class="keep"><thead><tr><th>☐</th><th>Ảnh (che mọi khóa)</th></tr></thead><tbody><tr><td>☐</td><td>Cửa sổ lệnh với kết quả <code>docker ps</code></td></tr><tr><td>☐</td><td>Trang Settings → Assistant đã báo model và sandbox chạy được</td></tr><tr><td>☐</td><td><code>Email_Mau</code> ra 11 item</td></tr><tr><td>☐</td><td>Câu trả lời của Assistant ở Bước 7</td></tr></tbody></table>
+<h2>Dùng hằng ngày và gỡ cài đặt</h2>
+<table class="keep"><thead><tr><th>Muốn</th><th>Lệnh hoặc thao tác</th></tr></thead><tbody><tr><td>Tắt</td><td><code>docker stop n8n-assistant</code></td></tr><tr><td>Bật lại</td><td>Mở Docker Desktop, rồi <code>docker start n8n-assistant</code></td></tr><tr><td>Xem nhật ký khi lỗi</td><td><code>docker logs --tail 50 n8n-assistant</code></td></tr><tr><td>Giữ bản sao workflow</td><td>Trong workflow, menu <b>⋯</b> → <b>Download</b></td></tr><tr><td>Gỡ n8n, <b>mất toàn bộ workflow và khóa đã lưu</b></td><td><code>docker rm -f n8n-assistant</code> rồi <code>docker volume rm n8n_assistant_data</code></td></tr><tr><td>Xóa luôn bản tải về</td><td><code>docker rmi docker.n8n.io/n8nio/n8n:2.48.7</code></td></tr></tbody></table>
+<p>Học xong thì <b>Unpublish</b> mọi workflow chạy theo lịch, và thu hồi khóa không dùng nữa.</p>
+<h2>Nếu vướng</h2>
+<table><thead><tr><th>Hiện tượng</th><th>Cách xử</th></tr></thead><tbody><tr><td><code>docker</code> không được nhận ra</td><td>Đóng, mở lại PowerShell; kiểm đã cài xong Docker Desktop</td></tr><tr><td>Lỗi không kết nối được Docker (daemon)</td><td>Mở Docker Desktop, đợi chạy xong</td></tr><tr><td>Docker báo cần WSL hoặc ảo hóa</td><td>Làm lại Bước 1; bật Virtualization trong BIOS</td></tr><tr><td>Tên <code>n8n-assistant</code> đã được dùng</td><td><code>docker start n8n-assistant</code></td></tr><tr><td>Cổng 5680 đã bị dùng</td><td>Báo giảng viên</td></tr><tr><td>Không mở được trang</td><td>Đúng địa chỉ <code>http://localhost:5680</code>; đợi thêm một phút</td></tr><tr><td><code>Invalid credentials</code> ở sandbox</td><td>Dán nhầm khóa; khóa Daytona bắt đầu bằng <code>dtn_</code></td></tr><tr><td>Sandbox báo <code>build_failed</code></td><td>Bạn đang dùng n8n cài bằng npm. Dùng bản Docker ở cổng 5680</td></tr><tr><td>OpenAI báo hết hạn mức</td><td>Kiểm đã nạp tiền, đúng khóa</td></tr><tr><td>Gemini báo lỗi 429</td><td>Hết lượt miễn phí tạm thời, đợi rồi chạy lại</td></tr></tbody></table>
+</body></html>
