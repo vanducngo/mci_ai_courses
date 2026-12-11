@@ -3,6 +3,9 @@ Vids/
 N8N/Video/**/*.mp4
 N8N/Video/**/doan/
 N8N/Video/**/wf.js
+N8N_V2/**/*.mp4
+N8N_V2/**/b4_video/doan/
+N8N_V2/**/b4_video/wf.js
 
 # Bí mật / API key
 .env

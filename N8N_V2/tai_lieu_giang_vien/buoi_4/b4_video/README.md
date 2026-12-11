@@ -1,8 +1,8 @@
 # Video giới thiệu workflow Buổi 4 V2 (cho giảng viên)
 
-Kết quả: `N8N/Video/Buoi4_V2_GioiThieu_Workflow.mp4` (khoảng 10 phút 30 giây, 10 đoạn). Không đưa video lên git.
+Kết quả: `N8N_V2/tai_lieu_giang_vien/buoi_4/b4_video_gioi_thieu_workflow.mp4` (khoảng 10 phút 30 giây, 10 đoạn). Không đưa video lên git.
 
-Hình là canvas của workflow, vẽ lại từ `TaiLieu_HocVien/Buoi4_V2/04_KhieuNai_V2.json`: sửa workflow rồi dựng lại thì hình đổi theo.
+Hình là canvas của workflow, vẽ lại từ `N8N_V2/tai_lieu_hoc_vien/buoi_4/04_KhieuNai_V2.json`: sửa workflow rồi dựng lại thì hình đổi theo.
 
 ## Sửa và dựng lại
 

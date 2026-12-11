@@ -1,9 +1,9 @@
 # n8n · Buổi 4 (V2) · Chạy demo và gửi lớp
 
-> Nguồn flow: `DuAn_CuaHang/WorkflowMau/tao_04_V2.js` (dùng lại prompt và mã của `tao_04_KhieuNai.js`).
-> Build PDF (chạy từ `N8N/`): `PDF_UPDATED=08/12/2026 node TaiLieu_HocVien/nguon/build_phuluc_b2.js TaiLieu_GiangVien/n8n_B4_V2_Demo.md TaiLieu_HocVien/Buoi4_V2 TaiLieu_HocVien/nguon/buoi4_v2 "4 · AI và Trigger"`
+> Nguồn flow: `N8N/DuAn_CuaHang/WorkflowMau/tao_04_V2.js` (dùng lại prompt và mã của `tao_04_KhieuNai.js`).
+> Build PDF (chạy từ `AI_Course/`): `PDF_UPDATED=08/12/2026 node N8N/TaiLieu_HocVien/nguon/build_phuluc_b2.js N8N_V2/tai_lieu_giang_vien/buoi_4/b4_huong_dan_chay_demo.md N8N_V2/tai_lieu_hoc_vien/buoi_4 N8N/TaiLieu_HocVien/nguon/buoi4_v2 "4 · AI và Trigger"`
 
-## 1. File trong `TaiLieu_HocVien/Buoi4_V2/`
+## 1. File trong `N8N_V2/tai_lieu_hoc_vien/buoi_4/`
 
 | File | Dùng để |
 |---|---|

@@ -5,7 +5,7 @@ Khoa: ELEVENLABS_API_KEY trong bien moi truong hoac D:\\GiangDay\\MCI\\AI_Course
 import base64, json, os, re, sys, urllib.error, urllib.request
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-ENV = HERE.parents[2] / '.env'
+ENV = HERE.parents[3] / '.env'
 GIONG = 'MC Anh Đức'
 API = 'https://api.elevenlabs.io/v1'
 

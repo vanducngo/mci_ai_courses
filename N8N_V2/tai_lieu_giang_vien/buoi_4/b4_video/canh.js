@@ -429,7 +429,7 @@ CANH[10] = () => {
     hien(t, M.ba, () => txt('Ba câu chốt của buổi', 960, 320, 40, C.chu));
     [['Thử bằng Test, chạy thật bằng Production + Publish', M.c1, C.hong], ['Ép JSON = viết thêm vào prompt rồi kiểm lại', M.c2, C.tim], ['AI chỉ xin gọi công cụ, n8n mới là bên chạy', M.c3, C.cam]].forEach(([s, t0, m], i) =>
       truot(t, t0, 0, 0, -200, 0, () => { const y = 430 + i * 130; theToi(300, y - 50, 1320, 100, m); soTron(i + 1, 360, y, 26, m); txt(s, 410, y, 36, C.chu, 700, 'left'); }));
-    pop(t, M.ct, 960, 850, () => chip('Chi tiết: TaiLieu_GiangVien/n8n_B4_V2_GiaiThich_Flow.md', 26, '#3a3f52', C.chu));
+    pop(t, M.ct, 960, 850, () => chip('Chi tiết: b4_giai_thich_flow.md', 26, '#3a3f52', C.chu));
     pop(t, M.tr, 960, 950, () => chip('☐  Trước buổi học: chạy thử AI Agent với Gemini thật', 30, C.vang));
     chanTrang(); chuyenCanh(t);
   };

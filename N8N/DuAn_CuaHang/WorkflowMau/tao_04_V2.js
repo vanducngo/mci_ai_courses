@@ -1,12 +1,12 @@
 // Buổi 4 bản V2 (08/12/2026): thêm đầu vào Webhook, gom cấu hình vào node Cau_Hinh, bỏ Gmail và HTTP Request.
 // Dùng lại prompt, mã làm sạch và node AI từ tao_04_KhieuNai.js (sửa prompt ở file đó rồi chạy lại file này).
-// Sinh ra: TaiLieu_HocVien/Buoi4_V2/04_KhieuNai_V2.json và KhieuNai_mau.csv
+// Sinh ra: N8N_V2/tai_lieu_hoc_vien/buoi_4/04_KhieuNai_V2.json và KhieuNai_mau.csv
 // Chạy: node N8N/DuAn_CuaHang/WorkflowMau/tao_04_V2.js
 const fs = require("fs");
 const path = require("path");
 const { workflow: goc } = require("./tao_04_KhieuNai.js");
 
-const OUT = path.resolve(__dirname, "..", "..", "TaiLieu_HocVien", "Buoi4_V2");
+const OUT = path.resolve(__dirname, "..", "..", "..", "N8N_V2", "tai_lieu_hoc_vien", "buoi_4");
 const COT = ["id", "email", "ngayNhan", "subject", "sentiment", "urgencyScore", "issueCategory", "summary", "canNguoiXem", "lyDoXem"];
 const CHAT_ID = "={{ $('Cau_Hinh').first().json.chatId }}";
 

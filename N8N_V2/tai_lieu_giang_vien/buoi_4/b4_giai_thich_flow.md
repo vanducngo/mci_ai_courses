@@ -1,7 +1,7 @@
 # n8n · Buổi 4 (V2) · Hiểu flow `04_KhieuNai_V2` đến từng node
 
 > **Dành cho:** giảng viên, đọc trước khi đứng lớp. Buổi này không dùng slide: mọi thứ giảng trên canvas.
-> **File:** `TaiLieu_HocVien/Buoi4_V2/04_KhieuNai_V2.json` (25 node, sinh bởi `DuAn_CuaHang/WorkflowMau/tao_04_V2.js`).
+> **File:** `N8N_V2/tai_lieu_hoc_vien/buoi_4/04_KhieuNai_V2.json` (25 node, sinh bởi `N8N/DuAn_CuaHang/WorkflowMau/tao_04_V2.js`).
 > **Viết:** 11/12/2026, đối chiếu mã nguồn n8n 2.48.7 trên máy GV.
 > **Ký hiệu:** ✅ đã chạy kiểm trên máy · `[chưa kiểm]` mới đọc tài liệu hoặc mã nguồn, chưa chạy thật.
 > **Trọng tâm:** Phần 2 (Trigger), Phần 3 (`Phan_Tich_AI`), Phần 5 (`Tro_Ly_Shop`). Cụm 3–4 đã giảng ở Buổi 2–3 nên chỉ tóm tắt.

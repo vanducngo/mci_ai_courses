@@ -7,9 +7,9 @@ import asyncio, base64, json, os, shutil, subprocess, sys, tempfile, urllib.requ
 from pathlib import Path
 import websockets
 HERE = Path(__file__).resolve().parent
-WF = HERE.parents[1] / 'TaiLieu_HocVien' / 'Buoi4_V2' / '04_KhieuNai_V2.json'
+WF = HERE.parents[2] / 'tai_lieu_hoc_vien' / 'buoi_4' / '04_KhieuNai_V2.json'
 RA = HERE / 'doan'
-OUT = HERE.parent / 'Buoi4_V2_GioiThieu_Workflow.mp4'
+OUT = HERE.parent / 'b4_video_gioi_thieu_workflow.mp4'
 SO_DOAN = len(list((HERE / 'tieng').glob('moc*.js')))
 FPS = 30
 MA = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2']

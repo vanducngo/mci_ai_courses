@@ -1,6 +1,6 @@
 # Buổi 4 V2: kịch bản giảng theo slide HTML
 
-Đi kèm `N8N/Slide_HTML/B4_V2_deck.html` (42 slide). Mỗi mục dưới đây ứng với một slide, các gạch đầu dòng đi theo thứ tự các lần bấm ▶. Gõ `#số` sau tên file để mở thẳng slide đó, ví dụ `B4_V2_deck.html#37`.
+Đi kèm `b4_slide.html` (cùng thư mục) (42 slide). Mỗi mục dưới đây ứng với một slide, các gạch đầu dòng đi theo thứ tự các lần bấm ▶. Gõ `#số` sau tên file để mở thẳng slide đó, ví dụ `b4_slide.html#37`.
 
 - Giọng nói với lớp: "mình" và "các bạn".
 - **Chốt:** câu nên nói nguyên văn. **Hỏi lớp:** câu hỏi để kéo lớp tham gia.
