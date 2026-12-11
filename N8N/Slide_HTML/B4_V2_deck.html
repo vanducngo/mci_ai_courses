@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>n8n Mastery · Buổi 4 · Trigger và AI</title>
+<link rel="stylesheet" href="engine.css">
+<body data-label="n8n Mastery · Buổi 4 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<!-- ========== MỞ ĐẦU ========== -->
+<section class="slide glow" data-title="Bìa: Buổi 4 · Trigger và AI">
+  <div class="abs lbl cam" style="left:90px;top:360px;font-size:26px">n8n Mastery · Buổi 4</div>
+  <div class="abs" style="left:86px;top:400px;font-size:116px;font-weight:800;line-height:1.05">Trigger và AI</div>
+  <div class="abs mo" style="left:90px;top:560px;width:900px;font-size:36px;line-height:1.4">Tự dựng workflow tiếp nhận và phân loại khiếu nại khách hàng, chạy trên <span class="hong b">n8n Cloud</span></div>
+  <div class="abs mo" style="left:90px;top:760px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
+  <svg class="full" viewBox="0 -70 1920 1080">
+    <g fill="none" stroke="#ff9f43" stroke-width="5" stroke-linecap="round">
+      <path class="flow" d="M1140 470 L1240 470"/><path class="flow" d="M1360 470 L1460 470"/>
+      <path class="flow" d="M1580 470 C1630 470 1630 360 1680 360"/><path class="flow" d="M1580 470 C1630 470 1630 580 1680 580"/>
+    </g>
+    <g font-family="BVP" font-weight="600" font-size="24" fill="#eceef4" text-anchor="middle">
+      <g transform="translate(1080 470)"><rect x="-60" y="-60" width="120" height="120" rx="22" fill="#2a2c37" stroke="#ffffff33" stroke-width="2"/>
+        <g stroke="#ff6d5a" stroke-width="6" fill="none"><circle cx="0" cy="-16" r="11"/><circle cx="-18" cy="16" r="11"/><circle cx="18" cy="16" r="11"/><path d="M-4 -6 L-12 6 M4 -6 L12 6 M-7 16 L7 16"/></g>
+        <text y="96">Webhook</text></g>
+      <g transform="translate(1300 470)"><rect x="-60" y="-60" width="120" height="120" rx="22" fill="#2a2c37" stroke="#ffffff33" stroke-width="2"/>
+        <path d="M0 -34 C4 -8 8 -4 34 0 C8 4 4 8 0 34 C-4 8 -8 4 -34 0 C-8 -4 -4 -8 0 -34Z" fill="#a07cff"/>
+        <text y="96">AI phân tích</text></g>
+      <g transform="translate(1520 470)"><rect x="-60" y="-60" width="120" height="120" rx="22" fill="#2a2c37" stroke="#ffffff33" stroke-width="2"/>
+        <path d="M-30 0 L-6 0 M-6 0 C6 0 6 -22 26 -22 M-6 0 C6 0 6 22 26 22" stroke="#ff9f43" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <text y="96">Rẽ nhánh</text></g>
+      <g transform="translate(1740 360)"><rect x="-60" y="-60" width="120" height="120" rx="22" fill="#2a2c37" stroke="#ffffff33" stroke-width="2"/>
+        <rect x="-22" y="-28" width="44" height="56" rx="5" fill="#21a366"/><path d="M-13 -10 H13 M-13 2 H13 M-13 14 H13 M0 -18 V22" stroke="#fff" stroke-width="3"/>
+        <text y="96">Sheets</text></g>
+      <g transform="translate(1740 580)"><rect x="-60" y="-60" width="120" height="120" rx="22" fill="#2a2c37" stroke="#ffffff33" stroke-width="2"/>
+        <circle r="32" fill="#2aa1da"/><path d="M-17 -1 L17 -14 L10 16 L1 7 L-4 13 L-4 4 Z" fill="#fff"/>
+        <text y="96">Telegram</text></g>
+    </g>
+  </svg>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+  <div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:262px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:254px" data-s="0" data-a="left"><div style="font-size:42px;font-weight:800">Ba buổi cuối được sắp xếp lại</div><div class="mo" style="font-size:26px">Buổi 4, 5, 6 học gì và lớp cần chuẩn bị gì</div></div>
+  <div class="num" style="left:90px;top:402px" data-s="0" data-d="120">2</div>
+  <div class="abs" style="left:180px;top:394px" data-s="0" data-d="120" data-a="left"><div style="font-size:42px;font-weight:800">Vì sao hôm nay chuyển lên n8n Cloud</div><div class="mo" style="font-size:26px">Ba buổi trước dùng n8n trên máy mình, hôm nay thì không</div></div>
+  <div class="num" style="left:90px;top:542px" data-s="0" data-d="240">3</div>
+  <div class="abs" style="left:180px;top:534px" data-s="0" data-d="240" data-a="left"><div style="font-size:42px;font-weight:800">Đăng ký n8n Cloud</div><div class="mo" style="font-size:26px">Cả lớp làm cùng lúc, khoảng 10 phút</div></div>
+  <div class="num" style="left:90px;top:682px;background:#3a3d4c;color:#eceef4" data-s="0" data-d="360">4</div>
+  <div class="abs" style="left:180px;top:674px" data-s="0" data-d="360" data-a="left"><div style="font-size:42px;font-weight:800">Nhập workflow khiếu nại và xem tổng thể</div><div class="mo" style="font-size:26px">File 04_KhieuNai_V2.json</div></div>
+  <div class="num" style="left:90px;top:822px;background:#3a3d4c;color:#eceef4" data-s="0" data-d="480">5</div>
+  <div class="abs" style="left:180px;top:814px" data-s="0" data-d="480" data-a="left"><div style="font-size:42px;font-weight:800">Đi từng node, chạy thật cùng lớp</div><div class="mo" style="font-size:26px">Mở song song slide và n8n Cloud</div></div>
+  <div class="chip" style="left:1300px;top:300px" data-s="1" data-a="pop">Phần 1–3: nói và đăng ký</div>
+  <div class="chip" style="left:1300px;top:740px;border-color:#a07cff;background:#a07cff22" data-s="1" data-a="pop" data-d="200">Phần 4–5: thực hành</div>
+</section>
+
+<!-- ========== PHẦN 1 ========== -->
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Ba buổi cuối">
+  <div class="so">01</div>
+  <div class="ten">Ba buổi cuối, sắp xếp lại</div>
+  <div class="phu">Vẫn học đủ giáo trình. Gộp phần chính của Buổi 4 và Buổi 5 vào hôm nay, để dành Buổi 5 cho phần nâng cao.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Ba buổi cuối" data-title="Buổi 4, 5, 6 học gì">
+  <div class="h">Buổi 4, 5, 6 học gì</div>
+  <div class="card" style="left:80px;top:240px;width:560px;height:650px;border-color:#ff9f43aa" data-s="1">
+    <div class="lbl cam">Buổi 4 · hôm nay</div>
+    <h3 style="margin-top:8px">Tự dựng workflow có AI<br><span class="mo" style="font-size:28px;font-weight:600">làm thủ công</span></h3>
+    <ul style="font-size:26px">
+      <li><b>Trigger:</b> các cách khởi động workflow, nhận dữ liệu từ bên ngoài bằng Webhook</li>
+      <li><b>Tích hợp AI:</b> gọi model, viết prompt, lấy kết quả JSON</li>
+      <li>Làm sạch dữ liệu, kiểm tra kết quả AI, rẽ nhánh, lưu và báo</li>
+    </ul>
+    <div class="pill" style="margin-top:16px;display:block;font-size:24px;border-radius:12px;padding:10px 16px">Thực hành: tiếp nhận, phân loại khiếu nại khách hàng trên n8n Cloud</div>
+  </div>
+  <div class="card" style="left:680px;top:240px;width:560px;height:650px;border-color:#a07cffaa" data-s="2">
+    <div class="lbl tim">Buổi 5</div>
+    <h3 style="margin-top:8px">Dùng AI Assistant của n8n<br><span class="mo" style="font-size:28px;font-weight:600">phần nâng cao</span></h3>
+    <ul>
+      <li>Mô tả yêu cầu để AI dựng workflow</li>
+      <li>Kiểm tra, chỉnh sửa, gỡ lỗi workflow AI tạo ra</li>
+    </ul>
+    <div class="pill" style="margin-top:16px;display:block;font-size:24px;border-radius:12px;padding:10px 16px">Thực hành: dựng lại phần xử lý của Buổi 4, rồi thêm tính năng mới</div>
+  </div>
+  <div class="card" style="left:1280px;top:240px;width:560px;height:650px;border-color:#3fb68baa" data-s="3">
+    <div class="lbl xanh">Buổi 6</div>
+    <h3 style="margin-top:8px">Xử lý lỗi và hỏi đáp</h3>
+    <ul>
+      <li>Tự động thử lại khi lỗi</li>
+      <li>Xử lý riêng bước bị lỗi</li>
+      <li>Nhận cảnh báo khi workflow hỏng</li>
+      <li>Hỏi đáp toàn bộ khóa học</li>
+    </ul>
+  </div>
+  <div class="abs" style="left:80px;top:930px;font-size:34px;font-weight:600" data-s="4">Học hết lý thuyết và thực hành của khóa, <span data-s="4" data-a="hl" data-d="400">thêm phần dùng AI để tạo workflow</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Ba buổi cuối" data-title="Lớp cần chuẩn bị">
+  <div class="h">Lớp cần chuẩn bị</div>
+  <div class="card" style="left:90px;top:260px;width:1740px;height:200px" data-s="1" data-a="left">
+    <div class="chip" style="position:static;display:inline-block;border-color:#a07cff;background:#a07cff22">Trước Buổi 5</div>
+    <div style="font-size:44px;font-weight:800;margin-top:18px">Cài AI Assistant theo tài liệu hướng dẫn đã gửi</div>
+  </div>
+  <div class="card" style="left:90px;top:500px;width:1740px;height:250px" data-s="2" data-a="left">
+    <div class="chip" style="position:static;display:inline-block;border-color:#3fb68b;background:#3fb68b22">Từ giờ đến Buổi 6</div>
+    <div style="font-size:44px;font-weight:800;margin-top:18px">Ghi bài toán công việc bạn muốn tự động hóa vào Google Sheet điểm danh</div>
+    <div class="mo" style="font-size:28px;margin-top:8px">Giảng viên chọn 1–2 bài đại diện, dựng lại cho cả lớp ở Buổi 6</div>
+  </div>
+  <div class="note" style="left:90px;top:800px;width:1740px;font-size:30px" data-s="3">
+    Ghi thế nào cho dễ chọn: <b>việc gì</b> · đang làm tay ra sao · <b>bao lâu một lần</b> · dùng công cụ gì (Sheets, Zalo, email, phần mềm bán hàng...)
+  </div>
+</section>
+
+<!-- ========== PHẦN 2 ========== -->
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Local hay Cloud">
+  <div class="so">02</div>
+  <div class="ten">Vì sao hôm nay chuyển lên n8n Cloud</div>
+  <div class="phu">Ba buổi trước n8n chạy trên máy của bạn (localhost). Hôm nay workflow phải nhận được dữ liệu từ bên ngoài.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Local hay Cloud" data-title="localhost: đi ra được, đi vào không">
+  <div class="h">n8n trên máy mình: <span class="xanh">đi ra</span> được, <span class="do">đi vào</span> không</div>
+  <svg class="full" viewBox="0 0 1920 1080">
+    <defs><marker id="mx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3fb68b"/></marker></defs>
+    <g stroke="#3fb68b" stroke-width="5" fill="none" marker-end="url(#mx)">
+      <path d="M1170 470 C1280 470 1280 345 1390 345" pathLength="1" data-s="1" data-a="draw"/>
+      <path d="M1170 510 L1390 515" pathLength="1" data-s="1" data-a="draw" data-d="150"/>
+      <path d="M1170 550 C1280 550 1280 685 1390 685" pathLength="1" data-s="1" data-a="draw" data-d="300"/>
+    </g>
+    <g stroke="#ef5350" stroke-width="5" fill="none" stroke-dasharray="12 10">
+      <path d="M530 345 C600 345 620 460 680 470" data-s="2" data-a="fade"/>
+      <path d="M530 515 L680 512" data-s="2" data-a="fade" data-d="150"/>
+      <path d="M530 685 C600 685 620 560 680 550" data-s="2" data-a="fade" data-d="300"/>
+    </g>
+    <g font-family="BVP" font-weight="800" font-size="54" fill="#ef5350" text-anchor="middle">
+      <text x="705" y="488" data-s="2" data-a="pop" data-d="400">✕</text>
+      <text x="705" y="530" data-s="2" data-a="pop" data-d="500">✕</text>
+      <text x="705" y="570" data-s="2" data-a="pop" data-d="600">✕</text>
+    </g>
+    <!-- laptop -->
+    <rect x="750" y="370" width="420" height="270" rx="18" fill="#2a2c37" stroke="#ffffff44" stroke-width="3"/>
+    <rect x="772" y="392" width="376" height="226" rx="8" fill="#14151c"/>
+    <path d="M700 640 H1220 L1190 672 H730 Z" fill="#3a3d4c"/>
+    <text x="960" y="490" font-family="BVP" font-weight="800" font-size="58" fill="#ff6d5a" text-anchor="middle">n8n</text>
+    <text x="960" y="550" font-family="Consolas,monospace" font-size="30" fill="#eceef4" text-anchor="middle">localhost:5678</text>
+    <text x="960" y="720" font-family="BVP" font-weight="600" font-size="30" fill="#9aa1b5" text-anchor="middle">Máy của bạn</text>
+  </svg>
+  <div class="box" style="left:1400px;top:300px;width:420px;height:100px" data-s="1" data-d="500"><b>Gửi tin Telegram</b></div>
+  <div class="box" style="left:1400px;top:470px;width:420px;height:100px" data-s="1" data-d="650"><b>Ghi Google Sheets</b></div>
+  <div class="box" style="left:1400px;top:640px;width:420px;height:100px" data-s="1" data-d="800"><b>Gửi email</b></div>
+  <div class="box" style="left:110px;top:300px;width:420px;height:100px;border-color:#ef535066" data-s="2"><b>Khách gửi form web</b></div>
+  <div class="box" style="left:110px;top:470px;width:420px;height:100px;border-color:#ef535066" data-s="2" data-d="150"><b>Khách nhắn bot</b></div>
+  <div class="box" style="left:110px;top:640px;width:420px;height:100px;border-color:#ef535066" data-s="2" data-d="300"><b>Phần mềm khác báo đơn</b></div>
+  <div class="abs" style="left:110px;top:800px;width:1710px;font-size:34px;line-height:1.45" data-s="3">
+    <b class="cam">localhost</b> nghĩa là "chính máy này". Người ngoài không có địa chỉ nào để gọi vào máy bạn.
+  </div>
+  <div class="abs mo" style="left:110px;top:900px;width:1710px;font-size:28px;line-height:1.45" data-s="4">
+    Buổi 1–3 gần như chỉ cần <b class="xanh">đi ra</b>: n8n tự gọi sang Google Sheets, Telegram, Gmail. Form ở Buổi 2 chạy được vì chính bạn mở form trên máy mình.
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Local hay Cloud" data-title="Vì sao vẫn học local trước">
+  <div class="h">Vậy sao ba buổi trước vẫn học trên máy mình?</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:250px" data-s="1"><h3><span class="cam">01</span> Miễn phí, chạy bao nhiêu cũng được</h3><div class="mo" style="font-size:28px;line-height:1.4">Chạy thử 100 lần không tốn gì, không bị đếm số lần chạy.</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:250px" data-s="2"><h3><span class="cam">02</span> Không hết hạn</h3><div class="mo" style="font-size:28px;line-height:1.4">Học xong khóa vẫn mở lại workflow, xem lại bài lúc nào cũng được.</div></div>
+  <div class="card" style="left:90px;top:550px;width:840px;height:250px" data-s="3"><h3><span class="cam">03</span> Hiểu n8n chạy ở đâu</h3><div class="mo" style="font-size:28px;line-height:1.4">Tự cài, thấy cổng 5678, biết dữ liệu và workflow nằm ngay trong máy.</div></div>
+  <div class="card" style="left:990px;top:550px;width:840px;height:250px" data-s="4"><h3><span class="cam">04</span> Sai thoải mái</h3><div class="mo" style="font-size:28px;line-height:1.4">Hỏng thì xóa làm lại, không ảnh hưởng ai, không tốn lượt dùng thử.</div></div>
+  <div class="abs" style="left:90px;top:860px;font-size:38px;font-weight:600" data-s="5">Học kỹ năng ở máy mình. <span data-s="5" data-a="hl" data-d="400">Chạy thật thì cần nơi luôn bật và có địa chỉ.</span></div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Local hay Cloud" data-title="n8n Cloud: có địa chỉ, luôn bật">
+  <div class="h">Buổi 4 cần một địa chỉ ai cũng gọi được</div>
+  <svg class="full" viewBox="0 0 1920 1080">
+    <defs><marker id="mx2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3fb68b"/></marker></defs>
+    <g stroke="#3fb68b" stroke-width="5" fill="none" marker-end="url(#mx2)">
+      <path d="M530 345 C620 345 650 470 740 470" pathLength="1" data-s="2" data-a="draw"/>
+      <path d="M530 515 L740 512" pathLength="1" data-s="2" data-a="draw" data-d="150"/>
+      <path d="M530 685 C620 685 650 555 740 552" pathLength="1" data-s="2" data-a="draw" data-d="300"/>
+      <path d="M1180 470 C1280 470 1280 345 1390 345" pathLength="1" data-s="1" data-a="draw"/>
+      <path d="M1180 510 L1390 515" pathLength="1" data-s="1" data-a="draw" data-d="150"/>
+      <path d="M1180 550 C1280 550 1280 685 1390 685" pathLength="1" data-s="1" data-a="draw" data-d="300"/>
+    </g>
+    <path d="M820 640 C760 640 740 590 770 555 C730 520 760 455 820 465 C830 400 910 375 960 410 C1000 360 1100 375 1110 450 C1170 445 1200 510 1170 550 C1205 590 1175 645 1120 640 Z" fill="#2a2c37" stroke="#ff6d5a" stroke-width="4"/>
+    <text x="965" y="525" font-family="BVP" font-weight="800" font-size="52" fill="#ff6d5a" text-anchor="middle">n8n Cloud</text>
+    <text x="965" y="585" font-family="Consolas,monospace" font-size="24" fill="#eceef4" text-anchor="middle">tên-bạn.app.n8n.cloud</text>
+  </svg>
+  <div class="box" style="left:1400px;top:300px;width:420px;height:100px"><b>Gửi tin Telegram</b></div>
+  <div class="box" style="left:1400px;top:470px;width:420px;height:100px"><b>Ghi Google Sheets</b></div>
+  <div class="box" style="left:1400px;top:640px;width:420px;height:100px"><b>Gửi email</b></div>
+  <div class="box" style="left:110px;top:300px;width:420px;height:100px;border-color:#3fb68b77"><b>Khách gửi form web</b><small>Webhook nhận được</small></div>
+  <div class="box" style="left:110px;top:470px;width:420px;height:100px;border-color:#3fb68b77"><b>Khách nhắn bot</b><small>Telegram Trigger nhận được</small></div>
+  <div class="box" style="left:110px;top:640px;width:420px;height:100px;border-color:#3fb68b77"><b>Phần mềm khác báo đơn</b></div>
+  <div class="chip" style="left:110px;top:800px" data-s="3" data-a="pop">Luôn bật: tắt laptop, workflow vẫn chạy</div>
+  <div class="chip" style="left:900px;top:800px;border-color:#a07cff;background:#a07cff22" data-s="4" data-a="pop">Có sẵn AI Assistant, dùng ở Buổi 5</div>
+  <div class="abs mo" style="left:110px;top:920px;width:1710px;font-size:26px;line-height:1.4" data-s="5">Cách khác ngoài đời: tự thuê máy chủ (VPS) để cài n8n, hoặc mở đường hầm (tunnel) cho máy mình. Slide sau: xem n8n cài trên VPS trông thế nào.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Local hay Cloud" data-title="Cách thứ ba: tự cài n8n trên VPS">
+  <div class="h" style="font-size:52px">Cách thứ ba: tự cài n8n lên máy chủ (VPS)<small>Ảnh thật: n8n của giảng viên, đã đưa lên VPS</small></div>
+  <div class="abs" style="left:60px;top:220px;width:1220px;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px #000a">
+    <div class="shot"><img class="base" src="anh/vps.jpg">
+      <div class="hi" data-box="76,24,242,40" data-crop="vps" data-s="1" data-until="2"><span>1 · Tên miền riêng</span></div>
+      <div class="hi bphai" data-box="1160,70,1268,100" data-crop="vps" data-s="2" data-until="3"><b>2</b></div>
+      <div class="hi" data-box="45,72,330,100" data-crop="vps" data-s="3" data-until="4"><b>3</b><span>Không có "14 days left"</span></div>
+      <img src="anh/vps_zoom.jpg" data-s="4" data-until="5" data-a="fade">
+    </div>
+  </div>
+  <ul class="steps dan" style="left:1320px;top:220px;width:540px">
+    <li data-s="1" style="font-size:27px"><b>1</b>Địa chỉ là <b class="cam">tên miền của mình</b><small>Ai có địa chỉ cũng gọi được: Webhook, Telegram Trigger chạy được</small></li>
+    <li data-s="2" style="font-size:27px"><b>2</b><b>Published</b>: luôn bật<small>Máy chủ chạy suốt ngày đêm, tắt laptop không sao</small></li>
+    <li data-s="3" style="font-size:27px"><b>3</b>Không hết hạn, không đếm lần chạy<small>Bản tự cài của n8n miễn phí. Chỉ trả tiền thuê máy chủ</small></li>
+    <li data-s="4" style="font-size:27px"><b>4</b>Giao diện giống hệt<small>Cùng file JSON, nhập vào là chạy</small></li>
+  </ul>
+  <div class="note" style="left:60px;top:900px;width:1800px;font-size:27px" data-s="5">Đổi lại: <b>tự lo</b> cài đặt, cập nhật phiên bản, sao lưu, bảo mật. Hợp với công ty có người kỹ thuật. Lớp mình dùng n8n Cloud cho nhanh.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Local hay Cloud" data-title="So sánh localhost, Cloud, VPS">
+  <div class="h">Ba nơi chạy n8n, khác nhau ở đâu</div>
+  <table class="tb" style="left:90px;top:220px;width:1740px;font-size:25px">
+    <tr><th style="width:300px"></th><th style="width:420px">Trên máy (localhost)</th><th class="hong" style="width:500px">n8n Cloud</th><th class="xanh">Tự cài trên VPS</th></tr>
+    <tr data-s="1"><td>Địa chỉ</td><td class="mono" style="font-size:23px">localhost:5678<br><span class="mo" style="font-family:BVP">chỉ máy mình mở được</span></td><td class="mono" style="font-size:23px">tên-bạn.app.n8n.cloud<br><span class="mo" style="font-family:BVP">ai cũng gọi được</span></td><td class="mono" style="font-size:23px">tên-miền-của-bạn<br><span class="mo" style="font-family:BVP">ai cũng gọi được</span></td></tr>
+    <tr data-s="2"><td>Nhận dữ liệu từ ngoài<br><span style="font-size:20px">Webhook, Telegram Trigger</span></td><td class="do b">Không</td><td class="xanh b">Có</td><td class="xanh b">Có</td></tr>
+    <tr data-s="3"><td>Khi tắt laptop</td><td>Workflow dừng</td><td>Vẫn chạy</td><td>Vẫn chạy</td></tr>
+    <tr data-s="4"><td>Chi phí</td><td>Miễn phí</td><td>Dùng thử 14 ngày, 1.000 lần chạy.<br><span class="mo">Sau đó Starter 20€/tháng (trả theo năm)</span></td><td>Tiền thuê máy chủ hằng tháng.<br><span class="mo">Không đếm lần chạy</span></td></tr>
+    <tr data-s="5"><td>Ai lo vận hành</td><td>Mình</td><td>n8n lo cập nhật, sao lưu</td><td>Mình tự lo hết</td></tr>
+    <tr data-s="6"><td>Credential</td><td>Đã tạo ở máy</td><td colspan="2"><b class="cam">Phải tạo lại.</b> <span class="mo">File JSON không mang theo token, mật khẩu</span></td></tr>
+  </table>
+  <div class="note" style="left:90px;top:940px;width:1740px" data-s="7">Lớp mình dùng n8n Cloud. 14 ngày dùng thử tính từ lúc đăng ký: đăng ký hôm nay, cùng lớp, không đăng ký trước.</div>
+</section>
+
+<!-- ========== PHẦN 3 ========== -->
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Đăng ký n8n Cloud">
+  <div class="so">03</div>
+  <div class="ten">Đăng ký n8n Cloud</div>
+  <div class="phu">7 bước, khoảng 10 phút. Cần một email bạn mở được ngay để lấy mã xác nhận. Không cần thẻ thanh toán.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 1/7" data-title="Bước 1: vào app.n8n.cloud">
+  <div class="h" style="font-size:52px">Vào trang đăng ký</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud</div></div>
+    <div class="shot"><img class="base" src="anh/dk1.jpg">
+      <div class="hi" data-box="616,430,726,461" data-s="2"><b>1</b><span>Start a free trial</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:200px;width:620px">
+    <li data-s="1"><b>1</b>Mở trình duyệt, gõ <b class="cam mono">app.n8n.cloud</b></li>
+    <li data-s="2"><b>2</b>Bấm <b class="cam">Start a free trial</b><small>Ô "Instance name" phía trên là để đăng nhập lần sau</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:640px;width:620px" data-s="3">Đã có tài khoản Cloud từ trước? Tài khoản còn hạn thì dùng luôn, bỏ qua phần này.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 2/7" data-title="Bước 2: nhập email">
+  <div class="h" style="font-size:52px">Nhập email</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud/register</div></div>
+    <div class="shot"><img class="base" src="anh/dk2.jpg"><img src="anh/dk3.jpg" data-s="2" data-a="fade">
+      <div class="hi" data-box="472,266,806,306" data-s="1" data-until="2"><b>!</b></div>
+      <div class="hi" data-box="472,340,808,382" data-s="2" data-until="3"><b>1</b></div>
+      <div class="hi" data-box="472,393,808,431" data-s="3"><b>2</b><span>Continue</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:200px;width:620px">
+    <li data-s="1"><b>!</b>Dòng chữ nhỏ: dùng thử <b>14 ngày</b>, không cần thẻ</li>
+    <li data-s="2"><b>1</b>Nhập email vào ô <b class="cam">Company email</b><small>Gmail cá nhân cũng được, miễn là mở được ngay</small></li>
+    <li data-s="3"><b>2</b>Bấm <b class="cam">Continue</b></li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 3/7" data-title="Bước 3: mã xác nhận">
+  <div class="h" style="font-size:52px">Lấy mã xác nhận trong email</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud/register</div></div>
+    <div class="shot"><img class="base" src="anh/dk4.jpg">
+      <div class="hi" data-box="500,380,780,434" data-s="1" data-until="2"><b>1</b><span>6 ô mã</span></div>
+      <div class="hi" data-box="674,440,724,459" data-s="2"><b>2</b><span>Không thấy thư: Resend</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:200px;width:620px">
+    <li data-s="1"><b>1</b>Mở hộp thư, chép <b class="cam">mã 6 số</b> vào 6 ô rồi bấm <b>Submit</b><small>Hoặc bấm đường link trong thư, kết quả như nhau</small></li>
+    <li data-s="2"><b>2</b>Chưa thấy thư sau 1–2 phút: xem mục <b>Spam / Quảng cáo</b>, rồi mới bấm <b class="cam">Resend</b></li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 4/7" data-title="Bước 4: tên, mật khẩu, instance">
+  <div class="h" style="font-size:52px">Điền tên, mật khẩu và <span class="cam">tên instance</span></div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud/register</div></div>
+    <div class="shot"><img class="base" src="anh/dk5.jpg"><img src="anh/dk6.jpg" data-s="1" data-a="fade">
+      <div class="hi" data-box="468,254,804,297" data-crop="b" data-s="1" data-until="2"><b>1</b></div>
+      <div class="hi" data-box="468,322,804,384" data-crop="b" data-s="2" data-until="3"><b>2</b></div>
+      <div class="hi" data-box="468,410,804,486" data-crop="b" data-s="3" data-until="4"><b>3</b></div>
+      <div class="hi" data-box="468,600,804,639" data-crop="b" data-s="4"><b>4</b><span class="tren">Start free 14-day trial</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:190px;width:640px">
+    <li data-s="1" style="margin-bottom:16px"><b>1</b><b>Full name:</b> tên của bạn</li>
+    <li data-s="2" style="margin-bottom:16px"><b>2</b><b>Password:</b> từ 8 ký tự, có ít nhất 1 số và 1 chữ hoa</li>
+    <li data-s="3" style="margin-bottom:16px"><b>3</b><b class="cam">Instance name</b>: thành địa chỉ của bạn<small class="mono">tên.app.n8n.cloud</small><small>Chỉ chữ thường, số, gạch ngang. Ví dụ: <span class="mono" style="white-space:nowrap">lan-nguyen-n8n</span></small></li>
+    <li data-s="4"><b>4</b>Bấm <b class="cam">Start free 14-day trial</b><small>Ô nhận tin tức: tùy bạn</small></li>
+  </ul>
+  <div class="note do" style="left:1220px;top:880px;width:640px;font-size:24px" data-s="3">Ghi tên instance ra giấy. Lần sau đăng nhập phải nhập lại tên này.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 5/7" data-title="Bước 5: khảo sát 5 câu">
+  <div class="h" style="font-size:52px">Trả lời nhanh 5 câu khảo sát</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud/account/setup</div></div>
+    <div class="shot"><img class="base" src="anh/dk7.jpg">
+      <img src="anh/dk8.jpg" data-s="2" data-a="fade"><img src="anh/dk9.jpg" data-s="3" data-a="fade">
+      <img src="anh/dk10.jpg" data-s="4" data-a="fade"><img src="anh/dk11.jpg" data-s="5" data-a="fade">
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:190px;width:620px">
+    <li data-s="1" style="margin-bottom:12px;padding:10px 20px 10px 70px"><b>1</b>Quy mô công ty<small>Học cá nhân: Only me</small></li>
+    <li data-s="2" style="margin-bottom:12px;padding:10px 20px 10px 70px"><b>2</b>Vai trò của bạn</li>
+    <li data-s="3" style="margin-bottom:12px;padding:10px 20px 10px 70px"><b>3</b>Biết n8n từ đâu</li>
+    <li data-s="4" style="margin-bottom:12px;padding:10px 20px 10px 70px"><b>4</b>Đã biết muốn tự động hóa gì chưa</li>
+    <li data-s="5" style="margin-bottom:12px;padding:10px 20px 10px 70px"><b>5</b>Việc làm được khi không có AI<small>Chọn nhiều đáp án, xong bấm Submit</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:900px;width:620px;font-size:24px" data-s="1">Không có đáp án đúng sai. Chọn nhanh rồi bấm <b>OK</b>.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 6/7" data-title="Bước 6: bỏ qua mời thành viên">
+  <div class="h" style="font-size:52px">Bỏ qua mời thành viên, chờ instance khởi động</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">app.n8n.cloud/invite-teammate</div></div>
+    <div class="shot"><img class="base" src="anh/dk12.jpg"><img src="anh/dk13.jpg" data-s="2" data-a="fade">
+      <div class="hi" data-box="690,468,732,500" data-s="1" data-until="2"><b>1</b><span>Skip</span></div>
+      <div class="hi" data-box="468,171,812,211" data-crop="d" data-s="3"><b>2</b><span>Start automating</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1220px;top:200px;width:620px">
+    <li data-s="1"><b>1</b>Màn hình mời thành viên: bấm <b class="cam">Skip</b><small>Học một mình không cần mời ai</small></li>
+    <li data-s="2"><b>2</b>Chờ đến khi hiện <b>"Your instance is ready!"</b><small>Đoạn chat AI ở giữa chỉ là màn hình giới thiệu trong lúc chờ</small></li>
+    <li data-s="3"><b>3</b>Bấm <b class="cam">Start automating</b></li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký · bước 7/7" data-title="Bước 7: trang đầu của Cloud">
+  <div class="h" style="font-size:52px">Vào được rồi: nhìn 3 chỗ</div>
+  <div class="browser" style="left:80px;top:170px;width:1060px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">tên-instance.app.n8n.cloud</div></div>
+    <div class="shot"><img class="base" src="anh/dk14.jpg">
+      <img src="anh/dk14a.jpg" data-s="1" data-until="2" data-a="fade"><img src="anh/dk14b.jpg" data-s="2" data-until="3" data-a="fade"><img src="anh/dk14c.jpg" data-s="3" data-until="4" data-a="fade">
+      <div class="hi bphai" data-box="2,62,146,82" data-crop="z1" data-s="1" data-until="2"><b>1</b></div>
+      <div class="hi" data-box="476,226,826,338" data-crop="z2" data-s="2" data-until="3"><b>2</b><span>AI Assistant</span></div>
+      <div class="hi" data-box="1204,61,1279,83" data-crop="z3" data-s="3" data-until="4"><b>3</b></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1200px;top:190px;width:640px">
+    <li data-s="1" style="font-size:27px"><b>1</b><b>14 days left · 0/1000 Executions</b><small>Số ngày dùng thử còn lại và số lần đã chạy</small></li>
+    <li data-s="2" style="font-size:27px"><b>2</b>Ô "What do you want to automate?"<small>Đây là AI Assistant, để dành Buổi 5</small></li>
+    <li data-s="3" style="font-size:27px"><b>3</b>Nút <b>Upgrade Now</b><small>Không bấm. Dùng thử không cần trả tiền</small></li>
+  </ul>
+  <div class="note" style="left:1200px;top:740px;width:640px;font-size:27px" data-s="4">Thanh địa chỉ bây giờ là <b class="mono cam" style="white-space:nowrap">https://tên-instance.app.n8n.cloud</b>. Chép địa chỉ này vào ghi chú.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đăng ký" data-title="Kiểm tra cùng nhau, lỗi hay gặp">
+  <div class="h">Kiểm tra trước khi sang Phần 4</div>
+  <div class="card" style="left:90px;top:250px;width:820px;height:470px" data-s="1" data-a="left">
+    <div class="lbl cam">Mọi người cùng kiểm tra</div>
+    <ul style="margin-top:20px">
+      <li style="font-size:30px;margin-bottom:14px">Thấy dòng <b>14 days left</b> ở góc trên bên trái</li>
+      <li style="font-size:30px;margin-bottom:14px">Đã chép địa chỉ <span class="mono cam">…app.n8n.cloud</span> và ghi lại tên instance</li>
+      <li style="font-size:30px;margin-bottom:14px">Nhớ mật khẩu vừa đặt</li>
+      <li style="font-size:30px">Đang bị lỗi hay mắc kẹt: mở mic hoặc nhắn vào ô chat Zoom/Zalo để mình hỗ trợ</li>
+    </ul>
+  </div>
+  <div class="card" style="left:960px;top:250px;width:870px;height:470px" data-s="2" data-a="right">
+    <div class="lbl" style="color:#ef5350">Hay gặp</div>
+    <div style="margin-top:18px;font-size:28px;line-height:1.4">
+      <p style="margin-bottom:16px"><b>Không thấy mã xác nhận:</b> <span class="mo">xem Spam, Quảng cáo, rồi bấm Resend</span></p>
+      <p style="margin-bottom:16px"><b>Mật khẩu bị từ chối:</b> <span class="mo">đủ 8 ký tự, có số và chữ hoa</span></p>
+      <p style="margin-bottom:16px"><b>Tên instance không nhận:</b> <span class="mo">bỏ dấu, khoảng trắng, chữ hoa; bị trùng thì thêm số vào cuối</span></p>
+      <p><b>Lỡ đóng tab:</b> <span class="mo">vào app.n8n.cloud, nhập tên instance, bấm Sign in</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHẦN 4 ========== -->
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Nhập workflow, xem tổng thể">
+  <div class="so">04</div>
+  <div class="ten">Nhập workflow và xem tổng thể</div>
+  <div class="phu">Tải file, nhập vào n8n Cloud, gỡ 7 ô đỏ, rồi đi một vòng 5 cụm node: mỗi node làm gì.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Nhập workflow" data-title="Tải 3 file của buổi">
+  <div class="h" style="font-size:52px">Tải 3 file của buổi học<small>Thư mục B4 trên Google Drive, link gửi trong khung chat của lớp</small></div>
+  <div class="abs" style="left:80px;top:270px;width:1000px;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px #000a">
+    <div class="shot"><img class="base" src="anh/drive_b4.jpg">
+      <div class="hi nodim" data-box="40,262,1400,328" data-crop="dr" data-s="1" data-until="2"></div>
+      <div class="hi nodim" data-box="40,337,1400,403" data-crop="dr" data-s="2" data-until="3"></div>
+      <div class="hi nodim" data-box="40,412,1400,478" data-crop="dr" data-s="3" data-until="4"></div>
+    </div>
+  </div>
+  <ul class="steps dan" style="left:1130px;top:270px;width:720px">
+    <li data-s="1"><b>1</b><span class="mono cam">04_KhieuNai_V2.json</span><small>Workflow của buổi. Nhập vào n8n ngay bây giờ</small></li>
+    <li data-s="2"><b>2</b><span class="mono cam">gui_khieu_nai.html</span><small>Trang web giả làm khách gửi khiếu nại. Dùng ở Phần 5</small></li>
+    <li data-s="3"><b>3</b><span class="mono cam">KhieuNai_mau.csv</span><small>Dòng tiêu đề cho Google Sheet lưu kết quả</small></li>
+  </ul>
+  <div class="note" style="left:80px;top:760px;width:1000px" data-s="4">Tải cả 3 file về một thư mục dễ tìm, ví dụ Desktop/n8n_B4.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Nhập workflow" data-title="Tạo workflow, chọn Import JSON">
+  <div class="h" style="font-size:52px">Tạo workflow trống, chọn Import JSON</div>
+  <div class="browser" style="left:80px;top:170px;width:1150px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">tên-instance.app.n8n.cloud</div></div>
+    <div class="shot"><img class="base" src="anh/im1.jpg"><img src="anh/im2.jpg" data-s="2" data-a="fade">
+      <div class="hi" data-box="760,348,934,496" data-crop="i1" data-s="1" data-until="2"><b>1</b><span>Build a workflow</span></div>
+      <div class="hi" data-box="420,114,454,148" data-crop="i1" data-s="2" data-until="3"><b>2</b></div>
+      <div class="hi" data-box="425,388,604,423" data-crop="i1" data-s="3"><b>3</b><span>Import JSON</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1270px;top:190px;width:590px">
+    <li data-s="1"><b>1</b>Trang Overview: bấm <b class="cam">Build a workflow</b></li>
+    <li data-s="2"><b>2</b>Bấm nút <b class="cam">⋯</b> cạnh tên "My workflow"</li>
+    <li data-s="3"><b>3</b>Chọn <b class="cam">Import JSON</b></li>
+  </ul>
+  <div class="note" style="left:1270px;top:700px;width:590px;font-size:24px" data-s="3">Cách khác: kéo thả file JSON vào canvas, hoặc mở file bằng Notepad, chép hết rồi dán (Ctrl+V) vào canvas.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Nhập workflow" data-title="Chọn file, bỏ qua hộp MCP">
+  <div class="h" style="font-size:52px">Chọn file, bỏ qua hộp thoại kết nối AI</div>
+  <div class="browser" style="left:80px;top:170px;width:980px" data-s="1">
+    <div class="bar"><i></i><i></i><i></i><div class="url">Hộp chọn file của Windows</div></div>
+    <div class="shot"><img class="base" src="anh/im3.jpg">
+      <div class="hi nodim" data-box="88,86,392,102" data-crop="i3" data-s="1" data-until="2"><b>1</b></div>
+      <div class="hi nodim" data-box="530,307,578,323" data-crop="i3" data-s="2" data-until="3"><b>2</b></div>
+    </div>
+  </div>
+  <div class="browser" style="left:1140px;top:540px;width:700px" data-s="3" data-a="pop">
+    <div class="bar"><i></i><i></i><i></i><div class="url">tên-instance.app.n8n.cloud</div></div>
+    <div class="shot"><img class="base" src="anh/im4.jpg">
+      <div class="hi nodim" data-box="688,445,737,474" data-crop="i4" data-s="3"><b>3</b><span>Skip</span></div>
+    </div>
+  </div>
+  <ul class="steps" style="left:1110px;top:170px;width:750px">
+    <li data-s="1" style="margin-bottom:12px"><b>1</b>Chọn <b class="mono cam">04_KhieuNai_V2.json</b></li>
+    <li data-s="2" style="margin-bottom:12px"><b>2</b>Bấm <b>Open</b></li>
+    <li data-s="3" style="margin-bottom:12px"><b>3</b>Hộp "Importing this from an AI tool?": bấm <b class="cam">Skip</b><small>Hộp này mời nối n8n với Claude, ChatGPT. Bài hôm nay không cần</small></li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 4 · Nhập workflow" data-title="Workflow hiện ra: 5 cụm, 7 ô đỏ">
+  <div class="h" style="font-size:52px">Workflow hiện ra: 5 cụm, 7 ô đỏ</div>
+  <div class="wf" style="left:40px;top:160px;width:1180px;height:880px" data-pad="40"
+       data-red="Gemini_Phan_Tich,Bao_Loi_AI,Luu_KhieuNai,Can_Nguoi_Xem,Bao_Khan,Gemini_Chat,Tra_Loi_Telegram"
+       data-steps="2:Gemini_Phan_Tich,Bao_Loi_AI,Luu_KhieuNai,Can_Nguoi_Xem,Bao_Khan,Gemini_Chat,Tra_Loi_Telegram 3:Telegram_Hoi"></div>
+  <ul class="steps dan" style="left:1260px;top:190px;width:600px">
+    <li data-s="1"><b>1</b>5 khung màu là <b>5 cụm</b><small>Tên cụm ghi ở góc trên mỗi khung</small></li>
+    <li data-s="2"><b>2</b><b class="do">Tam giác đỏ</b>: node chưa có credential<small>7 node, cần 3 loại credential</small></li>
+    <li data-s="3"><b>3</b><b>Telegram_Hoi</b> mờ, ghi "đang tắt"<small>Tắt sẵn cho khỏi lỗi. Để nguyên</small></li>
+  </ul>
+  <div class="note" style="left:1260px;top:800px;width:600px;font-size:24px" data-s="3">Chưa bấm Publish. Gỡ hết ô đỏ trước đã.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Gỡ ô đỏ" data-title="Vì sao đỏ: credential không đi theo file">
+  <div class="h">Vì sao đỏ? Credential không đi theo file</div>
+  <div class="card" style="left:90px;top:260px;width:820px;height:400px;border-color:#3fb68b88" data-s="1" data-a="left">
+    <div class="lbl xanh">Trong file JSON có</div>
+    <ul style="margin-top:16px"><li>Các node và dây nối</li><li>Cài đặt từng node, lời dặn AI (prompt)</li><li>Tên credential mà node từng dùng</li></ul>
+  </div>
+  <div class="card" style="left:1010px;top:260px;width:820px;height:400px;border-color:#ef535088" data-s="2" data-a="right">
+    <div class="lbl" style="color:#ef5350">Không có</div>
+    <ul style="margin-top:16px"><li>Khóa API Gemini</li><li>Token bot Telegram</li><li>Quyền vào Google Sheets của ai đó</li></ul>
+  </div>
+  <div class="abs" style="left:90px;top:720px;width:1740px;font-size:38px;font-weight:600;line-height:1.35" data-s="3">Vì vậy gửi file cho cả lớp vẫn an toàn. <span data-s="3" data-a="hl" data-d="400">Mỗi người gắn chìa khóa của chính mình.</span></div>
+  <div class="abs mo" style="left:90px;top:840px;width:1740px;font-size:28px" data-s="4">Credential là chìa khóa n8n cất riêng trong tài khoản của bạn. Đã học ở Buổi 1–3, giờ tạo lại trên Cloud.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Gỡ ô đỏ" data-title="7 node, 3 loại credential">
+  <div class="h" style="font-size:52px">7 node đỏ, chỉ cần 3 credential</div>
+  <div class="wf" style="left:40px;top:160px;width:1100px;height:880px" data-pad="40"
+       data-red="Gemini_Phan_Tich,Bao_Loi_AI,Luu_KhieuNai,Can_Nguoi_Xem,Bao_Khan,Gemini_Chat,Tra_Loi_Telegram"
+       data-steps="1:Gemini_Phan_Tich,Gemini_Chat 2:Bao_Loi_AI,Can_Nguoi_Xem,Bao_Khan,Tra_Loi_Telegram 3:Luu_KhieuNai"></div>
+  <div class="card" style="left:1180px;top:170px;width:680px;height:250px;border-color:#4a8cff99" data-s="1">
+    <div class="lbl lam">1 · Gemini · 2 node</div>
+    <div style="font-size:27px;margin-top:10px;line-height:1.4">Loại <b>Google Gemini (PaLM) API</b>. Dán <b>API key</b> lấy ở <span class="mono cam">aistudio.google.com/apikey</span></div>
+  </div>
+  <div class="card" style="left:1180px;top:440px;width:680px;height:250px;border-color:#2aa1da99" data-s="2">
+    <div class="lbl" style="color:#2aa1da">2 · Telegram · 4 node</div>
+    <div style="font-size:27px;margin-top:10px;line-height:1.4">Loại <b>Telegram API</b>. Dán <b>token</b> của bot đã tạo bằng BotFather ở Buổi 1</div>
+  </div>
+  <div class="card" style="left:1180px;top:710px;width:680px;height:250px;border-color:#3fb68b99" data-s="3">
+    <div class="lbl xanh">3 · Google Sheets · 1 node</div>
+    <div style="font-size:27px;margin-top:10px;line-height:1.4">Loại <b>Google Sheets OAuth2 API</b>. Bấm <b>Sign in with Google</b>, chọn tài khoản, cho phép</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Gỡ ô đỏ" data-title="Cách gắn credential">
+  <div class="h">Cách gắn: tạo một lần, các node sau chỉ chọn</div>
+  <div class="num" style="left:90px;top:262px" data-s="1">1</div>
+  <div class="abs" style="left:180px;top:258px;width:1650px" data-s="1" data-a="left"><div style="font-size:38px;font-weight:800">Bấm đúp vào node đỏ đầu tiên của loại đó</div><div class="mo" style="font-size:26px">Ví dụ Gemini_Phan_Tich</div></div>
+  <div class="num" style="left:90px;top:392px" data-s="2">2</div>
+  <div class="abs" style="left:180px;top:388px;width:1650px" data-s="2" data-a="left"><div style="font-size:38px;font-weight:800">Ô <span class="cam">Credential to connect with</span> → <span class="cam">Create new credential</span></div></div>
+  <div class="num" style="left:90px;top:502px" data-s="3">3</div>
+  <div class="abs" style="left:180px;top:498px;width:1650px" data-s="3" data-a="left"><div style="font-size:38px;font-weight:800">Dán khóa hoặc đăng nhập Google → <span class="cam">Save</span></div><div class="mo" style="font-size:26px">Thấy dòng xanh "Connection tested successfully" là được. Đóng hộp, tam giác đỏ biến mất</div></div>
+  <div class="num" style="left:90px;top:652px" data-s="4">4</div>
+  <div class="abs" style="left:180px;top:648px;width:1650px" data-s="4" data-a="left"><div style="font-size:38px;font-weight:800">Node cùng loại tiếp theo: chỉ <span class="cam">chọn</span> credential vừa tạo trong danh sách</div><div class="mo" style="font-size:26px">Không tạo thêm. Một credential Telegram dùng cho cả 4 node Telegram</div></div>
+  <div class="note" style="left:90px;top:830px;width:1740px" data-s="5">Đặt tên credential dễ nhận, ví dụ <b>Gemini của Lan</b>. Lỗi khi lưu: chép thiếu ký tự của khóa, hoặc dán thừa dấu cách ở đầu, cuối.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Gỡ ô đỏ" data-title="Tạo Google Sheet, điền Cau_Hinh">
+  <div class="h">Tạo Google Sheet, rồi điền node Cau_Hinh</div>
+  <ul class="steps dan" style="left:90px;top:250px;width:800px">
+    <li data-s="1"><b>1</b>Tạo Google Sheet mới: <b>File → Import → Upload</b>, chọn <span class="mono cam">KhieuNai_mau.csv</span></li>
+    <li data-s="2"><b>2</b>Đổi tên tab thành đúng <b class="cam mono">KhieuNai</b>, rồi chép link trên thanh địa chỉ</li>
+    <li data-s="3"><b>3</b>Lấy <b>Chat ID Telegram</b> của bạn<small>Đã lấy ở Buổi 1. Nhớ nhắn /start cho bot trước</small></li>
+    <li data-s="4"><b>4</b>Mở node <b class="cam">Cau_Hinh</b>, thay 2 giá trị<small>Đây là node duy nhất phải điền</small></li>
+  </ul>
+  <div class="card" style="left:960px;top:250px;width:880px;height:420px" data-s="4" data-a="right">
+    <div class="lbl cam">Cau_Hinh · Edit Fields</div>
+    <div class="field" style="margin-top:30px"><div class="k">chatId</div><div class="v"><span class="do" data-s="4" data-until="5" data-a="fade">DIEN_CHAT_ID</span><span class="xanh" data-s="5" data-a="fade">123456789</span></div></div>
+    <div class="field"><div class="k">sheetUrl</div><div class="v"><span class="do" data-s="4" data-until="5" data-a="fade">DAN_LINK_GOOGLE_SHEET</span><span class="xanh" data-s="5" data-a="fade">https://docs.google.com/spreadsheets/d/…</span></div></div>
+    <div class="mo" style="font-size:23px;margin-top:26px">Số Chat ID và link trên đây chỉ là ví dụ. Dán của bạn vào.</div>
+  </div>
+  <div class="note do" style="left:960px;top:720px;width:880px" data-s="5">Tên tab sai một chữ (ví dụ "Sheet1") thì node Luu_KhieuNai báo không tìm thấy.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Gỡ ô đỏ" data-title="Hết đỏ, lưu lại">
+  <div class="h" style="font-size:52px">Hết đỏ: lưu workflow</div>
+  <div class="wf" style="left:40px;top:160px;width:1180px;height:880px" data-pad="40"
+       data-red="Gemini_Phan_Tich,Bao_Loi_AI,Luu_KhieuNai,Can_Nguoi_Xem,Bao_Khan,Gemini_Chat,Tra_Loi_Telegram" data-redoff="1"></div>
+  <ul class="steps" style="left:1260px;top:190px;width:600px">
+    <li data-s="1"><b>1</b>7 node đã có credential, không còn tam giác đỏ</li>
+    <li data-s="2"><b>2</b>Bấm <b class="cam">Ctrl+S</b> để lưu</li>
+    <li data-s="3"><b>3</b>Vẫn còn đỏ? Bấm đúp node đó, xem ô Credential</li>
+  </ul>
+  <div class="note" style="left:1260px;top:720px;width:600px;font-size:24px" data-s="3">Chưa Publish, chưa chạy. Xem tổng thể trước, chạy ở Phần 5.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Tổng thể" data-title="Toàn flow: dây chuyền 5 trạm">
+  <div class="h" style="font-size:52px">Toàn flow: một dây chuyền 5 trạm</div>
+  <div class="wf" style="left:40px;top:150px;width:1840px;height:740px" data-pad="30"
+       data-steps="1:Nhan_Khieu_Nai,Doi_Ten_Truong,Bat_Dau,Email_Mau,Cau_Hinh,Lam_Sach 2:Lam_Sach,Phan_Tich_AI,Gemini_Phan_Tich,Khuon_JSON 3:Phan_Tich_AI,Ghep_Ket_Qua,Kiem_Tra_AI,Bao_Loi_AI 4:Kiem_Tra_AI,Luu_KhieuNai,Phan_Muc_Do,Can_Nguoi_Xem,Bao_Khan 5:Chat_Thu,Tro_Ly_Shop,Gemini_Chat,Nho_Hoi_Thoai,Tra_Don_Hang,Telegram_Hoi,Tro_Ly_Telegram,Nho_Telegram,Tra_Loi_Telegram"></div>
+  <div class="abs" style="left:90px;top:910px;font-size:36px;font-weight:700" data-s="1" data-until="2"><span class="cam">1 · Nhận và làm sạch:</span> hai cửa vào, chung một dòng chảy</div>
+  <div class="abs" style="left:90px;top:910px;font-size:36px;font-weight:700" data-s="2" data-until="3"><span class="cam">2 · AI phân tích:</span> AI đọc từng email, trả kết quả theo khuôn JSON</div>
+  <div class="abs" style="left:90px;top:910px;font-size:36px;font-weight:700" data-s="3" data-until="4"><span class="cam">3 · Ghép, kiểm:</span> máy kiểm lại kết quả của AI</div>
+  <div class="abs" style="left:90px;top:910px;font-size:36px;font-weight:700" data-s="4" data-until="5"><span class="cam">4 · Hành động:</span> lưu Google Sheet, báo Telegram đúng người</div>
+  <div class="abs" style="left:90px;top:910px;font-size:36px;font-weight:700" data-s="5" data-until="6"><span class="cam">5 · AI Agent:</span> trợ lý trả lời câu hỏi về đơn hàng, chạy riêng</div>
+  <div class="abs" style="left:90px;top:910px;font-size:38px;font-weight:700" data-s="6">nhận → làm sạch → <span class="tim">AI đọc</span> → kiểm lại → <span class="xanh">lưu và báo đúng người</span></div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Cụm 1" data-title="Cụm 1: Nhận và làm sạch">
+  <div class="h" style="font-size:52px">Cụm 1 · Nhận và làm sạch</div>
+  <div class="wf" style="left:40px;top:170px;width:1150px;height:840px" data-view="Z1" data-pad="30"
+       data-steps="1:Nhan_Khieu_Nai 2:Nhan_Khieu_Nai,Doi_Ten_Truong 3:Bat_Dau,Email_Mau 4:Doi_Ten_Truong,Email_Mau,Cau_Hinh 5:Cau_Hinh,Lam_Sach"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Nhan_Khieu_Nai<span class="loai">Webhook</span><small>Cửa nhận từ bên ngoài. Trang web gửi khiếu nại tới một địa chỉ URL là workflow chạy</small></li>
+    <li data-s="2"><b>2</b>Doi_Ten_Truong<span class="loai">Edit Fields</span><small>Đổi tên các ô của form cho giống email mẫu, để phía sau dùng chung</small></li>
+    <li data-s="3"><b>3</b>Bat_Dau + Email_Mau<span class="loai">Manual + Code</span><small>Cửa thứ hai để luyện: bấm chạy tay, sinh 11 email khiếu nại mẫu</small></li>
+    <li data-s="4"><b>4</b>Cau_Hinh<span class="loai">Edit Fields</span><small>Hai dòng gặp nhau ở đây. Gắn thêm Chat ID và link Sheet</small></li>
+    <li data-s="5"><b>5</b>Lam_Sach<span class="loai">Code</span><small>Bỏ HTML, chữ ký, che số thẻ và SĐT, cắt còn 2.000 ký tự, đánh dấu email đáng ngờ</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:900px;width:640px;font-size:22px" data-s="6">Một workflow có thể có nhiều Trigger. Lần chạy bắt đầu từ cửa nào thì đi từ cửa đó.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Cụm 2" data-title="Cụm 2: AI phân tích">
+  <div class="h" style="font-size:52px">Cụm 2 · AI phân tích → JSON</div>
+  <div class="wf" style="left:40px;top:170px;width:1150px;height:840px" data-view="Z2,Lam_Sach,Ghep_Ket_Qua,Bao_Loi_AI" data-pad="30"
+       data-steps="1:Lam_Sach,Phan_Tich_AI 2:Phan_Tich_AI,Gemini_Phan_Tich 3:Phan_Tich_AI,Khuon_JSON 4:Phan_Tich_AI,Ghep_Ket_Qua,Bao_Loi_AI"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Phan_Tich_AI<span class="loai">Basic LLM Chain</span><small>Gửi lời dặn (prompt) và nội dung email cho AI, nhận câu trả lời. Mỗi email gọi AI một lần</small></li>
+    <li data-s="2"><b>2</b>Gemini_Phan_Tich<span class="loai">Chat Model</span><small>Bộ não: chọn model Gemini nào. Cắm vào cổng Model</small></li>
+    <li data-s="3"><b>3</b>Khuon_JSON<span class="loai">Output Parser</span><small>Ép AI trả đúng 4 trường: cảm xúc, điểm khẩn 1–10, nhóm vấn đề, tóm tắt</small></li>
+    <li data-s="4"><b>4</b>Chống lỗi<span class="loai">Settings</span><small>Mỗi lượt 2 email rồi nghỉ; lỗi thì thử lại 3 lần; vẫn lỗi thì đi cổng Error</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:860px;width:640px;font-size:22px" data-s="5">Dây nét đứt không chở dữ liệu: nó gắn thêm khả năng (bộ não, khuôn) cho node AI.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Cụm 3" data-title="Cụm 3: Ghép, kiểm, báo lỗi">
+  <div class="h" style="font-size:52px">Cụm 3 · Ghép, kiểm, báo lỗi</div>
+  <div class="wf" style="left:40px;top:170px;width:1150px;height:840px" data-view="Z3,Phan_Tich_AI" data-pad="30"
+       data-steps="1:Phan_Tich_AI,Ghep_Ket_Qua 2:Ghep_Ket_Qua,Kiem_Tra_AI 3:Phan_Tich_AI,Bao_Loi_AI"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Ghep_Ket_Qua<span class="loai">Edit Fields</span><small>AI chỉ trả 4 trường. Node này ghép lại với thông tin email gốc: mã, người gửi, tiêu đề</small></li>
+    <li data-s="2"><b>2</b>Kiem_Tra_AI<span class="loai">Code</span><small>Máy kiểm lại AI: giá trị có hợp lệ không, có dấu hiệu tấn công không. Đáng ngờ thì đánh dấu "cần người xem"</small></li>
+    <li data-s="3"><b>3</b>Bao_Loi_AI<span class="loai">Telegram</span><small>Email nào AI không xử lý được thì báo Telegram, không bỏ sót</small></li>
+  </ul>
+  <div class="abs" style="left:1220px;top:800px;width:640px;font-size:30px;font-weight:700;line-height:1.35" data-s="4">Không tin AI 100%: luôn có <span class="cam">một bước kiểm bằng luật rõ ràng</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Cụm 4" data-title="Cụm 4: Hành động">
+  <div class="h" style="font-size:52px">Cụm 4 · Hành động</div>
+  <div class="wf" style="left:40px;top:170px;width:1150px;height:840px" data-view="Z4,Kiem_Tra_AI" data-pad="30"
+       data-steps="1:Kiem_Tra_AI,Luu_KhieuNai 2:Kiem_Tra_AI,Phan_Muc_Do 3:Phan_Muc_Do,Can_Nguoi_Xem 4:Phan_Muc_Do,Bao_Khan 5:Phan_Muc_Do"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Luu_KhieuNai<span class="loai">Google Sheets</span><small>Lưu mọi khiếu nại. Append or Update theo mã: chạy lại không bị trùng dòng</small></li>
+    <li data-s="2"><b>2</b>Phan_Muc_Do<span class="loai">Switch</span><small>Chia 3 cổng, xét theo thứ tự: Can_Nguoi → Khan → Thuong</small></li>
+    <li data-s="3"><b>3</b>Can_Nguoi_Xem<span class="loai">Telegram</span><small>Ca đáng ngờ: chuyển cho người xem</small></li>
+    <li data-s="4"><b>4</b>Bao_Khan<span class="loai">Telegram</span><small>Điểm khẩn từ 8 trở lên</small></li>
+    <li data-s="5"><b>5</b>Cổng Thuong<span class="loai">để trống</span><small>Đã lưu Sheet, không báo để Telegram khỏi bị ngập. Buổi 5 thêm việc vào đây</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:910px;width:640px;font-size:22px" data-s="6">Kiem_Tra_AI nối ra 2 node: mỗi khiếu nại đi cả hai đường, nên luôn được lưu.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Cụm 5" data-title="Cụm 5: AI Agent">
+  <div class="h" style="font-size:52px">Cụm 5 · AI Agent: trợ lý của shop</div>
+  <div class="wf" style="left:40px;top:160px;width:1150px;height:870px" data-view="Z5" data-pad="20"
+       data-steps="1:Chat_Thu,Tro_Ly_Shop 2:Tro_Ly_Shop,Gemini_Chat 3:Tro_Ly_Shop,Nho_Hoi_Thoai 4:Tro_Ly_Shop,Tra_Don_Hang 5:Telegram_Hoi,Tro_Ly_Telegram,Tra_Loi_Telegram,Nho_Telegram,Gemini_Chat,Tra_Don_Hang"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Chat_Thu → Tro_Ly_Shop<span class="loai">Chat + Agent</span><small>Khung chat để hỏi thử. Agent tự quyết: trả lời luôn hay gọi công cụ trước</small></li>
+    <li data-s="2"><b>2</b>Gemini_Chat<span class="loai">Chat Model</span><small>Bộ não của trợ lý</small></li>
+    <li data-s="3"><b>3</b>Nho_Hoi_Thoai<span class="loai">Simple Memory</span><small>Nhớ 5 lượt gần nhất, nên hỏi tiếp "đơn đó" vẫn hiểu</small></li>
+    <li data-s="4"><b>4</b>Tra_Don_Hang<span class="loai">Code Tool</span><small>Công cụ tra đơn hàng. Agent gọi khi câu hỏi cần số liệu đơn</small></li>
+    <li data-s="5"><b>5</b>Đường Telegram<span class="loai">đang tắt</span><small>Cùng bộ não và công cụ, đổi cửa vào: hỏi qua bot Telegram. Có bộ nhớ riêng</small></li>
+  </ul>
+</section>
+
+<!-- ========== PHẦN 5 ========== -->
+<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: Đi từng node, chạy thật">
+  <div class="so">05</div>
+  <div class="ten">Đi từng node và chạy thật</div>
+  <div class="phu">Mở song song slide và n8n Cloud. Chạy từng node, xem dữ liệu vào và ra, rồi hiểu kỹ hai node AI.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Chạy thật" data-title="Lộ trình Phần 5">
+  <div class="h">Phần 5 làm gì</div>
+  <div class="num" style="left:90px;top:262px" data-s="1">1</div>
+  <div class="abs" style="left:180px;top:260px;font-size:40px;font-weight:700" data-s="1" data-a="left">Chạy 11 email mẫu từ Bat_Dau → xem Sheet và Telegram</div>
+  <div class="num" style="left:90px;top:372px" data-s="2">2</div>
+  <div class="abs" style="left:180px;top:370px;font-size:40px;font-weight:700" data-s="2" data-a="left">Mở từng node xem dữ liệu vào, ra</div>
+  <div class="num" style="left:90px;top:482px" data-s="3">3</div>
+  <div class="abs" style="left:180px;top:480px;font-size:40px;font-weight:700" data-s="3" data-a="left">Hiểu kỹ hai node AI: <span class="cam">Chain</span> và <span class="tim">Agent</span></div>
+  <div class="num" style="left:90px;top:592px" data-s="4">4</div>
+  <div class="abs" style="left:180px;top:590px;font-size:40px;font-weight:700" data-s="4" data-a="left">Publish, gửi khiếu nại từ trang HTML qua Webhook</div>
+  <div class="num" style="left:90px;top:702px" data-s="5">5</div>
+  <div class="abs" style="left:180px;top:700px;font-size:40px;font-weight:700" data-s="5" data-a="left">Chat với trợ lý: hỏi về đơn hàng</div>
+  <div class="note" style="left:90px;top:840px;width:1740px;font-size:30px" data-s="6">Mở song song: một bên slide này, một bên tab n8n Cloud. Lỗi hay mắc kẹt: mở mic hoặc nhắn vào ô chat.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Hai node AI" data-title="Node AI 1: Phan_Tich_AI (Chain)">
+  <div class="h" style="font-size:52px">Node AI 1 · <span class="cam">Phan_Tich_AI</span> <span class="mo" style="font-size:36px">Basic LLM Chain</span></div>
+  <div class="wf" style="left:40px;top:170px;width:1150px;height:840px" data-view="Z2,Lam_Sach,Ghep_Ket_Qua,Bao_Loi_AI" data-pad="30"
+       data-steps="1:Lam_Sach,Phan_Tich_AI 2:Phan_Tich_AI 3:Phan_Tich_AI,Gemini_Phan_Tich 4:Phan_Tich_AI,Khuon_JSON 5:Phan_Tich_AI,Ghep_Ket_Qua,Bao_Loi_AI"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Prompt<span class="loai">Define below</span><small>Lá thư: tiêu đề + nội dung email trong thẻ &lt;email&gt;. Mỗi email gọi AI một lần</small></li>
+    <li data-s="2"><b>2</b>System Message<span class="loai">lời dặn</span><small>Bản mô tả công việc: vai trò, quy tắc, thang điểm 1–10. Giống nhau cho cả 11 email</small></li>
+    <li data-s="3"><b>3</b>Gemini_Phan_Tich<span class="loai">Chat Model</span><small>Temperature 0.2: chấm ổn định, ít "sáng tạo"</small></li>
+    <li data-s="4"><b>4</b>Khuon_JSON<span class="loai">Output Parser</span><small>Bật Require Specific Output Format. Kết quả nằm trong <span class="mono">output</span></small></li>
+    <li data-s="5"><b>5</b>Settings<span class="loai">chống lỗi</span><small>2 email một lượt, nghỉ 8 giây. Lỗi thử lại 3 lần, vẫn lỗi thì đi cổng Error</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:910px;width:640px;font-size:24px" data-s="6">Cho <b>máy</b> đọc tiếp thì ép khuôn JSON.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Hai node AI" data-title="Node AI 2: Tro_Ly_Shop (Agent)">
+  <div class="h" style="font-size:52px">Node AI 2 · <span class="tim">Tro_Ly_Shop</span> <span class="mo" style="font-size:36px">AI Agent</span></div>
+  <div class="wf" style="left:40px;top:160px;width:1150px;height:870px" data-view="Z5" data-pad="20"
+       data-steps="1:Chat_Thu,Tro_Ly_Shop 2:Tro_Ly_Shop 3:Tro_Ly_Shop,Gemini_Chat 4:Tro_Ly_Shop,Nho_Hoi_Thoai 5:Tro_Ly_Shop,Tra_Don_Hang"></div>
+  <ul class="steps gon dan" style="left:1220px;top:170px;width:640px">
+    <li data-s="1"><b>1</b>Prompt<span class="loai">Chat Trigger</span><small>Không viết prompt: tự lấy câu bạn gõ trong khung Chat</small></li>
+    <li data-s="2"><b>2</b>System Message<span class="loai">lời dặn</span><small>Trợ lý nội bộ, trả lời ngắn. Có mã đơn thì dùng Tra_Don_Hang. Không bịa số</small></li>
+    <li data-s="3"><b>3</b>Gemini_Chat<span class="loai">Chat Model</span><small>Bộ não: hiểu câu hỏi, quyết định làm gì tiếp</small></li>
+    <li data-s="4"><b>4</b>Nho_Hoi_Thoai<span class="loai">Memory</span><small>Trí nhớ: giữ 5 lượt gần nhất của cuộc chat này</small></li>
+    <li data-s="5"><b>5</b>Tra_Don_Hang<span class="loai">Tool</span><small>Đôi tay: tra số liệu đơn. AI đọc phần mô tả để biết lúc nào nên gọi</small></li>
+  </ul>
+  <div class="note" style="left:1220px;top:910px;width:640px;font-size:24px" data-s="6">Cho <b>người</b> đọc thì để AI trả lời tự do.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Hai node AI" data-title="Agent làm việc thế nào">
+  <div class="h">Agent làm việc thế nào: hỏi <span class="cam">DH0007</span></div>
+  <svg class="full" viewBox="0 0 1920 1080">
+    <defs><marker id="mxa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff9f43"/></marker></defs>
+    <g stroke="#ff9f43" stroke-width="5" fill="none" marker-end="url(#mxa)">
+      <path d="M620 345 L695 345" pathLength="1" data-s="2" data-a="draw"/>
+      <path d="M1225 345 L1300 345" pathLength="1" data-s="3" data-a="draw"/>
+      <path d="M1565 435 L1565 515" pathLength="1" data-s="4" data-a="draw"/>
+      <path d="M1300 605 L1225 605" pathLength="1" data-s="5" data-a="draw"/>
+      <path d="M695 605 L620 605" pathLength="1" data-s="6" data-a="draw"/>
+    </g>
+    <path d="M960 515 L960 445" stroke="#a07cff" stroke-width="4" fill="none" stroke-dasharray="10 8" marker-end="url(#mxa)" data-s="5" data-a="fade"/>
+    <text x="985" y="488" font-family="BVP" font-size="22" fill="#a07cff" data-s="5" data-a="fade">thiếu thì gọi công cụ tiếp</text>
+  </svg>
+  <div class="box" style="left:90px;top:260px;width:530px;height:170px" data-s="1" data-a="pop"><b>① Câu hỏi</b><small>"Đơn DH0007 bao nhiêu tiền?"</small></div>
+  <div class="box" style="left:700px;top:260px;width:525px;height:170px;border-color:#a07cff88" data-s="2" data-a="pop"><b class="tim">② Nghĩ</b><small>Có mã đơn → cần số liệu thật → gọi Tra_Don_Hang</small></div>
+  <div class="box" style="left:1305px;top:260px;width:525px;height:170px;border-color:#ff9f4388" data-s="3" data-a="pop"><b class="cam">③ Gọi công cụ</b><small class="mono">Tra_Don_Hang · query: DH0007</small></div>
+  <div class="box" style="left:1305px;top:520px;width:525px;height:170px;border-color:#ff9f4388" data-s="4" data-a="pop"><b class="cam">④ Nhận kết quả</b><small>17.400.000 · Đã thanh toán · Linh</small></div>
+  <div class="box" style="left:700px;top:520px;width:525px;height:170px;border-color:#a07cff88" data-s="5" data-a="pop"><b class="tim">⑤ Nghĩ tiếp</b><small>Đủ dữ liệu → viết câu trả lời</small></div>
+  <div class="box" style="left:90px;top:520px;width:530px;height:170px;border-color:#3fb68b88" data-s="6" data-a="pop"><b class="xanh">⑥ Trả lời</b><small>"Đơn DH0007: 17.400.000đ, đã thanh toán."</small></div>
+  <div class="abs" style="left:90px;top:750px;width:1740px;font-size:32px;line-height:1.4" data-s="7"><b class="tim">Trí nhớ:</b> hỏi tiếp "Ai phụ trách đơn đó?" → nhớ "đơn đó" là DH0007 → <b>Linh</b></div>
+  <div class="note" style="left:90px;top:850px;width:1740px;font-size:28px" data-s="8"><b>Chain</b> chỉ có một bước: gửi thư → nhận trả lời. Không tự nghĩ thêm, không gọi công cụ, không nhớ.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Hai node AI" data-title="So sánh Chain và Agent">
+  <div class="h">So sánh hai node AI</div>
+  <table class="tb" style="left:90px;top:200px;width:1740px;font-size:26px">
+    <tr><th style="width:330px"></th><th>Chain · <span class="cam">Phan_Tich_AI</span></th><th>Agent · <span class="tim">Tro_Ly_Shop</span></th></tr>
+    <tr data-s="1"><td>Câu hỏi lấy từ</td><td>Tự ghép: tiêu đề + nội dung email</td><td>Câu người dùng gõ trong khung chat</td></tr>
+    <tr data-s="2"><td>Gọi AI</td><td>Đúng 1 lần mỗi email</td><td>1 hoặc nhiều lần, tự quyết</td></tr>
+    <tr data-s="3"><td>Công cụ</td><td>Không có</td><td>Có: Tra_Don_Hang</td></tr>
+    <tr data-s="4"><td>Trí nhớ</td><td>Không, mỗi email độc lập</td><td>Có: nhớ 5 lượt gần nhất</td></tr>
+    <tr data-s="5"><td>Kết quả</td><td>JSON đúng khuôn, <b>cho máy</b> đọc tiếp</td><td>Câu trả lời tự do, <b>cho người</b> đọc</td></tr>
+    <tr data-s="6"><td>Thời gian, chi phí</td><td>Đoán trước được</td><td>Khó đoán: tùy số lần gọi công cụ</td></tr>
+    <tr data-s="7"><td>Hợp với</td><td>Phân loại, tóm tắt, trích xuất hàng loạt</td><td>Hỏi đáp, việc cần tra cứu thêm</td></tr>
+  </table>
+  <div class="abs" style="left:90px;top:925px;font-size:34px;font-weight:600" data-s="8">Giống nhau: cùng cần Chat Model và System Message. <span data-s="8" data-a="hl" data-d="400">Việc lặp lại dùng Chain, câu hỏi mở dùng Agent.</span></div>
+</section>
+
+</div>
+<script src="wf.js"></script>
+<script src="wfsvg.js"></script>
+<script src="engine.js"></script>
+</body></html>

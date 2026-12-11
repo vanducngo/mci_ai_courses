@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Video Buổi 4 V2</title>
+<style>
+@font-face{font-family:BVP;font-weight:400;src:url(fonts/BeVietnamPro-Regular.ttf)}
+@font-face{font-family:BVP;font-weight:600 700;src:url(fonts/BeVietnamPro-SemiBold.ttf)}
+@font-face{font-family:BVP;font-weight:800;src:url(fonts/BeVietnamPro-ExtraBold.ttf)}
+body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+canvas{max-width:100vw;max-height:100vh}
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// canh.html?s=3 : xem thu doan 3, bam vao hinh de phat/dung
+const so = +(new URLSearchParams(location.search).get('s') || 1);
+const nap = src => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => loi(new Error(src)); document.body.append(e); });
+nap(`tieng/moc${so}.js`).then(() => nap('wf.js')).then(() => nap('lib.js')).then(() => nap('canh.js'))
+  .then(() => Promise.all([400, 600, 700, 800].map(w => document.fonts.load(w + ' 40px BVP', 'Ệữ'))))
+  .then(() => {
+    const veKhung = CANH[so]();
+    window.draw = t => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; veKhung(t); };
+    window.DAI_DOAN = DAI; window.ready = true; draw(1);
+    if (location.search.includes('render')) return;
+    const a = new Audio(`tieng/${so}.mp3`); cv.onclick = () => a.paused ? a.play() : a.pause();
+    (function lap() { if (!a.paused) draw(a.currentTime); requestAnimationFrame(lap); })();
+  }).catch(e => { document.title = 'LOI ' + e; window.loi = String(e && e.stack || e); });
+</script></html>
