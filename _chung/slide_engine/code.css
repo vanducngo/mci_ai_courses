@@ -1,0 +1,46 @@
+/* Mô-đun code cho môn lập trình: khối code, ô notebook (VS Code), terminal. Nạp sau engine.css, kèm code.js.
+   Màu token theo VS Code Dark+. */
+:root{--mono:"Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace;--code-nen:#1e1e1e;--code-vien:#ffffff1f}
+
+/* khối code đứng riêng: <pre class="code py" style="left;top;width">...</pre> */
+pre.code{position:absolute;background:var(--code-nen);border:2px solid var(--code-vien);border-radius:16px;padding:24px 32px;
+  font:400 30px/1.5 var(--mono);color:#d4d4d4;white-space:pre;box-shadow:0 18px 40px #0006;overflow:hidden}
+pre .l{display:block;min-height:1.5em}
+pre .l.mo{opacity:.35}
+pre .l.sang{background:color-mix(in srgb,var(--nhan) 14%,transparent);margin:0 -32px;padding:0 32px;box-shadow:inset 5px 0 var(--nhan)}
+.tk-k{color:#c586c0}.tk-d{color:#569cd6}.tk-s{color:#ce9178}.tk-c{color:#6a9955;font-style:italic}.tk-n{color:#b5cea8}
+.tk-f{color:#dcdcaa}.tk-v{color:#9cdcfe}.tk-o{color:#d4d4d4}
+code,.mono{font-family:var(--mono)}
+code.inl{font-size:.9em;background:#ffffff14;border-radius:8px;padding:2px 10px;color:#ffe9a8}
+
+/* ô notebook: <div class="cell" style="left;top;width"><div class="in"><i>[3]</i><pre class="py">..</pre></div><div class="out">..</div></div> */
+.cell{position:absolute;border-radius:14px;background:#181818;border:2px solid var(--code-vien);box-shadow:0 18px 40px #0006;overflow:hidden}
+.cell.chon{border-color:var(--nhan);box-shadow:0 0 0 3px color-mix(in srgb,var(--nhan) 30%,transparent),0 18px 40px #0006}
+.cell .in{display:flex;background:var(--code-nen)}
+.cell .in>i{flex:0 0 92px;font:400 24px/1.5 var(--mono);font-style:normal;color:#858585;padding:20px 0 0 18px}
+.cell .in>pre{flex:1;font:400 29px/1.5 var(--mono);color:#d4d4d4;white-space:pre;padding:18px 26px 18px 0}
+.cell .out{font:400 27px/1.45 var(--mono);color:#cccccc;white-space:pre;padding:14px 26px 16px 110px;border-top:1px solid #ffffff14}
+.cell .out.loi{color:#f48771;background:#f4877112}
+.cell .out.loi b{color:#ff6b6b}
+.cell .md{padding:22px 30px 22px 110px;font-size:28px;line-height:1.45;color:#e6e6e6;background:#1b1b1f}
+.cell .md h2{font-size:40px;font-weight:800;margin-bottom:8px}
+.cell .md ol,.cell .md ul{margin:6px 0 6px 34px}
+.cell .md a{color:#4daafc}
+.cell .md table{border-collapse:collapse;margin-top:12px}.cell .md th,.cell .md td{border:1px solid #ffffff2e;padding:4px 18px;text-align:left}.cell .md th{background:#ffffff0f}
+.cell .nhan-o{position:absolute;right:16px;top:12px;font:600 19px BVP,system-ui;color:#858585;letter-spacing:1px}
+
+/* terminal: <div class="term" style=".."><div class="tbar">Anaconda Prompt</div><pre>..</pre></div> */
+.term{position:absolute;border-radius:14px;overflow:hidden;background:#0c0c0c;border:2px solid #ffffff26;box-shadow:0 26px 60px #000a}
+.term .tbar{height:46px;background:#2b2b30;display:flex;align-items:center;padding:0 20px;font:600 20px BVP,system-ui;color:#c9ccd6;gap:10px}
+.term pre{font:400 28px/1.55 var(--mono);color:#cccccc;white-space:pre;padding:20px 26px}
+.term .ps{color:#6a9955}.term .env{color:#ffd43b}.term .cmd{color:#fff}.term .mo{color:#7f7f7f}
+
+/* phím bấm */
+kbd{display:inline-block;font:600 .82em var(--mono);padding:2px 14px;border-radius:9px;background:#2f3240;border:2px solid #ffffff2e;border-bottom-width:5px;color:#fff;line-height:1.3}
+
+/* nhiều kết quả thay nhau trên cùng một chỗ (đổi theo bước): bọc các .out trong <div class="outs"> */
+.cell .outs{display:grid}.cell .outs>.out{grid-area:1/1}
+
+/* một dòng code đổi nội dung theo bước (code.js data-thay="n@bước"): hai dòng chồng lên nhau, dòng mới được tô */
+pre .l-thay{display:grid}pre .l-thay>.l{grid-area:1/1}
+pre .l.moi{background:color-mix(in srgb,var(--xanh,#3fb68b) 22%,transparent);margin:0 -26px 0 -10px;padding:0 26px 0 10px}

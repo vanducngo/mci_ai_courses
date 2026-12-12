@@ -1,6 +1,6 @@
 # Slide HTML Buổi 4: các file đi kèm
 
-Mở `../b4_slide.html` bằng Edge hoặc Chrome (bấm đúp). Không cần mạng. Thư mục này phải nằm cạnh `b4_slide.html`; chép slide sang máy khác thì chép cả hai.
+Mở `../b4_slide.html` bằng Edge hoặc Chrome (bấm đúp). Không cần mạng. Thư mục này phải nằm cạnh `b4_slide.html`. Bộ máy (`engine.js/css`, font) ở thư mục chung `_chung/slide_engine/` của repo (xem README ở đó), nên mở slide ngay trong repo; chép sang máy khác thì giữ nguyên cấu trúc repo.
 
 | Phím / nút | Việc |
 |---|---|
@@ -19,9 +19,9 @@ Phần 1 (ba buổi cuối), Phần 2 (vì sao chuyển lên Cloud, slide 10 ả
 ## Sửa
 
 - `../b4_slide.html`: nội dung. Mỗi `<section class="slide">` là một slide; phần tử có `data-s="n"` hiện ở bước n, `data-until="m"` ẩn từ bước m.
-- `engine.js`, `engine.css`: bộ máy, dùng lại cho các buổi sau (chép cả thư mục này, đổi tên thành `b5_slide_files`, ...).
+- Bộ máy `engine.js`, `engine.css`, font: ở `../../../../_chung/slide_engine/`, dùng chung mọi môn. Buổi mới chỉ cần thư mục `bN_slide_files/` cho phần riêng (ảnh, `crop.js`, `wf.js`).
 - `wfsvg.js` + `wf.js`: vẽ workflow thật thành SVG. `<div class="wf" data-view="Z1" data-steps="1:A,B 2:C" data-red="..." data-redoff="n">` (giải thích đầu `wfsvg.js`). Sửa workflow thì sinh lại `wf.js` (chạy trong thư mục này, node của fnm):
   `node -e "const w=require('../../../tai_lieu_hoc_vien/buoi_4/04_KhieuNai_V2.json');const g={nodes:w.nodes.map(n=>({name:n.name,type:n.type,position:n.position,disabled:n.disabled||undefined,parameters:n.type.includes('sticky')?n.parameters:undefined})),connections:w.connections};require('fs').writeFileSync('wf.js','const WF = '+JSON.stringify(g)+';\n')"`
-- `anh/`: ảnh đã cắt từ ảnh gốc trong `../b4_anh_chup/`. Khung tô sáng `.hi` đặt bằng `data-box` (toạ độ trên ảnh gốc thu về 1280x720) và `data-crop` (vùng cắt, khai trong `CROP` của `engine.js`). Cắt lại ảnh thì phải sửa `CROP` cho khớp.
+- `anh/`: ảnh đã cắt từ ảnh gốc trong `../b4_anh_chup/`. Khung tô sáng `.hi` đặt bằng `data-box` (toạ độ trên ảnh gốc thu về 1280x720) và `data-crop` (vùng cắt, khai trong `crop.js` cạnh file này). Cắt lại ảnh thì phải sửa `crop.js` cho khớp.
 
 Ảnh chụp có email, tên instance Cloud và tên miền VPS thật của giảng viên (đăng ký bước 2–4, ảnh Drive, slide 10).

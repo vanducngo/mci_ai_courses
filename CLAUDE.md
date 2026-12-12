@@ -7,3 +7,7 @@ Kho tài liệu giảng dạy của giảng viên Văn Đức Ngọ tại Học 
 | `AI_Agent/` | Khóa AI Agent trên Dify (khóa trước, học viên n8n thường đã học) |
 | `N8N/` | Khóa **n8n Mastery** (6 buổi), tài liệu Buổi 1–3 và bản cũ. **Đọc `N8N/CLAUDE.md`** trước khi làm việc với khóa này |
 | `N8N_V2/` | Khóa n8n Mastery, **cách sắp xếp mới** (từ Buổi 4 V2): `mci_slide/`, `tai_lieu_hoc_vien/buoi_N/`, `tai_lieu_giang_vien/buoi_N/` (slide HTML + thuyết minh cùng chỗ, tên file bắt đầu `bN_`). **Đọc `N8N_V2/CLAUDE.md`** |
+| `Python1/` | Khóa **Python LV1** (Data Analyst), cùng khuôn với `N8N_V2/`. Có slide PDF gốc, giáo trình v2 và slide HTML Buổi 1. **Đọc `Python1/CLAUDE.md`** |
+| `_chung/` | Dùng chung mọi môn. `_chung/slide_engine/`: bộ máy slide HTML (engine, font, theme, mô-đun code). **Đọc `_chung/slide_engine/README.md`** trước khi làm slide hay sửa bộ máy |
+
+Repo dùng chung cho nhiều môn: môn mới theo khuôn `mci_slide/` + `tai_lieu_hoc_vien/buoi_N/` + `tai_lieu_giang_vien/buoi_N/`. Slide HTML mọi môn dùng chung `_chung/slide_engine/`; mỗi môn chỉ thêm `theme_<môn>.css` nếu cần màu riêng. Sửa bộ máy chung thì chụp lại các deck đang dùng để so trước/sau.

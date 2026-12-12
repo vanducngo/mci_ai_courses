@@ -2,9 +2,9 @@
    Nút ở góc dưới phải làm cùng việc. URL deck.html#3.2 = slide 3, bước 2. ?still=1 tắt hiệu ứng (để chụp ảnh).
    Slide: <section class="slide" data-part="Phần 1 · ..." data-title="tên trong mục lục">.
    Khung tô sáng trên ảnh chụp: <div class="hi" data-box="x1,y1,x2,y2" data-crop="a|b|c|d|r">, toạ độ đo trên ảnh gốc
-   thu về 1280x720; vùng cắt của từng ảnh khai trong CROP (khớp với lệnh cắt ảnh trong README). */
+   thu về 1280x720; vùng cắt của từng ảnh khai trong window.CROP (file crop.js của deck, nạp trước engine.js). */
 (() => {
-  const CROP = { a: [365, 183, 550, 407.5], b: [260, 131, 760, 564], c: [267, 135, 756, 560], d: [310, 100, 660, 490], r: [0, 61, 1279, 635], z1: [0, 61, 300, 222.5], z2: [400, 190, 500, 370.5], z3: [979, 61, 300, 222.5], i1: [225, 100, 1050, 596], i3: [0, 0, 650, 350], i4: [380, 220, 520, 330], dr: [0, 0, 1437, 572], vps: [0, 20, 1280, 676.6] };
+  const CROP = window.CROP || {};   // bảng vùng cắt ảnh của từng deck, khai trong bN_slide_files/crop.js
   const stage = document.getElementById('stage');
   const slides = [...document.querySelectorAll('.slide')];
   const label = document.body.dataset.label || '';
@@ -16,7 +16,7 @@
 
   slides.forEach(s => { if (s.dataset.part) s.insertAdjacentHTML('afterbegin', `<div class="ptag">${s.dataset.part}</div>`); });
   document.querySelectorAll('[data-box]').forEach(e => {
-    const [x1, y1, x2, y2] = e.dataset.box.split(',').map(Number), [ox, oy, w, h] = CROP[e.dataset.crop || 'a'];
+    const [x1, y1, x2, y2] = e.dataset.box.split(',').map(Number), [ox, oy, w, h] = CROP[e.dataset.crop || 'a'] || [0, 0, 1280, 720];
     Object.assign(e.style, { left: (x1 - ox) / w * 100 + '%', top: (y1 - oy) / h * 100 + '%', width: (x2 - x1) / w * 100 + '%', height: (y2 - y1) / h * 100 + '%' });
   });
 

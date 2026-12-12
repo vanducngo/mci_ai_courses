@@ -1,0 +1,3 @@
+/* Theme khóa Python LV1: màu nhấn vàng Python, màu phụ xanh Python. Nạp sau engine.css. */
+:root{--nhan:#ffd43b;--tren-nhan:#1a1600;--glow1:#ffd43b17;--glow2:#4b8bbe24;--py:#4b8bbe;--pysang:#6aa7d8}
+.py-xanh{color:var(--pysang)}

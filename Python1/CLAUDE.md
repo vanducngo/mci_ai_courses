@@ -1,0 +1,37 @@
+# Python LV1 (Python1), theo khuôn chung của repo
+
+Đọc file này trước khi làm việc trong `Python1/`. Bối cảnh khóa đầy đủ (học viên, lớp online qua Zoom, VS Code 100%; từ 12/12/2026 cài Python từ python.org thay cho Anaconda + `mci_env` của dự án gốc, cấu trúc giáo án, dataset) vẫn ở dự án gốc `D:\GiangDay\MCI\Python1\Python1_GiaoTrinhGiangDay\CLAUDE.md`. Dự án gốc giữ toàn bộ notebook cũ, bài làm học viên, dữ liệu lớn (`online_retail_ii.csv`, `uk_retail_clean.csv` ~90MB): **không chép những thứ đó vào đây**.
+
+## Quy ước thư mục (chốt 11/12/2026, giống `../N8N_V2/`)
+
+```
+Python1/
+  mci_slide/                   slide PDF gốc của MCI (python1_buoi_N.pdf, buổi 2–3 gộp: python1_buoi_2_3.pdf), chỉ đọc
+  tai_lieu_hoc_vien/buoi_N/    file phát cho học viên của buổi N
+  tai_lieu_giang_vien/buoi_N/  bản giảng viên (notebook có lời giải, slide HTML, thuyết minh...), tên file bắt đầu bằng bN_
+```
+
+- Tên file, thư mục mới: snake_case, không dấu.
+- Dữ liệu notebook cần thì đặt cạnh notebook và đọc bằng đường dẫn tương đối cùng thư mục.
+
+## Đã chuyển sang
+
+| File | Nguồn |
+|---|---|
+| `mci_slide/*.pdf` | `slides/` của dự án gốc |
+| `tai_lieu_hoc_vien/buoi_1/b1_thuchanhtren_lop.ipynb` | `giaotrinh_v2/` (bản học viên) |
+| `tai_lieu_giang_vien/buoi_1/b1_thuchanhtren_lop_giangvien.ipynb` | `giaotrinh_v2/` (bản giảng viên). Đã sửa `read_csv("../smarttech_sales.csv")` thành `read_csv("smarttech_sales.csv")` |
+| `tai_lieu_giang_vien/buoi_1/smarttech_sales.csv` | dữ liệu notebook giảng viên buổi 1 dùng |
+
+Buổi 2–10 chưa có bản v2.
+
+## Slide HTML
+
+| File | Nội dung |
+|---|---|
+| `tai_lieu_giang_vien/buoi_1/b1_slide.html` | 50 slide (12/12/2026), dựng từ notebook giảng viên v2, đã gọt theo góp ý GV: bỏ slide MCI, Zoom Poll, hai chế độ + phím tắt, các so sánh với Excel; biến dạy bằng 3 slide hình hộp có hoạt hình. Gồm: mở đầu, phân tích dữ liệu, cài Python bằng Python install manager từ python.org (không dùng Anaconda, chốt 12/12/2026; thư viện cài bằng `python -m pip`, không dùng `pip3`), notebook trong VS Code + Markdown, Python đầu tiên (lấy trước trang 3–6 slide MCI Buổi 2), lab phiếu đơn hàng, BTVN. Đã sửa so với slide MCI: Python từ python.org (Python install manager + `py install 3.14`, cài thư viện bằng `python -m pip`) thay Anaconda, VS Code thay Jupyter trình duyệt, “Chẩn đoán”, câu báo lỗi theo Python 3.11 |
+| `tai_lieu_giang_vien/buoi_1/b1_thuyet_minh_slide.md` | Lời giảng theo từng slide, mỗi gạch đầu dòng là một lần bấm |
+
+- Bộ máy chung `../_chung/slide_engine/` (engine + `code.css/js` cho ô notebook, terminal, tô màu Python + `theme_python.css` màu vàng Python). Xem README ở đó.
+- Code trên slide phải trùng code trong notebook giảng viên (cùng tên biến, cùng dữ liệu).
+- Kiểm bố cục: Edge headless, mở `b1_slide.html?still=1#slide.bước`.

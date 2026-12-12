@@ -123,10 +123,20 @@ function mdToHtml(md) {
       continue;
     }
 
+    // Ảnh: ![chú thích](đường dẫn tương đối so với file .md)
+    const im = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (im) {
+      const src = pathToFileURL(path.resolve(path.dirname(SRC), im[2])).href;
+      const cap = im[1] ? `<figcaption>${inline(im[1])}</figcaption>` : "";
+      out.push(`<figure><img src="${src}" alt="">${cap}</figure>`);
+      i++;
+      continue;
+    }
+
     const buf = [];
     while (
       i < lines.length && lines[i].trim() &&
-      !/^(```|\||#{2,4}\s|>|\d+\.\s|[-*]\s|---+$)/.test(lines[i].trim())
+      !/^(```|\||#{2,4}\s|>|\d+\.\s|[-*]\s|---+$|!\[)/.test(lines[i].trim())
     ) buf.push(lines[i++].trim());
     const text = buf.join(" ");
     if (/^\*\*[^*]+\*\*$/.test(text)) out.push(`<h3 class="step">${inline(text.slice(2, -2))}</h3>`);
@@ -161,6 +171,9 @@ const CSS = `
   li { margin: 2px 0; }
   pre { background: #0f172a; color: #e6edf3; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.45; padding: 8px 12px; border-radius: 6px; margin: 6px 0; white-space: pre-wrap; break-inside: avoid; }
   pre.diagram { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-size: 8.2pt; white-space: pre; overflow: hidden; }
+  figure { margin: 8px 0 10px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 235mm; border-radius: 6px; border: 1px solid var(--line); }
+  figcaption { font-size: 8.5pt; color: #64748b; margin-top: 3px; font-style: italic; }
   code { font-family: Consolas, "Courier New", monospace; background: #eaeff4; padding: 0 4px; border-radius: 3px; font-size: 9.3pt; }
   th code { background: rgba(255,255,255,.15); color: #fff; }
   .box { border-left: 4px solid var(--accent); background: #fff4ec; padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; break-inside: avoid; }
@@ -199,7 +212,7 @@ function page(title, sub, body, mode = "") {
 <style>${CSS}${mode === "chieu" ? CSS_CHIEU : ""}</style></head>
 <body>
 <div class="head"><div class="org">Học Viện Đào Tạo Công Nghệ MCI Việt Nam</div><h1>${esc(title)}</h1><div class="sub">${esc(sub)}</div></div>
-<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>${esc(BUOI)}</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>2.48.7</div><div><b>Cập nhật</b>${UPDATED}</div></div>
+<div class="meta"><div><b>Khóa học</b>n8n Mastery</div><div><b>Buổi</b>${esc(BUOI)}</div><div><b>Giảng viên</b>Văn Đức Ngọ</div><div><b>Phiên bản n8n</b>${esc(process.env.PDF_N8N || "2.48.7")}</div><div><b>Cập nhật</b>${UPDATED}</div></div>
 ${body}
 </body></html>`;
 }
