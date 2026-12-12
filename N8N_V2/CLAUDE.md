@@ -39,3 +39,24 @@ N8N_V2/
 - Kiểm bố cục slide: Edge headless, mở `b4_slide.html?still=1#slide.bước`.
 - Ảnh trong slide có email, tên instance Cloud và tên miền VPS thật của GV.
 - Còn mở: câu "Trước Buổi 5: cài AI Assistant" ở slide 5 (Cloud có sẵn Assistant), chưa kiểm "Sign in with Google" cho Sheets trên Cloud, chưa kiểm cách import kéo thả hoặc dán trên Cloud.
+
+## Buổi 5 (V2): để AI dựng và sửa workflow (viết lại 12/12/2026: 3 cách, thực hành 2, chưa dạy thử)
+
+Bố cục GV chốt: **Phần 1** AI Assistant trên n8n Cloud (thực hành, sửa flow Buổi 4) · **Phần 2** Claude qua MCP connector (thực hành, dựng workflow từ đầu) · **Phần 3** Assistant trên local Docker (GV demo nếu còn giờ; tài liệu cài Docker + Daytona đã gửi lớp qua link Google Drive, link ghi trong PDF học viên).
+
+| File | Nội dung |
+|---|---|
+| `tai_lieu_giang_vien/buoi_5/b5_giao_trinh.md` | Giáo trình GV 150 phút (bảng giờ, nghiệm thu, Phụ lục A cứu nhanh, B nối Claude Desktop với local, I đã kiểm/chưa kiểm) + khối PDF học viên. Prompt: PR, S, D, 1-P0, 1-V1, 1-V2, 1-V3 (Phần 1); 2-K, 2-D1 (đúng câu GV đã chạy thử), 2-D2, 2-D3, 2-D4 (Phần 2); 3-L (Phần 3). Lệnh build PDF ở đầu file |
+| `tai_lieu_giang_vien/buoi_5/b5_slide.html` | 45 slide (engine `_chung/slide_engine`): mở đầu 1–5, Phần 1 6–15, giải lao 16, Phần 2 17–39 (8 bước nối, mỗi bước một ảnh có khung đánh số), Phần 3 40–42, tổng kết 43–45. Khung tô sáng dùng class `nodim` để ảnh chụp ở bước cuối vẫn thấy mọi khung |
+| `tai_lieu_giang_vien/buoi_5/b5_thuyet_minh_slide.md` | Lời giảng theo từng slide, từng lần bấm |
+| `tai_lieu_giang_vien/buoi_5/b5_slide.pdf` | Bản PDF của slide để giao GV (45 trang, mỗi slide ở bước cuối, chụp Edge headless `?still=1#N.99`, ghép bằng PIL) |
+| `tai_lieu_giang_vien/buoi_5/setupMCP/` | Ảnh GV chụp gốc 12/12/2026 (1–14_2), **có email, tên instance, Chat ID, URL webhook thật**: không đưa thẳng cho học viên |
+| `tai_lieu_giang_vien/buoi_5/b5_slide_files/` | `cat_anh.py` cắt ảnh từ `setupMCP/` ra `anh/m*.jpg`, che thông tin (tên instance → `ten-cua-ban`), ghi `crop.js`. `data-box` trong slide đo trên **ảnh gốc**. Sửa vùng cắt thì chạy lại `cat_anh.py` |
+| `tai_lieu_giang_vien/buoi_5/b5_anh_pdf/` | Ảnh ghép riêng cho PDF học viên (bước 3 + bước 6–7 cạnh nhau) |
+| `tai_lieu_hoc_vien/buoi_5/B5_DungAI_DungWorkflow.pdf` | PDF học viên 8 trang, có 4 ảnh đã che. Gửi kèm `don_hang_50.csv` |
+| `tai_lieu_hoc_vien/buoi_5/ket_noi_claude_n8n.ps1` | Script nối Claude Desktop với n8n local (mcp-remote + token). Không dạy trên lớp, chỉ ở Phụ lục B; GV mới chạy `-ChiXem` |
+
+- **Đã kiểm 12/12/2026** (n8n Cloud dùng thử + claude.ai Free, Sonnet 5.5): Enable MCP → Connect a client (OAuth) → Add to Claude.ai → plugin n8n chính thức (By n8n GmbH, Verified) → Connect → dán Server URL → trang cấp quyền chọn Custom (Workflows, Executions, Credentials, Projects and folders) → tick "I recognize and trust this URL" → Allow access → Connected. Trong chat: + → Plugins → Connectors → n8n. Claude dựng `05_Thu_Claude` (3 node), chạy thử ra `tinNhan`, không Publish; khoảng 3 phút, 6 lần Allow once. Ô Prod. executions không tăng sau lần Claude chạy thử.
+- Trang cấp quyền không có quyền xóa/Publish riêng (nằm trong `workflow:write`). Localhost không dùng được Add to Claude.ai.
+- Chưa kiểm: tab Permissions của plugin trên claude.ai; 2-D2/2-D3 qua Claude; Remove Duplicates nhớ giữa các lần chạy tay; hạn mức Claude Free khi dựng nhiều lần; connector có hiện trong app Claude Desktop không; tên mục Permissions của Assistant trên Cloud; credits từng prompt Phần 1.
+- Chưa có video cho Buổi 5.
