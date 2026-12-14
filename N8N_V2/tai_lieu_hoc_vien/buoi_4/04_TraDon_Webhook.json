@@ -1,0 +1,106 @@
+{
+  "id": "b43TraDonWebhook",
+  "name": "04_TraDon_Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "tra-don",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b4300000-0000-4000-8000-000000000001",
+      "name": "Nhan_Yeu_Cau",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b4300000-0000-4000-8000-00000000aaaa"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Dữ liệu giả của Lá Nhỏ Store: mã đơn → [khách, tổng tiền, trạng thái, kênh bán]\nconst DON = {\n  DH0001: [\"Lê Minh Trang\",2120000,\"Đã hoàn tiền\",\"Fanpage\"],\n  DH0002: [\"Ngô Minh Nam\",4080000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0003: [\"Đặng Quốc Nam\",5300000,\"Đã thanh toán\",\"Website\"],\n  DH0004: [\"Vũ Quốc Hà\",900000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0005: [\"Đặng Ngọc An\",2630000,\"Đã thanh toán\",\"Website\"],\n  DH0006: [\"Phạm Văn Dũng\",5700000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0007: [\"Phạm Minh An\",17400000,\"Đã thanh toán\",\"Website\"],\n  DH0008: [\"Hoàng Thị Yến\",2270000,\"Đã thanh toán\",\"Zalo\"],\n  DH0009: [\"Đỗ Gia Linh\",360000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0010: [\"Ngô Minh Hùng\",250000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0011: [\"Phạm Gia Lan\",4690000,\"Chờ chuyển khoản\",\"Fanpage\"],\n  DH0012: [\"Vũ Quốc Bình\",2910000,\"Đã thanh toán\",\"Website\"],\n  DH0013: [\"Trần Quốc Khoa\",9700000,\"Đã thanh toán\",\"Website\"],\n  DH0014: [\"Đỗ Thanh Linh\",4150000,\"Đã thanh toán\",\"Zalo\"],\n  DH0015: [\"Hoàng Quốc Phúc\",11900000,\"Chờ chuyển khoản\",\"Zalo\"],\n  DH0016: [\"Đỗ Thị Long\",4720000,\"Đã thanh toán\",\"Zalo\"],\n  DH0017: [\"Ngô Hồng Mai\",7000000,\"Đã hoàn tiền\",\"Zalo\"],\n  DH0018: [\"Phạm Thanh Trang\",6000000,\"Đã thanh toán\",\"Website\"],\n  DH0019: [\"Đặng Gia Dũng\",2490000,\"Đã thanh toán\",\"Website\"],\n  DH0020: [\"Hoàng Hồng An\",13200000,\"Đã thanh toán\",\"Website\"],\n  DH0021: [\"Đặng Thị Long\",9800000,\"Đã thanh toán\",\"Website\"],\n  DH0022: [\"Vũ Hồng Nam\",19500000,\"Đã thanh toán\",\"Website\"],\n  DH0023: [\"Đỗ Thanh Yến\",9400000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0024: [\"Lê Ngọc Dũng\",2540000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0025: [\"Hoàng Quốc Yến\",2840000,\"Đã thanh toán\",\"Zalo\"],\n  DH0026: [\"Phạm Gia Long\",550000,\"Chờ chuyển khoản\",\"Zalo\"],\n  DH0027: [\"Đặng Gia Hà\",null,\"Đã hoàn tiền\",\"Zalo\"],\n  DH0028: [\"Ngô Văn Trang\",410000,\"Chờ chuyển khoản\",\"Website\"],\n  DH0029: [\"Ngô Gia Linh\",8200000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0030: [\"Đỗ Hồng Hùng\",14900000,\"Đã thanh toán\",\"Zalo\"],\n  DH0031: [\"Vũ Quốc An\",5100000,\"Chờ chuyển khoản\",\"Website\"],\n  DH0032: [\"Phạm Quốc Hà\",4820000,\"Chờ chuyển khoản\",\"Zalo\"],\n  DH0033: [\"Đặng Hồng Thu\",10800000,\"Đã thanh toán\",\"Website\"],\n  DH0034: [\"Phạm Thị An\",4980000,\"Đã thanh toán\",\"Zalo\"],\n  DH0035: [\"Ngô Minh Phúc\",2160000,\"Đã thanh toán\",\"Zalo\"],\n  DH0036: [\"Nguyễn Gia Yến\",4650000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0037: [\"Bùi Gia Nam\",20000000,\"Đã thanh toán\",\"Website\"],\n  DH0038: [\"Nguyễn Minh Thu\",4360000,\"Chờ chuyển khoản\",\"Zalo\"],\n  DH0039: [\"Nguyễn Gia Dũng\",2450000,\"Đã thanh toán\",\"Website\"],\n  DH0040: [\"Trần Ngọc Dũng\",3940000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0041: [\"Bùi Gia Hà\",0,\"Đã hoàn tiền\",\"Website\"],\n  DH0042: [\"Đặng Gia Thu\",7500000,\"Đã thanh toán\",\"Zalo\"],\n  DH0043: [\"Ngô Minh An\",700000,\"Đã thanh toán\",\"Website\"],\n  DH0044: [\"Nguyễn Thị Hùng\",4250000,\"Đã thanh toán\",\"Zalo\"],\n  DH0045: [\"Vũ Ngọc Lan\",3190000,\"Đã thanh toán\",\"Website\"],\n  DH0046: [\"Đỗ Ngọc Hà\",2660000,\"Chờ chuyển khoản\",\"Website\"],\n  DH0047: [\"Trần Minh Dũng\",6800000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0048: [\"Nguyễn Hồng Khoa\",3840000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0049: [\"Đỗ Gia Thu\",3170000,\"Đã thanh toán\",\"Fanpage\"],\n  DH0050: [\"Vũ Gia Dũng\",7700000,\"Đã thanh toán\",\"Fanpage\"],\n};\n\n// Phần bên ngoài gửi vào nằm ở $json.query (sau dấu ? trên đường link)\nconst q = $input.first().json.query || {};\nconst ma = String(q.ma || \"\").trim().toUpperCase();\nconst don = DON[ma];\n\n// Phần mềm khác gọi (thêm &kieu=json): trả dữ liệu\nif (q.kieu === \"json\") {\n  const data = don\n    ? { maDon: ma, tenKhach: don[0], tongTien: don[1], trangThai: don[2], kenhBan: don[3] }\n    : { loi: \"Không tìm thấy đơn\", maDon: ma };\n  return [{ json: { status: don ? 200 : 404, kieu: \"application/json; charset=utf-8\", noiDung: JSON.stringify(data) } }];\n}\n\n// Người mở bằng điện thoại: trả một trang web\nconst sach = (s) => s.replace(/[&<>\"]/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\" })[c]);\nlet ketQua = \"\";\nif (ma && don) {\n  ketQua = \"<div class='kq'><b>\" + sach(ma) + \"</b><br>Khách: \" + don[0] + \"<br>Tổng tiền: \" +\n    don[1].toLocaleString(\"vi-VN\") + \" đ<br>Trạng thái: <b>\" + don[2] + \"</b><br>Kênh: \" + don[3] + \"</div>\";\n} else if (ma) {\n  ketQua = \"<div class='kq loi'>Không tìm thấy đơn <b>\" + sach(ma) + \"</b></div>\";\n}\n\nconst trang = \"<!doctype html><html lang='vi'><meta charset='utf-8'>\" +\n  \"<meta name='viewport' content='width=device-width, initial-scale=1'><title>Tra đơn · Lá Nhỏ Store</title>\" +\n  \"<style>body{font-family:Segoe UI,Arial,sans-serif;background:#f2f6f1;margin:0;padding:24px 14px;font-size:18px}\" +\n  \"main{max-width:460px;margin:auto;background:#fff;border-radius:12px;padding:22px}h1{color:#2b6a3f;font-size:24px;margin:0 0 12px}\" +\n  \"input,button{font:inherit;box-sizing:border-box;width:100%;padding:12px;border-radius:8px;margin-top:8px}\" +\n  \"input{border:1px solid #cbd3da}button{border:0;background:#2b6a3f;color:#fff}\" +\n  \".kq{margin-top:16px;padding:14px;border-radius:8px;background:#e8f3ea;line-height:1.6}.loi{background:#fdecea}</style>\" +\n  \"<main><h1>Lá Nhỏ Store · Tra đơn</h1>\" +\n  \"<form method='get'><input name='ma' placeholder='Mã đơn, ví dụ DH0021' required>\" +\n  \"<button>Tra đơn</button></form>\" + ketQua + \"</main></html>\";\n\nreturn [{ json: { status: 200, kieu: \"text/html; charset=utf-8\", noiDung: trang } }];\n"
+      },
+      "id": "b4300000-0000-4000-8000-000000000002",
+      "name": "Tra_Don",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.noiDung }}",
+        "options": {
+          "responseCode": "={{ $json.status }}",
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "={{ $json.kieu }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b4300000-0000-4000-8000-000000000003",
+      "name": "Tra_Loi",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## TRA ĐƠN QUA ĐƯỜNG LINK\n**Nhận → Xử lý → Trả lời.** Không cần credential.\n1. Bấm **Publish**\n2. Mở node `Nhan_Yeu_Cau`, chép **Production URL**\n3. Mở link đó trên điện thoại",
+        "height": 300,
+        "width": 660,
+        "color": 4
+      },
+      "id": "b4300000-0000-4000-8000-000000000009",
+      "name": "Ghi_Chu",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -200
+      ]
+    }
+  ],
+  "connections": {
+    "Nhan_Yeu_Cau": {
+      "main": [
+        [
+          {
+            "node": "Tra_Don",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra_Don": {
+      "main": [
+        [
+          {
+            "node": "Tra_Loi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

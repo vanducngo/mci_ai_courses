@@ -224,6 +224,44 @@
   <div class="note" style="left:90px;top:940px;width:1740px" data-s="7">Lớp mình dùng n8n Cloud. 14 ngày dùng thử tính từ lúc đăng ký: đăng ký hôm nay, cùng lớp, không đăng ký trước.</div>
 </section>
 
+<section class="slide" data-part="Phần 2 · Gọi từ bên ngoài" data-title="Thử ngay: gọi workflow từ điện thoại">
+  <div class="h">Thử ngay: gọi workflow của giảng viên từ điện thoại<small>Không cần tài khoản n8n, không cài gì. Chỉ cần trình duyệt.</small></div>
+  <ul class="steps" style="left:90px;top:270px;width:960px">
+    <li data-s="1" style="font-size:36px"><b>1</b>Quét mã QR hoặc mở link gửi trong chat</li>
+    <li data-s="2" style="font-size:36px"><b>2</b>Gõ một mã đơn: <b class="cam">DH0001</b> đến <b class="cam">DH0050</b></li>
+    <li data-s="3" style="font-size:36px"><b>3</b>Nhìn màn hình chiếu: tab <b>Executions</b> thêm một dòng cho mỗi lần bạn bấm</li>
+  </ul>
+  <div class="abs" style="left:1140px;top:260px;width:690px;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px #000a" data-s="2" data-a="right"><img src="b4_slide_files/anh/tradon.png" style="width:690px;display:block"></div>
+  <div class="note" style="left:90px;top:900px;width:960px;font-size:30px" data-s="4">Giảng viên tắt máy, link vẫn chạy: workflow nằm trên Cloud.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Gọi từ bên ngoài" data-title="Bên trong: nhận, xử lý, trả lời">
+  <div class="h">Bên trong chỉ có 3 node: nhận, xử lý, trả lời</div>
+  <div class="box" style="left:110px;top:300px;width:500px;height:170px" data-s="1"><b>Nhan_Yeu_Cau</b><small>Webhook: mở một địa chỉ, chờ người gọi</small></div>
+  <div class="box" style="left:710px;top:300px;width:500px;height:170px" data-s="2"><b>Tra_Don</b><small>Code: tìm mã trong 50 đơn</small></div>
+  <div class="box" style="left:1310px;top:300px;width:500px;height:170px" data-s="3"><b>Tra_Loi</b><small>Respond to Webhook: trả kết quả cho người gọi</small></div>
+  <div class="abs mo" style="left:628px;top:358px;font-size:48px" data-s="2">→</div>
+  <div class="abs mo" style="left:1228px;top:358px;font-size:48px" data-s="3">→</div>
+  <div class="abs mono" style="left:110px;top:590px;width:1700px;font-size:44px;text-align:center" data-s="4">https://<span class="mo">tên-bạn.app.n8n.cloud</span>/webhook/<span class="cam">tra-don</span>?<span class="xanh">ma=DH0021</span></div>
+  <div class="box" style="left:110px;top:710px;width:540px;height:140px" data-s="5"><b>Địa chỉ n8n của bạn</b><small>Cloud cấp sẵn</small></div>
+  <div class="box" style="left:690px;top:710px;width:540px;height:140px" data-s="6"><b class="cam">tra-don</b><small>gọi vào workflow nào</small></div>
+  <div class="box" style="left:1270px;top:710px;width:540px;height:140px" data-s="7"><b class="xanh">ma=DH0021</b><small>dữ liệu người gọi gửi kèm</small></div>
+  <div class="note" style="left:90px;top:920px;width:1740px;font-size:28px" data-s="8">File <span class="mono">04_TraDon_Webhook.json</span>: import, bấm <b>Publish</b>, chép <b>Production URL</b> là có link của riêng bạn. Không cần credential.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Gọi từ bên ngoài" data-title="Phần mềm cũng gọi được">
+  <div class="h">Người gọi được, phần mềm cũng gọi được</div>
+  <div class="abs mono" style="left:90px;top:230px;font-size:32px" data-s="1">.../webhook/tra-don?ma=DH0021<span class="cam">&amp;kieu=json</span></div>
+  <div class="abs mono" style="left:90px;top:300px;width:1740px;font-size:30px;line-height:1.5;background:#14151c;border-radius:14px;padding:24px 30px;box-sizing:border-box" data-s="2">{"maDon":"DH0021","tenKhach":"Đặng Thị Long","tongTien":9800000,"trangThai":"Đã thanh toán","kenhBan":"Website"}</div>
+  <table class="tb" style="left:90px;top:480px;width:1740px;font-size:29px">
+    <tr><th>Ai gọi</th><th>Gọi để làm gì</th></tr>
+    <tr data-s="3"><td>Website, app của shop</td><td>Khách tự tra đơn, gửi khiếu nại (phần sau của buổi)</td></tr>
+    <tr data-s="4"><td>Phần mềm bán hàng, cổng thanh toán</td><td>Báo có đơn mới, báo đã chuyển khoản</td></tr>
+    <tr data-s="5"><td>Chatbot (Zalo, Dify...)</td><td>Hỏi n8n số liệu rồi trả lời khách</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:860px;width:1740px;font-size:28px" data-s="6">Link này <b>ai biết cũng gọi được</b>, và mỗi lần gọi tính 1 lần chạy (bản thử có 1.000). Học xong thì <b>Unpublish</b>. Dữ liệu thật phải có mật khẩu (Authentication) ở node Webhook.</div>
+</section>
+
 <!-- ========== PHẦN 3 ========== -->
 <section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Đăng ký n8n Cloud">
   <div class="so">03</div>

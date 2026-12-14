@@ -138,3 +138,13 @@ svg [data-s]{transform-box:fill-box;transform-origin:center}
 .field .k{width:150px;font-family:ui-monospace,Consolas,monospace;font-size:26px;color:var(--mo)}
 .field .v{flex:1;position:relative;height:56px;border-radius:10px;background:#14151c;border:2px solid #ffffff22;font-family:ui-monospace,Consolas,monospace;font-size:24px}
 .field .v span{position:absolute;left:18px;top:12px;white-space:nowrap}
+
+/* xuất PDF (?pdf): xếp các slide thành từng trang 1920x1080; bỏ bóng đổ và lưới chấm cho file nhẹ, hiển thị ổn */
+@page{size:1920px 1080px;margin:0}
+.in-pdf,.in-pdf body{height:auto;overflow:visible;background:var(--nen);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#stage.pdf{position:static;height:auto;overflow:visible;background:none;transform:none!important}
+#stage.pdf .slide{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page;background-color:var(--nen)}
+#stage.pdf *{box-shadow:none!important}
+#stage.pdf .steps.dan li.on{opacity:1}
+#stage.pdf>#foot,#stage.pdf>#prog,.in-pdf #ctl{display:none}
+#stage.pdf .chan{position:absolute;left:90px;bottom:30px;font-size:21px;letter-spacing:3px;color:#ffffff55;font-weight:600}

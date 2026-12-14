@@ -17,7 +17,7 @@
 <!-- ========== MỞ ĐẦU ========== -->
 <section class="slide glow" data-title="Bìa: Buổi 5 · Để AI dựng workflow">
   <div class="abs lbl cam" style="left:90px;top:330px;font-size:26px">n8n Mastery · Buổi 5</div>
-  <div class="abs" style="left:86px;top:370px;font-size:112px;font-weight:800;line-height:1.05">Để AI dựng workflow</div>
+  <div class="abs" style="left:86px;top:378px;font-size:100px;font-weight:800;line-height:1.05">Để AI dựng workflow</div>
   <div class="abs mo" style="left:90px;top:530px;width:980px;font-size:36px;line-height:1.4">Giao việc cho AI sửa flow cũ và dựng flow mới, rồi <span class="hong b">nghiệm thu</span> như một người quản lý</div>
   <div class="abs mo" style="left:90px;top:760px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
   <div class="box" style="left:1250px;top:300px;width:560px;height:110px;border-color:#ff9f43aa"><b>1 · AI Assistant trên n8n Cloud</b><small>Sửa, thêm node cho flow Buổi 4</small></div>
@@ -33,7 +33,7 @@
   </div>
   <div class="card" style="left:680px;top:300px;width:560px;height:600px;border-color:#a07cffaa" data-s="2">
     <h3>2 · Claude qua MCP <span class="tag th">Thực hành</span></h3>
-    <ul><li>Nối claude.ai vào n8n Cloud bằng vài cú bấm</li><li>Gói Claude <b>Free</b> là đủ</li><li><b>Dựng từ đầu</b> bản tin: giá Bitcoin, tin mới, AI tóm tắt, gửi Telegram</li></ul>
+    <ul><li>Nối claude.ai vào n8n Cloud bằng vài cú bấm</li><li>Gói Claude <b>Free</b> là đủ</li><li><b>Từ ý tưởng đến workflow</b>: form đăng ký ưu đãi, lưu lại, báo Telegram. Còn giờ: bản tin Bitcoin</li></ul>
   </div>
   <div class="card" style="left:1280px;top:300px;width:560px;height:600px;border-color:#ffffff33" data-s="3">
     <h3>3 · Assistant trên local <span class="tag de">Demo</span></h3>
@@ -73,8 +73,8 @@
   <div class="box" style="left:790px;top:300px;width:320px;height:150px" data-s="1" data-d="240"><b class="cam">Đích</b><small>Kết quả đi đâu, trông thế nào</small></div>
   <div class="box" style="left:1140px;top:300px;width:320px;height:150px" data-s="1" data-d="360"><b class="cam">Khi lỗi</b><small>Sai thì làm gì</small></div>
   <div class="box" style="left:1490px;top:300px;width:330px;height:150px" data-s="1" data-d="480"><b class="cam">Điều cấm</b><small>Không được làm gì</small></div>
-  <div class="pr" style="left:90px;top:520px;width:1730px" data-s="2"><span class="ma">Ví dụ · 2-D2</span>Thêm <i>Schedule Trigger mỗi 1 phút</i> · lấy <i>giá Bitcoin</i> · gửi <i>Telegram tới chat ID &lt;Chat_ID&gt;</i>, kèm giờ Việt Nam
-· lỗi thì <i>thử lại 2 lần</i> · <i>KHÔNG publish</i>, hỏi tôi trước khi chạy thử</div>
+  <div class="pr" style="left:90px;top:520px;width:1730px" data-s="2"><span class="ma">Ví dụ · đăng ký qua form</span><i>Khách gửi form</i> · lấy <i>họ tên, số điện thoại</i> · lưu Google Sheets và <i>báo Telegram</i>
+· số đã đăng ký thì <i>không lưu thêm</i> · <i>KHÔNG publish</i> khi tôi chưa đồng ý</div>
   <div class="note" style="left:90px;top:780px;width:1730px" data-s="3">Hai câu cứu nguy dùng mọi lúc. <b>S</b>: "Ở node X, tôi đang thấy … Tôi mong thấy … Giải thích nguyên nhân trước, rồi sửa." <b>D</b>: "Xem lần chạy lỗi gần nhất, giải thích, CHƯA sửa."</div>
 </section>
 
@@ -94,8 +94,8 @@
     <tr data-s="1"><td>Delete workflows, credentials</td><td class="hong b">Block</td></tr>
     <tr data-s="1"><td>Fetch URLs</td><td class="cam b">Ask first</td></tr>
   </table>
-  <div class="pr" style="left:1060px;top:270px;width:770px;font-size:21px" data-s="2"><span class="ma">PR · Settings → Context → Preferences</span>Trả lời ngắn gọn bằng tiếng Việt. Tên node tiếng Việt không dấu, nối bằng gạch dưới. Làm đúng phạm vi tôi yêu cầu, không tự làm bước sau, không sửa node tôi không nhắc tới. Không publish workflow, không gửi email. Hỏi trước khi chạy node gửi tin ra ngoài. Không yêu cầu tôi dán khóa vào chat.</div>
-  <div class="note" style="left:90px;top:780px;width:1740px" data-s="3">Bật <b>Send actual data values</b> thì Assistant mới sửa được theo dữ liệu thật. Hôm nay chỉ có dữ liệu giả nên bật. Ngoài đời: cân nhắc trước khi gửi dữ liệu khách cho AI.</div>
+  <div class="pr" style="left:1060px;top:270px;width:770px;font-size:21px" data-s="2"><span class="ma">PR · Settings → Context → Preferences → Create preference</span>Trả lời ngắn gọn bằng tiếng Việt. Tên node tiếng Việt không dấu, nối bằng gạch dưới. Làm đúng phạm vi tôi yêu cầu, không tự làm bước sau, không sửa node tôi không nhắc tới. Không publish workflow, không gửi email. Hỏi trước khi chạy node gửi tin ra ngoài. Không yêu cầu tôi dán khóa vào chat.</div>
+  <div class="note" style="left:90px;top:780px;width:1740px" data-s="3">Bật <b>Send actual data values</b> thì Assistant mới sửa được workflow. ⚠ <b>Bật rồi không tắt được.</b> Hôm nay dùng tài khoản thử và dữ liệu giả nên bật. n8n công ty có dữ liệu khách: hỏi người phụ trách trước.</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Assistant Cloud" data-title="Bản sao và câu hỏi đầu tiên">
@@ -106,11 +106,12 @@
     <li data-s="2"><b>3</b>Mở khung Assistant, dán <b class="cam">1-P0</b></li>
     <li data-s="3"><b>4</b>Ghi số credits trước và sau<small>Biết một câu hỏi tốn bao nhiêu</small></li>
   </ul>
-  <div class="pr" style="left:920px;top:240px;width:910px" data-s="2"><span class="ma">1-P0 · Đọc và giải thích, chưa sửa</span>Đọc workflow này. Tóm tắt các cụm và dòng chảy dữ liệu trong tối đa 10 dòng. Chỉ ra những chỗ còn bỏ ngỏ hoặc dữ liệu đang ghi cứng. <i>CHƯA sửa gì.</i></div>
+  <div class="pr" style="left:920px;top:240px;width:910px" data-s="2"><span class="ma">1-P0 · Đọc và giải thích, chưa sửa</span>Đọc workflow này và giải thích cho người không biết lập trình. <i>Cả câu trả lời tối đa 10 dòng:</i> 5 dòng cho 5 cụm, mỗi cụm làm việc gì; tối đa 3 dòng về chỗ chưa nối hoặc dữ liệu đang gõ sẵn cố định. <i>CHƯA sửa gì.</i></div>
   <div class="card" style="left:920px;top:560px;width:910px;height:300px" data-s="4">
     <h3>Phải thấy</h3>
-    <ul><li>Tóm đúng 5 cụm của flow</li><li>Cổng <b class="mono">Thuong</b> chưa nối gì</li><li><b class="mono">Tra_Don_Hang</b> ghi cứng 6 đơn trong code · canvas không đổi</li></ul>
+    <ul><li>Tóm đúng 5 cụm của flow</li><li>Cổng <b class="mono">Thuong</b> chưa nối gì</li><li><b class="mono">Tra_Don_Hang</b> gõ sẵn 6 đơn cố định · canvas không đổi</li></ul>
   </div>
+  <div class="note" style="left:90px;top:890px;width:1740px" data-s="5">⚠ <b>AI cũng báo nhầm.</b> Nó chê công cụ tra đơn đọc sai mã? Đừng vội cho sửa, thử trước: mở khung chat thử, hỏi <b>"Đơn DH0044 bao nhiêu tiền?"</b>. Ra <b>4.250.000đ</b> là công cụ vẫn đúng.</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Việc 1" data-title="Việc 1: cổng Thuong đang bỏ trống">
@@ -142,7 +143,6 @@
   <div class="chip" style="left:400px;top:700px" data-s="1" data-d="120">Tên node đặt sẵn</div>
   <div class="chip" style="left:800px;top:700px" data-s="1" data-d="240">Lấy Chat ID từ Cau_Hinh</div>
   <div class="chip" style="left:1310px;top:700px" data-s="1" data-d="360">Hỏi trước khi chạy</div>
-  <div class="note" style="left:90px;top:820px;width:1740px" data-s="2">Lúc chờ, hỏi lớp: "Vì sao gom mà không gửi từng tin?" → người nhận đọc 1 tin trong 5 giây; 6 tin thì họ tắt thông báo.</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Việc 1" data-title="Việc 1: nghiệm thu">
@@ -178,9 +178,8 @@
 2. Description của tool: "Tra thông tin một đơn hàng của Lá Nhỏ Store theo mã đơn dạng DH0000: ngày đặt, khách, tổng tiền,
    trạng thái, kênh bán, nhân viên phụ trách."
 3. Nối Tra_Don_Sheet vào cả hai Agent. Gỡ dây của Tra_Don_Hang khỏi cả hai Agent, <i>giữ node Tra_Don_Hang</i> (không xóa).
-4. Không sửa System Message, trí nhớ hay model của Agent.
+4. Trong System Message của hai Agent, <i>đổi tên công cụ Tra_Don_Hang thành Tra_Don_Sheet</i>. Không sửa gì khác, giữ trí nhớ và model.
 <i>Giải thích các thay đổi, chưa chạy.</i></div>
-  <div class="note" style="left:90px;top:800px;width:1740px" data-s="1">Nhắc Buổi 4: AI đọc <b>Description</b> để quyết định có gọi tool không. Description ghi "Tool 1" thì AI không biết khi nào dùng.</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Việc 2" data-title="Việc 2: nghiệm thu bằng khung Chat">
@@ -201,7 +200,6 @@
   <div class="box" style="left:530px;top:300px;width:400px;height:160px" data-s="1" data-d="120"><b>Giải thích trước</b><small>1-P0, chưa sửa gì</small></div>
   <div class="box" style="left:970px;top:300px;width:400px;height:160px" data-s="1" data-d="240"><b>Mỗi lần một việc</b><small>1-V1 rồi mới 1-V2</small></div>
   <div class="box" style="left:1410px;top:300px;width:420px;height:160px" data-s="1" data-d="360"><b>Nghiệm thu cũ + mới</b><small>Đếm, so, không tin màu xanh</small></div>
-  <div class="note" style="left:90px;top:560px;width:1740px" data-s="2">Bài về nhà <b>1-V3</b>: ở cổng Khan, AI soạn thư nháp trả lời khách, gửi Telegram cho nhân viên duyệt (câu lệnh trong PDF).</div>
 </section>
 
 <section class="slide glow" data-title="Giải lao">
@@ -369,7 +367,7 @@
   </div>
   <ul class="steps gon" style="left:1240px;top:200px;width:600px">
     <li data-s="1"><b>1</b>Thấy <b class="cam">✓ Connected</b></li>
-    <li data-s="2"><b>2</b>Tab <b>Permissions</b>: chỉnh quyền từng công cụ <span class="loai">[GV kiểm]</span></li>
+    <li data-s="2"><b>2</b>Tab <b>Permissions</b>: chỉnh quyền từng công cụ</li>
     <li data-s="3"><b>3</b>Nhóm <b>Write/delete</b>: có <span class="mono">archive_workflow</span>, <span class="mono">publish_workflow</span><small>Vì vậy luôn Allow once</small></li>
   </ul>
 </section>
@@ -430,151 +428,20 @@
   <div class="note do" style="left:820px;top:720px;width:1020px" data-s="4">Câu trả lời gốc có <b>URL webhook và Chat ID thật</b> (ảnh này đã che). Đừng chia sẻ màn hình cuộc chat kiểu này.</div>
 </section>
 
-<section class="slide" data-part="Phần 2 · Dựng từ đầu" data-title="Dựng 05_Thu_Claude: 2-D1">
-  <div class="h" style="font-size:52px">Dựng workflow đầu tiên</div>
-  <div class="browser" style="left:80px;top:175px;width:650px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai/chat/…</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m12a.jpg">
-      <div class="hi nodim" data-box="1163,183,1920,422" data-crop="m12a" data-s="1"><b>1</b></div>
-      <div class="hi nodim" data-box="1044,508,1920,882" data-crop="m12a" data-s="2"><b>2</b></div>
-      <div class="hi nodim" data-box="1073,926,1523,1282" data-crop="m12a" data-s="3"><b>3</b></div>
-    </div>
-  </div>
-  <div class="pr" style="left:800px;top:160px;width:1040px;font-size:21px" data-s="1"><span class="ma">2-D1</span>Dùng công cụ n8n, tạo workflow mới tên 05_Thu_Claude, <i>KHÔNG publish</i>:
-1. Manual Trigger.
-2. HTTP Request GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&amp;vs_currencies=usd&amp;include_24hr_change=true
-3. Code tạo trường tinNhan = "Bitcoin: &lt;giá USD, dấu chấm ngăn cách hàng nghìn&gt; USD (&lt;% 24h, 2 chữ số&gt;)".
-Tên node tiếng Việt không dấu. <i>Dựng xong thì chạy thử một lần và cho tôi xem tinNhan.</i></div>
-  <ul class="steps gon" style="left:800px;top:600px;width:1040px">
-    <li data-s="2"><b>2</b>Claude đọc tài liệu SDK, best practices, định nghĩa node, rồi viết mã<small>2–3 phút, Free plan, Sonnet 5.5</small></li>
-    <li data-s="3"><b>3</b>Mỗi lần gọi n8n: đọc tên công cụ → <b class="cam">Allow once</b><small>Khoảng 6 lần cho bài này</small></li>
+<!-- ===== Từ ý tưởng tới workflow ===== -->
+<section class="slide" data-part="Phần 2 · Từ ý tưởng" data-title="Từ ý tưởng đến workflow">
+  <div class="h" style="font-size:56px">Từ ý tưởng đến workflow<small>Sửa kế hoạch thì rẻ, sửa workflow đã dựng thì tốn công</small></div>
+  <ul class="steps gon" style="left:90px;top:290px;width:1000px">
+    <li data-s="1"><b>1</b>Kể bài toán <span class="cam b">· quan trọng nhất</span><small>Kể thiếu ý nào, AI tự đoán ý đó. Chưa cho dựng</small></li>
+    <li data-s="3"><b>2</b>Để AI hỏi lại<small>Trả lời bằng lời thường. Chưa biết thì nói chưa biết</small></li>
+    <li data-s="4"><b>3</b>Duyệt kế hoạch<small>Đủ việc chưa? Trường hợp lạ xử lý thế nào?</small></li>
+    <li data-s="5"><b>4</b>Cho dựng<small>Đọc trước khi cho phép. Không cho AI Publish</small></li>
+    <li data-s="6"><b>5</b>Thử cả đúng lẫn sai<small>Node xanh hết chưa chắc đã đúng yêu cầu</small></li>
   </ul>
-</section>
-
-<section class="slide" data-part="Phần 2 · Dựng từ đầu" data-title="Duyệt từng lần gọi công cụ">
-  <div class="h" style="font-size:52px">Đọc trước khi cho phép</div>
-  <div class="browser" style="left:80px;top:170px;width:1100px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai/chat/…</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m12b.jpg">
-      <div class="hi nodim" data-box="1226,528,1476,558" data-crop="m12b" data-s="1"><b>1</b></div>
-      <div class="hi nodim" data-box="1014,573,1907,862" data-crop="m12b" data-s="2"><b>2</b></div>
-      <div class="hi nodim" data-box="1014,868,1907,957" data-crop="m12b" data-s="3"><b>3</b></div>
-      <div class="hi nodim bphai" data-box="1721,971,1905,1009" data-crop="m12b" data-s="4"><b>4</b></div>
-    </div>
+  <div class="card" style="left:1150px;top:290px;width:690px;height:560px;border-color:#ff9f43aa" data-s="2">
+    <h3>Kể bài toán: đủ 5 ý</h3>
+    <ul><li><b>Khi nào</b> bắt đầu?<br>Ví dụ: khách gửi form</li><li>Cần <b>thông tin gì</b>?<br>Họ tên, số điện thoại</li><li>Kết quả <b>đi đâu</b>?<br>Google Sheets, Telegram</li><li><b>Trường hợp lạ</b> thì sao?<br>Đăng ký hai lần</li><li>Điều gì <b>không được</b> làm?<br>Chưa duyệt thì không dựng</li></ul>
   </div>
-  <ul class="steps gon" style="left:1240px;top:190px;width:600px">
-    <li data-s="1"><b>1</b>Tên công cụ: <span class="mono">create_workflow_from_code</span></li>
-    <li data-s="2"><b>2</b><b>Request</b>: Claude định tạo gì (tên node, URL)</li>
-    <li data-s="3"><b>3</b>Cảnh báo vàng: câu chuẩn cho mọi connector bên ngoài. Plugin này của chính n8n</li>
-    <li data-s="4"><b>4</b><b class="cam">Allow once</b>, không Always allow<small>Always allow thì lần sau Publish, lưu trữ cũng không hỏi</small></li>
-  </ul>
-</section>
-
-<section class="slide" data-part="Phần 2 · Dựng từ đầu" data-title="Claude chạy thử, mở workflow">
-  <div class="h" style="font-size:52px">Claude chạy thử và đưa link</div>
-  <div class="browser" style="left:80px;top:175px;width:680px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai/chat/…</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m12c.jpg">
-      <div class="hi nodim" data-box="1053,360,1374,392" data-crop="m12c" data-s="1"><b>1</b></div>
-      <div class="hi nodim" data-box="1260,1041,1662,1222" data-crop="m12c" data-s="2"><b>2</b></div>
-    </div>
-  </div>
-  <ul class="steps gon" style="left:830px;top:200px;width:1010px">
-    <li data-s="1"><b>1</b>Đã qua <b>Validating workflow</b> (Claude tự kiểm). Giờ xin <b>Execute Workflow</b> → Allow once</li>
-    <li data-s="2"><b>2</b><b class="cam">View your workflow in n8n → Open</b>: mở thẳng workflow vừa dựng</li>
-  </ul>
-  <div class="note" style="left:830px;top:600px;width:1010px" data-s="3">Claude dùng chính n8n của bạn để chạy: kết quả nằm trong tab Executions của workflow, như khi bạn tự bấm Execute.</div>
-</section>
-
-<section class="slide" data-part="Phần 2 · Nghiệm thu" data-title="Nghiệm thu 1: chưa Publish">
-  <div class="h" style="font-size:52px">Nghiệm thu · Workflow mới, chưa Publish</div>
-  <div class="browser" style="left:80px;top:220px;width:1760px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">ten-cua-ban.app.n8n.cloud/home/workflows</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m13.jpg">
-      <div class="hi nodim" data-box="546,716,2302,820" data-crop="m13" data-s="1"><b>1</b></div>
-    </div>
-  </div>
-  <ul class="steps gon" style="left:80px;top:700px;width:1760px">
-    <li data-s="1"><b>1</b><b class="mono">05_Thu_Claude</b> có trong danh sách, <b>không</b> có nhãn Published (khác 04_KhieuNai_V2 bên dưới)</li>
-    <li data-s="2"><b>2</b>Ô Prod. executions không tăng: lần Claude chạy thử không tính vào 1.000 lần dùng thử <span class="loai">[mới thấy 1 lần]</span></li>
-  </ul>
-</section>
-
-<section class="slide" data-part="Phần 2 · Nghiệm thu" data-title="Nghiệm thu 2: canvas">
-  <div class="h" style="font-size:52px">Nghiệm thu · Canvas</div>
-  <div class="browser" style="left:80px;top:170px;width:1300px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">ten-cua-ban.app.n8n.cloud/workflow/…</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m14a.jpg">
-      <div class="hi nodim" data-box="1008,648,1862,882" data-crop="m14a" data-s="1"><b>1</b></div>
-      <div class="hi nodim bphai" data-box="2371,216,2530,267" data-crop="m14a" data-s="2"><b>2</b></div>
-    </div>
-  </div>
-  <ul class="steps gon" style="left:1440px;top:200px;width:400px">
-    <li data-s="1"><b>1</b>3 node tên không dấu, đều có <b class="cam">✓</b><small>Bat_Dau → Lay_Gia_Bitcoin → Tao_Tin_Nhan</small></li>
-    <li data-s="2"><b>2</b>Nút <b>Publish</b> chưa bấm</li>
-  </ul>
-</section>
-
-<section class="slide" data-part="Phần 2 · Nghiệm thu" data-title="Nghiệm thu 3: OUTPUT tinNhan">
-  <div class="h" style="font-size:52px">Nghiệm thu · Mở node cuối</div>
-  <div class="browser" style="left:80px;top:170px;width:1760px">
-    <div class="bar"><i></i><i></i><i></i><div class="url">ten-cua-ban.app.n8n.cloud/workflow/…</div></div>
-    <div class="shot"><img class="base" src="b5_slide_files/anh/m14b.jpg">
-      <div class="hi nodim" data-box="53,373,797,562" data-crop="m14b" data-s="1"><b>1</b></div>
-      <div class="hi nodim" data-box="824,618,1737,947" data-crop="m14b" data-s="2"><b>2</b></div>
-      <div class="hi nodim bphai" data-box="1777,398,2507,494" data-crop="m14b" data-s="3"><b>3</b></div>
-    </div>
-  </div>
-  <ul class="steps gon" style="left:80px;top:860px;width:1760px">
-    <li data-s="3"><b>✓</b>INPUT 47465 · 2,5975… → code có dòng báo lỗi khi thiếu dữ liệu (không ai yêu cầu) → <b class="cam">Bitcoin: 47.465 USD (+2,60%)</b></li>
-  </ul>
-</section>
-
-<section class="slide" data-part="Phần 2 · Mở rộng" data-title="Vì sao demo bằng giá Bitcoin">
-  <div class="h">Lịch thật 8:30, demo mỗi phút<small>Chạy mỗi phút thì cần dữ liệu có đổi theo phút</small></div>
-  <table class="tb" style="left:90px;top:300px;width:1740px">
-    <tr><th>Dữ liệu</th><th>Đổi theo phút?</th></tr>
-    <tr data-s="1"><td>Giá cổ phiếu Việt Nam</td><td>Chỉ trong giờ giao dịch 9:00–11:30, 13:00–14:45, T2–T6. Buổi tối <b>đứng yên</b></td></tr>
-    <tr data-s="2"><td>Tin RSS</td><td>Vài phút đến vài chục phút mới có tin mới</td></tr>
-    <tr data-s="3"><td class="cam">Giá Bitcoin</td><td><b class="cam">Đổi liên tục 24/7</b>, API miễn phí, không cần khóa</td></tr>
-  </table>
-  <div class="note" style="left:90px;top:760px;width:1740px" data-s="4">8:30 sàn chưa mở phiên: bản tin thật báo <b>giá đóng cửa hôm trước</b> (bài về nhà 2-D4). Bản dùng thử có 1.000 lần chạy; lịch mỗi phút tốn 60 lần/giờ.</div>
-</section>
-
-<section class="slide" data-part="Phần 2 · Mở rộng" data-title="2-D2: Telegram và lịch mỗi phút">
-  <div class="h" style="font-size:52px">Thêm Telegram và lịch mỗi phút</div>
-  <div class="pr" style="left:90px;top:200px;width:1740px;font-size:24px"><span class="ma">2-D2</span>Sửa workflow 05_Thu_Claude, <i>KHÔNG publish</i>, giữ nguyên 3 node đang có:
-1. Thêm Schedule Trigger tên Lich_Demo chạy mỗi 1 phút, nối vào Lay_Gia_Bitcoin song song với Bat_Dau.
-2. Trong tinNhan, thêm " · lúc &lt;giờ:phút giờ Việt Nam&gt;" vào cuối.
-3. Thêm Telegram tên Gui_Ban_Tin sau Tao_Tin_Nhan: gửi tinNhan tới chat ID &lt;Chat_ID&gt;, dùng credential Telegram tôi đang có.
-<i>Hỏi tôi trước khi chạy thử.</i></div>
-  <ul class="steps gon" style="left:90px;top:560px;width:1060px">
-    <li data-s="1"><b>✓</b>Chạy tay: Telegram nhận "Bitcoin: … · lúc hh:mm"</li>
-    <li data-s="2"><b>✓</b>Chạy lại sau 1 phút: giá và giờ <b>khác</b></li>
-    <li data-s="3"><b>!</b>Node báo thiếu credential: mở node, chọn credential có sẵn<small>Claude chỉ thấy tên credential, không thấy khóa</small></li>
-  </ul>
-  <div class="card" style="left:1200px;top:560px;width:630px;height:330px;border-color:#ef535088" data-s="4">
-    <h3>Chỉ giảng viên Publish</h3>
-    <ul><li>Tự bấm, không nhờ Claude</li><li>Xem 2–3 phút: mỗi phút một tin</li><li><b>Unpublish ngay</b></li></ul>
-  </div>
-</section>
-
-<section class="slide" data-part="Phần 2 · Mở rộng" data-title="2-D3: tin mới và AI tóm tắt">
-  <div class="h" style="font-size:52px">Thêm tin mới và AI tóm tắt</div>
-  <div class="pr" style="left:90px;top:190px;width:1740px;font-size:22px"><span class="ma">2-D3</span>Sửa workflow 05_Thu_Claude, <i>KHÔNG publish</i>, giữ nguyên các node đang có:
-1. Sau Tao_Tin_Nhan, thêm RSS Read tên Lay_Tin: https://vnexpress.net/rss/kinh-doanh.rss
-2. Remove Duplicates tên Loc_Tin_Moi: bỏ các tin đã gặp ở những lần chạy trước, so theo link. Sau đó giữ tối đa 5 tin.
-3. Chỉ khi còn tin mới: gộp các tin thành 1 đoạn đánh số, rồi Basic LLM Chain tên Tom_Tat_AI với Google Gemini Chat Model
-   (credential Gemini tôi đang có, temperature 0.3), tóm tắt mỗi tin đúng 1 câu tiếng Việt, giữ nguyên số liệu.
-4. <i>Không có tin mới thì KHÔNG gọi AI</i>, chỉ gửi giá Bitcoin.
-5. Tin nhắn Telegram: dòng giá Bitcoin, rồi nếu có thì "📰 Tin mới:" kèm tóm tắt và link.
-<i>Hỏi tôi trước khi chạy thử.</i></div>
-  <table class="tb nho" style="left:90px;top:640px;width:1740px" data-s="1">
-    <tr><th>Nghiệm thu</th><th>Phải thấy</th></tr>
-    <tr><td>Lần 1 · Lần 2 sau 1 phút</td><td>Giá + tóm tắt ≤ 5 tin · chỉ giá, <b>không lặp</b> tin cũ</td></tr>
-    <tr><td>Tom_Tat_AI</td><td>Chỉ chạy khi có tin mới (mỗi phút gọi AI là 60 lần/giờ, Gemini miễn phí báo 429)</td></tr>
-    <tr><td>Mở 1 link</td><td>Câu tóm tắt khớp số liệu, không thêm điều tin gốc không nói</td></tr>
-  </table>
 </section>
 
 <section class="slide" data-part="Phần 2 · MCP" data-title="An toàn khi dùng MCP">
@@ -585,6 +452,41 @@ Tên node tiếng Việt không dấu. <i>Dựng xong thì chạy thử một l�
     <li data-s="3"><b>3</b>Prompt luôn ghi <b class="cam">KHÔNG publish</b>; Publish là việc người bấm</li>
     <li data-s="4"><b>4</b><b>Workflows enabled</b>: chỉ mở workflow cần cho Claude thấy</li>
     <li data-s="5"><b>5</b>Không dùng nữa: n8n → Connected clients → <b class="cam">Revoke access</b>, tắt MCP</li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thực hành" data-title="Bài toán 1: đăng ký ưu đãi">
+  <div class="h" style="font-size:52px">Bài toán 1 · Đăng ký ưu đãi qua form<small>Chuẩn bị: tab DangKy (cột hoTen, sdt, nguon) trong Google Sheet Buổi 4</small></div>
+  <div class="pr" style="left:90px;top:260px;width:1740px" data-s="1"><span class="ma">2-P1 · câu đầu tiên, đủ 5 ý</span>Tôi muốn làm một việc tự động bằng n8n. <i>CHƯA dựng gì.</i>
+Bài toán: shop Lá Nhỏ giảm 20% cho khách đăng ký hộp trà giao hàng tháng, chạy quảng cáo Facebook dẫn tới form.
+<i>1. Khi nào bắt đầu:</i> khách bấm gửi form đăng ký.
+<i>2. Thông tin cần:</i> họ tên, số điện thoại (bắt buộc), và khách đến từ đâu.
+<i>3. Kết quả đi đâu:</i> lưu vào Google Sheets tab DangKy, rồi báo Telegram của shop.
+<i>4. Trường hợp lạ:</i> số điện thoại đã đăng ký thì không lưu thêm, báo cho khách biết.
+<i>5. Không được:</i> dựng khi tôi chưa duyệt kế hoạch, và không publish.
+Tôi không biết lập trình. Hãy hỏi tôi tối đa 5 câu về những điều còn thiếu, rồi đưa kế hoạch cho tôi duyệt.</div>
+  <ul class="steps gon" style="left:90px;top:750px;width:1740px">
+    <li data-s="2"><b>1</b>Trả lời câu hỏi của Claude, đọc kế hoạch, thiếu gì thì bảo bổ sung</li>
+    <li data-s="3"><b>2</b>Ưng rồi mới gõ <b class="cam">"Duyệt, dựng đi. Không publish."</b></li>
+    <li data-s="4"><b>3</b>Tự Publish, điền form thử, đăng ký lại đúng số đó, rồi Unpublish</li>
+  </ul>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thực hành" data-title="Bài toán 2: bản tin buổi sáng">
+  <div class="h" style="font-size:52px">Bài toán 2 · Bản tin buổi sáng <span class="tag de">Nếu còn giờ</span><small>Dùng Telegram và Gemini đã có từ Buổi 4</small></div>
+  <div class="pr" style="left:90px;top:260px;width:1740px" data-s="1"><span class="ma">2-P2 · câu đầu tiên, đủ 5 ý</span>Tôi muốn làm một việc tự động bằng n8n. <i>CHƯA dựng gì.</i>
+Bài toán: mỗi sáng tôi muốn biết giá Bitcoin và vài tin kinh tế mới, khỏi phải tự đi tìm.
+<i>1. Khi nào bắt đầu:</i> 8:30 mỗi sáng. Lúc thử thì tôi bấm chạy tay.
+<i>2. Thông tin cần:</i> giá Bitcoin, tăng giảm trong 24 giờ, tối đa 5 tin kinh tế mới.
+   Tôi không biết lấy ở đâu, hãy đề xuất nguồn miễn phí, không cần đăng ký.
+<i>3. Kết quả đi đâu:</i> một tin Telegram ngắn, tin tức được AI tóm tắt, kèm link.
+<i>4. Trường hợp lạ:</i> không lấy được giá thì ghi rõ, không bịa số. Không có tin mới thì chỉ gửi giá.
+<i>5. Không được:</i> dựng khi tôi chưa duyệt kế hoạch, và không publish.
+Tôi không biết lập trình. Hãy hỏi tôi tối đa 5 câu về những điều còn thiếu, rồi đưa kế hoạch cho tôi duyệt.</div>
+  <ul class="steps gon" style="left:90px;top:780px;width:1740px">
+    <li data-s="2"><b>1</b>Trả lời câu hỏi, đọc kế hoạch, hỏi: <b>"Dữ liệu lấy từ trang nào?"</b></li>
+    <li data-s="3"><b>2</b>Ưng rồi mới gõ <b class="cam">"Duyệt, dựng đi. Không publish."</b></li>
+    <li data-s="4"><b>3</b>Chạy thử, so giá với một trang tra giá, mở một link tin xem tóm tắt có đúng</li>
   </ul>
 </section>
 
@@ -601,20 +503,20 @@ Tên node tiếng Việt không dấu. <i>Dựng xong thì chạy thử một l�
   <div class="box" style="left:690px;top:320px;width:540px;height:170px" data-s="2"><b>Khóa Daytona</b><small>Nơi Assistant chạy thử mã (sandbox)</small></div>
   <div class="box" style="left:1290px;top:320px;width:540px;height:170px" data-s="3"><b>Khóa model</b><small>OpenAI, Claude hoặc OpenRouter</small></div>
   <div class="note do" style="left:90px;top:560px;width:1740px" data-s="4">n8n cài bằng <b>npm</b> trên Windows (cách cài Buổi 1) <b>không</b> chạy được Assistant: tạo sandbox bị lỗi <span class="mono">build_failed</span>. Phải dùng bản Docker.</div>
-  <div class="note" style="left:90px;top:720px;width:1740px" data-s="5">Tài liệu cài: link Google Drive trong PDF Buổi 5 (mục "Ba cách"). MCP của Phần 2 thì <b>không cần</b> Daytona.</div>
+  <div class="note" style="left:90px;top:720px;width:1740px" data-s="5">Tài liệu cài: <a href="https://drive.google.com/file/d/1eX88elnnAkjgJGd89KihcVbnBa4k0rW9/view?usp=sharing" target="_blank" rel="noopener" class="mono" style="color:inherit;font-size:.8em">drive.google.com/file/d/1eX88elnnAkjgJGd89KihcVbnBa4k0rW9/view?usp=sharing</a><br>MCP của Phần 2 thì <b>không cần</b> Daytona.</div>
 </section>
 
-<section class="slide" data-part="Phần 3 · Assistant local" data-title="Demo: cùng bài, làm bằng Assistant local">
-  <div class="h" style="font-size:52px">Demo · Cùng bài, làm bằng Assistant local</div>
-  <div class="pr" style="left:90px;top:200px;width:1740px;font-size:23px"><span class="ma">3-L · localhost:5680, workflow trống 05_BanTin_Local</span>Tôi đang ở workflow trống 05_BanTin_Local. Dựng, <i>KHÔNG publish</i>:
-1. Manual Trigger và Schedule Trigger tên Lich_Demo mỗi 1 phút, cả hai nối vào bước 2.
-2. HTTP Request tên Lay_Gia_Bitcoin: GET https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&amp;vs_currencies=usd&amp;include_24hr_change=true
-   Retry On Fail 2 lần.
-3. Code tên Tao_Tin_Nhan: tinNhan = "Bitcoin: &lt;giá USD, dấu chấm hàng nghìn&gt; USD (&lt;% 24h, 2 chữ số&gt;) · lúc &lt;giờ:phút giờ Việt Nam&gt;".
-4. Telegram tên Gui_Ban_Tin, chat ID &lt;Chat_ID&gt;, credential Telegram tôi đã có.
-<i>Hỏi tôi trước khi chạy Gui_Ban_Tin.</i></div>
-  <div class="note" style="left:90px;top:640px;width:1740px" data-s="1">So với bản Claude dựng: tên node, cách định dạng số, cách gửi Telegram khác nhau ở đâu? Khác là bình thường; cả hai phải qua <b>cùng một bảng nghiệm thu</b>.</div>
-  <div class="chip" style="left:90px;top:820px" data-s="2">Không đủ giờ: chiếu video 2 phút hoặc bỏ</div>
+<section class="slide" data-part="Phần 3 · Assistant local" data-title="Demo: Bài toán 1 bằng Assistant local">
+  <div class="h" style="font-size:52px">Demo · Bài toán 1, làm bằng Assistant local<small>Cùng đề bài, khác người làm. Form ở localhost chỉ máy mình mở được</small></div>
+  <div class="pr" style="left:90px;top:260px;width:1740px" data-s="1"><span class="ma">3-L · dán vào Assistant ở localhost:5680</span>Tôi muốn làm một việc tự động bằng n8n. <i>CHƯA dựng gì.</i>
+Bài toán: shop Lá Nhỏ giảm 20% cho khách đăng ký hộp trà giao hàng tháng, chạy quảng cáo Facebook dẫn tới form.
+<i>1. Khi nào bắt đầu:</i> khách bấm gửi form đăng ký.
+<i>2. Thông tin cần:</i> họ tên, số điện thoại (bắt buộc), và khách đến từ đâu.
+<i>3. Kết quả đi đâu:</i> lưu vào Google Sheets tab DangKy, rồi báo Telegram của shop.
+<i>4. Trường hợp lạ:</i> số điện thoại đã đăng ký thì không lưu thêm, báo cho khách biết.
+<i>5. Không được:</i> dựng khi tôi chưa duyệt kế hoạch, và không publish.
+Tôi không biết lập trình. Hãy hỏi tôi tối đa 5 câu về những điều còn thiếu, rồi đưa kế hoạch cho tôi duyệt.</div>
+  <div class="note" style="left:90px;top:780px;width:1740px" data-s="2">So với bản Claude dựng: kế hoạch, câu hỏi lại, tên node khác nhau ở đâu? Khác là bình thường; cả hai phải qua <b>cùng phép thử</b>.</div>
 </section>
 
 <!-- ========== TỔNG KẾT ========== -->
@@ -642,16 +544,13 @@ Tên node tiếng Việt không dấu. <i>Dựng xong thì chạy thử một l�
   <div class="chip" style="left:620px;top:740px" data-s="3">AI là thợ, bạn là người nghiệm thu</div>
 </section>
 
-<section class="slide" data-part="Tổng kết" data-title="Dọn dẹp, bài về nhà, Buổi 6">
+<section class="slide" data-part="Tổng kết" data-title="Dọn dẹp và Buổi 6">
   <div class="h">Trước khi về</div>
-  <div class="card" style="left:90px;top:240px;width:840px;height:460px" data-s="1">
+  <div class="card" style="left:90px;top:240px;width:1740px;height:420px" data-s="1">
     <h3>Dọn dẹp</h3>
-    <ul><li>Unpublish mọi workflow có Schedule</li><li>Không dùng MCP nữa: Revoke access, tắt MCP</li><li>Ghi số credits còn lại</li><li>Bản dùng thử sắp hết hạn: tải workflow về máy</li></ul>
+    <ul><li>Unpublish mọi workflow vừa Publish để thử</li><li>Không dùng MCP nữa: Revoke access, tắt MCP</li><li>Ghi số credits còn lại</li><li>Bản dùng thử sắp hết hạn: tải workflow về máy</li></ul>
   </div>
-  <div class="card" style="left:990px;top:240px;width:840px;height:460px" data-s="2">
-    <h3>Bài về nhà</h3>
-    <ul><li>1-V3: thư nháp cho ca khẩn</li><li>2-D4: bản tin 8:30 với giá cổ phiếu</li><li>Thử Data Table thay Google Sheets</li><li>(Tùy chọn) cài Docker, làm 3-L</li><li>Ghi bài toán công việc vào Sheet điểm danh cho <b class="cam">Buổi 6</b>: xử lý lỗi, hỏi đáp</li></ul>
-  </div>
+  <div class="chip" style="left:90px;top:740px" data-s="2">Buổi 6: xử lý lỗi, hỏi đáp</div>
 </section>
 
 </div>

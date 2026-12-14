@@ -79,8 +79,8 @@ Cuối buổi, học viên:
 | 00:35 | Phần 1 · Việc 2: trợ lý tra đơn từ Google Sheets | 22 |
 | 00:57 | ☕ Giải lao | 10 |
 | 01:07 | **Phần 2** · MCP: nối Claude với n8n (8 bước) | 18 |
-| 01:25 | Phần 2 · Đọc thử, dựng `05_Thu_Claude` (2-K, 2-D1) | 12 |
-| 01:37 | Phần 2 · Mở rộng thành bản tin (2-D2, 2-D3) | 20 |
+| 01:25 | Phần 2 · Đọc thử (2-K), từ ý tưởng đến workflow (2-P1 đến 2-P3) | 32 |
+| — | Làm thêm nếu còn giờ: bản tin Bitcoin (2-D1 đến 2-D3) | |
 | 01:57 | **Phần 3** · Demo Assistant local (nếu còn giờ) | 15 |
 | 02:12 | So sánh ba cách, an toàn, dọn dẹp, Buổi 6 | 10 |
 | 02:22 | Dự phòng, hỏi đáp | 8 |
@@ -111,11 +111,13 @@ Mốc kiểm tra: **00:57** ít nhất xong Việc 1 · **01:25** cả lớp th�
 
 ✋ Settings → **Assistant** → Permissions `[chưa kiểm tên mục trên Cloud]`: Run workflows / Execute a node **Ask first** · Publish **Block** · Delete workflows, Delete credentials **Block** · Fetch URLs **Ask first**.
 
-✋ Settings → **Context → Preferences**: dán **PR**. ⚠ **Send actual data values** phải bật thì Assistant mới sửa được; hôm nay chỉ dùng dữ liệu giả.
+✋ Settings → **Context → Preferences** → **Create preference** → dán **PR** → lưu. 🗣 "Như tờ nội quy đưa cho người mới: dặn một lần, câu nào sau cũng theo." ⚠ **Send actual data values** phải bật thì Assistant mới sửa được workflow. **Bật rồi không tắt được**, nói trước khi lớp bấm. Hôm nay dùng tài khoản thử và dữ liệu giả nên bật; n8n công ty có dữ liệu khách thì hỏi người phụ trách trước.
 
 🖥 `04_KhieuNai_V2` → `...` → **Duplicate** → `04_KhieuNai_V2_Sua`. 🗣 "Sửa trên bản sao. Hỏng thì bản gốc vẫn còn."
 
-💬 **1-P0** (đọc và giải thích, chưa sửa). ✅ Assistant tóm tắt đúng 5 cụm, chỉ ra cổng `Thuong` chưa nối gì và `Tra_Don_Hang` ghi cứng; canvas không đổi.
+💬 **1-P0** (đọc và giải thích, chưa sửa). ✅ Assistant tóm tắt đúng 5 cụm, chỉ ra cổng `Thuong` chưa nối gì và `Tra_Don_Hang` gõ sẵn đơn cố định; canvas không đổi.
+
+⚠ **AI cũng báo nhầm.** Chạy thử 13/12, Assistant nói regex trong `Tra_Don_Hang` bị escape thừa, trong khi code đúng. Với lớp, nói đơn giản: "AI bảo công cụ tra đơn có thể không đọc được mã đơn. Đừng vội cho sửa, thử trước." Mở khung chat thử, hỏi `Đơn DH0044 bao nhiêu tiền?` → ra 4.250.000đ.
 
 ⏳ Ghi số credits trước và sau câu này lên bảng: lớp thấy hỏi một câu tốn bao nhiêu.
 
@@ -247,6 +249,20 @@ Bạn gõ yêu cầu ─► Claude (claude.ai) ──MCP──► n8n Cloud củ
 ✅ Claude kể đúng các workflow, trigger của từng cái (ảnh m11).
 
 🗣 Chỉ ảnh m11: Claude còn tự nhận xét "webhook không có xác thực", "Telegram không giới hạn Chat ID", và nhận ra email KN11 chứa câu ra lệnh cho AI nên **không làm theo**. "AI đọc flow kỹ hơn ta tưởng, nhưng nó cũng **đọc ra** URL webhook và Chat ID: đừng chia sẻ màn hình cuộc chat này."
+
+## 2.4b. Từ ý tưởng đến workflow: đăng ký ưu đãi (27 phút) · slide 30–31
+
+`[chưa kiểm]` Câu 2-P1 bản này chưa chạy thử. Lần thử trước, flow dựng ra chạy xanh nhưng chưa thấy chỗ chặn đăng ký trùng.
+
+**Lý thuyết (slide 30):** ① Kể bài toán (quan trọng nhất): khi nào bắt đầu, thông tin gì, kết quả đi đâu, trường hợp lạ, điều cấm → ② để AI hỏi lại → ③ duyệt kế hoạch → ④ cho dựng → ⑤ thử cả đúng lẫn sai. 🗣 "Sửa kế hoạch thì rẻ, sửa workflow đã dựng thì tốn công."
+
+**Bài toán 1 (slide 31):** đăng ký hộp trà qua form, lưu Google Sheets, báo Telegram. Chuẩn bị tab `DangKy` (`hoTen, sdt, nguon`; cột `sdt` đặt Plain text). Dán 💬 **2-P1**, sau đó làm theo Claude.
+
+✅ Kế hoạch được duyệt trước khi dựng · đăng ký mới: 1 dòng, 1 tin · đăng ký lại cùng số: không thêm dòng · thử xong Unpublish.
+
+Nếu Claude chưa chặn số trùng: "Một số điện thoại chỉ được đăng ký một lần. Giải thích đang xử lý số trùng thế nào. Số đã có thì KHÔNG lưu, KHÔNG gửi tin, khách thấy trang đã đăng ký. KHÔNG publish."
+
+**Bài toán 2:** bản tin giá (2.5, 2.6), làm nếu còn giờ.
 
 ## 2.5. Dựng `05_Thu_Claude` (7 phút)
 
@@ -431,7 +447,7 @@ Hãy xem lần chạy lỗi gần nhất của workflow này. Giải thích lỗ
 | Delete workflows, Delete credentials | **Block** |
 | Fetch URLs | **Ask first** |
 
-**PR · Quy tắc chung** (Settings → Context → Preferences; không có mục này thì dán vào đầu câu đầu tiên):
+**PR · Quy tắc chung** (Settings → Context → Preferences → bấm **Create preference** → dán → lưu; không có mục này thì dán vào đầu câu đầu tiên):
 
 ```text
 Trả lời ngắn gọn bằng tiếng Việt. Tên node tiếng Việt không dấu, nối bằng gạch dưới. Làm đúng phạm vi tôi yêu cầu, không tự làm bước sau, không sửa node tôi không nhắc tới. Không publish workflow, không gửi email. Hỏi trước khi chạy node gửi tin ra ngoài. Không yêu cầu tôi dán khóa vào chat.
@@ -442,8 +458,10 @@ Trả lời ngắn gọn bằng tiếng Việt. Tên node tiếng Việt không 
 **1-P0 · Đọc và giải thích, chưa sửa**
 
 ```text
-Đọc workflow này. Tóm tắt các cụm và dòng chảy dữ liệu trong tối đa 10 dòng. Chỉ ra những chỗ còn bỏ ngỏ hoặc dữ liệu đang ghi cứng. CHƯA sửa gì.
+Đọc workflow này và giải thích cho người không biết lập trình. Cả câu trả lời tối đa 10 dòng: 5 dòng cho 5 cụm, mỗi cụm làm việc gì; tối đa 3 dòng về chỗ chưa nối hoặc dữ liệu đang gõ sẵn cố định. CHƯA sửa gì.
 ```
+
+⚠ AI cũng có lúc báo lỗi không có thật. Trước khi cho nó sửa, hãy chạy thử. Ví dụ: mở khung chat thử, hỏi `Đơn DH0044 bao nhiêu tiền?`; ra 4.250.000đ là công cụ tra đơn vẫn đúng.
 
 ### Việc 1 · Telegram cho cổng Thuong
 
@@ -492,7 +510,7 @@ Thay công cụ tra đơn của cả hai Agent Tro_Ly_Shop và Tro_Ly_Telegram:
 1. Thêm Google Sheets Tool tên Tra_Don_Sheet: Get Row(s), document <Link_Sheet>, sheet DonHang, lọc cột maDon bằng giá trị do AI điền (mã đơn dạng DH0000). Dùng credential Google Sheets đang có trong workflow.
 2. Description của tool: "Tra thông tin một đơn hàng của Lá Nhỏ Store theo mã đơn dạng DH0000: ngày đặt, khách, tổng tiền, trạng thái, kênh bán, nhân viên phụ trách."
 3. Nối Tra_Don_Sheet vào cả hai Agent. Gỡ dây của Tra_Don_Hang khỏi cả hai Agent, giữ node Tra_Don_Hang trên canvas (không xóa).
-4. Không sửa System Message, trí nhớ hay model của Agent.
+4. Trong System Message của hai Agent, đổi tên công cụ Tra_Don_Hang thành Tra_Don_Sheet. Không sửa gì khác, giữ trí nhớ và model.
 Giải thích các thay đổi, chưa chạy.
 ```
 
@@ -564,6 +582,27 @@ Dùng công cụ n8n, liệt kê các workflow tôi đang có và trigger của 
 ```
 
 Claude có thể đọc ra URL webhook, Chat ID trong câu trả lời: không chia sẻ màn hình cuộc chat đó.
+
+**Từ ý tưởng đến workflow: đăng ký ưu đãi**
+
+Năm bước: kể bài toán (khi nào, thông tin gì, đi đâu, trường hợp lạ, điều cấm) → để AI hỏi lại → duyệt kế hoạch → cho dựng → thử cả đúng lẫn sai.
+
+Chuẩn bị: tạo tab `DangKy` trong Google Sheet (cột `hoTen, sdt, nguon`; cột `sdt` đặt Plain text).
+
+**2-P1 · Câu đầu tiên**
+
+```text
+Tôi muốn làm một việc tự động bằng n8n. CHƯA dựng gì.
+Bài toán: shop Lá Nhỏ giảm 20% cho khách đăng ký hộp trà giao hàng tháng, chạy quảng cáo Facebook dẫn tới form.
+1. Khi nào bắt đầu: khách bấm gửi form đăng ký.
+2. Thông tin cần: họ tên, số điện thoại (bắt buộc), và khách đến từ đâu.
+3. Kết quả đi đâu: lưu vào Google Sheets tab DangKy, rồi báo Telegram của shop.
+4. Trường hợp lạ: số điện thoại đã đăng ký thì không lưu thêm, báo cho khách biết.
+5. Không được: dựng khi tôi chưa duyệt kế hoạch, và không publish.
+Tôi không biết lập trình. Hãy hỏi tôi tối đa 5 câu về những điều còn thiếu, rồi đưa kế hoạch cho tôi duyệt.
+```
+
+Sau đó trả lời Claude, đọc kế hoạch, ưng rồi mới gõ "Duyệt, dựng đi. Không publish."
 
 **2-D1 · Dựng workflow đầu tiên**
 

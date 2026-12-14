@@ -48,20 +48,20 @@
 
 ---
 
-## Phần 1: Assistant trên Cloud
-
 ### Slide 6: Chia phần 01
 - Mở n8n Cloud của các bạn. Hôm nay làm trên **bản sao** của `04_KhieuNai_V2`.
 
 ### Slide 7: Đặt rào chắn trước
 - ▶ Bảng Permissions: chạy thì hỏi trước, Publish và xóa thì chặn. ⚠ Tên mục trên Cloud có thể khác, GV kiểm trước.
-- ▶ Dán PR vào Preferences: một lần, dùng cho mọi câu sau.
-- ▶ Send actual data values: hôm nay bật vì dữ liệu giả. Ngoài đời cân nhắc.
+- ▶ Preferences giống tờ nội quy đưa cho người mới: dặn một lần, câu nào sau cũng theo. Cả lớp: Settings → Context → Preferences → bấm **Create preference** → dán PR → lưu.
+- ▶ Send actual data values: phải bật thì Assistant mới sửa được workflow. ⚠ Nói trước khi lớp bấm: **bật rồi không tắt được**. Hôm nay bật vì là tài khoản thử, dữ liệu giả. n8n công ty có dữ liệu khách thì hỏi người phụ trách trước.
 
 ### Slide 8: Bản sao trước, hỏi trước
 - ▶ Cả lớp Duplicate, đặt tên `04_KhieuNai_V2_Sua`. Đợi mọi người xong.
 - ▶ Dán 1-P0. ▶ Ghi credits trước và sau lên bảng.
 - ▶ Đọc ô "Phải thấy". **Hỏi lớp:** "Assistant của bạn có nhắc cổng Thuong không?"
+- Nếu có người hỏi sao AI vẫn trả lời dài: "Dặn *ngắn gọn* thì AI không biết ngắn là bao nhiêu. Nói rõ số dòng, và nói là cho **cả câu trả lời**."
+- ▶ AI cũng báo nhầm. Ví dụ thật khi thử: AI bảo công cụ tra đơn có thể không đọc được mã đơn, thực ra vẫn đúng. 🗣 "Giống nhân viên mới báo máy hỏng: mình bấm thử rồi mới gọi thợ." Mở khung chat thử, hỏi `Đơn DH0044 bao nhiêu tiền?`, ra 4.250.000đ.
 
 ### Slide 9: Việc 1, cổng Thuong đang bỏ trống
 - Chỉ sơ đồ: Khan và Can_Xem đều có đích; Thuong thì không.
@@ -85,6 +85,7 @@
 ### Slide 13: Câu lệnh 1-V2
 - Thay `<Link_Sheet>` bằng link Sheet của mình. Chỉ ý 3: **gỡ dây, không xóa node**.
 - ▶ Nhắc Description của tool.
+- Ý 4: System Message của Agent đang dặn "dùng công cụ Tra_Don_Hang". Đổi công cụ thì phải đổi cả tên trong lời dặn.
 
 ### Slide 14: Nghiệm thu Việc 2
 - Mở khung Chat của workflow, hỏi từng câu, mở Logs.
@@ -100,8 +101,6 @@
 - Dặn: đăng nhập claude.ai trên cùng trình duyệt với n8n. GV mở sẵn hai tab.
 
 ---
-
-## Phần 2: Claude qua MCP
 
 ### Slide 17: Chia phần 02
 - Phần này cả lớp làm từng bước theo slide. Mỗi bước đợi cả lớp xong mới bấm tiếp.
@@ -160,75 +159,54 @@
 - ▶ Claude tự chỉ lỗ hổng và nhận ra câu ra lệnh trong KN11. **Hỏi lớp:** "KN11 là gì?" (email bẫy Buổi 4.)
 - ▶ Câu trả lời thật có URL webhook và Chat ID: không chia sẻ màn hình cuộc chat.
 
-### Slide 30: Dựng 05_Thu_Claude, 2-D1
-- ▶ Dán 2-D1.
-- ▶ Trong lúc chờ 2–3 phút: Claude đọc tài liệu SDK của n8n, best practices, định nghĩa node. Nói: "Claude học cách viết workflow n8n trước khi viết."
-- ▶ Mỗi lần hỏi quyền: đọc tên công cụ, Allow once. Khoảng 6 lần.
+### Slide 30: Từ ý tưởng đến workflow
+- 🗣 "Nãy giờ ta sửa cái có sẵn. Giờ bắt đầu từ một ý tưởng trong đầu chủ shop."
+- ▶ Bước 1 quan trọng nhất. "Giống đặt may áo: không nói số đo thì thợ tự đoán."
+- ▶ Năm ý khi kể bài toán. **Hỏi lớp:** "Đăng ký hai lần thì shop muốn gì?"
+- ▶ ▶ ▶ Bốn bước còn lại. Nhấn bước 5: khi chạy thử, flow xanh hết nhưng chưa thấy chỗ chặn đăng ký trùng.
 
-### Slide 31: Đọc trước khi cho phép
-- ▶ Tên công cụ. ▶ Request: mở ra đọc, thấy tên node, URL CoinGecko.
-- ▶ Cảnh báo vàng là câu chuẩn cho mọi connector.
-- ▶ **Hỏi lớp:** "Vì sao không Always allow?" → lần sau Claude Publish hay lưu trữ workflow cũng không hỏi.
-
-### Slide 32: Claude chạy thử và đưa link
-- ▶ Validating rồi mới Execute: Claude tự kiểm trước khi chạy.
-- ▶ Bấm Open để mở workflow.
-- ▶ Lần chạy nằm trong Executions của workflow.
-
-### Slide 33: Nghiệm thu, chưa Publish
-- ▶ Có workflow, không có nhãn Published.
-- ▶ Ô Prod. executions không tăng. ⚠ Mới thấy một lần.
-
-### Slide 34: Nghiệm thu, canvas
-- ▶ 3 node tên không dấu, có dấu ✓. ▶ Publish chưa bấm.
-
-### Slide 35: Nghiệm thu, mở node cuối
-- ▶ ▶ ▶ Đi từ INPUT (47465, 2,5975…) qua code tới OUTPUT. Chỉ dòng `throw new Error`: Claude tự thêm xử lý lỗi.
-- **Chốt:** "Mình xem tận OUTPUT, không chỉ nhìn dấu ✓."
-
-### Slide 36: Lịch thật 8:30, demo mỗi phút
-- ▶ ▶ ▶ Ba loại dữ liệu. Bitcoin hợp nhất để demo.
-- ▶ 8:30 chưa mở phiên: báo giá hôm trước. 1.000 lần chạy: không để lịch mỗi phút chạy lâu.
-
-### Slide 37: 2-D2
-- Thay `<Chat_ID>` bằng Chat ID của mình (Buổi 4).
-- ▶ ▶ Chạy tay hai lần cách một phút, so giá. ▶ Thiếu credential: chọn tay.
-- ▶ GV Publish, đợi 2–3 phút cho lớp thấy tin tự đến, rồi Unpublish ngay. Học viên không Publish.
-
-### Slide 38: 2-D3
-- Dán 2-D3 nếu còn giờ, không thì để ở nhà.
-- ▶ Đi bảng nghiệm thu. ⚠ Remove Duplicates nhớ giữa các lần chạy tay: chưa kiểm.
-
-### Slide 39: An toàn khi dùng MCP
+### Slide 31: An toàn khi dùng MCP
 - ▶ 1–5 đọc từng dòng. **Chốt:** "Publish là việc người bấm."
 
 ---
 
+### Slide 32: Bài toán 1, đăng ký ưu đãi
+- **Trước khi dán:** tạo tab `DangKy`, hàng 1 gõ `hoTen`, `sdt`, `nguon`; cột `sdt` đặt Format → Number → Plain text.
+- ▶ Chỉ vào 5 dòng đánh số: "Đúng 5 ý ở slide trước." **Hỏi lớp:** "Dòng 4 bỏ đi thì chuyện gì xảy ra?" → một khách được ghi hai lần.
+- Cả lớp dán 2-P1 vào cuộc chat đã bật connector n8n.
+- ▶ Mỗi người được hỏi một kiểu, kế hoạch cũng khác nhau. Đi quanh lớp, không bắt giống nhau.
+- ▶ Claude hỏi Sheet và Chat ID: đưa link file và Chat ID ở node `Cau_Hinh` của Buổi 4.
+- ▶ Thử đăng ký hai lần cùng số. Chưa chặn thì bảo Claude sửa. Có gửi email thì mở cả mục Spam.
+- Hết giờ thì bấm qua Bài toán 2.
+
+### Slide 33: Bài toán 2, bản tin buổi sáng (nếu còn giờ)
+- ▶ So với Bài toán 1: vẫn đúng 5 ý, chỉ khác nội dung. Dòng 2: "Không biết lấy ở đâu thì cứ nói là không biết."
+- ▶ Đọc kế hoạch, hỏi nguồn dữ liệu. Nguồn cần đăng ký hoặc trả tiền thì bảo đổi.
+- ▶ ▶ Cho dựng, chạy tay, so giá, mở một link. Không Publish.
+
 ## Phần 3: Assistant local (nếu còn giờ)
 
-### Slide 40: Chia phần 03
+### Slide 34: Chia phần 03
 - Quá 01:57 mà Phần 2 chưa xong: bỏ Phần 3, chuyển tổng kết.
 
-### Slide 41: n8n trên máy mình cần gì
+### Slide 35: n8n trên máy mình cần gì
 - ▶ ▶ ▶ Docker, Daytona, khóa model.
 - ▶ Bản npm Buổi 1 không chạy Assistant được.
 - ▶ Tài liệu cài trong PDF. MCP không cần Daytona.
 
-### Slide 42: Demo 3-L
-- Mở `http://localhost:5680`, workflow trống, dán 3-L. Trong lúc chờ hỏi lớp đoán tên node sẽ khác bản Claude chỗ nào.
-- ▶ So hai bản: cùng một bảng nghiệm thu.
-- ▶ Không đủ giờ: video hoặc bỏ.
-
----
+### Slide 36: Demo, Bài toán 1 bằng Assistant local
+- **Trước buổi:** n8n Docker phải có sẵn credential Telegram và Google Sheets `[chưa kiểm trên bản local]`, và tab `DangKy`.
+- ▶ Dán 3-L. Cùng câu như Bài toán 1.
+- ▶ So với bản Claude: hỏi lại gì, kế hoạch khác gì. Không đủ giờ thì chiếu video hoặc bỏ.
 
 ## Tổng kết
 
-### Slide 43: Khi nào dùng cách nào
+### Slide 37: Khi nào dùng cách nào
 - ▶ 1–4 đọc nhanh. Câu gợi ý: "Đang mở workflow cần sửa nhỏ: Assistant. Dựng mới hoặc làm kèm tài liệu: Claude. Dùng nhiều, không muốn giới hạn: local."
 
-### Slide 44: AI làm gì, bạn làm gì
+### Slide 38: AI làm gì, bạn làm gì
 - ▶ ▶ Hai cột. ▶ **Chốt:** "AI là thợ, bạn là người nghiệm thu."
 
-### Slide 45: Trước khi về
-- ▶ Dọn dẹp làm ngay trên lớp: Unpublish, ai không dùng MCP thì Revoke.
-- ▶ Bài về nhà. Buổi 6: xử lý lỗi và hỏi đáp; ghi bài toán công việc vào Sheet điểm danh.
+### Slide 39: Trước khi về
+- ▶ Dọn dẹp: đi từng dòng, cả lớp làm cùng.
+- ▶ Hẹn Buổi 6: xử lý lỗi, hỏi đáp.

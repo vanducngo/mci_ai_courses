@@ -76,4 +76,20 @@
   const m = location.hash.match(/#(\d+)\.(\d+)/);
   if (m) { si = Math.min(+m[1] - 1, slides.length - 1); st = Math.min(+m[2], maxStep(slides[si])); }
   fit(); render();
+
+  // ?pdf : mọi slide ở bước cuối, mỗi slide một trang (in ra PDF phát cho học viên)
+  if (/[?&]pdf\b/.test(location.search)) {
+    stage.classList.add('still', 'pdf'); fit();
+    document.documentElement.classList.add('in-pdf');
+    slides.forEach(s => {
+      const m = maxStep(s);
+      s.classList.add('cur');
+      s.querySelectorAll('[data-s]').forEach(e => {
+        const u = e.dataset.until ? +e.dataset.until : 1e9;
+        e.classList.toggle('on', m >= +e.dataset.s && m < u); e.classList.toggle('off', m >= u); e.classList.remove('now');
+      });
+      document.dispatchEvent(new CustomEvent('buoc', { detail: { slide: s, st: m } }));
+      s.insertAdjacentHTML('beforeend', `<div class="chan">${label}</div>`);
+    });
+  }
 })();

@@ -23,7 +23,22 @@ Python1/
 | `tai_lieu_giang_vien/buoi_1/b1_thuchanhtren_lop_giangvien.ipynb` | `giaotrinh_v2/` (bản giảng viên). Đã sửa `read_csv("../smarttech_sales.csv")` thành `read_csv("smarttech_sales.csv")` |
 | `tai_lieu_giang_vien/buoi_1/smarttech_sales.csv` | dữ liệu notebook giảng viên buổi 1 dùng |
 
-Buổi 2–10 chưa có bản v2.
+Buổi 5–10 chưa có bản v2.
+
+## Buổi 2–4 (soạn mới 13/12/2026)
+
+- **Chốt của GV:** buổi 2, 3, 4 cùng dạy theo một slide MCI `python1_buoi_2_3.pdf`, **bỏ slide buổi 4 (NumPy)**, ưu tiên thực hành nhiều.
+- Notebook thực hành trên lớp theo khuôn `b7_thuchanh_trenlop.ipynb` của dự án gốc: ô `# TODO Học viên đánh theo` (làm theo) và `# TODO học viên làm bài` (có dữ liệu cho sẵn + kết quả dự kiến). Nội dung đánh dấu 🔎 là mở rộng ngoài slide MCI.
+
+| Buổi | Nội dung | Slide HTML | Bài tập |
+|---|---|---|---|
+| 2 | Chuỗi, đổi kiểu, toán tử, if; lab tin nhắn đặt hàng → phiếu giao | 70 | 20 |
+| 3 | list/tuple/set/dict, for, range/enumerate/zip/sorted, while; lab 12 đơn SmartTech | 72 | 21 |
+| 4 | Comprehension, hàm, phạm vi biến, lambda; dự án hoa hồng lũy tiến + xử lý đơn hàng | 64 | 17 |
+
+Mỗi buổi N gồm:
+- `tai_lieu_hoc_vien/buoi_N/`: `bN_thuchanh_trenlop.ipynb`, `bN_slide.pdf` (có cả slide lời giải).
+- `tai_lieu_giang_vien/buoi_N/`: `bN_thuchanh_trenlop_giangvien.ipynb` (lời giải + output), `bN_slide.html`. Chưa có thuyết minh.
 
 ## Slide HTML
 
@@ -35,3 +50,4 @@ Buổi 2–10 chưa có bản v2.
 - Bộ máy chung `../_chung/slide_engine/` (engine + `code.css/js` cho ô notebook, terminal, tô màu Python + `theme_python.css` màu vàng Python). Xem README ở đó.
 - Code trên slide phải trùng code trong notebook giảng viên (cùng tên biến, cùng dữ liệu).
 - Kiểm bố cục: Edge headless, mở `b1_slide.html?still=1#slide.bước`.
+- Xuất PDF: Edge `--headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=...` mở `bN_slide.html?pdf`. Edge ghi file sau khi lệnh trả về: kiểm giờ sửa và số trang của PDF.
