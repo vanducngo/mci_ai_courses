@@ -6,6 +6,7 @@ Mọi môn trong repo dùng chung thư mục này. Slide của một buổi (`<M
 |---|---|---|
 | `engine.css` | Sân khấu 1920x1080, chữ, thẻ, bảng, bước hiện dần, mục lục, nút điều khiển | Tất cả |
 | `engine.js` | Điều khiển bước, phím, mục lục, URL `#slide.bước` | Tất cả |
+| `notes.js` | Tùy chọn: phím **N** mở cửa sổ thuyết minh cho giảng viên, tự theo slide. Nạp `bN_slide_files/thuyetminh.js` rồi `notes.js`, TRƯỚC `engine.js`; không nạp thì deck không đổi | n8n Buổi 5 |
 | `fonts/` | Be Vietnam Pro (engine.css tự nạp) | Tất cả |
 | `theme_python.css` | Đổi màu nhấn sang vàng Python, thêm màu phụ `--py` | Python |
 | `code.css` + `code.js` | Khối code, ô notebook VS Code, terminal, phím `<kbd>`, tô màu Python | Môn lập trình |

@@ -1,6 +1,6 @@
 # Buổi 5 V2: kịch bản giảng theo slide HTML
 
-Đi kèm `b5_slide.html` (cùng thư mục), 45 slide. Mỗi mục dưới đây ứng với một slide; các gạch đầu dòng theo thứ tự các lần bấm ▶. Gõ `#số` sau tên file để mở thẳng slide đó, ví dụ `b5_slide.html#19`. Giờ, prompt đầy đủ và bảng cứu nhanh ở `b5_giao_trinh.md`.
+Đi kèm `b5_slide.html` (cùng thư mục), 39 slide. Đang chiếu slide, bấm phím **N** để mở lời giảng ở cửa sổ riêng. Mỗi mục dưới đây ứng với một slide; các gạch đầu dòng theo thứ tự các lần bấm ▶. Gõ `#số` sau tên file để mở thẳng slide đó, ví dụ `b5_slide.html#19`. Giờ, prompt đầy đủ và bảng cứu nhanh ở `b5_giao_trinh.md`.
 
 - Giọng nói với lớp: "mình" và "các bạn".
 - **Chốt:** câu nên nói nguyên văn. **Hỏi lớp:** câu hỏi để kéo lớp tham gia.
@@ -12,9 +12,9 @@
 | Mở đầu | 1–5 | 00:00 | 10 phút |
 | Phần 1: Assistant trên Cloud | 6–15 | 00:10 | 47 phút |
 | Giải lao | 16 | 00:57 | 10 phút |
-| Phần 2: Claude qua MCP | 17–39 | 01:07 | 50 phút |
-| Phần 3: Assistant local (nếu còn giờ) | 40–42 | 01:57 | 15 phút |
-| Tổng kết | 43–45 | 02:12 | 10 phút |
+| Phần 2: Claude qua MCP | 17–33 | 01:07 | 50 phút |
+| Phần 3: Assistant local (nếu còn giờ) | 34–36 | 01:57 | 15 phút |
+| Tổng kết | 37–39 | 02:12 | 10 phút |
 
 ---
 
@@ -26,7 +26,7 @@
 
 ### Slide 2: Ba cách nhờ AI dựng workflow
 - ▶ Cách 1: Assistant có sẵn trong n8n Cloud. Dùng nó **sửa** flow Buổi 4.
-- ▶ Cách 2: Claude trên claude.ai, nối vào n8n qua MCP. Dùng nó **dựng từ đầu** một bản tin. Gói Free là đủ, mình đã thử.
+- ▶ Cách 2: Claude trên claude.ai, nối vào n8n qua MCP. Dùng nó đi **từ ý tưởng đến workflow**: form đăng ký ưu đãi; còn giờ thì làm thêm bản tin. Gói Free là đủ, mình đã thử.
 - ▶ Cách 3: Assistant trên n8n cài ở máy mình bằng Docker. Cài mất 30–45 phút nên không làm trên lớp; tài liệu cài đã gửi.
 
 ### Slide 3: Ba cách khác nhau ở đâu
@@ -43,8 +43,8 @@
 
 ### Slide 5: Đề bài 5 ý
 - ▶ Năm ô: Trigger, Dữ liệu, Đích, Khi lỗi, Điều cấm. Thiếu ý nào, AI tự đoán ý đó.
-- ▶ Ví dụ 2-D2: chỉ từng phần tô cam ứng với từng ô.
-- ▶ Hai câu cứu nguy S và D: có trong PDF, dùng cho cả ba cách.
+- ▶ Ví dụ đăng ký qua form: chỉ từng phần tô cam ứng với từng ô.
+- ▶ Hai câu cứu nguy S và D: có trên slide, dùng cho cả ba cách.
 
 ---
 
@@ -95,7 +95,7 @@
 
 ### Slide 15: Chốt Phần 1
 - ▶ **Chốt:** "Bản sao trước, giải thích trước, mỗi lần một việc, nghiệm thu cả cũ lẫn mới."
-- ▶ 1-V3 làm ở nhà. Ghi credits còn lại.
+- Ghi credits còn lại.
 
 ### Slide 16: Giải lao
 - Dặn: đăng nhập claude.ai trên cùng trình duyệt với n8n. GV mở sẵn hai tab.
@@ -192,12 +192,12 @@
 ### Slide 35: n8n trên máy mình cần gì
 - ▶ ▶ ▶ Docker, Daytona, khóa model.
 - ▶ Bản npm Buổi 1 không chạy Assistant được.
-- ▶ Tài liệu cài trong PDF. MCP không cần Daytona.
+- ▶ Link tài liệu cài ở trên slide và trong PDF. MCP không cần Daytona.
 
 ### Slide 36: Demo, Bài toán 1 bằng Assistant local
 - **Trước buổi:** n8n Docker phải có sẵn credential Telegram và Google Sheets `[chưa kiểm trên bản local]`, và tab `DangKy`.
 - ▶ Dán 3-L. Cùng câu như Bài toán 1.
-- ▶ So với bản Claude: hỏi lại gì, kế hoạch khác gì. Không đủ giờ thì chiếu video hoặc bỏ.
+- ▶ So với bản Claude: hỏi lại gì, kế hoạch khác gì. Không đủ giờ thì bỏ.
 
 ## Tổng kết
 

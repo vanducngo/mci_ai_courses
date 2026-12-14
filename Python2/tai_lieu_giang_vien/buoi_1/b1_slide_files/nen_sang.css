@@ -1,0 +1,35 @@
+/* Nền sáng cho deck (bấm phím B để đổi sáng/tối). Ô code, terminal giữ nền tối như VS Code. */
+html.sang{--nen:#fbf9f4;--cham:#e4dfd2;--the:#ffffff;--chu:#1c2033;--mo:#566076;
+  --nhan:#9c6500;--tren-nhan:#fff;--pysang:#2a6a99;--xanh:#17845c;--do:#c8302d;--glow1:#ffd43b33;--glow2:#4b8bbe26}
+html.sang,html.sang body{background:#e9e6de}
+html.sang .card,html.sang .box{border-color:#1c203322;box-shadow:0 12px 28px #1c203318}
+html.sang .card li{color:#2b3148}
+html.sang .card li:before,html.sang .num{background:#e8a800}
+html.sang .num{color:#1c2033}
+html.sang .steps li{background:#ffffffcc;border-left-color:#1c203326}
+html.sang .steps li.on{border-left-color:#e8a800}
+html.sang .steps li>b:first-child{background:#1c203314}
+html.sang .steps li.on>b:first-child{background:#e8a800;color:#1c2033}
+html.sang .steps.dan li.on:not(.now){opacity:.6}
+html.sang .chip,html.sang .stamp{border-color:#e8a800;color:#5c3b00;background:#ffd43b33}
+html.sang .note{background:#fff4cc;border-color:#e8b500;color:#4d3800}
+html.sang .note.do{background:#fde7e6;border-color:#e0605d;color:#7c1d1b}
+html.sang .tb th,html.sang .tb td{border-bottom-color:#1c203318}
+html.sang #foot,html.sang .chan{color:#1c203366}
+html.sang #prog{background:#e8a800}
+
+html.sang .slide [style*="color:#ffd43b"]{color:#a87400!important}
+html.sang .slide [style*="color:#6aa7d8"]{color:#2f7fc1!important}
+
+/* phần tối giữ nguyên bảng màu gốc bên trong */
+html.sang .cell,html.sang pre.code,html.sang .term{--nhan:#ffd43b;--tren-nhan:#1a1600;--mo:#9aa1b5;--chu:#eceef4;--xanh:#3fb68b;--do:#ef5350;color:#d4d4d4;box-shadow:0 14px 30px #1c203333}
+
+/* nét vẽ SVG và biểu đồ có màu viết cứng */
+html.sang svg [stroke="#ffd43b"]{stroke:#e0a000}
+html.sang svg [stroke="#eceef4"],html.sang svg g[stroke="#eceef4"] circle{stroke:#1c2033}
+html.sang svg g[fill="#ffd43b"],html.sang svg [fill="#ffd43b"]{fill:#eda900}
+html.sang svg g[fill="#6aa7d8"],html.sang svg [fill="#6aa7d8"]{fill:#2f7fc1}
+html.sang .ve svg [fill="#14151c"]{fill:#fff}
+html.sang .ve svg [stroke="#ffffff1f"]{stroke:#1c203333}
+html.sang .ve svg [stroke="#ffffff12"]{stroke:#1c203317}
+html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
