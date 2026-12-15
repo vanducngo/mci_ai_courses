@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV2 · Buổi 4 · Hồi quy, phân loại và đánh giá mô hình</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>
+/* riêng deck này */
+.ve{position:absolute}
+.ve svg{display:block;font-family:BVP,system-ui,sans-serif;overflow:visible}
+.chev{position:absolute;height:150px;width:370px;display:flex;align-items:center;justify-content:center;padding-left:40px;font-size:30px;font-weight:800;text-align:center;line-height:1.2;
+  clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,14% 50%)}
+.vong{position:absolute;border-radius:24px;padding:26px 34px}
+.vong b{display:block;font-size:44px;font-weight:800}
+.vong span{display:block;font-size:25px;margin-top:6px;line-height:1.4;max-width:400px}
+.o{position:absolute;border:2px solid #ffffff55;background:#4b8bbe2e}
+html.sang .ve svg [fill="#14151c"]{fill:#fff}
+html.sang .ve svg [stroke="#ffffff1f"]{stroke:#1c203333}
+html.sang .ve svg [stroke="#ffffff12"]{stroke:#1c203317}
+html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
+</style>
+<body data-label="Python LV2 · Buổi 4 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 4 · Hồi quy">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV2 · Buổi 4</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.08;width:1000px">Hồi quy, phân loại và chấm điểm mô hình</div>
+  <div class="abs mo" style="left:90px;top:620px;width:900px;font-size:34px;line-height:1.4">Đoán một con số, đoán một nhóm, và biết mình đoán tốt đến đâu</div>
+  <div class="abs mo" style="left:90px;top:790px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell chon" style="left:1100px;top:280px;width:730px">
+    <div class="in"><i>[1]</i><pre class="py" data-khongchay style="font-size:24px">
+      mo = LinearRegression().fit(X, gia)
+      mo.predict([[80]])
+    </pre></div>
+    <div class="out" style="font-size:26px">array([5.24])</div>
+  </div>
+  <div class="abs mo" style="left:1120px;top:520px;font-size:28px;width:710px;line-height:1.45">Nhà 80 m² giá khoảng <b class="nhan">5,24 tỷ</b>. Hôm nay bạn dạy máy đoán như thế, rồi học cách nghi ngờ chính điểm số của nó.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+  <div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:262px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:254px" data-s="0" data-a="left"><div style="font-size:42px;font-weight:800">Hồi quy tuyến tính và đa thức</div><div class="mo" style="font-size:26px">Đoán một con số; gradient descent chỉ ở mức trực giác</div></div>
+  <div class="num" style="left:90px;top:392px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:384px" data-s="0" data-d="100" data-a="left"><div style="font-size:42px;font-weight:800">Chấm điểm mô hình</div><div class="mo" style="font-size:26px">Thiếu khớp, quá khớp, kiểm tra chéo</div></div>
+  <div class="num" style="left:90px;top:522px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:514px" data-s="0" data-d="200" data-a="left"><div style="font-size:42px;font-weight:800">Hồi quy logistic và softmax</div><div class="mo" style="font-size:26px">Đoán một nhóm, đoán nhiều nhóm</div></div>
+  <div class="num" style="left:90px;top:652px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:644px" data-s="0" data-d="300" data-a="left"><div style="font-size:42px;font-weight:800">Đọc kết quả phân loại</div><div class="mo" style="font-size:26px">Ma trận nhầm lẫn, precision, recall, ROC; Naive Bayes</div></div>
+  <div class="card" style="left:1250px;top:262px;width:580px;height:330px" data-s="1" data-a="right">
+    <div class="lbl nhan">Nhắc lại</div>
+    <ul style="margin-top:14px"><li>Có giám sát: đoán số hoặc đoán nhóm</li><li>fit, predict, score</li><li>Chuẩn hóa và pipeline (Buổi 3)</li></ul>
+  </div>
+  <div class="note" style="left:1250px;top:640px;width:580px" data-s="2">Dữ liệu nhà và đường cong đa thức là <b>số liệu giả lập</b> để nhìn cho rõ. Phần phân loại dùng bộ ung thư vú có sẵn của sklearn.</div>
+</section>
+
+<section class="slide" data-part="Mở đầu" data-title="Đoán số hay đoán nhóm">
+  <div class="h">Hai kiểu bài toán có giám sát</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:420px" data-s="1" data-a="up"><div class="lbl nhan">Hồi quy: đoán một con số</div><div style="font-size:32px;line-height:1.6;margin-top:14px">Nhà 80 m² giá bao nhiêu?<br>Tháng sau bán bao nhiêu máy?<br>Khách này chi bao nhiêu tiền?</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:420px" data-s="2" data-a="up"><div class="lbl nhan">Phân loại: đoán một nhóm</div><div style="font-size:32px;line-height:1.6;margin-top:14px">Khối u này ác tính hay lành tính?<br>Thư này là rác hay không?<br>Khách này có rời bỏ dịch vụ không?</div></div>
+  <div class="abs" style="left:90px;top:760px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="3" data-a="up">Tên "hồi quy logistic" gây nhầm: nó <span class="nhan">dùng để phân loại</span>. Ta học cả hai kiểu hôm nay.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Hồi quy">
+  <div class="so">01</div>
+  <div class="ten">Hồi quy: đoán một con số</div>
+  <div class="phu">Kẻ một đường thẳng đi qua đám điểm sao cho "gần nhất có thể".</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy tuyến tính" data-title="Tìm đường thẳng tốt nhất">
+  <div class="h">Đường nào "tốt nhất"?<small>40 căn nhà (giả lập): diện tích và giá. Bấm: thử từng đường</small></div>
+  <div class="hh" data-hh="hoi-quy" style="left:90px;top:240px;width:1740px;height:720px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy tuyến tính" data-title="Phương trình và sai số">
+  <div class="h">Đường thẳng là một phương trình</div>
+  <div class="card" style="left:90px;top:260px;width:1740px;height:220px" data-s="1" data-a="up"><div class="lbl nhan">Mô hình</div><div style="font-size:56px;font-weight:800;margin-top:14px;font-family:var(--mono)">giá = a × diện tích + b</div></div>
+  <div class="card" style="left:90px;top:510px;width:840px;height:300px" data-s="2" data-a="up"><div class="lbl nhan">Hai con số máy tìm</div><div style="font-size:30px;line-height:1.55;margin-top:12px"><b>a</b> (hệ số góc): thêm 1 m² thì giá tăng bao nhiêu.<br><b>b</b> (điểm cắt): giá khi diện tích bằng 0.</div></div>
+  <div class="card" style="left:990px;top:510px;width:840px;height:300px" data-s="3" data-a="up"><div class="lbl nhan">"Tốt nhất" nghĩa là gì</div><div style="font-size:30px;line-height:1.55;margin-top:12px">Mỗi nhà có một <b>sai số</b> (đoạn đỏ). Bình phương rồi cộng lại, chọn a, b làm tổng <b>nhỏ nhất</b>. Gọi là bình phương tối thiểu.</div></div>
+  <div class="note" style="left:90px;top:850px;width:1740px" data-s="4">Bình phương để sai số âm và dương không triệt tiêu nhau, và phạt nặng những lần đoán lệch xa.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy tuyến tính" data-title="LinearRegression">
+  <div class="h">Làm theo: hồi quy tuyến tính bằng sklearn</div>
+  <div class="cell" style="left:90px;top:250px;width:1740px">
+    <div class="in"><i>[1]</i><pre class="py" data-sl="0 0 1 2 3 3 4 4 5 6" style="font-size:22px">
+      import numpy as np
+      from sklearn.linear_model import LinearRegression
+
+      rng = np.random.default_rng(1)
+      dien_tich = rng.uniform(30, 120, 40)                       # m²
+      gia = 0.06 * dien_tich + 0.5 + rng.normal(0, 0.35, 40)     # tỷ đồng (giả lập)
+      X = dien_tich.reshape(-1, 1)
+
+      mo = LinearRegression().fit(X, gia)
+      print(mo.coef_, mo.intercept_)
+      print(mo.predict([[80]]), round(mo.score(X, gia), 3))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:27px">[0.05741129] 0.6482606295652813
+[5.24116416] 0.972</div>
+  </div>
+  <div class="note" style="left:90px;top:790px;width:1740px" data-s="5"><span class="mono">coef_</span> = a ≈ 0,057 (thêm 1 m² tăng khoảng 57 triệu). <span class="mono">intercept_</span> = b ≈ 0,65. Nhà 80 m² đoán 5,24 tỷ. <span class="mono">score</span> trả R² = 0,972: mô hình giải thích 97% biến động của giá.</div>
+  <div class="note" style="left:90px;top:930px;width:1740px" data-s="6">Dữ liệu sinh với a = 0,06 và b = 0,5; máy tìm lại được 0,057 và 0,65 dù có nhiễu. Đây là số liệu giả lập.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy tuyến tính" data-title="Nhiều đặc trưng">
+  <div class="h">Nhiều đặc trưng: vẫn là một phép cộng<small>giá = a1 × diện tích + a2 × số phòng + b</small></div>
+  <div class="cell" style="left:90px;top:270px;width:1740px">
+    <div class="in"><i>[2]</i><pre class="py" data-sl="0 1 2 3 4 4" style="font-size:26px">
+      so_phong = rng.integers(1, 5, 40)
+      gia2 = 0.05 * dien_tich + 0.3 * so_phong + 0.2 + rng.normal(0, 0.3, 40)
+      X2 = np.c_[dien_tich, so_phong]                     # ghép 2 cột thành ma trận X
+
+      mo2 = LinearRegression().fit(X2, gia2)
+      print(mo2.coef_.round(3), round(mo2.intercept_, 3))
+      print(mo2.predict([[80, 3]]).round(2))
+    </pre></div>
+    <div class="out" data-s="5" style="font-size:27px">[0.048 0.355] 0.175
+[5.1]</div>
+  </div>
+  <div class="note" style="left:90px;top:730px;width:1740px" data-s="6">Mỗi đặc trưng một hệ số: thêm 1 m² cộng 48 triệu, thêm 1 phòng cộng 355 triệu. Nhà 80 m², 3 phòng đoán 5,1 tỷ. Đây vẫn là ma trận X (hàng = mẫu, cột = đặc trưng) của Buổi 1.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Gradient Descent" data-title="Gradient Descent là gì">
+  <div class="h">Máy tìm a, b thế nào? Gradient Descent<small>Công thức chi tiết để Buổi 6, hôm nay chỉ cần hình dung</small></div>
+  <div class="hh" data-hh="xuong-doi" style="left:90px;top:250px;width:1100px;height:700px"></div>
+  <i data-s="3"></i>
+  <div class="card" style="left:1250px;top:290px;width:580px;height:500px" data-s="1" data-a="right"><div class="lbl nhan">Ý tưởng</div><ul style="margin-top:12px"><li>Sai số như một thung lũng</li><li>Đứng ở đâu cũng nhìn <b>độ dốc</b>, bước xuống dốc</li><li>Độ dài mỗi bước là <b>learning rate</b></li><li>Lặp lại đến khi gần đáy</li></ul></div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy đa thức" data-title="Đường cong">
+  <div class="h">Dữ liệu cong thì đường thẳng chịu thua<small>Hồi quy đa thức: thêm x², x³... làm đặc trưng, rồi vẫn dùng hồi quy tuyến tính</small></div>
+  <div class="hh" data-hh="da-thuc" style="left:90px;top:260px;width:1740px;height:690px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · Hồi quy đa thức" data-title="Đa thức bằng code">
+  <div class="h">Làm theo: so điểm train và test theo bậc</div>
+  <div class="cell" style="left:90px;top:250px;width:1740px">
+    <div class="in"><i>[3]</i><pre class="py" data-sl="0 0 0 0 1 1 1 1 2 2 2 2 2" style="font-size:22px">
+      from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+      from sklearn.pipeline import make_pipeline
+      from sklearn.model_selection import train_test_split
+
+      rng = np.random.default_rng(3)
+      x = rng.uniform(0, 1, 30)
+      y = np.sin(2 * np.pi * x) + rng.normal(0, 0.25, 30)          # đường cong + nhiễu (giả lập)
+      x_hoc, x_thu, y_hoc, y_thu = train_test_split(x.reshape(-1, 1), y, test_size=0.5, random_state=0)
+
+      for bac in [1, 4, 15]:
+          mo = make_pipeline(PolynomialFeatures(bac), StandardScaler(), LinearRegression())
+          mo.fit(x_hoc, y_hoc)
+          print(bac, round(mo.score(x_hoc, y_hoc), 2), round(mo.score(x_thu, y_thu), 2))
+    </pre></div>
+    <div class="out" data-s="3" style="font-size:27px">1 0.42 0.47
+4 0.86 0.87
+15 0.93 -6.39</div>
+  </div>
+  <div class="note" style="left:90px;top:890px;width:1740px" data-s="4"><b>Bậc 15</b>: điểm train 0,93 rất đẹp nhưng điểm test −6,39, tệ hơn cả việc luôn đoán trung bình (R² âm). Mô hình học thuộc nhiễu của 15 điểm. Chỉ nhìn điểm train thì không bao giờ biết.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Chấm điểm mô hình">
+  <div class="so">02</div>
+  <div class="ten">Chấm điểm mô hình</div>
+  <div class="phu">Một lần chia train/test có đủ tin cậy không?</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Kiểm định mô hình" data-title="Kiểm tra chéo">
+  <div class="h">Kiểm tra chéo: chấm điểm nhiều lần<small>Một lần chia có thể may rủi; chia 5 cách khác nhau thì đáng tin hơn</small></div>
+  <div class="hh" data-hh="k-fold" style="left:90px;top:250px;width:1740px;height:640px"></div>
+  <i data-s="4"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · Kiểm định mô hình" data-title="cross_val_score">
+  <div class="h">Làm theo: <span class="mono">cross_val_score</span></div>
+  <div class="cell" style="left:90px;top:260px;width:1740px">
+    <div class="in"><i>[4]</i><pre class="py" data-sl="0 0 0 1 1 2 3 3" style="font-size:26px">
+      from sklearn.datasets import load_breast_cancer
+      from sklearn.linear_model import LogisticRegression
+      from sklearn.model_selection import cross_val_score
+
+      X_ung, y_ung = load_breast_cancer(return_X_y=True)
+      mo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+      diem = cross_val_score(mo, X_ung, y_ung, cv=5)
+      print(diem.round(3), diem.mean().round(3))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">[0.982 0.982 0.974 0.974 0.991] 0.981</div>
+  </div>
+  <div class="note" style="left:90px;top:690px;width:1740px" data-s="5">Năm điểm số, mỗi lần chấm một phần dữ liệu khác nhau: 0,974 đến 0,991, trung bình <b>0,981</b>. Mô hình ổn định. Pipeline được "học lại" từ đầu trong mỗi lần, nên không rò rỉ dữ liệu.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Kiểm định mô hình" data-title="Thiếu khớp và quá khớp">
+  <div class="h">Chọn độ phức tạp: đường cong kiểm định<small>Cùng dữ liệu đa thức, kiểm tra chéo 5 phần, bậc từ 1 đến 10</small></div>
+  <div class="hh" data-hh="duong-cong" style="left:90px;top:250px;width:1740px;height:700px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · Kiểm định mô hình" data-title="validation_curve">
+  <div class="h">Làm theo: tìm bậc hợp lý bằng code</div>
+  <div class="cell" style="left:90px;top:260px;width:1740px">
+    <div class="in"><i>[5]</i><pre class="py" data-sl="0 0 1 1 2" style="font-size:25px">
+      from sklearn.model_selection import validation_curve
+
+      mo = make_pipeline(PolynomialFeatures(), StandardScaler(), LinearRegression())
+      _, kt = validation_curve(mo, x.reshape(-1, 1), y, param_name="polynomialfeatures__degree",
+                               param_range=range(1, 11), cv=5, scoring="neg_mean_squared_error")
+      print((-kt.mean(axis=1)).round(3))
+    </pre></div>
+    <div class="out" data-s="3" style="font-size:26px">[0.345 0.357 0.09  0.092 0.078 0.089 0.11  0.092 0.096 0.1  ]</div>
+  </div>
+  <div class="note" style="left:90px;top:620px;width:1740px" data-s="4">Sai số giảm mạnh từ bậc 2 xuống bậc 3 (0,357 → 0,090), sau đó đi ngang. Nguyên tắc chọn: <b>mô hình đơn giản nhất mà sai số đã gần mức tốt nhất</b>, ở đây là bậc 3.</div>
+  <div class="note" style="left:90px;top:770px;width:1740px" data-s="5">Muốn thử nhiều tham số cùng lúc (bậc, learning rate, số láng giềng...) dùng <span class="mono">GridSearchCV</span>: cùng ý tưởng, tự thử mọi tổ hợp bằng kiểm tra chéo. Các buổi sau sẽ dùng.</div>
+</section>
+
+<section class="slide glow" data-title="Nghỉ 10 phút">
+  <div class="abs" style="left:90px;top:330px;font-size:140px;font-weight:800">Nghỉ 10 phút ☕</div>
+  <div class="abs mo" style="left:96px;top:540px;font-size:40px;width:1500px;line-height:1.45">Quay lại: <span class="nhan b">đoán nhóm</span> và đọc kết quả cho đúng.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Phân loại">
+  <div class="so">03</div>
+  <div class="ten">Hồi quy logistic: đoán một nhóm</div>
+  <div class="phu">Vẫn là phương trình đường thẳng, rồi uốn kết quả thành xác suất.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Logistic" data-title="Sigmoid">
+  <div class="h">Từ điểm số thành xác suất<small>Tính điểm z như hồi quy, rồi đưa qua hàm sigmoid</small></div>
+  <div class="hh" data-hh="sigmoid" style="left:90px;top:250px;width:1740px;height:700px"></div>
+  <i data-s="4"></i>
+</section>
+
+<section class="slide" data-part="Phần 3 · Logistic" data-title="LogisticRegression">
+  <div class="h">Làm theo: phân loại khối u<small>569 ca, 30 số đo từ ảnh tế bào; nhãn: ác tính hoặc lành tính</small></div>
+  <div class="cell" style="left:90px;top:290px;width:1740px">
+    <div class="in"><i>[6]</i><pre class="py" data-sl="0 0 1 2 3" style="font-size:26px">
+      X_tr, X_te, y_tr, y_te = train_test_split(X_ung, y_ung, test_size=0.3, random_state=42, stratify=y_ung)
+
+      mo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+      mo.fit(X_tr, y_tr)
+      print(mo.score(X_te, y_te))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">0.9883040935672515</div>
+  </div>
+  <div class="note" style="left:90px;top:640px;width:1740px" data-s="5">Đúng 98,8% trên 171 ca test chưa từng thấy. Nhưng "đúng bao nhiêu phần trăm" có đủ để tin không? Slide sau trả lời.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đánh giá phân loại" data-title="Accuracy chưa đủ">
+  <div class="h">Vì sao accuracy một mình chưa đủ</div>
+  <div class="card" style="left:90px;top:260px;width:1740px;height:300px" data-s="1" data-a="up"><div class="lbl nhan">Một bệnh hiếm: 1% dân số mắc</div><div style="font-size:34px;line-height:1.6;margin-top:12px">Mô hình lười chỉ cần đoán <b>"không ai mắc bệnh"</b> cho tất cả: đúng <b>99%</b>. Điểm cao tuyệt đối, nhưng không bắt được một bệnh nhân nào.</div></div>
+  <div class="card" style="left:90px;top:590px;width:840px;height:260px" data-s="2" data-a="up"><div class="lbl nhan">Cần nhìn hai loại sai riêng</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Báo oan (người khỏe bị báo bệnh) khác hẳn bỏ sót (người bệnh bị báo khỏe). Hậu quả khác nhau.</div></div>
+  <div class="card" style="left:990px;top:590px;width:840px;height:260px" data-s="3" data-a="up"><div class="lbl nhan">Công cụ</div><div style="font-size:30px;line-height:1.5;margin-top:12px"><b>Ma trận nhầm lẫn</b> cho thấy từng loại sai. <b>Precision</b> và <b>recall</b> đo từng loại.</div></div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đánh giá phân loại" data-title="Ma trận nhầm lẫn">
+  <div class="h">Ma trận nhầm lẫn của mô hình vừa học<small>171 ca test, kết quả thật</small></div>
+  <div class="hh" data-hh="nham-lan" style="left:90px;top:250px;width:1000px;height:640px"></div>
+  <i data-s="3"></i>
+  <div class="card" style="left:1130px;top:290px;width:700px;height:470px" data-s="3" data-a="right"><div class="lbl nhan">Hai chỉ số cần nhớ</div><ul style="margin-top:12px"><li><b>Precision</b> = đúng / số ca máy <b>báo</b> là nhóm đó. Hỏi: báo ra thì đáng tin cỡ nào?</li><li><b>Recall</b> = đúng / số ca <b>thật sự</b> thuộc nhóm đó. Hỏi: bỏ sót nhiều không?</li></ul></div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đánh giá phân loại" data-title="classification_report">
+  <div class="h">Làm theo: báo cáo đầy đủ trong hai dòng</div>
+  <div class="cell" style="left:90px;top:250px;width:1740px">
+    <div class="in"><i>[7]</i><pre class="py" data-sl="0 1 2 2" style="font-size:26px">
+      from sklearn.metrics import confusion_matrix, classification_report
+
+      y_du_doan = mo.predict(X_te)
+      print(confusion_matrix(y_te, y_du_doan))
+      print(classification_report(y_te, y_du_doan, target_names=["ác tính", "lành tính"]))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:24px">[[ 63   1]
+ [  1 106]]
+              precision    recall  f1-score   support
+
+     ác tính       0.98      0.98      0.98        64
+   lành tính       0.99      0.99      0.99       107
+
+    accuracy                           0.99       171
+   macro avg       0.99      0.99      0.99       171
+weighted avg       0.99      0.99      0.99       171</div>
+  </div>
+  <div class="note" style="left:90px;top:860px;width:1740px" data-s="5"><b>f1-score</b> là trung bình hài hòa của precision và recall: một số tóm tắt khi cần cân cả hai. <b>support</b> là số ca thật của mỗi nhóm.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Đánh giá phân loại" data-title="Ngưỡng và ROC">
+  <div class="h">Đổi ngưỡng thì cân bằng giữa bắt đúng và báo nhầm<small>Đường ROC của chính mô hình vừa học</small></div>
+  <div class="hh" data-hh="roc" style="left:90px;top:250px;width:1100px;height:700px"></div>
+  <i data-s="4"></i>
+  <div class="card" style="left:1250px;top:290px;width:580px;height:320px" data-s="1" data-a="right"><div class="lbl nhan">Cách đọc</div><ul style="margin-top:12px"><li>Mỗi điểm trên đường là <b>một ngưỡng</b></li><li>Càng gần góc trên trái càng tốt</li><li>Đường chéo = đoán mò</li></ul></div>
+  <div class="cell" style="left:1250px;top:650px;width:580px" data-s="4">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:18px">
+      from sklearn.metrics import roc_auc_score
+      xs = mo.predict_proba(X_te)[:, 1]
+      print(roc_auc_score(y_te, xs))
+    </pre></div>
+    <div class="out" style="font-size:24px">0.9981016355140186</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Softmax" data-title="Softmax">
+  <div class="h">Nhiều hơn hai nhóm: softmax<small>Ví dụ minh họa với ba loài hoa iris; điểm số z là số tự chọn để dễ nhìn</small></div>
+  <div class="hh" data-hh="softmax" style="left:90px;top:260px;width:1740px;height:520px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 3 · Softmax" data-title="Softmax bằng code">
+  <div class="h">Làm theo: hoa iris ba loài</div>
+  <div class="cell" style="left:90px;top:260px;width:1740px">
+    <div class="in"><i>[9]</i><pre class="py" data-sl="0 1 1 2 3 3" style="font-size:25px">
+      from sklearn.datasets import load_iris
+
+      X_ir, y_ir = load_iris(return_X_y=True)
+      Xi_tr, Xi_te, yi_tr, yi_te = train_test_split(X_ir, y_ir, test_size=0.3, random_state=42, stratify=y_ir)
+      mo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(Xi_tr, yi_tr)
+      print(mo.score(Xi_te, yi_te))
+      print(mo.predict_proba(Xi_te[:1]).round(3))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">0.9111111111111111
+[[0.    0.101 0.899]]</div>
+  </div>
+  <div class="note" style="left:90px;top:680px;width:1740px" data-s="5">Cùng một lệnh <span class="mono">LogisticRegression</span>: sklearn tự dùng softmax khi có ba nhóm trở lên. Với bông hoa đầu tiên của tập test: 0% setosa, 10,1% versicolor, <b>89,9% virginica</b> → đoán virginica.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Naive Bayes" data-title="Naive Bayes">
+  <div class="h">Naive Bayes: cách đoán nhóm khác<small>Bạn đã dùng GaussianNB ở Buổi 1; giờ nhìn vào bên trong và so sánh</small></div>
+  <div class="card" style="left:90px;top:270px;width:840px;height:420px" data-s="1" data-a="up"><div class="lbl nhan">Ý tưởng</div><div style="font-size:30px;line-height:1.6;margin-top:12px">Với mỗi nhóm, hỏi: "nếu thuộc nhóm này thì các số đo này có <b>hay gặp</b> không?" Nhóm nào hợp nhất thì chọn.<br>Tên "ngây thơ" vì giả định các cột <b>độc lập</b> với nhau: không hoàn toàn đúng nhưng chạy tốt và rất nhanh.</div></div>
+  <div class="cell" style="left:990px;top:270px;width:840px" data-s="2">
+    <div class="in"><i>[10]</i><pre class="py" style="font-size:20px">
+      from sklearn.naive_bayes import GaussianNB
+
+      nb = GaussianNB().fit(X_tr, y_tr)
+      print(nb.score(X_te, y_te))
+      print(roc_auc_score(y_te, nb.predict_proba(X_te)[:, 1]))
+    </pre></div>
+    <div class="out" data-s="3" style="font-size:25px">0.9473684210526315
+0.990070093457944</div>
+  </div>
+  <div class="note" style="left:990px;top:620px;width:840px" data-s="4">So với logistic (0,988 và 0,998): Naive Bayes kém hơn một chút nhưng chạy rất nhanh và cần ít dữ liệu. Thường dùng cho văn bản (lọc thư rác).</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Chọn mô hình và chỉ số">
+  <div class="h">Tóm tắt: bài toán nào, mô hình nào, chấm bằng gì</div>
+  <table class="tb" style="left:90px;top:250px;width:1740px;font-size:27px">
+    <tr><th>Bài toán</th><th>Mô hình</th><th>Chấm điểm bằng</th></tr>
+    <tr data-s="1"><td>Đoán con số, quan hệ thẳng</td><td class="mono">LinearRegression</td><td>R², sai số bình phương trung bình</td></tr>
+    <tr data-s="2"><td>Đoán con số, quan hệ cong</td><td class="mono">PolynomialFeatures + LinearRegression</td><td>Kiểm tra chéo để chọn bậc</td></tr>
+    <tr data-s="3"><td>Đoán 2 nhóm</td><td class="mono">LogisticRegression</td><td>Ma trận nhầm lẫn, precision, recall, ROC/AUC</td></tr>
+    <tr data-s="4"><td>Đoán nhiều nhóm</td><td class="mono">LogisticRegression (softmax)</td><td>Accuracy, classification_report</td></tr>
+    <tr data-s="5"><td>Văn bản, cần nhanh</td><td class="mono">GaussianNB / MultinomialNB</td><td>Như phân loại</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:900px;width:1740px" data-s="6">Luôn chấm trên dữ liệu mô hình <b>chưa từng thấy</b> (test hoặc kiểm tra chéo). Chọn mô hình đơn giản nhất mà điểm đã đủ tốt.</div>
+</section>
+
+<section class="slide" data-part="Thực hành" data-title="Lab">
+  <div class="h">Lab 25 phút<small>Notebook <span class="mono">b4_thuchanh.ipynb</span></small></div>
+  <ol class="steps" style="left:90px;top:290px;width:1740px">
+    <li class="on"><b>1</b>Bộ tiểu đường <span class="mono">load_diabetes()</span>: hồi quy tuyến tính, in R² trên train và test<small>Cho biết mô hình giải thích được bao nhiêu phần trăm biến động</small></li>
+    <li class="on"><b>2</b>Chạy <span class="mono">cross_val_score(..., cv=5)</span> cho bài trên<small>Năm điểm số có đều nhau không?</small></li>
+    <li class="on"><b>3</b>Bộ rượu vang (Buổi 3): logistic có pipeline chuẩn hóa, in <span class="mono">classification_report</span><small>Nhóm rượu nào dễ nhầm nhất?</small></li>
+    <li class="on"><b>4</b>So <span class="mono">LogisticRegression</span> và <span class="mono">GaussianNB</span> trên rượu vang bằng kiểm tra chéo<small>Viết nhận xét 2 câu</small></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết buổi 4">
+  <div class="h">Hôm nay học được gì</div>
+  <div class="card" style="left:90px;top:250px;width:550px;height:620px" data-s="0"><div class="lbl nhan">Hồi quy</div><ul style="margin-top:16px"><li>Đường thẳng, sai số bình phương nhỏ nhất</li><li>Gradient descent: bước xuống dốc, learning rate</li><li>Đa thức: bậc quá cao thì quá khớp</li></ul></div>
+  <div class="card" style="left:685px;top:250px;width:550px;height:620px" data-s="1"><div class="lbl py-xanh">Chấm điểm</div><ul style="margin-top:16px"><li>Thiếu khớp và quá khớp</li><li>Kiểm tra chéo: nhiều lần chấm</li><li>Accuracy chưa đủ: ma trận nhầm lẫn, precision, recall, ROC</li></ul></div>
+  <div class="card" style="left:1280px;top:250px;width:550px;height:620px" data-s="2"><div class="lbl xanh">Code</div><ul style="margin-top:16px"><li class="mono">LinearRegression</li><li class="mono">PolynomialFeatures</li><li class="mono">cross_val_score</li><li class="mono">LogisticRegression</li><li class="mono">classification_report</li><li class="mono">GaussianNB</li></ul></div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+  <div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b4_btvn_ho_ten.ipynb</span> · nộp trước Buổi 5</small></div>
+  <ol class="steps" style="left:90px;top:300px;width:1740px">
+    <li class="on"><b>1</b>Chạy lại toàn bộ code hôm nay, từ trên xuống, không lỗi</li>
+    <li class="on"><b>2</b>Đổi <span class="mono">test_size</span> và <span class="mono">random_state</span> ở ô [6], chạy 5 lần<small>Điểm số dao động trong khoảng nào? Vì sao kiểm tra chéo đáng tin hơn?</small></li>
+    <li class="on"><b>3</b>Viết 3 câu: trong bài chẩn đoán bệnh, bạn ưu tiên precision hay recall? Vì sao?</li>
+    <li class="on"><b>4</b>Thử thách: ở ô [3], thử bậc 2, 3, 8, 12. Điểm test thay đổi thế nào?</li>
+  </ol>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:270px">
+    <div class="lbl">Gõ vào chat</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 bài toán trong công việc của bạn: nên đo bằng precision hay recall?<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu Buổi 5.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:820px;font-size:32px;line-height:1.5"><span class="lbl nhan">Buổi sau</span><br>Chính quy hóa (Ridge, Lasso): <b>kìm mô hình quá khớp</b>.</div>
+</section>
+
+</div>
+<script src="b4_slide_files/du_lieu.js"></script>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/bieu_do.js"></script>
+<script src="b4_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

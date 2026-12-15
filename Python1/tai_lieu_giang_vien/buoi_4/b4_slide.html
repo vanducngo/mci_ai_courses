@@ -2,6 +2,8 @@
 <link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
 <style>/* riêng deck này */
 .o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
 .o.m{font-family:var(--mono)}
@@ -10,6 +12,14 @@
 .o.d{border-color:var(--do);background:#ef535018}
 .o.p{border-color:var(--py);background:#4b8bbe22}
 .t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
 .ex li{font-size:28px}
 </style>
 <body data-label="Python LV1 · Buổi 4 · GV: Văn Đức Ngọ">
@@ -298,7 +308,7 @@ print(ket_qua)
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Làm theo: định nghĩa rồi gọi">
 <div class="h">Làm theo: định nghĩa rồi gọi</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[20]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[21]</i><pre class="py" style="font-size:30.0px">
 def chao(ten):
     print(f"Xin chào {ten}!")
 
@@ -315,7 +325,7 @@ Xin chào Bình!</div>
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Làm theo: hàm trả về kết quả">
 <div class="h">Làm theo: hàm trả về kết quả</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[21]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:30.0px">
 def thanh_tien(don_gia, so_luong, giam_gia):
     return don_gia * so_luong * (1 - giam_gia / 100)
 
@@ -331,7 +341,7 @@ print(a, b, a + b)
 <section class="slide" data-part="Phần 2 · Hàm" data-title="print khác return">
 <div class="h">print khác return</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[22]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[23]</i><pre class="py" style="font-size:30.0px">
 def cong_print(x, y):
     print(x + y)
 
@@ -356,7 +366,7 @@ r = 5</div>
 <section class="slide" data-part="Phần 2 · Hàm" data-title="return kết thúc hàm ngay">
 <div class="h">return kết thúc hàm ngay</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[23]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
 def xep_loai(doanh_so):
     if doanh_so &gt;= 300:
         return "A"
@@ -375,7 +385,7 @@ print(xep_loai(350), xep_loai(220), xep_loai(90))
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Giá trị mặc định">
 <div class="h">Giá trị mặc định</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[25]</i><pre class="py" style="font-size:30.0px">
 def tinh_vat(tien, thue=8):
     return tien * thue / 100
 
@@ -393,7 +403,7 @@ print(tinh_vat(thue=5, tien=2000))
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Trả về nhiều giá trị">
 <div class="h">Trả về nhiều giá trị</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[25]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:30.0px">
 def thong_ke(ds):
     return sum(ds), max(ds), min(ds)
 
@@ -408,7 +418,7 @@ print(tong, cao, thap)
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Đoán xem: vì sao ra None?">
 <div class="h">Đoán xem: vì sao ra None?</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[26]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[27]</i><pre class="py" style="font-size:30.0px">
 def loi_nhuan(doanh_thu, chi_phi):
     ket_qua = doanh_thu - chi_phi
 
@@ -455,7 +465,7 @@ cac_don = [150_000, 350_000, 800_000]
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Lời giải bài 4 và 5">
 <div class="h">Lời giải bài 4 và 5</div>
   <div class="cell" style="left:90px;top:230px;width:855px">
-    <div class="in"><i>[29]</i><pre class="py" style="font-size:25.9px">
+    <div class="in"><i>[30]</i><pre class="py" style="font-size:25.9px">
 def ty_le_chuyen_doi(so_don, so_truy_cap):
     if so_truy_cap == 0:
         return 0
@@ -470,7 +480,7 @@ print(ty_le_chuyen_doi(0, 0))
 0</div>
   </div>
   <div class="cell" style="left:975px;top:230px;width:855px">
-    <div class="in"><i>[30]</i><pre class="py" style="font-size:23.9px">
+    <div class="in"><i>[31]</i><pre class="py" style="font-size:23.9px">
 cac_don = [150_000, 350_000, 800_000]
 def phi_ship(don_hang):
     if don_hang &gt;= 500_000:
@@ -511,7 +521,7 @@ sdt_tho = [
 <section class="slide" data-part="Phần 2 · Hàm" data-title="Lời giải bài 6">
 <div class="h">Lời giải bài 6</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[31]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[32]</i><pre class="py" style="font-size:30.0px">
 sdt_tho = ["0912 345 678", "+84-987.654.321", " 0352.433.233 "]
 def lam_sach_sdt(sdt):
     s = sdt.strip().replace(" ", "").replace(".", "").replace("-", "")
@@ -549,7 +559,7 @@ print([lam_sach_sdt(s) for s in sdt_tho])
 <section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Làm theo: biến cục bộ">
 <div class="h">Làm theo: biến cục bộ</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[34]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
 def cong_sau(so):
     them = 6
     return so + them
@@ -567,7 +577,7 @@ print(a)
 <section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Gán trong hàm không đổi biến ngoài">
 <div class="h">Gán trong hàm không đổi biến ngoài</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[35]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[37]</i><pre class="py" style="font-size:30.0px">
 thue = 8
 def doi_thue():
     thue = 10
@@ -608,7 +618,7 @@ cong_sau(5)
 <section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Đoán thứ tự in">
 <div class="h">Đoán thứ tự in</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[37]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[39]</i><pre class="py" style="font-size:30.0px">
 def buoc(ten):
     print("  đang ở trong hàm:", ten)
     return ten.upper()
@@ -658,7 +668,7 @@ print("3. quay lại, nhận", x)
 <section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Làm theo: hàm gọi hàm">
 <div class="h">Làm theo: hàm gọi hàm</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[40]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[42]</i><pre class="py" style="font-size:30.0px">
 def binh_phuong(x):
     return x * x
 
@@ -674,7 +684,7 @@ print(tong_binh_phuong(1, 2, 3))
 <section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Chia bài tính đơn hàng thành 3 hàm">
 <div class="h">Chia bài tính đơn hàng thành 3 hàm</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[41]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[43]</i><pre class="py" style="font-size:30.0px">
 def tien_hang(gia, sl):
     return gia * sl
 
@@ -709,7 +719,7 @@ Laptop: doanh thu 94,518, lãi 13,518, biên 14.3%</div></div>
 <section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Lời giải bài 7">
 <div class="h">Lời giải bài 7</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[43]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[45]</i><pre class="py" style="font-size:30.0px">
 def doanh_thu(gia, sl):
     return gia * sl
 
@@ -755,7 +765,7 @@ d = lambda num: num + 6
 <section class="slide" data-part="Phần 5 · Lambda" data-title="Làm theo: lambda">
 <div class="h">Làm theo: lambda</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[46]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
 def cong_sau(num):
     return num + 6
 
@@ -769,7 +779,7 @@ print(cong_sau(5), d(5))
 <section class="slide" data-part="Phần 5 · Lambda" data-title="sorted với key: xếp hạng">
 <div class="h">sorted với key: xếp hạng</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[47]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[50]</i><pre class="py" style="font-size:30.0px">
 sale = [
     {"ten": "Hương", "ds": 150},
     {"ten": "Bách", "ds": 220},
@@ -810,7 +820,7 @@ san_pham = [
 <section class="slide" data-part="Phần 5 · Lambda" data-title="Lời giải bài 8">
 <div class="h">Lời giải bài 8</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[52]</i><pre class="py" style="font-size:30.0px">
 san_pham = [("Laptop", 31506), ("Chuột", 250), ("Đồng hồ", 7190), ("Tablet", 12500)]
 thue = lambda tien: tien * 8 / 100
 print(thue(1000))
@@ -862,7 +872,7 @@ bang_sales = [
 <section class="slide" data-part="Dự án 1 · Hoa hồng" data-title="Lời giải P1">
 <div class="h">Lời giải P1</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[52]</i><pre class="py" style="font-size:28.7px">
+    <div class="in"><i>[56]</i><pre class="py" style="font-size:28.7px">
 def tinh_hoa_hong(doanh_thu):
     if doanh_thu &lt;= 100_000_000:
         hh = 0
@@ -887,7 +897,7 @@ print(tinh_hoa_hong(520_000_000))
 <section class="slide" data-part="Dự án 1 · Hoa hồng" data-title="Lời giải P2 và P3 (1/2)">
 <div class="h">Lời giải P2 và P3 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[53]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[57]</i><pre class="py" style="font-size:30.0px">
 for nv in bang_sales:
     hh = tinh_hoa_hong(nv["doanh_thu"])
     print(f"{nv['ten']:&lt;6} | {nv['doanh_thu']:&gt;12,} | {hh:&gt;12,}")
@@ -908,7 +918,7 @@ Phúc   |  120,000,000 |    2,000,000</div>
 <section class="slide" data-part="Dự án 1 · Hoa hồng" data-title="Lời giải P2 và P3 (2/2)">
 <div class="h">Lời giải P2 và P3 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[54]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[58]</i><pre class="py" style="font-size:30.0px">
 quy = sum([tinh_hoa_hong(nv["doanh_thu"]) for nv in bang_sales])
 print(f"Tổng quỹ: {quy:,}")
 top3 = sorted(bang_sales, key=lambda nv: nv["doanh_thu"], reverse=True)[:3]
@@ -967,7 +977,7 @@ None
 <section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Lời giải Q1">
 <div class="h">Lời giải Q1</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[57]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[61]</i><pre class="py" style="font-size:30.0px">
 def doc_don(dong):
     phan = dong.strip().split("|")
     if len(phan) != 5:
@@ -991,7 +1001,7 @@ None</div>
 <section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Lời giải Q2">
 <div class="h">Lời giải Q2</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[58]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[62]</i><pre class="py" style="font-size:30.0px">
 def tinh_tien(don):
     return don["don_gia"] * don["so_luong"] * (100 - don["giam"]) / 100
 
@@ -1021,7 +1031,7 @@ Doanh thu : 70,140.6 nghìn đồng
 <section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Lời giải Q3">
 <div class="h">Lời giải Q3</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[60]</i><pre class="py" style="font-size:28.5px">
+    <div class="in"><i>[64]</i><pre class="py" style="font-size:28.5px">
 def xu_ly(du_lieu):
     hop_le = []
     loi = []
@@ -1046,7 +1056,7 @@ print(loi)
 <section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Lời giải Q4">
 <div class="h">Lời giải Q4</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[61]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[65]</i><pre class="py" style="font-size:30.0px">
 def in_bao_cao(hop_le, loi):
     theo_nganh = {}
     for don in hop_le:

@@ -2,6 +2,8 @@
 <link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
 <style>/* riêng deck này */
 .o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
 .o.m{font-family:var(--mono)}
@@ -10,6 +12,14 @@
 .o.d{border-color:var(--do);background:#ef535018}
 .o.p{border-color:var(--py);background:#4b8bbe22}
 .t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
 .ex li{font-size:28px}
 </style>
 <body data-label="Python LV1 · Buổi 3 · GV: Văn Đức Ngọ">
@@ -295,7 +305,7 @@ Còn lại: 4</div>
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="tuple: danh sách khóa cứng">
 <div class="h">tuple: danh sách khóa cứng</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[17]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[18]</i><pre class="py" style="font-size:30.0px">
 san_pham = ("SP01", "Laptop", 31506)
 print(san_pham[1])
 ma, ten, gia = san_pham
@@ -328,7 +338,7 @@ SP01 Laptop 31506</div>
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Làm theo: set">
 <div class="h">Làm theo: set</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[19]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[20]</i><pre class="py" style="font-size:30.0px">
 khach_t11 = {"An", "Bình", "Cúc", "An", "Bình"}
 khach_t12 = {"Bình", "Dũng", "Cúc", "Hà"}
 print(len(khach_t11))
@@ -371,7 +381,7 @@ Số khách: 4
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Lời giải bài 3">
 <div class="h">Lời giải bài 3</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[21]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:30.0px">
 ma_khach = ["KH03", "KH01", "KH03", "KH02", "KH01", "KH03", "KH05"]
 khach_duy_nhat = set(ma_khach)
 print("Số đơn:", len(ma_khach))
@@ -410,7 +420,7 @@ Số khách: 4
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Làm theo: xem, sửa, thêm, xóa">
 <div class="h">Làm theo: xem, sửa, thêm, xóa<small>Khóa không có → KeyError · .get(khóa, mặc_định) không bao giờ lỗi</small></div>
   <div class="cell" style="left:90px;top:250px;width:1740px">
-    <div class="in"><i>[23]</i><pre class="py" style="font-size:29.9px">
+    <div class="in"><i>[25]</i><pre class="py" style="font-size:29.9px">
 nhan_vien = {"ma": "NV01", "ten": "Lê Văn Bảo", "phong": "Marketing", "luong": 10_000_000}
 print(nhan_vien["phong"])
 nhan_vien["luong"] = 12_000_000        # sửa
@@ -428,7 +438,7 @@ chưa có</div>
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Làm theo: keys, values, items">
 <div class="h">Làm theo: keys, values, items</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:30.0px">
 ton_kho = {"Laptop": 12, "Tablet": 0, "Đồng hồ": 25}
 print(list(ton_kho.keys()))
 print(list(ton_kho.values()))
@@ -489,7 +499,7 @@ gio = ["Laptop", "Chuột", "Balo"]
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Lời giải bài 4 và 5 (1/2)">
 <div class="h">Lời giải bài 4 và 5 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[27]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[29]</i><pre class="py" style="font-size:30.0px">
 nv = {"ho_ten": "Trần Thu Hà", "phong_ban": "Kế toán", "luong": 11_000_000}
 print(nv["phong_ban"])
 nv["luong"] += 2_000_000
@@ -504,7 +514,7 @@ Thu nhập tháng: 14,500,000</div>
 <section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Lời giải bài 4 và 5 (2/2)">
 <div class="h">Lời giải bài 4 và 5 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[28]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[30]</i><pre class="py" style="font-size:30.0px">
 bang_gia = {"Laptop": 31506, "Chuột": 250, "Tai nghe": 450}
 gio = ["Laptop", "Chuột", "Balo"]
 bang_gia["Balo"] = 450
@@ -552,7 +562,7 @@ print(tong)
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Làm theo: duyệt list">
 <div class="h">Làm theo: duyệt list</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[31]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[34]</i><pre class="py" style="font-size:30.0px">
 don = [120, 450, 80]
 for gia_tri in don:
     print("Đơn:", gia_tri)
@@ -570,7 +580,7 @@ Hết danh sách</div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Mẫu 1: cộng dồn">
 <div class="h">Mẫu 1: cộng dồn</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[32]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[35]</i><pre class="py" style="font-size:30.0px">
 don = [120, 450, 80, 250, 600]
 tong = 0
 for gia_tri in don:
@@ -591,7 +601,7 @@ Tổng cuối: 1500</div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Mẫu 2: lọc">
 <div class="h">Mẫu 2: lọc</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[33]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
 don = [120, 450, 80, 250, 600]
 don_lon = []
 for gia_tri in don:
@@ -609,7 +619,7 @@ Số đơn lớn: 2</div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Duyệt dict bằng .items()">
 <div class="h">Duyệt dict bằng .items()</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[34]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[37]</i><pre class="py" style="font-size:30.0px">
 ton_kho = {"Laptop": 12, "Tablet": 0, "Đồng hồ": 3}
 for san_pham, so_luong in ton_kho.items():
     if so_luong == 0:
@@ -628,7 +638,7 @@ Tablet -&gt; HẾT HÀNG
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="for lồng nhau">
 <div class="h">for lồng nhau</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[35]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[38]</i><pre class="py" style="font-size:30.0px">
 for thang in ["T1", "T2"]:
     for kenh in ["Online", "Cửa hàng"]:
         print("Báo cáo", thang, "-", kenh)
@@ -644,7 +654,7 @@ Báo cáo T2 - Cửa hàng</div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Đoán xem: vì sao tổng ra sai?">
 <div class="h">Đoán xem: vì sao tổng ra sai?</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[39]</i><pre class="py" style="font-size:30.0px">
 don = [100, 200, 300]
 for gia_tri in don:
     tong = 0
@@ -697,7 +707,7 @@ Thấp nhất: 198</div></div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Lời giải bài 6 và 7 (1/2)">
 <div class="h">Lời giải bài 6 và 7 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[39]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[42]</i><pre class="py" style="font-size:30.0px">
 danh_sach_don = [120000, 450000, 80000, 250000, 600000]
 tong_tien = 0
 for don in danh_sach_don:
@@ -715,7 +725,7 @@ Tổng doanh thu ca sáng: 1,500,000</div>
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Lời giải bài 6 và 7 (2/2)">
 <div class="h">Lời giải bài 6 và 7 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[40]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[43]</i><pre class="py" style="font-size:30.0px">
 doanh_thu_ngay = [320, 510, 275, 640, 198, 455]
 cao_nhat = doanh_thu_ngay[0]
 thap_nhat = doanh_thu_ngay[0]
@@ -756,7 +766,7 @@ kenh_don = [
 <section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Lời giải bài 8">
 <div class="h">Lời giải bài 8</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[42]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[45]</i><pre class="py" style="font-size:30.0px">
 kenh_don = ["Online", "online ", "Cửa hàng", "ONLINE", "cửa hàng", "Online"]
 dem = {}
 for kenh in kenh_don:
@@ -792,7 +802,7 @@ print(dem)
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Làm theo: range">
 <div class="h">Làm theo: range</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[45]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
 print(list(range(5)))
 print(list(range(1, 6)))
 print(list(range(0, 21, 5)))
@@ -813,7 +823,7 @@ for thang in range(1, 4):
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Làm theo: enumerate">
 <div class="h">Làm theo: enumerate</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[46]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[50]</i><pre class="py" style="font-size:30.0px">
 nhan_vien = ["Hương", "Bách", "Linh"]
 for stt, ten in enumerate(nhan_vien, start=1):
     print(f"{stt}. {ten}")
@@ -846,7 +856,7 @@ for stt, ten in enumerate(nhan_vien, start=1):
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Làm theo: zip">
 <div class="h">Làm theo: zip</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[48]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[52]</i><pre class="py" style="font-size:30.0px">
 nhan_vien = ["Hương", "Bách", "Linh", "Đan"]
 doanh_so = [150, 220, 180]
 for ten, ds in zip(nhan_vien, doanh_so):
@@ -863,7 +873,7 @@ Linh: 180 triệu</div>
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Làm theo: sorted">
 <div class="h">Làm theo: sorted</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[53]</i><pre class="py" style="font-size:30.0px">
 diem = [75, 90, 60, 85, 95]
 print(sorted(diem))
 print(sorted(diem, reverse=True))
@@ -878,7 +888,7 @@ print(diem)
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Làm theo: pass">
 <div class="h">Làm theo: pass</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[50]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[54]</i><pre class="py" style="font-size:30.0px">
 don = [120, -5, 80]
 for gia_tri in don:
     if gia_tri &lt; 0:
@@ -937,7 +947,7 @@ hoa_hong = [15_000_000, 20_000_000, 12_000_000]
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Lời giải bài 9 và 10 (1/2)">
 <div class="h">Lời giải bài 9 và 10 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[53]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[57]</i><pre class="py" style="font-size:30.0px">
 top_sale = ["Nguyễn Văn An", "Trần Thị Bích", "Lê Văn Cường"]
 hoa_hong = [15_000_000, 20_000_000, 12_000_000]
 for stt, (ten, tien) in enumerate(zip(top_sale, hoa_hong), start=1):
@@ -952,7 +962,7 @@ for stt, (ten, tien) in enumerate(zip(top_sale, hoa_hong), start=1):
 <section class="slide" data-part="Phần 3 · range, enumerate, zip, sorted, pass" data-title="Lời giải bài 9 và 10 (2/2)">
 <div class="h">Lời giải bài 9 và 10 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[54]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[58]</i><pre class="py" style="font-size:30.0px">
 for i in range(1, 11):
     print(f"7 x {i} = {7 * i}")
 </pre></div>
@@ -1005,7 +1015,7 @@ for i in range(1, 11):
 <section class="slide" data-part="Phần 4 · Vòng lặp while" data-title="Làm theo: đếm đến 5">
 <div class="h">Làm theo: đếm đến 5</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[58]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[63]</i><pre class="py" style="font-size:30.0px">
 i = 1
 while i &lt;= 5:
     print("Lần", i)
@@ -1023,7 +1033,7 @@ Lần 5</div>
 <section class="slide" data-part="Phần 4 · Vòng lặp while" data-title="Làm theo: bao lâu đủ tiền">
 <div class="h">Làm theo: bao lâu đủ tiền</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[59]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[64]</i><pre class="py" style="font-size:30.0px">
 muc_tieu = 20
 moi_thang = 3
 da_co = 0
@@ -1040,7 +1050,7 @@ print(f"Sau {so_thang} tháng có {da_co} triệu")
 <section class="slide" data-part="Phần 4 · Vòng lặp while" data-title="break và continue">
 <div class="h">break và continue</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[60]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[65]</i><pre class="py" style="font-size:30.0px">
 don = [120, -1, 300, 0, 500]
 for gia_tri in don:
     if gia_tri == -1:
@@ -1105,7 +1115,7 @@ Cần 7 năm</div></div>
 <section class="slide" data-part="Phần 4 · Vòng lặp while" data-title="Lời giải bài 11 và 12">
 <div class="h">Lời giải bài 11 và 12</div>
   <div class="cell" style="left:90px;top:230px;width:855px">
-    <div class="in"><i>[63]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[68]</i><pre class="py" style="font-size:30.0px">
 ngan_sach = 25_000_000
 chi_phi_ngay = 3_000_000
 so_ngay = 0
@@ -1119,7 +1129,7 @@ print(f"Còn dư: {ngan_sach:,} VNĐ")
 Còn dư: 1,000,000 VNĐ</div>
   </div>
   <div class="cell" style="left:975px;top:230px;width:855px">
-    <div class="in"><i>[64]</i><pre class="py" style="font-size:29.0px">
+    <div class="in"><i>[69]</i><pre class="py" style="font-size:29.0px">
 so_du = 100
 nam = 0
 while so_du &lt; 150:
@@ -1163,7 +1173,7 @@ don_hang = [
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải L1 và L2">
 <div class="h">Lời giải L1 và L2</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[65]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[71]</i><pre class="py" style="font-size:30.0px">
 tong = 0
 for ma, nganh, kenh, nhom, tien in don_hang:
     tong += tien
@@ -1186,7 +1196,7 @@ Cửa hàng: 9,474.7</div>
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải L3 và L4 (1/2)">
 <div class="h">Lời giải L3 và L4 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[66]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[72]</i><pre class="py" style="font-size:30.0px">
 so_don = {}
 for ma, nganh, kenh, nhom, tien in don_hang:
     so_don[nganh] = so_don.get(nganh, 0) + 1
@@ -1199,7 +1209,7 @@ print(so_don)
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải L3 và L4 (2/2)">
 <div class="h">Lời giải L3 và L4 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[67]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[73]</i><pre class="py" style="font-size:30.0px">
 don_lon = []
 for ma, nganh, kenh, nhom, tien in don_hang:
     if tien &gt;= 20000:
@@ -1213,7 +1223,7 @@ print(don_lon)
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải L5 và L6 (1/2)">
 <div class="h">Lời giải L5 và L6 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[68]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[74]</i><pre class="py" style="font-size:30.0px">
 lon_nhat = don_hang[0]
 for don in don_hang:
     if don[4] &gt; lon_nhat[4]:
@@ -1227,7 +1237,7 @@ print(f"{lon_nhat[0]} - {lon_nhat[1]} - {lon_nhat[4]:,.1f}")
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải L5 và L6 (2/2)">
 <div class="h">Lời giải L5 và L6 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[69]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[75]</i><pre class="py" style="font-size:30.0px">
 dt_nganh = {}
 for ma, nganh, kenh, nhom, tien in don_hang:
     dt_nganh[nganh] = dt_nganh.get(nganh, 0) + tien

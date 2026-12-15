@@ -1,31 +1,5 @@
-/* Hoạt hình giải thích khái niệm. Nạp TRƯỚC engine.js.
-   <div class="hh" data-hh="tên" style="left;top;width;height"></div>
-   Mỗi hoạt hình là một hàm dựng SVG và trả về ve(bước). Engine phát sự kiện 'buoc' mỗi lần bấm;
-   chuyển động do CSS transition lo, nên bấm lùi cũng chạy ngược, còn ?still=1 và ?pdf hiện thẳng trạng thái cuối.
-   Số buổi bấm của slide lấy từ data-s trong HTML (chú thích hoặc <i data-s="n"></i>). */
-(() => {
-  const NS = 'http://www.w3.org/2000/svg';
-  const VANG = '#eda900', XANH = '#2f7fc1', DO = '#e5533d', LUC = '#1f9d6b';
-  const tinh = () => /[?&](still|pdf)\b/.test(location.search);
-
-  function tao(tag, a = {}, cha) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]);
-    cha && cha.appendChild(e);
-    return e;
-  }
-  const g = (cha, a) => tao('g', a, cha);
-  const chu = (cha, x, y, t, a = {}) => tao('text', { x, y, text: t, 'text-anchor': 'middle', 'font-size': 26, style: 'fill:var(--chu)', ...a }, cha);
-  const hop = (cha, x, y, w, h, a = {}) => tao('rect', { x, y, width: w, height: h, rx: 16, style: 'fill:var(--the);stroke:var(--mo);stroke-width:2', ...a }, cha);
-  // đặt vị trí / độ mờ, có thể trễ (ms)
-  function dat(e, { x = 0, y = 0, s = 1, r = 0, o = 1, tre = 0 }) {
-    e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
-    e.style.opacity = o;
-    e.style.transitionDelay = tre + 'ms';
-  }
-  // số ngẫu nhiên lặp lại được, để lần nào mở cũng giống nhau
-  const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
+/* Hoạt hình riêng của Buổi 1. Khung dùng chung: _chung/slide_engine/hoat_hinh.js */
+HOAT_HINH(({ tao, g, chu, hop, dat, rng, tinh, VANG, XANH, DO, LUC }) => {
   function thu(cha, chuThu, w = 420) {
     const n = g(cha);
     hop(n, -w / 2, -36, w, 72, { rx: 12 });
@@ -34,7 +8,7 @@
     return n;
   }
 
-  const HH = {
+  return {
     /* 1. Luật viết tay: thư lách luật vẫn lọt */
     'thu-rac'(svg, w, h) {
       hop(svg, w / 2 - 210, 270, 420, 110, { style: 'fill:#ffd43b2e;stroke:#e0a000;stroke-width:4' });
@@ -355,19 +329,4 @@
       };
     }
   };
-
-  document.querySelectorAll('.hh').forEach(el => {
-    const w = parseFloat(el.style.width), h = parseFloat(el.style.height);
-    const svg = tao('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, el);
-    el._ve = HH[el.dataset.hh](svg, w, h, el);
-    el._ve(0);
-  });
-  document.addEventListener('buoc', e => e.detail.slide.querySelectorAll('.hh').forEach(el => el._ve(e.detail.st)));
-
-  // phím B: đổi nền sáng / tối
-  addEventListener('keydown', e => {
-    if (e.key !== 'b' && e.key !== 'B') return;
-    const sang = document.documentElement.classList.toggle('sang');
-    localStorage.setItem('nen', sang ? 'sang' : 'toi');
-  });
-})();
+});

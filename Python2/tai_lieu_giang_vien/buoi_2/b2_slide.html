@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV2 · Buổi 2 · EDA, khám phá dữ liệu</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>
+/* riêng deck này */
+.ve{position:absolute}
+.ve svg{display:block;font-family:BVP,system-ui,sans-serif;overflow:visible}
+.chev{position:absolute;height:150px;width:370px;display:flex;align-items:center;justify-content:center;padding-left:40px;font-size:30px;font-weight:800;text-align:center;line-height:1.2;
+  clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,14% 50%)}
+.vong{position:absolute;border-radius:24px;padding:26px 34px}
+.vong b{display:block;font-size:44px;font-weight:800}
+.vong span{display:block;font-size:25px;margin-top:6px;line-height:1.4;max-width:400px}
+.o{position:absolute;border:2px solid #ffffff55;background:#4b8bbe2e}
+html.sang .ve svg [fill="#14151c"]{fill:#fff}
+html.sang .ve svg [stroke="#ffffff1f"]{stroke:#1c203333}
+html.sang .ve svg [stroke="#ffffff12"]{stroke:#1c203317}
+html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
+</style>
+<body data-label="Python LV2 · Buổi 2 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 2 · EDA">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV2 · Buổi 2</div>
+  <div class="abs" style="left:86px;top:292px;font-size:96px;font-weight:800;line-height:1.08;width:1000px">EDA: khám phá dữ liệu</div>
+  <div class="abs mo" style="left:90px;top:540px;width:900px;font-size:34px;line-height:1.4">Nhìn, đo và vẽ dữ liệu trước khi đưa cho máy học</div>
+  <div class="abs mo" style="left:90px;top:790px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell chon" style="left:1100px;top:280px;width:730px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:26px">
+      df["Total_Amount_k"].describe().round(1)
+    </pre></div>
+    <div class="out" style="font-size:24px">count    5000.0
+mean    38117.4
+50%     18300.3
+max    647824.0</div>
+  </div>
+  <div class="abs mo" style="left:1120px;top:620px;font-size:28px;width:710px;line-height:1.45">Trung bình <b class="nhan">38.117</b> nhưng trung vị chỉ <b class="nhan">18.300</b>. Vì sao lệch nhau gấp đôi? Hết buổi, bạn tự trả lời được.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+  <div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:262px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:254px" data-s="0" data-a="left"><div style="font-size:42px;font-weight:800">Các loại dữ liệu</div><div class="mo" style="font-size:26px">Số hay nhóm, liên tục hay rời rạc</div></div>
+  <div class="num" style="left:90px;top:392px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:384px" data-s="0" data-d="100" data-a="left"><div style="font-size:42px;font-weight:800">Thống kê mô tả</div><div class="mo" style="font-size:26px">Trung bình, trung vị, độ lệch chuẩn, phân phối, boxplot</div></div>
+  <div class="num" style="left:90px;top:522px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:514px" data-s="0" data-d="200" data-a="left"><div style="font-size:42px;font-weight:800">Dữ liệu phân loại</div><div class="mo" style="font-size:26px">Biểu đồ cột, bảng chéo</div></div>
+  <div class="num" style="left:90px;top:652px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:644px" data-s="0" data-d="300" data-a="left"><div style="font-size:42px;font-weight:800">Quan hệ giữa các biến</div><div class="mo" style="font-size:26px">Tương quan, so sánh theo nhóm</div></div>
+  <div class="num" style="left:90px;top:782px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:774px" data-s="0" data-d="400" data-a="left"><div style="font-size:42px;font-weight:800">Vẽ bằng matplotlib và seaborn</div><div class="mo" style="font-size:26px">Figure, Axes, hai cách vẽ</div></div>
+  <div class="card" style="left:1250px;top:262px;width:580px;height:330px" data-s="1" data-a="right">
+    <div class="lbl nhan">Dữ liệu cả buổi</div>
+    <ul style="margin-top:14px"><li>SmartTech, 5.000 đơn hàng 2024</li><li>Bạn đã dùng ở LV1</li><li>Đơn vị tiền: nghìn đồng</li></ul>
+  </div>
+  <div class="note" style="left:1250px;top:640px;width:580px" data-s="2">Hôm nay chưa chia train/test. Mục tiêu: <b>nhìn ra</b> dữ liệu đang kể chuyện gì.</div>
+</section>
+
+<section class="slide" data-part="Mở đầu" data-title="EDA là gì">
+  <div class="h">EDA: hiểu dữ liệu trước khi đưa cho máy<small>Exploratory Data Analysis</small></div>
+  <div class="card" style="left:90px;top:260px;width:560px;height:280px" data-s="1" data-a="up"><div class="lbl nhan">Dữ liệu có gì?</div><div style="font-size:30px;line-height:1.5;margin-top:14px">Cột nào là số, cột nào là nhóm. Có ô trống không.</div></div>
+  <div class="card" style="left:680px;top:260px;width:560px;height:280px" data-s="2" data-a="up"><div class="lbl nhan">Hình dáng ra sao?</div><div style="font-size:30px;line-height:1.5;margin-top:14px">Giá trị tập trung ở đâu, trải rộng cỡ nào, có giá trị lạ không.</div></div>
+  <div class="card" style="left:1270px;top:260px;width:560px;height:280px" data-s="3" data-a="up"><div class="lbl nhan">Các cột liên quan thế nào?</div><div style="font-size:30px;line-height:1.5;margin-top:14px">Cột nào đi cùng nhau, nhóm nào khác nhóm nào.</div></div>
+  <div class="abs" style="left:90px;top:700px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="4" data-a="up">Mô hình tốt bắt đầu từ <span class="nhan">người hiểu dữ liệu</span>. Bỏ qua EDA là cách nhanh nhất để làm ra mô hình sai mà không biết.</div>
+</section>
+
+<section class="slide" data-part="Mở đầu" data-title="Chuẩn bị và đọc dữ liệu">
+  <div class="h">Chuẩn bị và đọc dữ liệu</div>
+  <div class="term" style="left:90px;top:250px;width:1740px;height:140px"><div class="tbar">VS Code · Terminal</div>
+<pre><span class="ps">PS C:\Users\hocvien&gt;</span> <span class="cmd">python -m pip install seaborn</span></pre></div>
+  <div class="cell" style="left:90px;top:410px;width:1740px" data-s="1">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:27px">
+      import pandas as pd
+      import seaborn as sns
+      import matplotlib.pyplot as plt
+
+      df = pd.read_csv("smarttech_sales.csv")
+      df[["Order_ID", "Category", "Price_k", "Quantity", "Channel", "Total_Amount_k"]].head()
+    </pre></div>
+    <div class="out" data-s="2" style="font-size:24px">   Order_ID    Category  Price_k  Quantity   Channel  Total_Amount_k
+0  ORD00001      Laptop    31506         1    Online         31506.0
+1  ORD00002     Đồng hồ     7190         1  Cửa hàng          6830.5
+2  ORD00003    Phụ kiện      629         3    Online          1887.0
+3  ORD00004    Phụ kiện     1192         2    Online          2264.8
+4  ORD00005  Điện thoại     9797         1    Online          9307.2</div>
+  </div>
+  <div class="note" style="left:90px;top:930px;width:1740px" data-s="3">Đặt file <span class="mono">smarttech_sales.csv</span> cùng thư mục với notebook. 5.000 dòng, 10 cột.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Các loại dữ liệu">
+  <div class="so">01</div>
+  <div class="ten">Các loại dữ liệu</div>
+  <div class="phu">Cột là số hay là nhóm? Câu trả lời quyết định bạn được tính gì và vẽ gì.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Loại dữ liệu" data-title="Xếp cột vào đúng hộp">
+  <div class="h">Xếp cột của SmartTech vào đúng hộp<small>Bấm lần lượt: từng cột bay vào hộp của nó</small></div>
+  <div class="hh" data-hh="loai-du-lieu" style="left:90px;top:240px;width:1740px;height:740px"></div>
+  <i data-s="6"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · Loại dữ liệu" data-title="Xem kiểu dữ liệu bằng Python">
+  <div class="h">Python cho bạn biết kiểu từng cột</div>
+  <div class="cell" style="left:90px;top:250px;width:1000px">
+    <div class="in"><i>[2]</i><pre class="py" style="font-size:28px">
+      df.info()
+    </pre></div>
+    <div class="out" style="font-size:22px;line-height:1.35">RangeIndex: 5000 entries, 0 to 4999
+Data columns (total 10 columns):
+ #   Column            Non-Null Count  Dtype
+ 0   Order_ID          5000 non-null   str
+ 1   Order_Date        5000 non-null   str
+ 2   Category          5000 non-null   str
+ 3   Price_k           5000 non-null   int64
+ 4   Quantity          5000 non-null   int64
+ 5   Discount_Pct      5000 non-null   int64
+ 6   Channel           5000 non-null   str
+ 7   Customer_Segment  5000 non-null   str
+ 8   Total_Amount_k    5000 non-null   float64
+ 9   Month             5000 non-null   str</div>
+  </div>
+  <div class="card" style="left:1150px;top:250px;width:680px;height:240px" data-s="1" data-a="right"><div class="lbl nhan">Đọc cột Non-Null</div><div style="font-size:28px;line-height:1.5;margin-top:10px">5000 non-null = không ô nào trống. Cột nào ít hơn 5000 là có dữ liệu thiếu.</div></div>
+  <div class="card" style="left:1150px;top:520px;width:680px;height:250px" data-s="2" data-a="right"><div class="lbl nhan">Đọc cột Dtype</div><div style="font-size:28px;line-height:1.5;margin-top:10px"><b>int64, float64</b>: số. <b>str</b> (máy bạn có thể hiện <b>object</b>): chữ, tức nhóm hoặc mã.</div></div>
+  <div class="note" style="left:1150px;top:800px;width:680px" data-s="3">Chữ <span class="mono">Order_Date</span> còn là chữ, chưa là ngày. Buổi 3 ta đổi.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Thống kê mô tả">
+  <div class="so">02</div>
+  <div class="ten">Thống kê mô tả</div>
+  <div class="phu">Một con số đại diện cho cả cột: nó ở đâu, nó trải rộng cỡ nào.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thống kê mô tả" data-title="Trung bình, trung vị, yếu vị">
+  <div class="h">Một con số đại diện: chọn con số nào?<small>Sáu đơn hàng: 7, 3, 4, 1, 7, 6</small></div>
+  <div class="hh" data-hh="trung-binh" style="left:90px;top:240px;width:1740px;height:620px"></div>
+  <i data-s="4"></i>
+  <div class="note" style="left:90px;top:890px;width:1740px" data-s="4"><b>Trung bình</b>: cộng hết rồi chia. <b>Trung vị</b>: xếp hàng, lấy người đứng giữa. <b>Yếu vị</b>: giá trị gặp nhiều nhất.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thống kê mô tả" data-title="Ngoại lai kéo trung bình">
+  <div class="h">Một đơn hàng cực lớn xuất hiện<small>Ai bị kéo đi? Ai đứng yên?</small></div>
+  <div class="hh" data-hh="ngoai-lai" style="left:90px;top:240px;width:1740px;height:600px"></div>
+  <i data-s="2"></i>
+  <div class="note" style="left:90px;top:870px;width:1740px" data-s="2">Dữ liệu có <b>ngoại lai</b> (giá trị cực lớn hoặc cực nhỏ): <b>trung vị</b> bền hơn trung bình. Đó là lý do SmartTech báo trung vị.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thống kê mô tả" data-title="Độ lệch chuẩn">
+  <div class="h">Độ lệch chuẩn: dữ liệu trải rộng cỡ nào<small>Hai lớp cùng điểm trung bình 50, nhưng không giống nhau</small></div>
+  <div class="hh" data-hh="do-lech-chuan" style="left:90px;top:250px;width:1740px;height:640px"></div>
+  <i data-s="1"></i>
+  <div class="note" style="left:90px;top:910px;width:1740px" data-s="1"><b>Độ lệch chuẩn</b> = các giá trị thường cách trung bình bao xa. Nhỏ: đồng đều. Lớn: chênh lệch.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thống kê mô tả" data-title="describe() tính hết một lần">
+  <div class="h">Một lệnh <span class="mono">describe()</span> cho cả bộ số</div>
+  <div class="cell" style="left:90px;top:250px;width:850px">
+    <div class="in"><i>[3]</i><pre class="py" style="font-size:28px">
+      df["Total_Amount_k"].describe().round(1)
+    </pre></div>
+    <div class="out" style="font-size:26px">count      5000.0
+mean      38117.4
+std       68057.1
+min         131.8
+25%        5432.9
+50%       18300.3
+75%       37973.7
+max      647824.0</div>
+  </div>
+  <div class="card" style="left:990px;top:250px;width:840px;height:370px" data-s="1" data-a="right"><div class="lbl nhan">Đọc kết quả</div><ul style="margin-top:12px"><li><b>mean</b> 38.117 ≫ <b>50%</b> (trung vị) 18.300</li><li><b>std</b> 68.057 lớn hơn cả trung bình</li><li><b>max</b> 647.824 gấp 17 lần trung bình</li></ul></div>
+  <div class="note" style="left:990px;top:650px;width:840px" data-s="2">Ba dấu hiệu cùng chỉ một chuyện: có <b>một nhúm đơn rất lớn</b> kéo đuôi bên phải. Vẽ ra để thấy.</div>
+  <div class="cell" style="left:90px;top:660px;width:850px" data-s="3">
+    <div class="in"><i>[4]</i><pre class="py" style="font-size:26px">
+      t = df["Total_Amount_k"]
+      print(t.mean(), t.median(), t.mode()[0])
+      print(round(t.skew(), 2), round(t.kurt(), 2))
+    </pre></div>
+    <div class="out" style="font-size:26px">38117.35026 18300.3 468.0
+4.11 20.3</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Phân phối" data-title="Histogram">
+  <div class="h">Histogram: nhìn hình dáng dữ liệu<small>300 đơn hàng mẫu rơi vào các ô doanh thu</small></div>
+  <div class="hh" data-hh="histogram" style="left:90px;top:230px;width:1740px;height:720px"></div>
+  <i data-s="4"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · Phân phối" data-title="Lệch và nhọn">
+  <div class="h">Lệch và nhọn: hai từ mô tả hình dáng</div>
+  <div class="hh" data-hh="lech-nhon" style="left:90px;top:230px;width:1740px;height:720px"></div>
+  <i data-s="4"></i>
+  <div class="note" style="left:1100px;top:250px;width:730px" data-s="1">SmartTech: <span class="mono">skew = 4,11</span>, rất lệch phải. <span class="mono">kurt = 20,3</span>, đuôi rất dày. Con số khớp với hình.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Phân phối" data-title="Boxplot">
+  <div class="h">Boxplot: tóm tắt dữ liệu trong một hình<small>Dữ liệu thật của 5.000 đơn SmartTech</small></div>
+  <div class="hh" data-hh="hop-rau" style="left:90px;top:230px;width:1740px;height:620px"></div>
+  <i data-s="4"></i>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="4">Hộp chứa <b>50% ở giữa</b> dữ liệu. Chấm đỏ ngoài rào là <b>ngoại lai</b>: không phải lỗi, mà là những đơn đáng xem lại.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Phân phối" data-title="Vẽ histogram và boxplot">
+  <div class="h">Làm theo: vẽ histogram và boxplot</div>
+  <div class="cell" style="left:90px;top:250px;width:760px">
+    <div class="in"><i>[5]</i><pre class="py" data-sl="0 1 1 2 2" style="font-size:25px">
+      sns.histplot(t, bins=30)
+      plt.show()
+
+      sns.boxplot(x=t)
+      plt.show()
+    </pre></div>
+  </div>
+  <div class="note" style="left:90px;top:560px;width:760px" data-s="1"><span class="mono">bins=30</span>: chia trục ngang thành 30 ô. Thử <span class="mono">bins=10</span> và <span class="mono">bins=100</span>, hình thay đổi thế nào?</div>
+  <img src="b2_slide_files/hist.png" style="position:absolute;left:900px;top:240px;width:470px;border-radius:10px;border:2px solid #8884" data-s="1" data-a="right" alt="histogram">
+  <img src="b2_slide_files/box.png" style="position:absolute;left:1390px;top:240px;width:440px;border-radius:10px;border:2px solid #8884" data-s="2" data-a="right" alt="boxplot">
+  <div class="note" style="left:900px;top:520px;width:930px" data-s="2">Hai hình kể cùng một chuyện: đa số đơn nhỏ, một số ít đơn rất lớn.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Phân phối" data-title="Câu hỏi nhanh: trung bình hay trung vị">
+  <div class="h">Câu hỏi nhanh<small>Gõ A hoặc B vào chat</small></div>
+  <div class="abs" style="left:90px;top:260px;width:1740px;font-size:42px;font-weight:600;line-height:1.5">Sếp hỏi: <span class="nhan">"Một đơn hàng SmartTech thường có giá trị bao nhiêu?"</span> Bạn báo con số nào?</div>
+  <div class="card" style="left:90px;top:480px;width:820px;height:230px" data-s="1" data-a="up"><div class="lbl nhan">Đáp án A</div><div style="font-size:50px;font-weight:800;margin-top:22px">Trung bình 38.117</div></div>
+  <div class="card" style="left:1010px;top:480px;width:820px;height:230px" data-s="1" data-a="up"><div class="lbl nhan">Đáp án B</div><div style="font-size:50px;font-weight:800;margin-top:22px">Trung vị 18.300</div></div>
+  <div class="abs" style="left:90px;top:770px;width:1740px;font-size:34px;line-height:1.5" data-s="2" data-a="up">Đáp án <b class="nhan">B</b>. Dữ liệu lệch phải, ngoại lai kéo trung bình lên. Trung vị mới đại diện cho đơn "thường". Dữ liệu đối xứng thì hai số gần bằng nhau.</div>
+</section>
+
+<section class="slide glow" data-title="Nghỉ 10 phút">
+  <div class="abs" style="left:90px;top:330px;font-size:140px;font-weight:800">Nghỉ 10 phút ☕</div>
+  <div class="abs mo" style="left:96px;top:540px;font-size:40px;width:1500px;line-height:1.45">Quay lại: <span class="nhan b">dữ liệu phân loại</span> và <span class="nhan b">quan hệ giữa các cột</span>.</div>
+  <div class="abs mo" style="left:96px;top:700px;font-size:30px">Ai chưa cài được seaborn: nhắn GV trong giờ nghỉ.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Dữ liệu phân loại">
+  <div class="so">03</div>
+  <div class="ten">Dữ liệu phân loại</div>
+  <div class="phu">Cột là nhóm thì không có trung bình. Ta đếm.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phân loại" data-title="Biểu đồ cột hay biểu đồ tròn">
+  <div class="h">Cùng một dữ liệu: cột hay tròn?<small>Số đơn hàng theo nhóm sản phẩm</small></div>
+  <div class="hh" data-hh="cot-tron" style="left:90px;top:240px;width:1740px;height:680px"></div>
+  <i data-s="3"></i>
+  <div class="note" style="left:90px;top:930px;width:1740px" data-s="3">Mắt người so <b>độ dài</b> chính xác hơn so <b>góc</b>. Nhóm nhiều hơn 3: ưu tiên biểu đồ cột.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phân loại" data-title="Đếm bằng value_counts và countplot">
+  <div class="h">Làm theo: đếm và vẽ một cột phân loại</div>
+  <div class="cell" style="left:90px;top:250px;width:850px">
+    <div class="in"><i>[6]</i><pre class="py" data-sl="0 0 2 2" style="font-size:23px">
+      df["Category"].value_counts()
+
+      thu_tu = df["Category"].value_counts().index
+      sns.countplot(data=df, x="Category", order=thu_tu)
+    </pre></div>
+    <div class="out" data-s="1" style="font-size:26px">Category
+Điện thoại    1771
+Phụ kiện      1253
+Laptop         977
+Tablet         606
+Đồng hồ        393</div>
+  </div>
+  <img src="b2_slide_files/count.png" style="position:absolute;left:990px;top:250px;width:840px;border-radius:10px;border:2px solid #8884" data-s="2" data-a="right" alt="countplot">
+  <div class="note" style="left:90px;top:760px;width:850px" data-s="2"><span class="mono">order=...</span> xếp cột từ cao xuống thấp cho dễ đọc.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phân loại" data-title="Bảng chéo">
+  <div class="h">Bảng chéo: hai cột nhóm đặt cạnh nhau<small>Kênh bán hàng × nhóm khách</small></div>
+  <div class="hh" data-hh="bang-cheo" style="left:90px;top:250px;width:1000px;height:520px"></div>
+  <i data-s="3"></i>
+  <div class="cell" style="left:1100px;top:250px;width:730px" data-s="1">
+    <div class="in"><i>[7]</i><pre class="py" style="font-size:24px">
+      pd.crosstab(df["Channel"],
+                  df["Customer_Segment"])
+    </pre></div>
+  </div>
+  <div class="note" style="left:1100px;top:480px;width:730px" data-s="3"><span class="mono">normalize="columns"</span> đổi số đếm thành phần trăm trong mỗi cột. Online chiếm ≈ 55% ở cả ba nhóm khách: <b>kênh bán không phụ thuộc nhóm khách</b>.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Quan hệ giữa các biến">
+  <div class="so">04</div>
+  <div class="ten">Quan hệ giữa các biến</div>
+  <div class="phu">Hai cột có đi cùng nhau không? Mạnh cỡ nào?</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Quan hệ" data-title="Hệ số tương quan r">
+  <div class="h">Hệ số tương quan r: từ −1 đến +1<small>Bấm để đổi mức độ liên quan, các chấm tự di chuyển</small></div>
+  <div class="hh" data-hh="tuong-quan" style="left:90px;top:240px;width:1740px;height:700px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 4 · Quan hệ" data-title="Tương quan không phải nhân quả">
+  <div class="h">Tương quan không có nghĩa là nguyên nhân</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:340px" data-s="1" data-a="up"><div class="lbl nhan">Ví dụ kinh điển</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Mùa hè, doanh số <b>kem</b> và số ca <b>đuối nước</b> cùng tăng: r cao. Kem không làm người đuối nước.</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:340px" data-s="2" data-a="up"><div class="lbl nhan">Thủ phạm thật</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Một yếu tố thứ ba: <b>trời nóng</b>. Nó kéo cả hai cột đi lên cùng lúc.</div></div>
+  <div class="abs" style="left:90px;top:680px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="3" data-a="up">r cho biết hai cột <span class="nhan">đi cùng nhau</span>. Muốn kết luận <span class="nhan">cái này gây ra cái kia</span> phải có thí nghiệm. Buổi 3 sẽ học A/B testing.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Quan hệ" data-title="Ma trận tương quan">
+  <div class="h">Ma trận tương quan của SmartTech<small>Mỗi ô là r của hai cột; chéo chính luôn là 1</small></div>
+  <div class="hh" data-hh="ma-tran-tq" style="left:90px;top:240px;width:980px;height:600px"></div>
+  <i data-s="3"></i>
+  <div class="cell" style="left:1130px;top:250px;width:700px" data-s="1">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:23px">
+      cot_so = ["Price_k", "Quantity",
+                "Discount_Pct", "Total_Amount_k"]
+      sns.heatmap(df[cot_so].corr(),
+                  annot=True, cmap="coolwarm")
+    </pre></div>
+  </div>
+  <img src="b2_slide_files/heat.png" style="position:absolute;left:1180px;top:520px;width:520px;border-radius:10px;border:2px solid #8884" data-s="3" data-a="up" alt="heatmap">
+</section>
+
+<section class="slide" data-part="Phần 4 · Quan hệ" data-title="Quá nhiều điểm">
+  <div class="h">Quá nhiều điểm thì scatter thành một cục<small>Giá bán × doanh thu, 1.200 đơn</small></div>
+  <div class="hh" data-hh="mat-do" style="left:90px;top:240px;width:1100px;height:700px"></div>
+  <i data-s="1"></i>
+  <div class="card" style="left:1250px;top:290px;width:580px;height:300px" data-s="1" data-a="right"><div class="lbl nhan">Bản đồ mật độ</div><div style="font-size:28px;line-height:1.5;margin-top:10px">Chia ô vuông, ô nào nhiều điểm thì <b>đậm</b>. Thấy ngay vùng tập trung. Trong seaborn: <span class="mono">sns.histplot(x=, y=)</span>.</div></div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Quan hệ" data-title="So sánh các nhóm bằng boxplot">
+  <div class="h">Một cột số theo từng nhóm<small>Giá bán (Price_k) của 5 nhóm sản phẩm, xếp theo trung vị</small></div>
+  <div class="hh" data-hh="hop-nhom" style="left:90px;top:240px;width:1180px;height:620px"></div>
+  <i data-s="5"></i>
+  <div class="cell" style="left:1310px;top:250px;width:520px" data-s="1">
+    <div class="in"><i>[9]</i><pre class="py" style="font-size:22px">
+      sns.boxplot(data=df,
+                  x="Category",
+                  y="Price_k")
+    </pre></div>
+  </div>
+  <div class="note" style="left:1310px;top:480px;width:520px" data-s="5">Laptop đắt nhất, phụ kiện rẻ nhất. Hộp càng dài, giá trong nhóm càng chênh.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: matplotlib và seaborn">
+  <div class="so">05</div>
+  <div class="ten">Hiểu cách vẽ: matplotlib và seaborn</div>
+  <div class="phu">Để tự chỉnh được biểu đồ thay vì chỉ chép lệnh.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Cách vẽ" data-title="Figure, Axes, Axis">
+  <div class="h">Ba lớp của một biểu đồ<small>Figure ⊃ Axes ⊃ Axis</small></div>
+  <div class="hh" data-hh="figure-axes" style="left:90px;top:240px;width:1100px;height:700px"></div>
+  <i data-s="4"></i>
+  <div class="card" style="left:1250px;top:290px;width:580px;height:400px" data-s="4" data-a="right"><div class="lbl nhan">Nhớ nhanh</div><ul style="margin-top:12px"><li><b>Figure</b>: tờ giấy</li><li><b>Axes</b>: một khung biểu đồ trên giấy</li><li><b>Axis</b>: một trục của khung</li></ul></div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Cách vẽ" data-title="Hai biểu đồ trên một hình">
+  <div class="h">Làm theo: hai biểu đồ cạnh nhau<small>Mỗi biểu đồ nằm vào một Axes, chọn bằng ax=</small></div>
+  <div class="cell" style="left:90px;top:250px;width:1000px">
+    <div class="in"><i>[10]</i><pre class="py" data-sl="0 0 1 1 1 2 2 2" style="font-size:23px">
+      fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+      sns.histplot(df["Price_k"], ax=axes[0])
+      axes[0].set_title("Giá bán")
+
+      sns.boxplot(data=df, x="Category",
+                  y="Total_Amount_k", ax=axes[1])
+      axes[1].set_title("Doanh thu theo nhóm")
+    </pre></div>
+  </div>
+  <img src="b2_slide_files/subplots.png" style="position:absolute;left:100px;top:620px;width:900px;border-radius:10px;border:2px solid #8884" data-s="3" data-a="up" alt="hai biểu đồ">
+  <div class="card" style="left:1150px;top:250px;width:680px;height:300px" data-s="1" data-a="right"><div class="lbl nhan"><span class="mono">subplots(1, 2)</span></div><div style="font-size:28px;line-height:1.5;margin-top:10px">1 hàng, 2 cột: tạo 1 Figure và 2 Axes. <span class="mono">axes[0]</span> bên trái, <span class="mono">axes[1]</span> bên phải.</div></div>
+  <div class="note" style="left:1150px;top:600px;width:680px" data-s="3">Lệnh seaborn có tham số <span class="mono">ax=</span> (axes-level) vẽ vào đúng khung bạn chỉ định. Lệnh như <span class="mono">sns.catplot</span> (figure-level) tự tạo cả hình, không nhận <span class="mono">ax=</span>.</div>
+</section>
+
+<section class="slide" data-part="Thực hành" data-title="Lab: khám phá SmartTech">
+  <div class="h">Lab 25 phút: khám phá SmartTech<small>Làm trong notebook <span class="mono">b2_thuchanh.ipynb</span>, mỗi câu một ô code và một dòng nhận xét bằng chữ</small></div>
+  <ol class="steps" style="left:90px;top:290px;width:1740px">
+    <li class="on"><b>1</b>Đọc dữ liệu, xem <span class="mono">info()</span><small>Cột nào là số, cột nào là nhóm?</small></li>
+    <li class="on"><b>2</b>Cột <span class="mono">Quantity</span>: <span class="mono">describe()</span>, histogram<small>Đa số đơn mua mấy cái? Có đơn sỉ không?</small></li>
+    <li class="on"><b>3</b>Doanh thu theo <span class="mono">Channel</span>: boxplot<small>Online hay cửa hàng có đơn giá trị cao hơn?</small></li>
+    <li class="on"><b>4</b>Bảng chéo <span class="mono">Category</span> × <span class="mono">Channel</span><small>Nhóm nào bán chủ yếu online?</small></li>
+    <li class="on"><b>5</b>Tìm 1 phát hiện thú vị và viết lại bằng lời<small>Một câu thôi, kèm con số</small></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Quy trình EDA">
+  <div class="h">Quy trình EDA: 6 bước cho mọi bộ dữ liệu</div>
+  <ol class="steps gon dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1"><b>1</b>Đọc và xem nhanh<small><span class="mono">head()</span>, <span class="mono">shape</span>, <span class="mono">info()</span></small></li>
+    <li data-s="2"><b>2</b>Kiểm tra ô thiếu và kiểu dữ liệu<small><span class="mono">isna().sum()</span></small></li>
+    <li data-s="3"><b>3</b>Mô tả từng cột<small><span class="mono">describe()</span>, histogram, boxplot, <span class="mono">value_counts()</span></small></li>
+    <li data-s="4"><b>4</b>Xem ngoại lai<small>Lỗi nhập liệu hay đơn đặc biệt thật?</small></li>
+    <li data-s="5"><b>5</b>So sánh các cặp cột<small>Tương quan, bảng chéo, boxplot theo nhóm</small></li>
+    <li data-s="6"><b>6</b>Viết nhận xét<small>Dữ liệu kể chuyện gì, cần xử lý gì trước khi cho máy học</small></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết buổi 2">
+  <div class="h">Hôm nay học được gì</div>
+  <div class="card" style="left:90px;top:250px;width:550px;height:620px" data-s="0"><div class="lbl nhan">Mô tả một cột</div><ul style="margin-top:16px"><li>Cột số: trung bình, trung vị, độ lệch chuẩn</li><li>Có ngoại lai: tin trung vị hơn</li><li>Hình dáng: histogram, boxplot, lệch, nhọn</li><li>Cột nhóm: đếm, biểu đồ cột</li></ul></div>
+  <div class="card" style="left:685px;top:250px;width:550px;height:620px" data-s="1"><div class="lbl py-xanh">Quan hệ</div><ul style="margin-top:16px"><li>r từ −1 đến +1</li><li>Tương quan ≠ nhân quả</li><li>Bảng chéo cho hai cột nhóm</li><li>Boxplot theo nhóm cho số × nhóm</li></ul></div>
+  <div class="card" style="left:1280px;top:250px;width:550px;height:620px" data-s="2"><div class="lbl xanh">Code</div><ul style="margin-top:16px"><li class="mono">df.describe()</li><li class="mono">sns.histplot / boxplot</li><li class="mono">pd.crosstab()</li><li class="mono">df.corr()</li><li class="mono">plt.subplots()</li></ul></div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+  <div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b2_btvn_ho_ten.ipynb</span> · nộp trước Buổi 3</small></div>
+  <ol class="steps" style="left:90px;top:300px;width:1740px">
+    <li class="on"><b>1</b>Chạy lại toàn bộ code hôm nay, từ trên xuống, không lỗi</li>
+    <li class="on"><b>2</b>Với cột <span class="mono">Price_k</span> của riêng nhóm Laptop: trung bình, trung vị, histogram<small>Dữ liệu lệch hay đối xứng? Giải thích bằng 2 câu</small></li>
+    <li class="on"><b>3</b>Tìm cặp cột có tương quan mạnh nhất và yếu nhất trong ma trận<small>Giải thích vì sao hợp lý (hoặc bất ngờ)</small></li>
+    <li class="on"><b>4</b>Thử thách: dùng <span class="mono">Month</span> và vẽ doanh thu từng tháng<small>Tháng nào cao nhất? Có quy luật mùa vụ không?</small></li>
+  </ol>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 phát hiện bất ngờ nhất trong dữ liệu SmartTech.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu Buổi 3.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5"><span class="lbl nhan">Buổi sau</span><br>Feature Engineering: <b>chế biến dữ liệu</b> cho máy học, và A/B testing.</div>
+</section>
+
+</div>
+<script src="b2_slide_files/du_lieu.js"></script>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/bieu_do.js"></script>
+<script src="b2_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

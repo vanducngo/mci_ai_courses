@@ -2,8 +2,9 @@
 <link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
-<link rel="stylesheet" href="b1_slide_files/nen_sang.css">
-<script>if(!/[?&]toi\b/.test(location.search)&&(/[?&]pdf\b/.test(location.search)||localStorage.getItem('nen')!=='toi'))document.documentElement.classList.add('sang')</script>
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
 <style>
 /* riêng deck này */
 .ve{position:absolute}
@@ -14,9 +15,10 @@
 .vong b{display:block;font-size:44px;font-weight:800}
 .vong span{display:block;font-size:25px;margin-top:6px;line-height:1.4;max-width:400px}
 .o{position:absolute;border:2px solid #ffffff55;background:#4b8bbe2e}
-.hh{position:absolute}
-.hh svg{display:block;overflow:visible;font-family:BVP,system-ui,sans-serif}
-.hh svg *{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s,fill .5s,stroke .5s}
+html.sang .ve svg [fill="#14151c"]{fill:#fff}
+html.sang .ve svg [stroke="#ffffff1f"]{stroke:#1c203333}
+html.sang .ve svg [stroke="#ffffff12"]{stroke:#1c203317}
+html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
 .num-van{left:1330px;top:240px;width:500px;height:640px}
 .num-van label{display:block;font-size:27px;margin-top:30px}
 .num-van output{float:right;font:700 32px var(--mono);color:var(--nhan)}
@@ -24,12 +26,10 @@
 .num-van .thanh{height:30px;border-radius:15px;background:#8883;margin-top:16px;overflow:hidden}
 .num-van .thanh i{display:block;height:100%;transition:background .3s}
 .num-van .so-sai{font-size:34px;font-weight:800;margin-top:12px;white-space:pre}
-.still .chay{display:none}
 </style>
 <body data-label="Python LV2 · Buổi 1 · GV: Văn Đức Ngọ">
 <div id="stage">
 
-<!-- ========== MỞ ĐẦU ========== -->
 <section class="slide glow" data-title="Bìa: Buổi 1 · Machine Learning">
   <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV2 · Buổi 1</div>
   <div class="abs" style="left:86px;top:292px;font-size:96px;font-weight:800;line-height:1.08;width:950px">Giới thiệu Machine Learning</div>
@@ -55,11 +55,9 @@
   <div class="num" style="left:90px;top:392px" data-s="0" data-d="100">2</div>
   <div class="abs" style="left:180px;top:384px" data-s="0" data-d="100" data-a="left"><div style="font-size:42px;font-weight:800">Phân loại bài toán</div><div class="mo" style="font-size:26px">Có giám sát, không giám sát</div></div>
   <div class="num" style="left:90px;top:522px" data-s="0" data-d="200">3</div>
-  <div class="abs" style="left:180px;top:514px" data-s="0" data-d="200" data-a="left"><div style="font-size:42px;font-weight:800">Dữ liệu trong Scikit-Learn</div><div class="mo" style="font-size:26px">Ma trận X và mảng mục tiêu y</div></div>
+  <div class="abs" style="left:180px;top:514px" data-s="0" data-d="200" data-a="left"><div style="font-size:42px;font-weight:800">Dữ liệu trong Scikit-Learn</div><div class="mo" style="font-size:26px">Ma trận X, mảng y, các hàm thường dùng của Scikit-Learn</div></div>
   <div class="num" style="left:90px;top:652px" data-s="0" data-d="300">4</div>
-  <div class="abs" style="left:180px;top:644px" data-s="0" data-d="300" data-a="left"><div style="font-size:42px;font-weight:800">Estimator API</div><div class="mo" style="font-size:26px">fit, predict, transform: một cách viết cho mọi mô hình</div></div>
-  <div class="num" style="left:90px;top:782px" data-s="0" data-d="400">5</div>
-  <div class="abs" style="left:180px;top:774px" data-s="0" data-d="400" data-a="left"><div style="font-size:42px;font-weight:800">Ứng dụng: đọc chữ số viết tay</div><div class="mo" style="font-size:26px">Ghép mọi thứ vào một bài trọn vẹn</div></div>
+  <div class="abs" style="left:180px;top:644px" data-s="0" data-d="300" data-a="left"><div style="font-size:42px;font-weight:800">Đọc chữ số viết tay</div><div class="mo" style="font-size:26px">Ghép mọi thứ vào một bài trọn vẹn</div></div>
   <div class="card" style="left:1250px;top:262px;width:580px;height:330px" data-s="1" data-a="right">
     <div class="lbl nhan">Bạn đã có từ LV1</div>
     <ul style="margin-top:14px"><li>Python cơ bản, hàm, list, dict</li><li>pandas: DataFrame, chọn cột</li><li>Vẽ biểu đồ</li><li>Notebook trong VS Code</li></ul>
@@ -106,7 +104,6 @@
   <div class="note" style="left:840px;top:850px;width:990px" data-s="4">Tên khi cài là <b class="mono">scikit-learn</b>, tên khi import là <b class="mono">sklearn</b>.</div>
 </section>
 
-<!-- ========== PHẦN 1 ========== -->
 <section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Machine Learning là gì">
   <div class="so">01</div>
   <div class="ten">Machine Learning là gì</div>
@@ -219,7 +216,6 @@
   <i data-s="1"></i>
 </section>
 
-<!-- ========== PHẦN 2 ========== -->
 <section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Phân loại bài toán">
   <div class="so">02</div>
   <div class="ten">Phân loại Machine Learning</div>
@@ -274,6 +270,17 @@
   <div class="chip" style="left:1540px;top:750px;font-size:26px" data-s="5" data-a="pop" data-d="1600">x mới → y</div>
 </section>
 
+<section class="slide" data-part="Phần 2 · Có giám sát" data-title="KNN: hỏi hàng xóm">
+  <div class="h">Phân loại: xem hàng xóm là ai<small>Thuật toán KNN · một bông hoa mới đến, nó thuộc loài nào?</small></div>
+  <div class="hh" data-hh="knn" style="left:90px;top:290px;width:1080px;height:690px"></div>
+  <ol class="steps dan" style="left:1220px;top:300px;width:610px">
+    <li data-s="1"><b>1</b>Đặt bông mới lên biểu đồ<small>theo số đo cánh hoa</small></li>
+    <li data-s="2"><b>2</b>Khoanh <b>5</b> bông gần nhất<small>K = 5</small></li>
+    <li data-s="3"><b>3</b>Đếm phiếu từng loài</li>
+    <li data-s="4"><b>4</b>Loài nhiều phiếu hơn thắng</li>
+  </ol>
+</section>
+
 <section class="slide" data-part="Phần 2 · Không giám sát" data-title="Ba bài toán không giám sát">
   <div class="h">Không giám sát: tự tìm cấu trúc<small>Không ai cho đáp án</small></div>
   <div class="card" style="left:90px;top:300px;width:550px;height:640px">
@@ -301,6 +308,24 @@
   <div class="abs" style="left:1330px;top:640px;font-size:34px;font-weight:600;line-height:2.3" data-s="3">Điện thoại → <span class="xanh">ốp lưng</span><br>Laptop → <span class="xanh">chuột</span><br>Mì gói → <span class="xanh">trứng</span></div>
 </section>
 
+<section class="slide" data-part="Phần 2 · Không giám sát" data-title="K-Means chạy thế nào">
+  <div class="h">Phân cụm: máy tự chia nhóm<small>Thuật toán K-Means · Chia khách hàng thành 3 nhóm, không ai cho biết trước nhóm nào</small></div>
+  <div class="hh" data-hh="kmeans" style="left:90px;top:290px;width:1000px;height:690px"></div>
+  <ol class="steps gon dan" style="left:1140px;top:290px;width:690px">
+    <li data-s="1"><b>1</b>Thả 3 “tâm nhóm” vào chỗ bất kỳ</li>
+    <li data-s="2"><b>2</b>Mỗi điểm theo tâm <b>gần nhất</b></li>
+    <li data-s="3"><b>3</b>Mỗi tâm dời về <b>giữa</b> nhóm của nó</li>
+    <li data-s="4"><b>4</b>Chia lại: có điểm đổi nhóm</li>
+    <li data-s="5"><b>5</b>Lặp bước 3 và 4 đến khi <b>không ai đổi nữa</b></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Phần 2 · Không giám sát" data-title="Giảm chiều là chụp bóng">
+  <div class="h">Giảm chiều giống như chụp bóng<small>Chọn góc chiếu đèn sao cho cái bóng còn nhận ra được vật</small></div>
+  <div class="hh" data-hh="chieu-bong" style="left:360px;top:250px;width:1200px;height:730px"></div>
+  <i data-s="3"></i>
+</section>
+
 <section class="slide" data-part="Phần 2 · Phân loại" data-title="Quiz: bài này thuộc loại nào">
   <div class="h">Bài này thuộc loại nào?<small>Gõ A, B, C hoặc D vào chat trước khi xem đáp án</small></div>
   <div class="chip" style="left:90px;top:265px">A · Phân loại</div>
@@ -323,11 +348,10 @@
   <div class="abs mo" style="left:96px;top:700px;font-size:30px">Ai chưa cài được scikit-learn: nhắn GV trong giờ nghỉ.</div>
 </section>
 
-<!-- ========== PHẦN 3 ========== -->
 <section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Dữ liệu trong Scikit-Learn">
   <div class="so">03</div>
   <div class="ten">Scikit-Learn và dữ liệu</div>
-  <div class="phu">Trước khi gọi mô hình, dữ liệu phải đúng hình dạng.</div>
+  <div class="phu">Dữ liệu phải đúng hình dạng, rồi mô hình nào cũng gọi theo một cách.</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Scikit-Learn" data-title="Scikit-Learn là gì">
@@ -394,149 +418,31 @@
   <div class="note" style="left:90px;top:890px;width:1740px" data-s="4">Số hàng của X và số phần tử của y phải <b>bằng nhau</b>. Không giám sát thì chỉ có X.</div>
 </section>
 
-<section class="slide" data-part="Phần 3 · Dữ liệu" data-title="Tách X và y">
-  <div class="h">Tách X và y bằng pandas</div>
-  <div class="cell" style="left:90px;top:260px;width:1300px">
-    <div class="in"><i>[3]</i><pre class="py" data-sl="0 1 2 3">
-      X = df.drop(columns="target")   # mọi cột trừ đáp án
-      y = df["target"]                # riêng cột đáp án
-      print(X.shape, y.shape)
-      print(iris.target_names)
-    </pre></div>
-    <div class="out" data-s="4">(150, 4) (150,)
-['setosa' 'versicolor' 'virginica']</div>
-  </div>
-  <div class="card" style="left:1440px;top:260px;width:390px;height:420px" data-s="5" data-a="right">
-    <ul><li><b>(150, 4)</b>: 150 hàng, 4 cột</li><li><b>(150,)</b>: 1 chiều, 150 phần tử</li><li>0 = setosa, 1 = versicolor, 2 = virginica</li></ul>
-  </div>
-  <div class="note" style="left:90px;top:700px;width:1300px" data-s="6">Thói quen nên có: in <b class="mono">.shape</b> trước khi đưa dữ liệu vào mô hình.</div>
-</section>
-
-<section class="slide" data-part="Phần 3 · Dữ liệu" data-title="Nhìn dữ liệu trước">
-  <div class="h">Vẽ dữ liệu trước khi chọn mô hình</div>
-  <div class="cell" style="left:90px;top:240px;width:820px">
-    <div class="in"><i>[4]</i><pre class="py" style="font-size:25px">
-      import matplotlib.pyplot as plt
-
-      plt.scatter(X["petal length (cm)"],
-                  X["petal width (cm)"], c=y)
-      plt.xlabel("petal length (cm)")
-      plt.ylabel("petal width (cm)")
-      plt.show()
-    </pre></div>
-  </div>
-  <div class="ve" data-ve="iris" style="left:950px;top:240px;width:880px;height:680px" data-s="1" data-a="fade"></div>
-  <div class="abs" style="left:950px;top:940px;font-size:26px" data-s="1"><span style="color:#ffd43b">● setosa</span>   <span style="color:#6aa7d8">● versicolor</span>   <span style="color:#ff6d5a">● virginica</span></div>
-  <div class="note" style="left:90px;top:760px;width:820px" data-s="2">Chỉ 2 số đo đã tách được <b>setosa</b> riêng hẳn. Hai loài còn lại chồng nhau một chút: mô hình cũng sẽ nhầm ở đó.</div>
-</section>
-
-<!-- ========== PHẦN 4 ========== -->
-<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Estimator API">
-  <div class="so">04</div>
-  <div class="ten">Estimator API</div>
-  <div class="phu">Mọi mô hình trong Scikit-Learn dùng chung một cách gọi.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Estimator API" data-title="Nguyên tắc thiết kế">
-  <div class="h">5 nguyên tắc thiết kế của Scikit-Learn</div>
-  <table class="tb" style="left:90px;top:240px;width:1740px">
-    <tr><th>Nguyên tắc</th><th>Với người dùng nghĩa là</th></tr>
-    <tr data-s="1"><td><b class="nhan">Nhất quán</b></td><td>Mô hình nào cũng có <span class="mono">fit()</span>, rồi <span class="mono">predict()</span> hoặc <span class="mono">transform()</span></td></tr>
-    <tr data-s="2"><td><b class="nhan">Kiểm tra được</b></td><td>Tham số bạn đặt và kết quả học được đều đọc lại được: <span class="mono">model.coef_</span></td></tr>
-    <tr data-s="3"><td><b class="nhan">Ít loại đối tượng</b></td><td>Chỉ thuật toán là class riêng; dữ liệu là mảng NumPy, DataFrame quen thuộc</td></tr>
-    <tr data-s="4"><td><b class="nhan">Ghép được</b></td><td>Nối nhiều bước xử lý và mô hình thành một chuỗi (pipeline)</td></tr>
-    <tr data-s="5"><td><b class="nhan">Mặc định hợp lý</b></td><td>Không truyền tham số vẫn chạy được</td></tr>
+<section class="slide" data-part="Phần 3 · Estimator API" data-title="Các hàm thường dùng">
+  <div class="h">Các hàm thường dùng của Scikit-Learn<small>Mỗi mô hình là một “Estimator”: học một lần, rồi đem ra dùng</small></div>
+  <table class="tb" style="left:90px;top:300px;width:1740px;font-size:31px">
+    <tr><th>Hàm</th><th>Làm gì</th><th>Nói kiểu đời thường</th></tr>
+    <tr data-s="1"><td class="mono nhan">train_test_split()</td><td>Chia dữ liệu</td><td>Để dành đề thi</td></tr>
+    <tr data-s="2"><td class="mono nhan">fit()</td><td>Cho mô hình học</td><td>Ôn bài</td></tr>
+    <tr data-s="3"><td class="mono nhan">predict()</td><td>Đoán trên dữ liệu mới</td><td>Làm bài thi</td></tr>
+    <tr data-s="4"><td class="mono nhan">accuracy_score()</td><td>Tính tỉ lệ đoán đúng</td><td>Chấm điểm</td></tr>
+    <tr data-s="5"><td class="mono nhan">transform()</td><td>Biến đổi dữ liệu (ví dụ nén cột)</td><td>Chụp bóng</td></tr>
   </table>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="6">Điểm hay nhất: <b>nhất quán</b>. Học cách dùng một mô hình là dùng được các mô hình còn lại.</div>
 </section>
 
-<section class="slide" data-part="Phần 4 · Estimator API" data-title="Công thức 5 bước">
-  <div class="h">Công thức 5 bước, dùng cho mọi mô hình<small>Chụp lại slide này</small></div>
-  <ol class="steps gon dan" style="left:90px;top:300px;width:800px">
-    <li data-s="1"><b>1</b>Chọn loại mô hình: <b>import</b> class</li>
-    <li data-s="2"><b>2</b>Chọn tham số (hyperparameter): tạo đối tượng</li>
-    <li data-s="3"><b>3</b>Sắp dữ liệu thành <b>X</b> và <b>y</b></li>
-    <li data-s="4"><b>4</b>Cho mô hình học: <b class="mono">fit()</b></li>
-    <li data-s="5"><b>5</b>Áp dụng lên dữ liệu mới: <b class="mono">predict()</b><small>Không giám sát: <span class="mono">transform()</span> hoặc <span class="mono">predict()</span></small></li>
-  </ol>
-  <pre class="code py" style="left:940px;top:300px;width:890px;font-size:28px" data-sl="1 1 2 2 3 3 3 4 4 5">
-    from sklearn.linear_model import LinearRegression
-
-    model = LinearRegression(fit_intercept=True)
-
-    X = ...   # bảng 2 chiều
-    y = ...   # 1 chiều
-
-    model.fit(X, y)
-
-    y_moi = model.predict(X_moi)
-  </pre>
-</section>
-
-<section class="slide" data-part="Phần 4 · Hồi quy" data-title="Hồi quy: tạo dữ liệu">
-  <div class="h">Ví dụ 1 · Hồi quy tuyến tính<small>Tự tạo dữ liệu quanh đường y = 2x − 1, xem máy có tìm lại được không</small></div>
-  <div class="cell" style="left:90px;top:300px;width:900px">
-    <div class="in"><i>[5]</i><pre class="py" style="font-size:26px">
-      import numpy as np
-      from sklearn.linear_model import LinearRegression
-
-      rng = np.random.RandomState(42)
-      x = 10 * rng.rand(50)
-      y_hq = 2 * x - 1 + rng.randn(50)   # cộng nhiễu
-
-      X_hq = x[:, np.newaxis]
-      print(x.shape, X_hq.shape)
-    </pre></div>
-    <div class="out" data-s="1">(50,) (50, 1)</div>
-  </div>
-  <div class="ve" data-ve="hoiquy" style="left:1030px;top:300px;width:800px;height:600px"></div>
-  <div class="note" style="left:90px;top:860px;width:900px" data-s="2"><b class="mono">np.newaxis</b> biến 50 số thành bảng 50 hàng × 1 cột, vì X phải 2 chiều.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Hồi quy" data-title="Hồi quy: fit và predict">
-  <div class="h">fit để học, predict để đoán</div>
-  <div class="cell" style="left:90px;top:220px;width:900px">
-    <div class="in"><i>[6]</i><pre class="py" style="font-size:26px">
-      model = LinearRegression()
-      model.fit(X_hq, y_hq)
-      print(model.coef_, model.intercept_)
-    </pre></div>
-    <div class="out" data-s="1">[1.9776566] -0.903310725531111</div>
-  </div>
-  <div class="cell" style="left:90px;top:500px;width:900px" data-s="3">
-    <div class="in"><i>[7]</i><pre class="py" style="font-size:26px">
-      x_moi = np.array([[0], [5], [12]])
-      print(model.predict(x_moi))
-    </pre></div>
-    <div class="out" data-s="4">[-0.90331073  8.98497228 22.82856848]</div>
-  </div>
-  <div class="ve" data-ve="hoiquy" data-buoc="2" style="left:1030px;top:220px;width:800px;height:600px"></div>
-  <div class="note" style="left:90px;top:850px;width:1740px" data-s="5">Máy tìm ra <b>a ≈ 1.98, b ≈ −0.90</b>, rất sát đáp án 2 và −1. Dấu gạch dưới cuối tên (<span class="mono">coef_</span>, <span class="mono">intercept_</span>) nghĩa là giá trị <b>học được sau khi fit</b>.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Phân loại" data-title="Phân loại iris: chia train và test">
-  <div class="h">Ví dụ 2 · Phân loại hoa iris<small>Bước đầu tiên: để dành một phần làm đề thi</small></div>
-  <div class="cell" style="left:90px;top:300px;width:1300px">
-    <div class="in"><i>[8]</i><pre class="py">
+<section class="slide" data-part="Phần 3 · Estimator API" data-title="Làm theo: mô hình đầu tiên">
+  <div class="h">Làm theo: mô hình đầu tiên<small>Gõ từng khối, chạy, rồi mới sang khối tiếp</small></div>
+  <div class="cell" style="left:90px;top:270px;width:1240px">
+    <div class="in"><i>[3]</i><pre class="py" style="font-size:24px" data-sl="0 0 0 1 1 1 1 1 2 2 2 2 2 3 3">
       from sklearn.model_selection import train_test_split
-
-      X_train, X_test, y_train, y_test = train_test_split(
-          X, y, random_state=1)
-
-      print(X_train.shape, X_test.shape)
-    </pre></div>
-    <div class="out" data-s="1">(112, 4) (38, 4)</div>
-  </div>
-  <div class="card" style="left:1440px;top:300px;width:390px;height:520px" data-s="2" data-a="right">
-    <ul><li>Mặc định <b>25%</b> làm test</li><li>Tự xáo trộn trước khi chia</li><li><b class="mono">random_state=1</b>: cả lớp chia giống hệt nhau</li><li>Thứ tự 4 biến trả về: <b>X, X, y, y</b></li></ul>
-  </div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Phân loại" data-title="Phân loại iris: Naive Bayes">
-  <div class="h">Học, đoán, chấm điểm</div>
-  <div class="cell" style="left:90px;top:230px;width:1300px">
-    <div class="in"><i>[9]</i><pre class="py" data-sl="0 1 1 2 2 3 4 4" style="font-size:28px">
       from sklearn.naive_bayes import GaussianNB
       from sklearn.metrics import accuracy_score
+
+      X = df.drop(columns="target")
+      y = df["target"]
+      X_train, X_test, y_train, y_test = train_test_split(
+          X, y, random_state=1)
 
       model = GaussianNB()
       model.fit(X_train, y_train)
@@ -544,127 +450,28 @@
 
       print(accuracy_score(y_test, y_du_doan))
     </pre></div>
-    <div class="out" data-s="5">0.9736842105263158</div>
+    <div class="out" data-s="4">0.9736842105263158</div>
   </div>
-  <div class="abs" style="left:1440px;top:260px;width:390px;text-align:center" data-s="6" data-a="pop"><div style="font-size:120px;font-weight:800;color:var(--nhan)">97%</div><div class="mo" style="font-size:30px">đúng 37 / 38 bông</div></div>
-  <div class="note" style="left:90px;top:770px;width:1300px" data-s="7"><b>accuracy</b> = số câu đoán đúng / tổng số câu. Chấm trên <b>test</b>, là những bông hoa mô hình chưa từng thấy.</div>
-  <div class="note" style="left:90px;top:910px;width:1300px" data-s="8">GaussianNB là Naive Bayes: nhanh, không cần chỉnh tham số, hợp để thử đầu tiên. Học kỹ ở Buổi 4.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Không giám sát" data-title="Giảm chiều là chụp bóng">
-  <div class="h">Giảm chiều giống như chụp bóng<small>Chọn góc chiếu đèn sao cho cái bóng còn nhận ra được vật</small></div>
-  <div class="hh" data-hh="chieu-bong" style="left:360px;top:250px;width:1200px;height:730px"></div>
-  <i data-s="3"></i>
-</section>
-
-<section class="slide" data-part="Phần 4 · Không giám sát" data-title="Giảm chiều bằng PCA">
-  <div class="h">Ví dụ 3 · Giảm chiều bằng PCA<small>4 số đo không vẽ được, nén còn 2</small></div>
-  <div class="cell" style="left:90px;top:300px;width:900px">
-    <div class="in"><i>[10]</i><pre class="py" data-sl="0 0 1 2 2 3" style="font-size:26px">
-      from sklearn.decomposition import PCA
-
-      pca = PCA(n_components=2)
-      X_2d = pca.fit_transform(X)    # không đưa y
-      print(X_2d.shape)
-      print(pca.explained_variance_ratio_.round(3))
-    </pre></div>
-    <div class="out" data-s="4">(150, 2)
-[0.925 0.053]</div>
-  </div>
-  <div class="ve" data-ve="pca" data-mau="nhom" data-buoc="6" style="left:1030px;top:300px;width:800px;height:600px" data-s="4" data-a="fade"></div>
-  <div class="note" style="left:90px;top:770px;width:900px" data-s="5">2 cột mới giữ được <b>khoảng 98%</b> thông tin (92.5% + 5.3%).</div>
-  <div class="note" style="left:90px;top:870px;width:900px" data-s="6">Tô màu theo loài sau khi nén: máy không hề biết loài, mà 3 nhóm vẫn hiện ra.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Không giám sát" data-title="K-Means chạy thế nào">
-  <div class="h">K-Means chạy thế nào<small>Chia khách hàng thành 3 nhóm, không ai cho biết trước nhóm nào</small></div>
-  <div class="hh" data-hh="kmeans" style="left:90px;top:290px;width:1000px;height:690px"></div>
-  <ol class="steps gon dan" style="left:1140px;top:290px;width:690px">
-    <li data-s="1"><b>1</b>Thả 3 “tâm nhóm” vào chỗ bất kỳ</li>
-    <li data-s="2"><b>2</b>Mỗi điểm theo tâm <b>gần nhất</b></li>
-    <li data-s="3"><b>3</b>Mỗi tâm dời về <b>giữa</b> nhóm của nó</li>
-    <li data-s="4"><b>4</b>Chia lại: có điểm đổi nhóm</li>
-    <li data-s="5"><b>5</b>Lặp bước 3 và 4 đến khi <b>không ai đổi nữa</b></li>
+  <ol class="steps gon dan" style="left:1380px;top:270px;width:450px">
+    <li data-s="1"><b>1</b>Tách X, y và để dành đề thi</li>
+    <li data-s="2"><b>2</b>Học rồi đoán</li>
+    <li data-s="3"><b>3</b>Chấm điểm</li>
   </ol>
+  <div class="abs" style="left:1380px;top:620px;width:450px;text-align:center" data-s="4" data-a="pop"><div style="font-size:120px;font-weight:800;color:var(--nhan)">97%</div><div class="mo" style="font-size:30px">đúng 37 / 38 bông</div></div>
+  <div class="chip" style="left:90px;top:920px;font-size:26px" data-s="5" data-a="pop">Chạy được: gửi con số của bạn vào chat</div>
 </section>
 
-<section class="slide" data-part="Phần 4 · Không giám sát" data-title="Phân cụm bằng K-Means">
-  <div class="h">Ví dụ 4 · Phân cụm bằng K-Means<small>Giả sử không ai cho biết loài: máy tự chia 3 nhóm</small></div>
-  <div class="cell" style="left:90px;top:290px;width:900px">
-    <div class="in"><i>[11]</i><pre class="py" style="font-size:24px">
-      import pandas as pd
-      from sklearn.cluster import KMeans
-
-      km = KMeans(n_clusters=3, random_state=1, n_init=10)
-      cum = km.fit_predict(X)        # không đưa y
-
-      print(pd.crosstab(y, cum))
-    </pre></div>
-    <div class="out" data-s="2">col_0    0   1   2
-target
-0        0  50   0
-1       48   0   2
-2       14   0  36</div>
-  </div>
-  <div class="ve" data-ve="pca" data-mau="cum" data-buoc="1" style="left:1030px;top:290px;width:800px;height:600px"></div>
-  <div class="note" style="left:90px;top:870px;width:900px" data-s="3">Đọc bảng: hàng là loài thật, cột là cụm máy chia. Loài 0 gọn trong 1 cụm; loài 1 và 2 lẫn nhau <b>16 bông</b>.</div>
-  <div class="abs mo" style="left:1030px;top:920px;width:800px;font-size:26px;line-height:1.45" data-s="4">Số cụm 0, 1, 2 do máy tự đặt, không trùng nghĩa với số loài. Học kỹ ở Buổi 7.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Phân loại" data-title="KNN: hỏi hàng xóm">
-  <div class="h">KNN: xem hàng xóm là ai<small>Một bông hoa mới đến, nó thuộc loài nào?</small></div>
-  <div class="hh" data-hh="knn" style="left:90px;top:290px;width:1080px;height:690px"></div>
-  <ol class="steps dan" style="left:1220px;top:300px;width:610px">
-    <li data-s="1"><b>1</b>Đặt bông mới lên biểu đồ<small>theo số đo cánh hoa</small></li>
-    <li data-s="2"><b>2</b>Khoanh <b>5</b> bông gần nhất<small>K = 5</small></li>
-    <li data-s="3"><b>3</b>Đếm phiếu từng loài</li>
-    <li data-s="4"><b>4</b>Loài nhiều phiếu hơn thắng</li>
-  </ol>
-</section>
-
-<section class="slide" data-part="Phần 4 · Estimator API" data-title="Đổi mô hình chỉ đổi 2 dòng">
-  <div class="h">Muốn thử mô hình khác? Đổi 2 dòng</div>
-  <pre class="code py" style="left:90px;top:250px;width:1120px;font-size:28px" data-sl="0 1 0 2 3 3 3" data-thay="1@1 4@2">
-    from sklearn.naive_bayes import GaussianNB
-    from sklearn.neighbors import KNeighborsClassifier
-
-    model = GaussianNB()
-    model = KNeighborsClassifier(n_neighbors=5)
-    model.fit(X_train, y_train)
-    y_du_doan = model.predict(X_test)
-    print(accuracy_score(y_test, y_du_doan))
-  </pre>
-  <div class="card" style="left:1260px;top:250px;width:570px;height:420px" data-s="3" data-a="right">
-    <div class="lbl nhan">Đó là sức mạnh của API thống nhất</div>
-    <ul style="margin-top:16px"><li><span class="mono">fit</span>, <span class="mono">predict</span> giữ nguyên</li><li>Dữ liệu X, y giữ nguyên</li><li>Chỉ đổi dòng import và dòng tạo model</li></ul>
-  </div>
-  <div class="note" style="left:90px;top:760px;width:1740px" data-s="4"><b>KNN</b> (k láng giềng gần nhất): nhìn 5 bông giống nhất trong tập học, loài nào chiếm đa số thì đoán loài đó.</div>
-</section>
-
-<section class="slide" data-part="Phần 4 · Lỗi hay gặp" data-title="Lỗi hay gặp với sklearn">
-  <div class="h">Lỗi hay gặp<small>Đọc dòng cuối của thông báo</small></div>
-  <table class="tb" style="left:90px;top:300px;width:1740px;font-size:26px">
-    <tr><th>Thấy gì</th><th>Vì sao</th><th>Sửa thế nào</th></tr>
-    <tr data-s="1"><td class="mono" style="color:#f48771">Expected 2D array, got 1D array</td><td>X chỉ có 1 chiều</td><td><span class="mono">x[:, np.newaxis]</span> hoặc <span class="mono">df[["cot"]]</span></td></tr>
-    <tr data-s="2"><td class="mono" style="color:#f48771">NotFittedError</td><td>Gọi <span class="mono">predict</span> khi chưa <span class="mono">fit</span></td><td>Chạy <span class="mono">fit</span> trước</td></tr>
-    <tr data-s="3"><td class="mono" style="color:#f48771">X has 2 features, but ... expecting 1</td><td>Dữ liệu mới khác số cột lúc học</td><td>Đưa đúng các cột, đúng thứ tự</td></tr>
-    <tr data-s="4"><td class="mono" style="color:#f48771">inconsistent numbers of samples: [50, 40]</td><td>X và y lệch số hàng</td><td>In <span class="mono">X.shape</span>, <span class="mono">y.shape</span></td></tr>
-    <tr data-s="5"><td class="mono" style="color:#f48771">Unknown label type</td><td>Dùng mô hình phân loại cho y là số liên tục</td><td>Đổi sang mô hình hồi quy</td></tr>
-    <tr data-s="6"><td class="mono" style="color:#f48771">No module named 'sklearn'</td><td>Kernel khác Python đã cài</td><td><b>Select Kernel</b>, hoặc <span class="mono">%pip install scikit-learn</span></td></tr>
-  </table>
-</section>
-
-<!-- ========== PHẦN 5 ========== -->
-<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: Chữ số viết tay">
-  <div class="so">05</div>
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Chữ số viết tay">
+  <div class="so">04</div>
   <div class="ten">Ứng dụng: đọc chữ số viết tay</div>
   <div class="phu">Từ ảnh đến con số. Đây là bài toán đằng sau máy đọc mã bưu chính, đọc số trên séc.</div>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Nạp dữ liệu chữ số">
+<section class="slide" data-part="Phần 4 · Chữ số" data-title="Nạp dữ liệu chữ số">
   <div class="h">1.797 ảnh chữ số viết tay</div>
   <div class="cell" style="left:90px;top:230px;width:900px">
-    <div class="in"><i>[12]</i><pre class="py" style="font-size:25px">
+    <div class="in"><i>[4]</i><pre class="py" style="font-size:25px">
+      import matplotlib.pyplot as plt
       from sklearn.datasets import load_digits
 
       so = load_digits()
@@ -692,14 +499,14 @@ target
   <div class="note" style="left:1040px;top:600px;width:780px" data-s="3">1797 ảnh, mỗi ảnh chỉ <b>8 × 8 pixel</b>. Mờ, nhòe, nhưng mắt người vẫn đọc được.</div>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Ảnh là một bảng số">
+<section class="slide" data-part="Phần 4 · Chữ số" data-title="Ảnh là một bảng số">
   <div class="h">Máy không thấy hình, máy thấy số</div>
   <div class="ve" data-ve="so" data-i="0" style="left:90px;top:240px;width:480px"></div>
   <div class="abs mo" style="left:90px;top:740px;width:480px;font-size:26px;text-align:center">so.images[0]</div>
   <div class="ve" data-ve="so" data-i="0" data-so="1" style="left:620px;top:240px;width:480px" data-s="1" data-a="fade"></div>
   <div class="abs mo" style="left:620px;top:740px;width:480px;font-size:26px;text-align:center" data-s="1">0 = trắng tinh, 16 = đậm nhất</div>
   <div class="cell" style="left:1150px;top:240px;width:680px" data-s="2">
-    <div class="in"><i>[13]</i><pre class="py" style="font-size:25px">
+    <div class="in"><i>[5]</i><pre class="py" style="font-size:25px">
       X_so = so.data
       y_so = so.target
       print(X_so.shape, y_so.shape)
@@ -710,36 +517,16 @@ target
   <div class="abs" style="left:90px;top:860px;width:1740px;font-size:34px;font-weight:600" data-s="4">Vậy là lại đúng khuôn <span data-s="4" data-a="hl" data-d="300">[n_samples, n_features]</span>: dùng được mọi mô hình vừa học.</div>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Làm phẳng ảnh thành một hàng">
+<section class="slide" data-part="Phần 4 · Chữ số" data-title="Làm phẳng ảnh thành một hàng">
   <div class="h">Làm phẳng: cắt ảnh thành 8 dải rồi nối lại</div>
   <div class="hh" data-hh="lam-phang" style="left:90px;top:230px;width:1740px;height:720px"></div>
   <i data-s="4"></i>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Nhìn 64 chiều bằng 2 chiều">
-  <div class="h">Vẽ 64 chiều lên màn hình<small>Giảm chiều bằng Isomap (họ hàng của PCA)</small></div>
-  <div class="cell" style="left:90px;top:290px;width:850px">
-    <div class="in"><i>[14]</i><pre class="py" style="font-size:25px">
-      from sklearn.manifold import Isomap
-
-      iso = Isomap(n_components=2)
-      so_2d = iso.fit_transform(X_so)
-
-      plt.scatter(so_2d[:, 0], so_2d[:, 1],
-                  c=y_so, cmap="tab10", s=8)
-      plt.colorbar()
-      plt.show()
-    </pre></div>
-  </div>
-  <div class="ve" data-ve="isomap" style="left:980px;top:290px;width:850px;height:660px" data-s="1" data-a="fade"></div>
-  <div class="note" style="left:90px;top:780px;width:850px" data-s="2">Các chữ số giống nhau tụ thành đám. Đám nào <b>tách xa</b> thì dễ đoán, đám nào <b>chồng lên nhau</b> thì mô hình sẽ nhầm.</div>
-  <div class="abs mo" style="left:90px;top:920px;width:850px;font-size:24px" data-s="2">Ô này chạy mất vài giây và có thể hiện cảnh báo màu đỏ: không phải lỗi.</div>
-</section>
-
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Huấn luyện và chấm điểm">
-  <div class="h">Huấn luyện mô hình đọc số<small>Đúng công thức đã dùng với hoa iris</small></div>
+<section class="slide" data-part="Phần 4 · Chữ số" data-title="Huấn luyện và chấm điểm">
+  <div class="h">Huấn luyện mô hình đọc số<small>Y hệt đoạn code với hoa iris, chỉ đổi dữ liệu</small></div>
   <div class="cell" style="left:90px;top:300px;width:1300px">
-    <div class="in"><i>[15]</i><pre class="py" data-sl="0 0 1 2 2 3" style="font-size:28px">
+    <div class="in"><i>[6]</i><pre class="py" data-sl="0 0 1 2 2 3" style="font-size:28px">
       X_train, X_test, y_train, y_test = train_test_split(
           X_so, y_so, random_state=0)
       model = GaussianNB()
@@ -753,10 +540,10 @@ target
   <div class="note" style="left:90px;top:780px;width:1300px" data-s="6">Đoán bừa chỉ đúng khoảng 10%. 83% là khá, nhưng <b>nhầm ở đâu?</b></div>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Ma trận nhầm lẫn">
+<section class="slide" data-part="Phần 4 · Chữ số" data-title="Ma trận nhầm lẫn">
   <div class="h">Ma trận nhầm lẫn (confusion matrix)</div>
   <div class="cell" style="left:90px;top:230px;width:800px">
-    <div class="in"><i>[16]</i><pre class="py" style="font-size:25px">
+    <div class="in"><i>[7]</i><pre class="py" style="font-size:25px">
       from sklearn.metrics import (
           ConfusionMatrixDisplay)
 
@@ -771,128 +558,21 @@ target
   <div class="abs mo" style="left:90px;top:830px;width:800px;font-size:30px;line-height:1.45" data-s="3">Một con số accuracy không cho biết điều này.</div>
 </section>
 
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Xem những ảnh đoán sai">
-  <div class="h">Xem tận mắt những ảnh đoán sai<small>Bạn có đọc được không?</small></div>
-  <div class="ve" data-ve="so" data-sai="0" style="left:90px;top:320px;width:250px"></div>
-  <div class="ve" data-ve="so" data-sai="1" style="left:388px;top:320px;width:250px"></div>
-  <div class="ve" data-ve="so" data-sai="2" style="left:686px;top:320px;width:250px"></div>
-  <div class="ve" data-ve="so" data-sai="3" style="left:984px;top:320px;width:250px"></div>
-  <div class="ve" data-ve="so" data-sai="4" style="left:1282px;top:320px;width:250px"></div>
-  <div class="ve" data-ve="so" data-sai="5" style="left:1580px;top:320px;width:250px"></div>
-  <div id="nhan-sai" data-s="1" data-a="fade" class="abs" style="left:90px;top:600px;width:1740px;display:flex;gap:48px;font-size:30px;text-align:center"></div>
-  <pre class="code py" style="left:90px;top:720px;width:1740px;font-size:26px" data-s="2">
-    sai = np.where(y_du_doan != y_test)[0]     # vị trí các câu đoán sai
-    anh = X_test[sai[0]].reshape(8, 8)         # ghép 64 số lại thành ảnh
-    plt.imshow(anh, cmap="binary")
-    plt.title(f"thật {y_test[sai[0]]}, đoán {y_du_doan[sai[0]]}")
-  </pre>
-</section>
-
-<section class="slide" data-part="Phần 5 · Chữ số" data-title="Thử mô hình khác">
-  <div class="h">Thử mô hình khác trên cùng dữ liệu</div>
-  <div class="cell" style="left:90px;top:240px;width:1120px">
-    <div class="in"><i>[17]</i><pre class="py" style="font-size:26px">
-      from sklearn.linear_model import LogisticRegression
-
-      for model in [LogisticRegression(max_iter=5000),
-                    KNeighborsClassifier()]:
-          model.fit(X_train, y_train)
-          y_du_doan = model.predict(X_test)
-          print(type(model).__name__,
-                accuracy_score(y_test, y_du_doan))
-    </pre></div>
-    <div class="out" data-s="1">LogisticRegression 0.9533333333333334
-KNeighborsClassifier 0.98</div>
-  </div>
-  <table class="tb" style="left:1260px;top:250px;width:570px" data-s="2">
-    <tr><th>Mô hình</th><th>Đúng</th></tr>
-    <tr><td>GaussianNB</td><td>83%</td></tr>
-    <tr><td>LogisticRegression</td><td>95%</td></tr>
-    <tr><td><b class="nhan">KNeighbors</b></td><td><b class="nhan">98%</b></td></tr>
-  </table>
-  <div class="note" style="left:90px;top:860px;width:1740px" data-s="3">Cùng dữ liệu, đổi mô hình: <b>83% → 98%</b>. Không có mô hình nào tốt nhất cho mọi bài, phải thử và đo.</div>
-</section>
-
-<!-- ========== THỰC HÀNH ========== -->
-<section class="slide" data-part="Thực hành" data-title="Lab: phân loại rượu vang">
-  <div class="h">Lab · Phân loại rượu vang<small>178 chai, 3 giống nho, 13 chỉ số hóa học · 20 phút</small></div>
-  <pre class="code py" style="left:90px;top:300px;width:900px;font-size:27px">
-    from sklearn.datasets import load_wine
-
-    ruou = load_wine(as_frame=True)
-    X = ruou.data
-    y = ruou.target
-  </pre>
-  <ol class="steps gon" style="left:1040px;top:300px;width:790px">
-    <li data-s="1" class="on"><b>1</b>In <span class="mono">shape</span> của X, y</li>
-    <li data-s="1"><b>2</b>Chia train / test với <span class="mono">random_state=1</span></li>
-    <li data-s="1"><b>3</b>Huấn luyện <span class="mono">GaussianNB</span>, tính accuracy</li>
-    <li data-s="1"><b>4</b>Thử thêm <span class="mono">KNeighborsClassifier</span></li>
-    <li data-s="1"><b>5</b>Ghi nhận xét vào ô Markdown: mô hình nào hơn?</li>
-  </ol>
-  <div class="chip" style="left:90px;top:860px" data-s="2" data-a="pop">Xong: gửi 2 con số accuracy vào chat</div>
-</section>
-
-<section class="slide" data-part="Thực hành" data-title="Lời giải Lab">
-  <div class="h">Lời giải Lab</div>
-  <div class="cell" style="left:90px;top:220px;width:1200px">
-    <div class="in"><i>[18]</i><pre class="py" style="font-size:25px">
-      print(X.shape, y.shape)          # (178, 13) (178,)
-
-      X_train, X_test, y_train, y_test = train_test_split(
-          X, y, random_state=1)
-
-      for model in [GaussianNB(), KNeighborsClassifier()]:
-          model.fit(X_train, y_train)
-          y_du_doan = model.predict(X_test)
-          print(type(model).__name__,
-                accuracy_score(y_test, y_du_doan))
-    </pre></div>
-    <div class="out" data-s="1">(178, 13) (178,)
-GaussianNB 1.0
-KNeighborsClassifier 0.6888888888888889</div>
-  </div>
-  <div class="card" style="left:1330px;top:220px;width:500px;height:560px" data-s="2" data-a="right">
-    <div class="lbl do">Sao KNN tệ vậy?</div>
-    <ul style="margin-top:14px"><li>Cột <span class="mono">proline</span> lên tới hàng nghìn</li><li>Cột <span class="mono">hue</span> chỉ quanh 1</li><li>KNN đo khoảng cách: cột số to <b>lấn át</b> cột số nhỏ</li></ul>
-  </div>
-  <div class="note" style="left:90px;top:900px;width:1740px" data-s="3">Cách chữa là <b>chuẩn hóa dữ liệu</b> (đưa các cột về cùng thang đo): học ở Buổi 3, Feature Engineering.</div>
-</section>
-
-<!-- ========== TỔNG KẾT ========== -->
 <section class="slide" data-part="Tổng kết" data-title="Tổng kết buổi 1">
   <div class="h">Hôm nay học được gì</div>
-  <table class="tb" style="left:90px;top:220px;width:1100px;font-size:27px">
-    <tr><th>Việc</th><th>Cú pháp</th></tr>
-    <tr><td>Chia train / test</td><td class="mono">train_test_split(X, y)</td></tr>
-    <tr><td>Tạo mô hình</td><td class="mono">model = GaussianNB()</td></tr>
-    <tr><td>Học</td><td class="mono">model.fit(X_train, y_train)</td></tr>
-    <tr><td>Đoán</td><td class="mono">model.predict(X_test)</td></tr>
-    <tr><td>Chấm điểm</td><td class="mono">accuracy_score(y_test, y_du_doan)</td></tr>
-    <tr><td>Giảm chiều</td><td class="mono">pca.fit_transform(X)</td></tr>
-    <tr><td>Phân cụm</td><td class="mono">km.fit_predict(X)</td></tr>
-  </table>
-  <div class="card" style="left:1250px;top:220px;width:580px;height:600px;border-color:var(--nhan)" data-s="1" data-a="right">
-    <div class="lbl nhan">3 điều quan trọng nhất</div>
-    <ul style="margin-top:14px"><li data-s="1">X là bảng 2 chiều, y là 1 chiều</li><li data-s="2">Chấm điểm trên dữ liệu <b>chưa học</b></li><li data-s="3">Mọi mô hình: <b class="mono">fit</b> rồi <b class="mono">predict</b></li></ul>
-  </div>
+  <div class="card" style="left:90px;top:250px;width:550px;height:620px" data-s="0"><div class="lbl nhan">Khái niệm</div><ul style="margin-top:16px"><li>Máy học là rút ra luật từ dữ liệu</li><li>Có giám sát: đoán nhóm, đoán số</li><li>Không giám sát: phân cụm, giảm chiều</li><li>Học trên train, chấm trên test</li></ul></div>
+  <div class="card" style="left:685px;top:250px;width:550px;height:620px" data-s="1"><div class="lbl py-xanh">Dữ liệu</div><ul style="margin-top:16px"><li><b>X</b>: bảng 2 chiều, mỗi hàng một mẫu</li><li><b>y</b>: đáp án, 1 chiều</li><li>Ảnh cũng là bảng số</li></ul></div>
+  <div class="card" style="left:1280px;top:250px;width:550px;height:620px" data-s="2"><div class="lbl xanh">Code</div><ul style="margin-top:16px"><li class="mono">train_test_split()</li><li class="mono">model.fit()</li><li class="mono">model.predict()</li><li class="mono">accuracy_score()</li></ul></div>
 </section>
 
 <section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
   <div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b1_btvn_ho_ten.ipynb</span> · nộp trước Buổi 2</small></div>
-  <ol class="steps gon" style="left:90px;top:300px;width:1100px">
-    <li class="on"><b>1</b>Nêu 3 bài toán ML trong công việc của bạn<small>Đưa gì vào, nhận gì ra, thuộc loại nào</small></li>
-    <li class="on"><b>2</b>Nạp <span class="mono">load_breast_cancer(as_frame=True)</span><small>In shape, 5 dòng đầu, tên các nhãn</small></li>
-    <li class="on"><b>3</b>Chia train/test, huấn luyện ít nhất 2 mô hình<small>So accuracy của chúng</small></li>
-    <li class="on"><b>4</b>Vẽ ma trận nhầm lẫn của mô hình tốt nhất<small>Nhầm kiểu nào nguy hiểm hơn? Viết vào ô Markdown</small></li>
+  <ol class="steps" style="left:90px;top:300px;width:1740px">
+    <li class="on"><b>1</b>Nêu 3 bài toán Machine Learning trong công việc của bạn<small>Đưa gì vào, nhận gì ra, thuộc loại nào</small></li>
+    <li class="on"><b>2</b>Chạy lại đoạn code hoa iris<small>Từ trên xuống, không lỗi</small></li>
+    <li class="on"><b>3</b>Viết vào ô Markdown: X là gì, y là gì trong bài hoa iris<small>Bằng lời của bạn</small></li>
+    <li class="on"><b>4</b>Thử thách, không bắt buộc: đổi <span class="mono">GaussianNB</span> thành <span class="mono">KNeighborsClassifier</span><small>Import từ <span class="mono">sklearn.neighbors</span>. Điểm số đổi thế nào?</small></li>
   </ol>
-  <table class="tb" style="left:1260px;top:310px;width:570px" data-s="1">
-    <tr><th colspan="2">Chấm điểm</th></tr>
-    <tr><td>Chạy được từ trên xuống</td><td class="nhan b">3đ</td></tr>
-    <tr><td>Đúng quy trình train/test</td><td class="nhan b">3đ</td></tr>
-    <tr><td>Nhận xét rõ ràng</td><td class="nhan b">3đ</td></tr>
-    <tr><td>Trình bày Markdown</td><td class="nhan b">1đ</td></tr>
-  </table>
 </section>
 
 <section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
@@ -907,11 +587,8 @@ KNeighborsClassifier 0.6888888888888889</div>
 </div>
 <script src="b1_slide_files/du_lieu.js"></script>
 <script src="b1_slide_files/ve.js"></script>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
 <script src="b1_slide_files/hoat_hinh.js"></script>
-<script>
-  // nhãn dưới các ảnh đoán sai, lấy từ số liệu thật
-  document.getElementById('nhan-sai').innerHTML = DU_LIEU.sai.map(s => `<div style="width:250px">thật <b class="xanh">${s.that}</b> · đoán <b class="do">${s.doan}</b></div>`).join('');
-</script>
 <script src="../../../_chung/slide_engine/code.js"></script>
 <script src="../../../_chung/slide_engine/engine.js"></script>
 </body></html>

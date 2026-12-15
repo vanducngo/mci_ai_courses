@@ -1,0 +1,5 @@
+/* Hoạt hình (hoat_hinh.js) */
+.hh{position:absolute}
+.hh svg{display:block;overflow:visible;font-family:BVP,system-ui,sans-serif}
+.hh svg *{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .5s,fill .5s,stroke .5s}
+.still .chay{display:none}          /* chấm chạy trên dây (animateMotion) không hiện khi chụp ảnh, in */

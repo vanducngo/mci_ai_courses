@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV2 · Buổi 3 · Feature Engineering và kiểm định giả thuyết</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>
+/* riêng deck này */
+.ve{position:absolute}
+.ve svg{display:block;font-family:BVP,system-ui,sans-serif;overflow:visible}
+.chev{position:absolute;height:150px;width:370px;display:flex;align-items:center;justify-content:center;padding-left:40px;font-size:30px;font-weight:800;text-align:center;line-height:1.2;
+  clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,14% 50%)}
+.vong{position:absolute;border-radius:24px;padding:26px 34px}
+.vong b{display:block;font-size:44px;font-weight:800}
+.vong span{display:block;font-size:25px;margin-top:6px;line-height:1.4;max-width:400px}
+.o{position:absolute;border:2px solid #ffffff55;background:#4b8bbe2e}
+html.sang .ve svg [fill="#14151c"]{fill:#fff}
+html.sang .ve svg [stroke="#ffffff1f"]{stroke:#1c203333}
+html.sang .ve svg [stroke="#ffffff12"]{stroke:#1c203317}
+html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
+</style>
+<body data-label="Python LV2 · Buổi 3 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 3 · Feature Engineering">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV2 · Buổi 3</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.08;width:1000px">Chế biến dữ liệu và kiểm định giả thuyết</div>
+  <div class="abs mo" style="left:90px;top:620px;width:900px;font-size:34px;line-height:1.4">Feature Engineering, A/B testing, p-value</div>
+  <div class="abs mo" style="left:90px;top:790px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell chon" style="left:1100px;top:280px;width:730px">
+    <div class="in"><i>[1]</i><pre class="py" data-khongchay style="font-size:22px">
+      # KNN thường
+      knn.score(X_te, y_te)
+      # KNN sau chuẩn hóa
+      pipe.score(X_te, y_te)
+    </pre></div>
+    <div class="out" style="font-size:26px">0.7222
+0.9444</div>
+  </div>
+  <div class="abs mo" style="left:1120px;top:620px;font-size:28px;width:710px;line-height:1.45">Cùng mô hình, cùng dữ liệu: đúng <b class="nhan">72%</b> lên <b class="nhan">94%</b> chỉ nhờ một bước chế biến. Hôm nay bạn học bước đó.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+  <div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:262px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:254px" data-s="0" data-a="left"><div style="font-size:42px;font-weight:800">Feature Engineering</div><div class="mo" style="font-size:26px">Biến dữ liệu thô thành thứ máy dùng được: số, đủ, cùng thang đo</div></div>
+  <div class="num" style="left:90px;top:392px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:384px" data-s="0" data-d="100" data-a="left"><div style="font-size:42px;font-weight:800">Pipeline</div><div class="mo" style="font-size:26px">Gói các bước chế biến và mô hình vào một chuỗi</div></div>
+  <div class="num" style="left:90px;top:522px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:514px" data-s="0" data-d="200" data-a="left"><div style="font-size:42px;font-weight:800">A/B testing và kiểm định giả thuyết</div><div class="mo" style="font-size:26px">B hơn A thật, hay chỉ do may rủi?</div></div>
+  <div class="num" style="left:90px;top:652px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:644px" data-s="0" data-d="300" data-a="left"><div style="font-size:42px;font-weight:800">p-value, hai loại lỗi, bootstrap</div><div class="mo" style="font-size:26px">Mô phỏng bằng máy tính, không cần công thức</div></div>
+  <div class="card" style="left:1250px;top:262px;width:580px;height:330px" data-s="1" data-a="right">
+    <div class="lbl nhan">Nhắc lại từ Buổi 1–2</div>
+    <ul style="margin-top:14px"><li>Estimator: <span class="mono">fit</span>, <span class="mono">predict</span></li><li>Train/test</li><li>SmartTech và EDA</li></ul>
+  </div>
+  <div class="note" style="left:1250px;top:640px;width:580px" data-s="2">Phần A/B dùng số liệu <b>giả lập</b> để minh họa, ghi rõ trên slide.</div>
+</section>
+
+<section class="slide" data-part="Mở đầu" data-title="Vì sao phải chế biến dữ liệu">
+  <div class="h">Máy học không ăn được dữ liệu "nguyên con"<small>Dữ liệu ngoài đời có 4 vấn đề, mỗi vấn đề có một cách xử lý</small></div>
+  <div class="card" style="left:90px;top:260px;width:410px;height:330px" data-s="1" data-a="up"><div class="lbl nhan">Có chữ</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Category = "Laptop". Mô hình chỉ tính trên số.</div><div class="mono" style="margin-top:14px;font-size:24px;color:var(--nhan)">→ one-hot</div></div>
+  <div class="card" style="left:520px;top:260px;width:410px;height:330px" data-s="2" data-a="up"><div class="lbl nhan">Có ngày giờ</div><div style="font-size:28px;line-height:1.5;margin-top:12px">"2024-01-01 01:45" là một chuỗi, chưa nói lên gì.</div><div class="mono" style="margin-top:14px;font-size:24px;color:var(--nhan)">→ tách tháng, thứ, giờ</div></div>
+  <div class="card" style="left:950px;top:260px;width:410px;height:330px" data-s="3" data-a="up"><div class="lbl nhan">Có ô trống</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Nhiều mô hình báo lỗi khi gặp NaN.</div><div class="mono" style="margin-top:14px;font-size:24px;color:var(--nhan)">→ điền giá trị</div></div>
+  <div class="card" style="left:1380px;top:260px;width:450px;height:330px" data-s="4" data-a="up"><div class="lbl nhan">Thang đo lệch</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Tuổi (20–60) đứng cạnh thu nhập (hàng triệu).</div><div class="mono" style="margin-top:14px;font-size:24px;color:var(--nhan)">→ chuẩn hóa</div></div>
+  <div class="abs" style="left:90px;top:680px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="5" data-a="up">Tên chung của cả quá trình này là <span class="nhan">Feature Engineering</span>: chọn và chế biến <b>đặc trưng</b> (cột đầu vào X) để mô hình học tốt hơn.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Feature Engineering">
+  <div class="so">01</div>
+  <div class="ten">Feature Engineering</div>
+  <div class="phu">Cùng một mô hình, dữ liệu chế biến tốt có thể tốt hơn mô hình xịn.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cột nhóm" data-title="Bẫy khi đổi chữ thành số">
+  <div class="h">Cột nhóm thành số: cách ngây thơ và hậu quả</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:400px" data-s="1" data-a="up"><div class="lbl nhan">Cách ngây thơ: đánh số</div><div class="mono" style="font-size:30px;margin-top:16px;line-height:1.7">Laptop = 0<br>Phụ kiện = 1<br>Tablet = 2<br>Điện thoại = 3<br>Đồng hồ = 4</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:400px" data-s="2" data-a="up"><div class="lbl" style="color:#c0392b">Máy hiểu sai</div><div style="font-size:32px;line-height:1.6;margin-top:16px">Đồng hồ (4) "lớn hơn" Laptop (0) gấp... vô hạn lần?<br>Tablet nằm "giữa" Phụ kiện và Điện thoại?<br>Các nhóm vốn <b>ngang hàng</b> bị xếp thứ bậc giả.</div></div>
+  <div class="abs" style="left:90px;top:740px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="3" data-a="up">Cách đúng: <span class="nhan">one-hot</span>. Mỗi nhóm một cột 0/1, không có thứ bậc nào được tạo ra. Chỉ nên đánh số khi nhóm <b>có thứ tự thật</b> (nhỏ &lt; vừa &lt; lớn).</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cột nhóm" data-title="One-hot">
+  <div class="h">One-hot: mỗi nhóm một cột 0/1<small>Bấm: cột nhóm tách thành năm cột</small></div>
+  <div class="hh" data-hh="one-hot" style="left:90px;top:250px;width:1740px;height:700px"></div>
+  <i data-s="2"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cột nhóm" data-title="One-hot bằng pandas">
+  <div class="h">Làm theo: <span class="mono">get_dummies</span></div>
+  <div class="cell" style="left:90px;top:260px;width:1740px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:27px">
+      import pandas as pd
+
+      df = pd.read_csv("smarttech_sales.csv")
+      pd.get_dummies(df[["Category"]], dtype=int).head(3)
+    </pre></div>
+    <div class="out" data-s="1" style="font-size:25px">   Category_Laptop  Category_Phụ kiện  Category_Tablet  Category_Điện thoại  Category_Đồng hồ
+0                1                  0                0                    0                    0
+1                0                  0                0                    0                    1
+2                0                  1                0                    0                    0</div>
+  </div>
+  <div class="note" style="left:90px;top:690px;width:1740px" data-s="2"><span class="mono">dtype=int</span> để hiện 0/1 thay vì False/True. Dòng 0 là Laptop, dòng 1 là Đồng hồ, dòng 2 là Phụ kiện: khớp với bảng slide trước.</div>
+  <div class="note" style="left:90px;top:810px;width:1740px" data-s="3">Cột chỉ có hai giá trị (như Channel: Online / Cửa hàng) thì một cột 0/1 là đủ: <span class="mono">drop_first=True</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Ngày giờ" data-title="Tách ngày giờ">
+  <div class="h">Ngày giờ: tách thành đặc trưng có nghĩa<small>Chuỗi "2024-01-01 01:45" tự nó chưa nói gì, nhưng tháng, thứ, giờ thì có</small></div>
+  <div class="cell" style="left:90px;top:290px;width:1740px">
+    <div class="in"><i>[2]</i><pre class="py" data-sl="0 1 1 1 2" style="font-size:26px">
+      d = pd.to_datetime(df["Order_Date"])
+      df["Thang"] = d.dt.month
+      df["Thu"] = d.dt.day_of_week      # 0 = thứ Hai
+      df["Gio"] = d.dt.hour
+      df[["Order_Date", "Thang", "Thu", "Gio"]].head(3)
+    </pre></div>
+    <div class="out" data-s="3" style="font-size:25px">                      Order_Date  Thang  Thu  Gio
+0  2024-01-01 00:00:00.000000000      1    0    0
+1  2024-01-01 01:45:08.461692338      1    0    1
+2  2024-01-01 03:30:16.923384676      1    0    3</div>
+  </div>
+  <div class="note" style="left:90px;top:720px;width:1740px" data-s="4">Ý tưởng chung của Feature Engineering: <b>đặt câu hỏi nghiệp vụ</b> ("khách mua nhiều vào thứ mấy? giờ nào?") rồi tạo cột trả lời được câu hỏi đó.</div>
+  <div class="note" style="left:90px;top:850px;width:1740px" data-s="5">Cũng thuộc nhóm này: <b>cột mới tính từ cột cũ</b>, ví dụ <span class="mono">df["Gia_sau_giam"] = df["Price_k"] * (1 - df["Discount_Pct"] / 100)</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Dữ liệu thiếu" data-title="Dữ liệu thiếu">
+  <div class="h">Ô trống: bỏ hay điền?</div>
+  <div class="card" style="left:90px;top:250px;width:560px;height:250px" data-s="1" data-a="up"><div class="lbl nhan">Bỏ cả dòng</div><div style="font-size:28px;line-height:1.5;margin-top:12px"><span class="mono">dropna()</span><br>Đơn giản. Mất dữ liệu; chỉ nên dùng khi thiếu ít.</div></div>
+  <div class="card" style="left:680px;top:250px;width:560px;height:250px" data-s="2" data-a="up"><div class="lbl nhan">Điền bằng trung vị / trung bình</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Cột số. Có ngoại lai thì ưu tiên <b>trung vị</b> (Buổi 2).</div></div>
+  <div class="card" style="left:1270px;top:250px;width:560px;height:250px" data-s="3" data-a="up"><div class="lbl nhan">Điền bằng giá trị hay gặp nhất</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Cột nhóm: điền <b>yếu vị</b>.</div></div>
+  <div class="cell" style="left:90px;top:550px;width:1100px" data-s="4">
+    <div class="in"><i>[3]</i><pre class="py" style="font-size:24px">
+      import numpy as np
+      from sklearn.impute import SimpleImputer
+
+      X = np.array([[25, 7000], [30, np.nan], [np.nan, 9000], [40, 8000]])
+      SimpleImputer(strategy="median").fit_transform(X)
+    </pre></div>
+    <div class="out" data-s="5" style="font-size:24px">array([[  25., 7000.],
+       [  30., 8000.],
+       [  30., 9000.],
+       [  40., 8000.]])</div>
+  </div>
+  <div class="note" style="left:1230px;top:570px;width:600px" data-s="5">Bảng nhỏ tự tạo để minh họa (SmartTech không thiếu ô nào). Ô trống cột 1 thành 8000 (trung vị), cột 0 thành 30.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Thang đo" data-title="Thang đo lệch nhau">
+  <div class="h">Thang đo lệch: một cột nuốt cột kia<small>Bộ dữ liệu rượu vang của sklearn, 178 chai, 13 cột hóa học</small></div>
+  <div class="hh" data-hh="chuan-hoa" style="left:90px;top:250px;width:1740px;height:720px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · Thang đo" data-title="Chuẩn hóa tăng độ chính xác">
+  <div class="h">Làm theo: chuẩn hóa rồi so điểm số<small>Đây là lời hứa cuối Buổi 1: KNN rượu vang 72% có lên được không?</small></div>
+  <div class="cell" style="left:90px;top:260px;width:1740px">
+    <div class="in"><i>[4]</i><pre class="py" data-sl="0 0 0 0 0 0 1 1 2 2 2 2 3" style="font-size:24px">
+      from sklearn.datasets import load_wine
+      from sklearn.model_selection import train_test_split
+      from sklearn.neighbors import KNeighborsClassifier
+      from sklearn.preprocessing import StandardScaler
+
+      X, y = load_wine(return_X_y=True)
+      X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)
+      print(KNeighborsClassifier().fit(X_tr, y_tr).score(X_te, y_te))
+
+      scaler = StandardScaler().fit(X_tr)
+      model = KNeighborsClassifier().fit(scaler.transform(X_tr), y_tr)
+      print(model.score(scaler.transform(X_te), y_te))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">0.7222222222222222
+0.9444444444444444</div>
+  </div>
+  <div class="note" style="left:90px;top:900px;width:1740px" data-s="5"><b>72% → 94%</b> chỉ bằng một bước chế biến. Lưu ý: <span class="mono">scaler.fit</span> chỉ trên <b>train</b>, rồi dùng chính scaler đó cho test.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Pipeline" data-title="Rò rỉ dữ liệu">
+  <div class="h">Vì sao <span class="mono">fit</span> chỉ trên tập train<small>Rò rỉ dữ liệu (data leakage)</small></div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:380px" data-s="1" data-a="up"><div class="lbl" style="color:#c0392b">Sai</div><div style="font-size:30px;line-height:1.6;margin-top:14px">Chuẩn hóa <b>toàn bộ</b> dữ liệu rồi mới chia train/test. Trung bình và độ lệch chuẩn đã "nhìn trộm" tập test.</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:380px" data-s="2" data-a="up"><div class="lbl" style="color:#2e8b57">Đúng</div><div style="font-size:30px;line-height:1.6;margin-top:14px">Chia trước. <span class="mono">fit</span> scaler trên train. Test chỉ <span class="mono">transform</span> bằng đúng scaler đó, như dữ liệu mới thật sự.</div></div>
+  <div class="abs" style="left:90px;top:720px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="3" data-a="up">Điểm số trên test chỉ đáng tin khi test <span class="nhan">hoàn toàn chưa từng được nhìn thấy</span>. Pipeline (slide sau) tự làm đúng việc này.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Pipeline" data-title="Pipeline">
+  <div class="h">Pipeline: gói chế biến và mô hình thành một khối</div>
+  <div class="cell" style="left:90px;top:260px;width:1100px">
+    <div class="in"><i>[5]</i><pre class="py" data-sl="0 1 1 2 3" style="font-size:24px">
+      from sklearn.pipeline import make_pipeline
+
+      model = make_pipeline(StandardScaler(), KNeighborsClassifier())
+      model.fit(X_tr, y_tr)
+      print(model.score(X_te, y_te))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">0.9444444444444444</div>
+  </div>
+  <div class="card" style="left:1250px;top:260px;width:580px;height:500px" data-s="1" data-a="right"><div class="lbl nhan">Lợi ích</div><ul style="margin-top:14px"><li>Một dòng <span class="mono">fit</span>: tự scaler.fit rồi mô hình.fit</li><li>Một dòng <span class="mono">score</span>: tự transform cho test</li><li>Không thể quên bước, không rò rỉ</li></ul></div>
+  <div class="note" style="left:90px;top:640px;width:1100px" data-s="5">Kết quả giống hệt cách làm tay ở slide trước (0,9444), nhưng gọn và an toàn hơn. Từ nay cứ có chế biến là dùng pipeline.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Văn bản" data-title="Văn bản thành số">
+  <div class="h">Văn bản cũng thành số: đếm từ<small>Nền tảng của NLP, Buổi 9–10 sẽ đi sâu</small></div>
+  <div class="cell" style="left:90px;top:270px;width:1740px">
+    <div class="in"><i>[6]</i><pre class="py" data-sl="0 0 1 1 2 3" style="font-size:27px">
+      from sklearn.feature_extraction.text import CountVectorizer
+
+      cau = ["giao hang nhanh", "giao hang cham", "hang tot giao nhanh"]
+      cv = CountVectorizer()
+      M = cv.fit_transform(cau)
+      print(cv.get_feature_names_out())
+      print(M.toarray())
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:27px">['cham' 'giao' 'hang' 'nhanh' 'tot']
+[[0 1 1 1 0]
+ [1 1 1 0 0]
+ [0 1 1 1 1]]</div>
+  </div>
+  <div class="note" style="left:90px;top:790px;width:1740px" data-s="5">Mỗi câu thành một hàng, mỗi từ thành một cột, giá trị là số lần từ đó xuất hiện. Ba câu đánh giá giao hàng tự soạn để minh họa.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Tổng hợp" data-title="Cột nào, cách nào">
+  <div class="h">Tóm tắt: gặp loại cột nào, xử lý thế nào</div>
+  <table class="tb" style="left:90px;top:260px;width:1740px;font-size:30px">
+    <tr><th>Loại cột</th><th>Vấn đề</th><th>Cách xử lý</th><th>Công cụ</th></tr>
+    <tr data-s="1"><td>Nhóm không thứ tự</td><td>Máy cần số</td><td>One-hot</td><td class="mono">get_dummies</td></tr>
+    <tr data-s="2"><td>Ngày giờ</td><td>Chuỗi vô nghĩa</td><td>Tách tháng, thứ, giờ</td><td class="mono">.dt.month ...</td></tr>
+    <tr data-s="3"><td>Có ô trống</td><td>Mô hình báo lỗi</td><td>Điền trung vị / yếu vị</td><td class="mono">SimpleImputer</td></tr>
+    <tr data-s="4"><td>Số khác thang đo</td><td>Cột lớn nuốt cột nhỏ</td><td>Chuẩn hóa</td><td class="mono">StandardScaler</td></tr>
+    <tr data-s="5"><td>Văn bản</td><td>Máy cần số</td><td>Đếm từ</td><td class="mono">CountVectorizer</td></tr>
+    <tr data-s="6"><td>Tất cả các bước trên</td><td>Dễ quên, dễ rò rỉ</td><td>Gói thành chuỗi</td><td class="mono">make_pipeline</td></tr>
+  </table>
+</section>
+
+<section class="slide glow" data-title="Nghỉ 10 phút">
+  <div class="abs" style="left:90px;top:330px;font-size:140px;font-weight:800">Nghỉ 10 phút ☕</div>
+  <div class="abs mo" style="left:96px;top:540px;font-size:40px;width:1500px;line-height:1.45">Quay lại: <span class="nhan b">B hơn A thật hay chỉ do may rủi?</span></div>
+  <div class="abs mo" style="left:96px;top:700px;font-size:30px">Ai chưa cài scipy: <span class="mono">python -m pip install scipy</span></div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Kiểm định giả thuyết">
+  <div class="so">02</div>
+  <div class="ten">Kiểm định giả thuyết và A/B testing</div>
+  <div class="phu">Khi nào được nói "cách mới tốt hơn" mà không sợ nói oan?</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · A/B testing" data-title="A/B testing là gì">
+  <div class="h">A/B testing: thí nghiệm công bằng<small>Tình huống: SmartTech thử giao diện thanh toán mới</small></div>
+  <div class="card" style="left:90px;top:260px;width:560px;height:380px" data-s="1" data-a="up"><div class="lbl nhan">1 · Chia ngẫu nhiên</div><div style="font-size:30px;line-height:1.5;margin-top:12px">1.000 khách thấy giao diện cũ (nhóm A), 1.000 khách thấy mới (nhóm B). Chia bằng may rủi, không chọn tay.</div></div>
+  <div class="card" style="left:680px;top:260px;width:560px;height:380px" data-s="2" data-a="up"><div class="lbl nhan">2 · Chỉ đổi một thứ</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Cùng thời gian, cùng sản phẩm, cùng cách đo. Khác biệt duy nhất: giao diện.</div></div>
+  <div class="card" style="left:1270px;top:260px;width:560px;height:380px" data-s="3" data-a="up"><div class="lbl nhan">3 · Đo cùng một chỉ số</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Tỷ lệ khách <b>hoàn tất mua</b>. Kết quả (số liệu giả lập): A: 100/1000 = 10,0%. B: 128/1000 = 12,8%.</div></div>
+  <div class="abs" style="left:90px;top:720px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="4" data-a="up">B cao hơn <span class="nhan">2,8 điểm</span>. Câu hỏi: đó là <b>hiệu quả thật</b> của giao diện mới, hay chỉ là <b>may rủi</b> khi chia nhóm?</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · A/B testing" data-title="Giả thuyết H0 và H1">
+  <div class="h">Hai giả thuyết đối nhau</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:400px" data-s="1" data-a="up"><div class="lbl nhan">H0 · giả thuyết không</div><div style="font-size:34px;line-height:1.6;margin-top:14px"><b>Không có khác biệt.</b> Hai giao diện như nhau; mọi chênh lệch thấy được chỉ do may rủi.</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:400px" data-s="2" data-a="up"><div class="lbl nhan">H1 · giả thuyết thay thế</div><div style="font-size:34px;line-height:1.6;margin-top:14px"><b>Có khác biệt.</b> Giao diện mới thật sự khiến tỷ lệ mua cao hơn.</div></div>
+  <div class="abs" style="left:90px;top:740px;width:1740px;font-size:38px;font-weight:600;line-height:1.5" data-s="3" data-a="up">Cách làm giống phiên tòa: <span class="nhan">mặc định vô tội (H0)</span>. Chỉ khi bằng chứng đủ mạnh mới bác bỏ H0 và chấp nhận H1.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · A/B testing" data-title="Mô phỏng hoán vị">
+  <div class="h">Thử xem "chỉ do may rủi" lớn cỡ nào<small>Mỗi chấm là một khách: vàng = đã mua, xám = không mua (đơn giản hóa còn 100 khách mỗi nhóm)</small></div>
+  <div class="hh" data-hh="hoan-vi" style="left:90px;top:250px;width:1740px;height:720px"></div>
+  <i data-s="5"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · A/B testing" data-title="p-value">
+  <div class="h">p-value: đọc thế nào<small>Từ hình vừa rồi: chỉ có 2,8% lần xáo ra chênh lệch ≥ 2,8 điểm</small></div>
+  <div class="card" style="left:90px;top:260px;width:1740px;height:200px" data-s="1" data-a="up"><div class="lbl nhan">Định nghĩa</div><div style="font-size:34px;line-height:1.5;margin-top:12px"><b>p-value</b> = nếu H0 đúng (thật sự không khác), xác suất để <b>chỉ do may rủi</b> mà ra chênh lệch lớn bằng hoặc hơn điều ta quan sát.</div></div>
+  <div class="card" style="left:90px;top:490px;width:840px;height:300px" data-s="2" data-a="up"><div class="lbl nhan">p nhỏ</div><div style="font-size:30px;line-height:1.5;margin-top:12px">May rủi khó giải thích nổi kết quả → nghi H0 sai → <b>bác bỏ H0</b>.</div></div>
+  <div class="card" style="left:990px;top:490px;width:840px;height:300px" data-s="3" data-a="up"><div class="lbl nhan">Ngưỡng alpha</div><div style="font-size:30px;line-height:1.5;margin-top:12px">Quy ước <b>alpha = 0,05</b>, đặt trước khi làm thí nghiệm. p &lt; alpha thì gọi là "có ý nghĩa thống kê".</div></div>
+  <div class="note" style="left:90px;top:830px;width:1740px" data-s="4"><b>Không phải</b> "xác suất H0 đúng là 2,8%". p-value chỉ trả lời: nếu H0 đúng thì dữ liệu này hiếm cỡ nào.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · A/B testing" data-title="Một phía hay hai phía">
+  <div class="h">Một phía hay hai phía: câu hỏi khác thì p khác</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:400px" data-s="1" data-a="up"><div class="lbl nhan">Một phía</div><div style="font-size:32px;line-height:1.55;margin-top:14px">"B <b>cao hơn</b> A?" Chỉ đếm phía +2,8%.<div class="mono" style="font-size:44px;margin-top:20px;color:var(--nhan)">p ≈ 0,028</div></div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:400px" data-s="2" data-a="up"><div class="lbl nhan">Hai phía</div><div style="font-size:32px;line-height:1.55;margin-top:14px">"B <b>khác</b> A?" (cao hơn hoặc thấp hơn). Đếm cả hai đuôi.<div class="mono" style="font-size:44px;margin-top:20px;color:var(--nhan)">p ≈ 0,061</div></div></div>
+  <div class="abs" style="left:90px;top:720px;width:1740px;font-size:36px;font-weight:600;line-height:1.5" data-s="3" data-a="up">Cùng một dữ liệu: một phía thì "có ý nghĩa", hai phía thì <span class="nhan">chưa</span>. Vì vậy phải <b>chọn kiểu kiểm định trước</b> khi nhìn kết quả, không chọn sau cho đẹp số.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hai loại lỗi" data-title="Lỗi loại 1 và loại 2">
+  <div class="h">Kiểm định cũng có thể sai: hai loại lỗi</div>
+  <div class="hh" data-hh="loi-1-2" style="left:90px;top:260px;width:1300px;height:640px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thực hành" data-title="Mô phỏng hoán vị bằng code">
+  <div class="h">Làm theo: tự mô phỏng bằng code<small>Đúng những gì hoạt hình vừa làm, 5.000 lần xáo</small></div>
+  <div class="cell" style="left:90px;top:250px;width:1740px">
+    <div class="in"><i>[7]</i><pre class="py" data-sl="0 0 0 1 1 2 3 3 3 3 4 5" style="font-size:25px">
+      import numpy as np
+      rng = np.random.default_rng(7)
+
+      A = np.array([1] * 100 + [0] * 900)       # 1 = mua
+      B = np.array([1] * 128 + [0] * 872)
+      chenh = B.mean() - A.mean()
+
+      tat_ca = np.concatenate([A, B])
+      mo_phong = []
+      for _ in range(5000):
+          rng.shuffle(tat_ca)                    # xáo nhãn A/B
+          mo_phong.append(tat_ca[1000:].mean() - tat_ca[:1000].mean())
+
+      print(round(chenh, 3), (np.array(mo_phong) >= chenh).mean())
+    </pre></div>
+    <div class="out" data-s="6" style="font-size:28px">0.028 0.0284</div>
+  </div>
+  <div class="note" style="left:90px;top:830px;width:1740px" data-s="7">Số cuối là p-value một phía = 0,0284. Máy tính làm thay công thức: đây là ý tưởng của <b>kiểm định hoán vị</b>. Số A/B là giả lập.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Thực hành" data-title="t-test và bootstrap">
+  <div class="h">Hai công cụ có sẵn: t-test và bootstrap</div>
+  <div class="cell" style="left:90px;top:250px;width:850px">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:24px">
+      from scipy import stats
+
+      kq = stats.ttest_ind(B, A, equal_var=False)
+      print(round(kq.statistic, 2), round(kq.pvalue, 3))
+    </pre></div>
+    <div class="out" data-s="1" style="font-size:28px">1.97 0.049</div>
+  </div>
+  <div class="note" style="left:90px;top:520px;width:850px" data-s="2"><b>t-test</b> (hai phía) cho p ≈ 0,049, gần ngưỡng 0,05. Hoán vị hai phía cho 0,061. Hai cách ra gần nhau, cho thấy kết quả này <b>sát nút</b>.</div>
+  <div class="cell" style="left:990px;top:250px;width:840px" data-s="3">
+    <div class="in"><i>[9]</i><pre class="py" style="font-size:22px">
+      boot = [rng.choice(B, 1000).mean()
+              - rng.choice(A, 1000).mean()
+              for _ in range(5000)]
+      print(np.percentile(boot, [2.5, 97.5]).round(3))
+    </pre></div>
+    <div class="out" data-s="4" style="font-size:28px">[0.001 0.055]</div>
+  </div>
+  <div class="note" style="left:990px;top:540px;width:840px" data-s="5"><b>Bootstrap</b>: bốc lại mẫu có hoàn lại nhiều lần để thấy chênh lệch dao động ra sao. Khoảng tin cậy 95% của B − A là <b>0,1% đến 5,5%</b>: gần như chắc B không kém A, nhưng hiệu quả thật có thể chỉ rất nhỏ.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Lưu ý" data-title="Những cái bẫy của A/B testing">
+  <div class="h">Bốn cái bẫy hay gặp</div>
+  <div class="card" style="left:90px;top:260px;width:840px;height:300px" data-s="1" data-a="up"><div class="lbl nhan">Dừng sớm khi thấy p đẹp</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Ngày nào cũng nhìn p, thấy &lt; 0,05 thì dừng: lỗi loại 1 tăng vọt. Quyết định cỡ mẫu trước.</div></div>
+  <div class="card" style="left:990px;top:260px;width:840px;height:300px" data-s="2" data-a="up"><div class="lbl nhan">Thử quá nhiều chỉ số</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Thử 20 chỉ số thì trung bình có 1 cái "có ý nghĩa" chỉ do may. Chọn chỉ số chính trước.</div></div>
+  <div class="card" style="left:90px;top:600px;width:840px;height:300px" data-s="3" data-a="up"><div class="lbl nhan">Mẫu quá nhỏ</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Ít khách thì khó thấy khác biệt thật: dễ mắc lỗi loại 2 (bỏ sót).</div></div>
+  <div class="card" style="left:990px;top:600px;width:840px;height:300px" data-s="4" data-a="up"><div class="lbl nhan">Ý nghĩa thống kê ≠ có giá trị</div><div style="font-size:28px;line-height:1.5;margin-top:12px">Chênh 0,1% có thể "có ý nghĩa" nếu mẫu khổng lồ, nhưng không đáng đổi giao diện. Luôn hỏi: khác biệt đó lớn cỡ nào?</div></div>
+</section>
+
+<section class="slide" data-part="Thực hành" data-title="Lab">
+  <div class="h">Lab 25 phút<small>Notebook <span class="mono">b3_thuchanh.ipynb</span>, dùng smarttech_sales.csv</small></div>
+  <ol class="steps" style="left:90px;top:290px;width:1740px">
+    <li class="on"><b>1</b>One-hot cột <span class="mono">Channel</span> và <span class="mono">Customer_Segment</span><small><span class="mono">pd.get_dummies(df[[...]], dtype=int)</span></small></li>
+    <li class="on"><b>2</b>Tách <span class="mono">Thang</span>, <span class="mono">Thu</span>, <span class="mono">Gio</span> từ Order_Date; tạo cột <span class="mono">Gia_sau_giam</span><small>Vẽ doanh thu trung bình theo Thu. Thứ nào cao nhất?</small></li>
+    <li class="on"><b>3</b>Chuẩn hóa <span class="mono">Price_k</span> và <span class="mono">Total_Amount_k</span> bằng <span class="mono">StandardScaler</span><small>In trung bình và độ lệch chuẩn sau khi chuẩn hóa: gần 0 và 1 chứ?</small></li>
+    <li class="on"><b>4</b>Đổi số liệu A/B (ví dụ B mua 115 thay vì 128), chạy lại hoán vị<small>p thay đổi thế nào? Sau bao nhiêu thì không còn "có ý nghĩa"?</small></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết buổi 3">
+  <div class="h">Hôm nay học được gì</div>
+  <div class="card" style="left:90px;top:250px;width:550px;height:620px" data-s="0"><div class="lbl nhan">Feature Engineering</div><ul style="margin-top:16px"><li>Nhóm → one-hot (không đánh số bừa)</li><li>Ngày giờ → tháng, thứ, giờ</li><li>Ô trống → điền trung vị / yếu vị</li><li>Số → chuẩn hóa (KNN rượu: 72% → 94%)</li><li>Gói bằng pipeline, fit chỉ trên train</li></ul></div>
+  <div class="card" style="left:685px;top:250px;width:550px;height:620px" data-s="1"><div class="lbl py-xanh">Kiểm định</div><ul style="margin-top:16px"><li>H0: không khác. H1: có khác</li><li>p-value: nếu H0 đúng, kết quả này hiếm cỡ nào</li><li>alpha = 0,05 đặt trước</li><li>Một phía ≠ hai phía</li><li>Lỗi loại 1: báo động giả. Loại 2: bỏ sót</li></ul></div>
+  <div class="card" style="left:1280px;top:250px;width:550px;height:620px" data-s="2"><div class="lbl xanh">Code</div><ul style="margin-top:16px"><li class="mono">pd.get_dummies()</li><li class="mono">SimpleImputer</li><li class="mono">StandardScaler</li><li class="mono">make_pipeline</li><li class="mono">stats.ttest_ind</li></ul></div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+  <div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b3_btvn_ho_ten.ipynb</span> · nộp trước Buổi 4</small></div>
+  <ol class="steps" style="left:90px;top:300px;width:1740px">
+    <li class="on"><b>1</b>Chạy lại toàn bộ code hôm nay, từ trên xuống, không lỗi</li>
+    <li class="on"><b>2</b>Với bộ rượu vang: thử <span class="mono">KNeighborsClassifier(n_neighbors=3)</span> có và không có <span class="mono">StandardScaler</span><small>Chênh lệch điểm số là bao nhiêu?</small></li>
+    <li class="on"><b>3</b>Viết bằng lời, 3 câu: p-value là gì và không phải là gì</li>
+    <li class="on"><b>4</b>Thử thách: A/B giả lập với tỷ lệ 10% và 11% mỗi nhóm 5.000 khách<small>Hoán vị cho p bằng bao nhiêu? Vì sao mẫu lớn "dễ có ý nghĩa" hơn?</small></li>
+  </ol>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:270px">
+    <div class="lbl">Gõ vào chat</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 tình huống trong công việc của bạn có thể làm A/B testing.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu Buổi 4.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5"><span class="lbl nhan">Buổi sau</span><br>Hồi quy: dạy máy <b>đoán một con số</b>, và cách chấm điểm mô hình.</div>
+</section>
+
+</div>
+<script src="b3_slide_files/du_lieu.js"></script>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/bieu_do.js"></script>
+<script src="b3_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

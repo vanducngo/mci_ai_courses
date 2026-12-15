@@ -2,6 +2,8 @@
 <link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
 <link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
 <style>/* riêng deck này */
 .o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
 .o.m{font-family:var(--mono)}
@@ -10,7 +12,17 @@
 .o.d{border-color:var(--do);background:#ef535018}
 .o.p{border-color:var(--py);background:#4b8bbe22}
 .t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
 .ex li{font-size:28px}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:#ffd43b;color:#1c2033;font-weight:800;font-size:28px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.cid{display:inline-block;margin-left:14px;background:#ffd43b;color:#1c2033;font-weight:800;font-size:24px;line-height:1;padding:5px 16px;border-radius:999px;vertical-align:3px}
 </style>
 <body data-label="Python LV1 · Buổi 2 · GV: Văn Đức Ngọ">
 <div id="stage">
@@ -81,6 +93,7 @@ if tien &gt;= 10_000_000:
   <div class="cell" style="left:910px;top:290px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Doanh thu: 500
 Đạt chỉ tiêu
 Hôm nay có 85 đơn</div></div>
+  <div class="thbadge">Thực hành cell 1–3</div>
 </section>
 
 <section class="slide" data-title="Lời giải khởi động">
@@ -132,6 +145,7 @@ Số 1 Đại Cồ Việt
 Quận Hai Bà Trưng
 Hà Nội</div>
   </div>
+  <div class="thbadge">Thực hành cell 4</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Nháy đơn và nháy kép như nhau.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Ba nháy <span class='mono'>"""</span> cho chuỗi <b>nhiều dòng</b>.</div>
 </section>
@@ -185,6 +199,7 @@ O
 ORD
 00002</div>
   </div>
+  <div class="thbadge">Thực hành cell 5</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Phần mở rộng ngoài slide MCI.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right"><span class='mono'>len()</span> đếm số ký tự.</div>
 </section>
@@ -219,6 +234,7 @@ print(s.split())
 HaPPy birTHDAY2026 |
 ['HaPPy', 'birTHDAY2026']</div>
   </div>
+  <div class="thbadge">Thực hành cell 6</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right"><span class='mono'>.strip()</span> chỉ cắt 2 đầu, khoảng trắng ở giữa còn nguyên.</div>
 </section>
 
@@ -236,6 +252,7 @@ print("Sau khi gán  :", ten)
     <div class="out" data-s="1" style="font-size:27.3px">Sau khi gọi  : laptop
 Sau khi gán  : LAPTOP</div>
   </div>
+  <div class="thbadge">Thực hành cell 7</div>
   <div class="note do" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Lỗi hay gặp nhất: gọi <span class='mono'>.upper()</span> mà <b>quên gán lại</b>. Không có chữ đỏ nào.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Công thức: <span class='mono'>ten = ten.upper()</span></div>
 </section>
@@ -251,6 +268,7 @@ Sau khi gán  : LAPTOP</div>
   <div class="t nhan" style="left:640px;top:360px;width:150px;font-size:30px;text-align:center" data-s="1" data-a="up"><span class='mono'>.strip()</span></div>
   <div class="t nhan" style="left:1160px;top:360px;width:160px;font-size:30px;text-align:center" data-s="2" data-a="up"><span class='mono'>.lower()</span></div>
   <div class="o m v" style="left:90px;top:700px;width:1740px;height:130px;font-size:48px" data-s="3" data-a="pop"><div>email_sach = email.strip().lower()</div></div>
+  <div class="thbadge">Thực hành cell 8</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Chuỗi" data-title="Bài 1: làm sạch email">
@@ -269,6 +287,7 @@ email_kh = "   TranThiBich@SmartTech.VN  "
   <div class="lbl xanh" style="position:absolute;left:910px;top:400px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:440px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">tranthibich@smarttech.vn</div></div>
   <div class="note" style="left:90px;top:880px;width:790px" data-s="2">Vì sao phải đưa về chữ thường? Email không phân biệt hoa thường, không làm thì đếm trùng khách.</div>
+  <div class="thbadge">Thực hành cell 9</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Chuỗi" data-title="Bài 2: bóc tách mã đơn">
@@ -289,6 +308,7 @@ ma_don_hang = "HCM-IPHONE15-VNPAY"
   <div class="cell" style="left:910px;top:440px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">['HCM', 'IPHONE15', 'VNPAY']
 Chi nhánh : HCM
 Thanh toán: VNPAY</div></div>
+  <div class="thbadge">Thực hành cell 10</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Chuỗi" data-title="Lời giải bài 1 và 2">
@@ -331,6 +351,7 @@ ma_kh = "  kh-007 "
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:441px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:481px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Khách: Nguyễn Thị (KH-007)</div></div>
+  <div class="thbadge">Thực hành cell 11</div>
 </section>
 
 <section class="slide" data-part="Phần 1 · Chuỗi" data-title="Lời giải bài 3">
@@ -384,7 +405,7 @@ print(f"Khách: {ho_ten_sach} ({ma_kh_sach})")
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Làm theo: số đang là chữ">
 <div class="h">Làm theo: số đang là chữ</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[23]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
 # "Số" đang là chữ: + thì nối, * thì lỗi
 so_luong = "50"
 don_gia = "200000"
@@ -394,13 +415,14 @@ print(so_luong + don_gia)
 </pre></div>
     <div class="out" data-s="1" style="font-size:27.3px">50200000</div>
   </div>
+  <div class="thbadge">Thực hành cell 12</div>
   <div class="note do" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Bỏ dấu # dòng cuối: <span class='mono'>TypeError: can't multiply sequence by non-int of type 'str'</span></div>
 </section>
 
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Làm theo: đổi kiểu rồi tính">
 <div class="h">Làm theo: đổi kiểu rồi tính</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[25]</i><pre class="py" style="font-size:30.0px">
 so_luong = "50"
 don_gia = "200000"
 doanh_thu = int(so_luong) * int(don_gia)
@@ -410,13 +432,14 @@ print(f"{doanh_thu:,} đồng")
     <div class="out" data-s="1" style="font-size:27.3px">10000000
 10,000,000 đồng</div>
   </div>
+  <div class="thbadge">Thực hành cell 13</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right"><span class='mono'>{x:,}</span> thêm dấu phẩy ngăn nghìn.</div>
 </section>
 
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Làm theo: int, float, str">
 <div class="h">Làm theo: int, float, str</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[25]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:30.0px">
 print(int(9.9))
 print(float("7.5"))
 print(int(float("7.5")))
@@ -429,18 +452,20 @@ print(round(2 / 3, 2))
 2026 là năm nay
 0.67</div>
   </div>
+  <div class="thbadge">Thực hành cell 14</div>
 </section>
 
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Làm theo: số có dấu phẩy">
 <div class="h">Làm theo: số có dấu phẩy</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[26]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[27]</i><pre class="py" style="font-size:30.0px">
 gia_web = "7,190,000"
 gia = int(gia_web.replace(",", ""))
 print(gia + 1000)
 </pre></div>
     <div class="out" data-s="1" style="font-size:27.3px">7191000</div>
   </div>
+  <div class="thbadge">Thực hành cell 15</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Bỏ dấu phẩy <b>trước</b>, đổi kiểu <b>sau</b>.</div>
 </section>
 
@@ -461,6 +486,7 @@ so_don_hang = "85"
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:441px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:481px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Báo cáo sếp, tỷ lệ chuyển đổi hôm nay là: 5.45 %</div></div>
+  <div class="thbadge">Thực hành cell 16</div>
 </section>
 
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Bài 5: sửa lỗi file xuất">
@@ -483,12 +509,13 @@ print(f"Tổng đơn: {tong:,} đồng")
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:562px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:602px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Tổng đơn: 5,030,000 đồng</div></div>
+  <div class="thbadge">Thực hành cell 17</div>
 </section>
 
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Lời giải bài 4 và 5 (1/2)">
 <div class="h">Lời giải bài 4 và 5 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[29]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[30]</i><pre class="py" style="font-size:30.0px">
 so_nguoi_truy_cap = "1560"
 so_don_hang = "85"
 ty_le = int(so_don_hang) / int(so_nguoi_truy_cap) * 100
@@ -501,7 +528,7 @@ print(f"Báo cáo sếp, tỷ lệ chuyển đổi hôm nay là: {round(ty_le, 2
 <section class="slide" data-part="Phần 2 · Chuyển đổi kiểu dữ liệu" data-title="Lời giải bài 4 và 5 (2/2)">
 <div class="h">Lời giải bài 4 và 5 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[30]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[31]</i><pre class="py" style="font-size:30.0px">
 don_gia = "1,250,000"
 so_luong = "4"
 phi_ship = 30000
@@ -553,7 +580,7 @@ print(f"Tổng đơn: {tong:,} đồng")
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Làm theo: thử cả 7 toán tử">
 <div class="h">Làm theo: thử cả 7 toán tử</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[34]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
 a = 17
 b = 5
 print(a + b, a - b, a * b)
@@ -568,6 +595,7 @@ print(a ** 2)
 2
 289</div>
   </div>
+  <div class="thbadge">Thực hành cell 18</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Thứ tự ưu tiên toán tử">
@@ -586,7 +614,7 @@ print(a ** 2)
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Đoán trước khi chạy">
 <div class="h">Đoán trước khi chạy</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[38]</i><pre class="py" style="font-size:30.0px">
 # Đoán trước khi chạy!
 print(2 + 3 * 4)
 print((2 + 3) * 4)
@@ -598,13 +626,14 @@ print(100 / 10 * 2)
 18
 20.0</div>
   </div>
+  <div class="thbadge">Thực hành cell 19</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Gõ đáp án vào chat Zoom trước, rồi mới bấm chạy.</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Làm theo: cộng dồn">
 <div class="h">Làm theo: cộng dồn</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[37]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[39]</i><pre class="py" style="font-size:30.0px">
 doanh_thu = 100
 doanh_thu += 50
 doanh_thu += 30
@@ -613,6 +642,7 @@ print(doanh_thu)
 </pre></div>
     <div class="out" data-s="1" style="font-size:27.3px">160</div>
   </div>
+  <div class="thbadge">Thực hành cell 20</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right"><span class='mono'>x += 5</span> nghĩa là <span class='mono'>x = x + 5</span>.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Buổi 3 dùng liên tục trong vòng lặp.</div>
 </section>
@@ -635,6 +665,7 @@ suc_chua = 10
   <div class="cell" style="left:910px;top:481px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Thùng đầy  : 12
 Áo lẻ      : 5
 Tổng thùng : 13</div></div>
+  <div class="thbadge">Thực hành cell 21</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Bài 7: hóa đơn">
@@ -658,12 +689,13 @@ Giảm giá : 2,157,000
 VAT      : 1,553,040
 Phải trả : 20,966,040</div></div>
   <div class="note" style="left:90px;top:880px;width:790px" data-s="2"><span class='mono'>{x:,.0f}</span>: ngăn nghìn, bỏ phần lẻ.</div>
+  <div class="thbadge">Thực hành cell 22</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Lời giải bài 6 và 7">
 <div class="h">Lời giải bài 6 và 7</div>
   <div class="cell" style="left:90px;top:230px;width:855px">
-    <div class="in"><i>[40]</i><pre class="py" style="font-size:24.8px">
+    <div class="in"><i>[42]</i><pre class="py" style="font-size:24.8px">
 tong_ao = 125
 suc_chua = 10
 so_thung_day = tong_ao // suc_chua
@@ -678,7 +710,7 @@ print("Tổng thùng :", tong_thung)
 Tổng thùng : 13</div>
   </div>
   <div class="cell" style="left:975px;top:230px;width:855px">
-    <div class="in"><i>[41]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[43]</i><pre class="py" style="font-size:30.0px">
 don_gia = 7_190_000
 so_luong = 3
 tien_hang = don_gia * so_luong
@@ -712,12 +744,13 @@ tong_phut = 1000
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:400px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:440px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">16 giờ 40 phút</div></div>
+  <div class="thbadge">Thực hành cell 23</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Lời giải bài 8">
 <div class="h">Lời giải bài 8</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[42]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[44]</i><pre class="py" style="font-size:30.0px">
 tong_phut = 1000
 gio = tong_phut // 60
 phut = tong_phut % 60
@@ -787,7 +820,7 @@ print(f"{gio} giờ {phut} phút")
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Làm theo: so sánh">
 <div class="h">Làm theo: so sánh</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[45]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[48]</i><pre class="py" style="font-size:30.0px">
 doanh_thu = 800
 kenh = "online"
 print(doanh_thu &gt; 500)
@@ -802,6 +835,7 @@ True
 False
 True</div>
   </div>
+  <div class="thbadge">Thực hành cell 24</div>
   <div class="note do" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right"><span class='mono'>"online" == "Online"</span> là <b>False</b>: hoa thường khác nhau.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Làm sạch bằng <span class='mono'>.lower()</span> rồi mới so sánh.</div>
 </section>
@@ -809,7 +843,7 @@ True</div>
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Làm theo: and, or, not">
 <div class="h">Làm theo: and, or, not</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[46]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
 tong_don = 1_200_000
 la_vip = False
 print(tong_don &gt;= 1_000_000 and la_vip)
@@ -820,6 +854,7 @@ print(not la_vip)
 True
 True</div>
   </div>
+  <div class="thbadge">Thực hành cell 25</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Bài 9: khách VIP">
@@ -840,6 +875,7 @@ nam_gan_bo = 2
   <div class="cell" style="left:910px;top:481px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Đủ doanh số: True
 Đủ thâm niên: False
 Khách VIP: False</div></div>
+  <div class="thbadge">Thực hành cell 26</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Bài 10: đơn ưu tiên giao">
@@ -860,12 +896,13 @@ no_cu = False
   <div class="lbl xanh" style="position:absolute;left:910px;top:481px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:521px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Ưu tiên giao: True</div></div>
   <div class="note" style="left:90px;top:880px;width:790px" data-s="2">Đóng ngoặc phần <span class='mono'>or</span> trước khi <span class='mono'>and</span>.</div>
+  <div class="thbadge">Thực hành cell 27</div>
 </section>
 
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Lời giải bài 9 và 10 (1/2)">
 <div class="h">Lời giải bài 9 và 10 (1/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[52]</i><pre class="py" style="font-size:30.0px">
 doanh_so = 60_000_000
 nam_gan_bo = 2
 dk_1 = doanh_so &gt; 50_000_000
@@ -884,7 +921,7 @@ Khách VIP: False</div>
 <section class="slide" data-part="Phần 3 · Toán tử" data-title="Lời giải bài 9 và 10 (2/2)">
 <div class="h">Lời giải bài 9 và 10 (2/2)</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[50]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[53]</i><pre class="py" style="font-size:30.0px">
 tong_don = 6_500_000
 la_vip = False
 no_cu = False
@@ -920,7 +957,7 @@ print("Ưu tiên giao:", uu_tien)
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Làm theo: if - else">
 <div class="h">Làm theo: if - else</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[53]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[57]</i><pre class="py" style="font-size:30.0px">
 tong_don = 350_000
 if tong_don &gt;= 500_000:
     print("Miễn phí ship")
@@ -931,6 +968,7 @@ print("Cảm ơn quý khách")
     <div class="out" data-s="1" style="font-size:27.3px">Phí ship 30,000 đồng
 Cảm ơn quý khách</div>
   </div>
+  <div class="thbadge">Thực hành cell 28</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Đổi <span class='mono'>tong_don = 800_000</span> rồi chạy lại.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Sau điều kiện có dấu <span class='mono'>:</span>, khối lệnh thụt vào.</div>
 </section>
@@ -938,7 +976,7 @@ Cảm ơn quý khách</div>
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Khuyết else: đúng mới làm">
 <div class="h">Khuyết else: đúng mới làm</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[54]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[58]</i><pre class="py" style="font-size:30.0px">
 ton_kho = 3
 if ton_kho &lt; 5:
     print("Cảnh báo: sắp hết hàng!")
@@ -947,6 +985,7 @@ print("Đã kiểm tra kho")
     <div class="out" data-s="1" style="font-size:27.3px">Cảnh báo: sắp hết hàng!
 Đã kiểm tra kho</div>
   </div>
+  <div class="thbadge">Thực hành cell 29</div>
 </section>
 
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="elif: dừng ở điều kiện đúng đầu tiên">
@@ -969,7 +1008,7 @@ print("Đã kiểm tra kho")
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Làm theo: xếp loại doanh số">
 <div class="h">Làm theo: xếp loại doanh số</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[56]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[60]</i><pre class="py" style="font-size:30.0px">
 doanh_so = 220
 if doanh_so &gt;= 300:
     loai = "A"
@@ -983,6 +1022,7 @@ print("Xếp loại:", loai)
 </pre></div>
     <div class="out" data-s="1" style="font-size:27.3px">Xếp loại: B</div>
   </div>
+  <div class="thbadge">Thực hành cell 30</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Thử đưa <span class='mono'>&gt;= 100</span> lên đầu: người bán 350 được loại gì?</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Điều kiện <b>chặt</b> đặt trên cùng.</div>
 </section>
@@ -990,7 +1030,7 @@ print("Xếp loại:", loai)
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="if lồng nhau">
 <div class="h">if lồng nhau</div>
   <div class="cell" style="left:90px;top:220px;width:1190px">
-    <div class="in"><i>[57]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[61]</i><pre class="py" style="font-size:30.0px">
 la_thanh_vien = True
 tong_don = 800_000
 if la_thanh_vien:
@@ -1004,6 +1044,7 @@ print(f"Được giảm {giam}%")
 </pre></div>
     <div class="out" data-s="1" style="font-size:27.3px">Được giảm 5%</div>
   </div>
+  <div class="thbadge">Thực hành cell 31</div>
   <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Mỗi cấp thụt thêm một <kbd>Tab</kbd>.</div>
   <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Lồng quá 2 cấp thì khó đọc: cân nhắc dùng <span class='mono'>and</span>.</div>
 </section>
@@ -1026,12 +1067,13 @@ don_hang = 350_000
   <div class="cell" style="left:910px;top:440px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Phí ship: 20,000
 Tổng phải trả: 370,000</div></div>
   <div class="note" style="left:90px;top:880px;width:790px" data-s="2">Dòng tính tổng viết <b>sát lề</b>: nhánh nào cũng cần.</div>
+  <div class="thbadge">Thực hành cell 32</div>
 </section>
 
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Lời giải bài 11">
 <div class="h">Lời giải bài 11</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[59]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[63]</i><pre class="py" style="font-size:30.0px">
 don_hang = 350_000
 if don_hang &gt;= 500_000:
     phi_ship = 0
@@ -1068,6 +1110,7 @@ else
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:643px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:683px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Hết hàng</div></div>
+  <div class="thbadge">Thực hành cell 33</div>
 </section>
 
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Bài 13: duyệt giảm giá">
@@ -1086,12 +1129,13 @@ gia_tri_don = 25_000_000
   </div>
   <div class="lbl xanh" style="position:absolute;left:910px;top:441px" data-s="1">Kết quả cần đạt</div>
   <div class="cell" style="left:910px;top:481px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Trưởng nhóm duyệt</div></div>
+  <div class="thbadge">Thực hành cell 34</div>
 </section>
 
 <section class="slide" data-part="Phần 4 · Câu lệnh điều kiện" data-title="Lời giải bài 12 và 13">
 <div class="h">Lời giải bài 12 và 13</div>
   <div class="cell" style="left:90px;top:230px;width:855px">
-    <div class="in"><i>[62]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[66]</i><pre class="py" style="font-size:30.0px">
 ton_kho = 0
 if ton_kho == 0:
     print("Hết hàng")
@@ -1103,7 +1147,7 @@ else:
     <div class="out" data-s="1" style="font-size:27.3px">Hết hàng</div>
   </div>
   <div class="cell" style="left:975px;top:230px;width:855px">
-    <div class="in"><i>[63]</i><pre class="py" style="font-size:24.3px">
+    <div class="in"><i>[67]</i><pre class="py" style="font-size:24.3px">
 muc_giam = 15
 gia_tri_don = 25_000_000
 if muc_giam &lt;= 10:
@@ -1128,12 +1172,13 @@ print(ket_qua)
   <div class="o p" style="left:1258px;top:470px;width:270px;height:200px;font-size:30px" data-s="1" data-a="pop" data-d="480"><div>5 · Phí ship<br><span class='mo' style='font-size:23px;font-weight:400'>if / else</span></div></div>
   <div class="o p" style="left:1550px;top:470px;width:270px;height:200px;font-size:30px" data-s="1" data-a="pop" data-d="600"><div>6 · In phiếu<br><span class='mo' style='font-size:23px;font-weight:400'>f-string</span></div></div>
   <div class="t " style="left:90px;top:730px;width:1740px;font-size:34px;" data-s="2" data-a="up">Chiết khấu: VIP → 10% · khách thường từ 20 triệu → 5% · còn lại 0%<br>Phí ship: sau giảm từ 10 triệu → 0 · còn lại 50,000</div>
+  <div class="thbadge">Thực hành cell 35–38</div>
 </section>
 
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải lab: tách và làm sạch">
 <div class="h">Lời giải lab: tách và làm sạch</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[64]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[69]</i><pre class="py" style="font-size:30.0px">
 tin_nhan = " ord00777 ;  lê thị hoa ; laptop ; 31,506,000 ; 2 ;  VIP "
 phan = tin_nhan.split(";")
 print(phan)
@@ -1151,7 +1196,7 @@ ORD00777 | Lê Thị Hoa | Laptop | vip</div>
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải lab: đổi kiểu">
 <div class="h">Lời giải lab: đổi kiểu</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[65]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[70]</i><pre class="py" style="font-size:30.0px">
 don_gia = int(phan[3].strip().replace(",", ""))
 so_luong = int(phan[4].strip())
 tien_hang = don_gia * so_luong
@@ -1164,7 +1209,7 @@ print(f"{so_luong} x {don_gia:,} = {tien_hang:,}")
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải lab: chiết khấu và phí ship">
 <div class="h">Lời giải lab: chiết khấu và phí ship</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[66]</i><pre class="py" style="font-size:28.4px">
+    <div class="in"><i>[71]</i><pre class="py" style="font-size:28.4px">
 if hang_khach == "vip":
     chiet_khau = 10
 elif tien_hang &gt;= 20_000_000:
@@ -1189,7 +1234,7 @@ print(f"Chiết khấu {chiet_khau}% · Phí ship {phi_ship:,} · Tổng {tong_c
 <section class="slide" data-part="Lab tổng hợp" data-title="Lời giải lab: in phiếu">
 <div class="h">Lời giải lab: in phiếu</div>
   <div class="cell" style="left:90px;top:220px;width:1740px">
-    <div class="in"><i>[67]</i><pre class="py" style="font-size:30.0px">
+    <div class="in"><i>[72]</i><pre class="py" style="font-size:30.0px">
 print(f"===== PHIẾU GIAO HÀNG {ma_don} =====")
 print(f"Khách    : {ten_khach} ({hang_khach.upper()})")
 print(f"Sản phẩm : {nganh_hang} x {so_luong}")

@@ -1,0 +1,674 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV1 · Buổi 4 · Comprehension, hàm và lambda · bản rút gọn</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
+.o.m{font-family:var(--mono)}
+.o.v{border-color:var(--nhan)}
+.o.x{border-color:var(--xanh);background:#3fb68b22}
+.o.d{border-color:var(--do);background:#ef535018}
+.o.p{border-color:var(--py);background:#4b8bbe22}
+.t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
+.ex li{font-size:28px}
+</style>
+<body data-label="Python LV1 · Buổi 4 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 4">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV1 · Buổi 4</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:970px">Comprehension, hàm và lambda</div>
+  <div class="abs mo" style="left:90px;top:660px;width:930px;font-size:32px;line-height:1.4">Đóng gói công thức thành hàm, rồi ráp thành một hệ thống nhỏ.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell" style="left:1090px;top:250px;width:750px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:26.0px">
+def thanh_tien(gia, sl, giam):
+    return gia * sl * (100 - giam) / 100
+
+print(thanh_tien(7190, 1, 5))
+</pre></div>
+    <div class="out" style="font-size:23.7px">6830.5</div>
+  </div>
+  <div class="abs mo" style="left:1090px;top:790px;font-size:26px;width:750px;line-height:1.4">Viết công thức một lần, tính cho bao nhiêu đơn cũng được.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:246px" data-s="0" data-d="0">1</div>
+  <div class="abs" style="left:180px;top:240px" data-s="0" data-d="0" data-a="left"><div style="font-size:38px;font-weight:800">Khởi động</div><div class="mo" style="font-size:25px">Ôn vòng lặp và dict</div></div>
+  <div class="num" style="left:90px;top:362px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:356px" data-s="0" data-d="100" data-a="left"><div style="font-size:38px;font-weight:800">Comprehension</div><div class="mo" style="font-size:25px">list, dict, set trong một dòng</div></div>
+  <div class="num" style="left:90px;top:478px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:472px" data-s="0" data-d="200" data-a="left"><div style="font-size:38px;font-weight:800">Hàm</div><div class="mo" style="font-size:25px">def, tham số, return</div></div>
+  <div class="num" style="left:90px;top:594px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:588px" data-s="0" data-d="300" data-a="left"><div style="font-size:38px;font-weight:800">Phạm vi biến, luồng xử lý</div><div class="mo" style="font-size:25px">cục bộ, toàn cục, hàm gọi hàm</div></div>
+  <div class="num" style="left:90px;top:710px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:704px" data-s="0" data-d="400" data-a="left"><div style="font-size:38px;font-weight:800">Lambda</div><div class="mo" style="font-size:25px">hàm một dòng</div></div>
+  <div class="num" style="left:90px;top:826px" data-s="0" data-d="500">6</div>
+  <div class="abs" style="left:180px;top:820px" data-s="0" data-d="500" data-a="left"><div style="font-size:38px;font-weight:800">2 dự án nhỏ</div><div class="mo" style="font-size:25px">hoa hồng lũy tiến, xử lý đơn hàng lỗi</div></div>
+  <div class="note" style="left:1320px;top:420px;width:510px" data-s="1">Buổi cuối phần Python cơ bản. Sau buổi này là Pandas.</div>
+</section>
+
+<section class="slide" data-title="Khởi động: ôn vòng lặp">
+<div class="h">Khởi động: ôn vòng lặp<small>6 phút · làm trong notebook</small></div>
+  <ol class="steps gon" style="left:90px;top:250px;width:800px">
+    <li class="on ex"><b>1</b>Lấy sản phẩm giá từ 500</li>
+    <li class="on ex"><b>2</b>Đưa tên vào một list</li>
+    <li class="on ex"><b>3</b>Cộng tổng giá của chúng</li>
+  </ol>
+  <div class="lbl" style="position:absolute;left:910px;top:250px">Dữ liệu cho sẵn</div>
+  <div class="cell" style="left:910px;top:290px;width:920px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:26.0px">
+bang_gia = {
+    "Laptop": 31506, "Chuột": 250, "Tai nghe": 450,
+    "Đồng hồ": 7190, "Balo": 650,
+}
+</pre></div>
+  </div>
+  <div class="lbl xanh" style="position:absolute;left:910px;top:515px" data-s="1">Kết quả cần đạt</div>
+  <div class="cell" style="left:910px;top:555px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">['Laptop', 'Đồng hồ', 'Balo']
+39346</div></div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Comprehensions">
+  <div class="so">01</div>
+  <div class="ten">Comprehensions</div>
+  <div class="phu">Tạo list, dict, set trong một dòng.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="Giải phẫu comprehension">
+<div class="h">Giải phẫu một list comprehension</div>
+  <div class="o m" style="left:120px;top:330px;width:90px;height:160px;font-size:90px" data-s="0" data-a="pop"><div>[</div></div>
+  <div class="o m v" style="left:230px;top:330px;width:420px;height:160px;font-size:56px" data-s="1" data-a="pop"><div>g * 1.1</div></div>
+  <div class="o m p" style="left:670px;top:330px;width:620px;height:160px;font-size:56px" data-s="2" data-a="pop"><div>for g in gia</div></div>
+  <div class="o m x" style="left:1310px;top:330px;width:390px;height:160px;font-size:50px" data-s="3" data-a="pop"><div>if g &gt; 100</div></div>
+  <div class="o m" style="left:1720px;top:330px;width:90px;height:160px;font-size:90px" data-s="0" data-a="pop"><div>]</div></div>
+  <div class="t " style="left:230px;top:520px;width:420px;font-size:30px;text-align:center" data-s="1" data-a="up"><b class='nhan'>Làm gì</b> với mỗi phần tử</div>
+  <div class="t " style="left:670px;top:520px;width:620px;font-size:30px;text-align:center" data-s="2" data-a="up"><b class='py-xanh'>Lấy</b> từ đâu</div>
+  <div class="t " style="left:1310px;top:520px;width:390px;font-size:30px;text-align:center" data-s="3" data-a="up"><b class='xanh'>Lọc</b> (không bắt buộc)</div>
+  <div class="o " style="left:300px;top:700px;width:1320px;height:130px;font-size:36px" data-s="4" data-a="pop"><div>Đọc: lấy từng g trong gia, nếu lớn hơn 100 thì nhân 1.1</div></div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="for 4 dòng và 1 dòng">
+<div class="h">for 4 dòng và 1 dòng</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[7]</i><pre class="py" style="font-size:30.0px">
+gia = [100, 200, 300]
+ket_qua = []
+for g in gia:
+    ket_qua.append(g * 1.1)
+print(ket_qua)
+
+ket_qua = [g * 1.1 for g in gia]
+print(ket_qua)
+print([round(g * 1.1) for g in gia])
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">[110.00000000000001, 220.00000000000003, 330.0]
+[110.00000000000001, 220.00000000000003, 330.0]
+[110, 220, 330]</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Số thập phân có sai số rất nhỏ: <span class='mono'>110.00000000000001</span>. Dùng <span class='mono'>round()</span> khi hiển thị.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="Lọc: if đứng cuối">
+<div class="h">Lọc: if đứng cuối</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:30.0px">
+don = [120, 450, 80, 250, 600]
+print([d for d in don if d &gt;= 300])
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">[450, 600]</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="Phân loại: if - else đứng trước for">
+<div class="h">Phân loại: if - else đứng trước for</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[9]</i><pre class="py" style="font-size:30.0px">
+don = [120, 450, 80, 250, 600]
+print(["Lớn" if d &gt;= 300 else "Nhỏ" for d in don])
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">['Nhỏ', 'Lớn', 'Nhỏ', 'Nhỏ', 'Lớn']</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">if ở cuối: <b>bỏ bớt</b> phần tử.</div>
+  <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">if-else ở đầu: <b>giữ đủ</b>, đổi giá trị.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="Dict và set comprehension">
+<div class="h">Dict và set comprehension</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[10]</i><pre class="py" style="font-size:30.0px">
+ten = ["Laptop", "Tablet", "Balo"]
+gia = [31506, 12500, 650]
+kenh = ["online", "Online", "cửa hàng"]
+bang_gia = {t: g for t, g in zip(ten, gia)}
+print(bang_gia)
+print({t: g for t, g in bang_gia.items() if g &gt; 1000})
+print(sorted({k.title() for k in kenh}))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">{'Laptop': 31506, 'Tablet': 12500, 'Balo': 650}
+{'Laptop': 31506, 'Tablet': 12500}
+['Cửa Hàng', 'Online']</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Comprehensions" data-title="Thực hành: bài 1–3">
+<div class="h">Thực hành: bài 1–3<small>khoảng 14 phút · làm trong notebook · lời giải ở notebook giảng viên</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:36px"><b>1</b>Làm sạch cả list email<small style="font-size:27px">Chỉ <b>một dòng</b> comprehension · strip rồi lower</small></li>
+    <li data-s="2" style="font-size:36px"><b>2</b>Giá từ web<small style="font-size:27px">Đổi giá chữ sang int · Lọc giá trên 1000</small></li>
+    <li data-s="3" style="font-size:36px"><b>3</b>Đạt hay chưa đạt<small style="font-size:27px">Tạo dict {tên: kết quả} · Chỉ tiêu 200</small></li>
+  </ol>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Hàm">
+  <div class="so">02</div>
+  <div class="ten">Hàm</div>
+  <div class="phu">Đoạn code có tên, làm một việc cụ thể.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="Hàm như một cái máy">
+<div class="h">Hàm là một cái máy<small>Bỏ nguyên liệu vào, lấy sản phẩm ra</small></div>
+  <div class="o m p" style="left:120px;top:300px;width:380px;height:110px;font-size:36px" data-s="1" data-a="left"><div>gia = 7190</div></div>
+  <div class="o m p" style="left:120px;top:440px;width:380px;height:110px;font-size:36px" data-s="1" data-a="left" data-d="150"><div>sl = 1</div></div>
+  <div class="o m p" style="left:120px;top:580px;width:380px;height:110px;font-size:36px" data-s="1" data-a="left" data-d="300"><div>giam = 5</div></div>
+  <div class="o m v" style="left:720px;top:300px;width:480px;height:390px;font-size:44px" data-s="0" data-a="pop"><div>thanh_tien()<br><span style='font-weight:400;font-size:30px'>gia × sl × (100 − giam) / 100</span></div></div>
+  <div class="o m x" style="left:1420px;top:440px;width:390px;height:110px;font-size:48px" data-s="2" data-a="right"><div>6830.5</div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M520 495 L700 495" data-s="1" data-a="draw" data-d="400" pathLength="1"/>
+    <path d="M1220 495 L1400 495" data-s="2" data-a="draw" pathLength="1"/></g></svg>
+  <div class="t " style="left:120px;top:730px;width:380px;font-size:32px;text-align:center" data-s="1" data-a="up"><b class='py-xanh'>Tham số</b>: đầu vào</div>
+  <div class="t " style="left:1420px;top:730px;width:390px;font-size:32px;text-align:center" data-s="2" data-a="up"><b class='xanh'>return</b>: đầu ra</div>
+  <div class="o " style="left:300px;top:850px;width:1320px;height:110px;font-size:34px" data-s="3" data-a="pop"><div>def đặt tên cho máy · gọi tên + ( ) mới bấm nút chạy</div></div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="Làm theo: định nghĩa rồi gọi">
+<div class="h">Làm theo: định nghĩa rồi gọi</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[21]</i><pre class="py" style="font-size:30.0px">
+def chao(ten):
+    print(f"Xin chào {ten}!")
+
+chao("An")
+chao("Bình")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">Xin chào An!
+Xin chào Bình!</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right"><span class='mono'>def</span> chỉ <b>định nghĩa</b>, chưa chạy gì.</div>
+  <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Gọi: tên hàm + <span class='mono'>( )</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="Làm theo: hàm trả về kết quả">
+<div class="h">Làm theo: hàm trả về kết quả</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:30.0px">
+def thanh_tien(don_gia, so_luong, giam_gia):
+    return don_gia * so_luong * (1 - giam_gia / 100)
+
+a = thanh_tien(7190, 1, 5)
+b = thanh_tien(629, 3, 0)
+print(a, b, a + b)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">6830.5 1887.0 8717.5</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Kết quả của hàm cất vào biến, tính tiếp được.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="print khác return">
+<div class="h">print khác return</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[23]</i><pre class="py" style="font-size:30.0px">
+def cong_print(x, y):
+    print(x + y)
+
+def cong_return(x, y):
+    return x + y
+
+p = cong_print(2, 3)
+r = cong_return(2, 3)
+print("p =", p)
+print("r =", r)
+# ❌ p * 10 sẽ lỗi vì p là None
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">5
+p = None
+r = 5</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:250px;font-size:26px" data-s="2" data-a="right"><span class='mono'>print</span>: cho <b>người</b> xem.</div>
+  <div class="note" style="left:1310px;top:490px;width:520px;max-height:250px;font-size:26px" data-s="3" data-a="right"><span class='mono'>return</span>: đưa cho <b>code</b> dùng tiếp.</div>
+  <div class="note do" style="left:1310px;top:760px;width:520px;max-height:250px;font-size:26px" data-s="4" data-a="right">Không return → <span class='mono'>None</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="return kết thúc hàm ngay">
+<div class="h">return kết thúc hàm ngay</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:30.0px">
+def xep_loai(doanh_so):
+    if doanh_so &gt;= 300:
+        return "A"
+    if doanh_so &gt;= 200:
+        return "B"
+    return "C"
+    print("Dòng này không bao giờ chạy")
+
+print(xep_loai(350), xep_loai(220), xep_loai(90))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">A B C</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Gặp <span class='mono'>return</span> là thoát, dòng phía sau không chạy.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="Đoán xem: vì sao ra None?">
+<div class="h">Đoán xem: vì sao ra None?</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[27]</i><pre class="py" style="font-size:30.0px">
+def loi_nhuan(doanh_thu, chi_phi):
+    ket_qua = doanh_thu - chi_phi
+
+print("Lợi nhuận:", loi_nhuan(500, 350))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">Lợi nhuận: None</div>
+  </div>
+  <div class="note do" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Tính đúng nhưng <b>quên return</b>.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Hàm" data-title="Thực hành: bài 4–6">
+<div class="h">Thực hành: bài 4–6<small>khoảng 17 phút · làm trong notebook · lời giải ở notebook giảng viên</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:36px"><b>4</b>Hàm tỷ lệ chuyển đổi<small style="font-size:27px"><span class='mono'>ty_le_chuyen_doi(so_don, so_truy_cap)</span> · Trả về %, làm tròn 2 số · Truy cập bằng 0 thì trả về 0</small></li>
+    <li data-s="2" style="font-size:36px"><b>5</b>Hàm phí ship<small style="font-size:27px">Viết <span class='mono'>phi_ship(don_hang)</span> · Từ 500k: 0 · từ 200k: 20k · còn lại 35k · Dùng for in cho cả danh sách</small></li>
+    <li data-s="3" style="font-size:36px"><b>6</b>Làm sạch số điện thoại<small style="font-size:27px">Bỏ khoảng trắng, dấu chấm, dấu gạch · Đổi <span class='mono'>+84</span> thành <span class='mono'>0</span> · Áp dụng cho cả list bằng comprehension</small></li>
+  </ol>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Phạm vi biến và luồng xử lý">
+  <div class="so">03</div>
+  <div class="ten">Phạm vi biến và luồng xử lý</div>
+  <div class="phu">Biến sống ở đâu, và máy chạy dòng nào trước.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Biến cục bộ và toàn cục">
+<div class="h">Cục bộ và toàn cục<small>Hàm là một căn phòng kín</small></div>
+  <div class="o p" style="left:90px;top:240px;width:1740px;height:720px;font-size:34px" data-s="0" data-a="fade"><div></div></div>
+  <div class="t py-xanh" style="left:130px;top:260px;width:900px;font-size:32px;font-weight:800" data-s="0" data-a="up">Toàn cục: cả notebook nhìn thấy</div>
+  <div class="o m p" style="left:160px;top:360px;width:420px;height:120px;font-size:40px" data-s="0" data-a="pop"><div>thue = 8</div></div>
+  <div class="o v" style="left:850px;top:340px;width:900px;height:540px;font-size:34px" data-s="1" data-a="fade"><div></div></div>
+  <div class="t nhan" style="left:890px;top:360px;width:800px;font-size:32px;font-weight:800" data-s="1" data-a="up">Bên trong hàm: cục bộ</div>
+  <div class="o m v" style="left:920px;top:450px;width:360px;height:120px;font-size:40px" data-s="1" data-a="pop"><div>so = 5</div></div>
+  <div class="o m v" style="left:1320px;top:450px;width:360px;height:120px;font-size:40px" data-s="1" data-a="pop"><div>them = 6</div></div>
+  <div class="t xanh" style="left:920px;top:610px;width:760px;font-size:34px;" data-s="2" data-a="up">Trong phòng nhìn ra được: <span class='mono'>thue</span></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M900 640 L600 440" data-s="2" data-a="draw" pathLength="1"/></g></svg>
+  <div class="o m d" style="left:160px;top:700px;width:560px;height:140px;font-size:34px" data-s="3" data-a="pop"><div>print(them) → NameError</div></div>
+  <div class="t do" style="left:160px;top:860px;width:640px;font-size:30px;" data-s="3" data-a="up">Ngoài phòng không nhìn vào được</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Làm theo: biến cục bộ">
+<div class="h">Làm theo: biến cục bộ</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[36]</i><pre class="py" style="font-size:30.0px">
+def cong_sau(so):
+    them = 6
+    return so + them
+
+a = cong_sau(5)
+print(a)
+# print(them)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">11</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Bỏ dấu #: <span class='mono'>NameError: name 'them' is not defined</span></div>
+  <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Muốn lấy kết quả ra: dùng <span class='mono'>return</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Gán trong hàm không đổi biến ngoài">
+<div class="h">Gán trong hàm không đổi biến ngoài</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[37]</i><pre class="py" style="font-size:30.0px">
+thue = 8
+def doi_thue():
+    thue = 10
+    print("Trong hàm:", thue)
+
+doi_thue()
+print("Ngoài hàm:", thue)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">Trong hàm: 10
+Ngoài hàm: 8</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Luồng xử lý khi gọi hàm">
+<div class="h">Luồng xử lý: máy chạy theo thứ tự nào?</div>  <div class="cell" style="left:400px;top:230px;width:1100px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:38.0px">
+def cong_sau(num):
+    them = 6
+    ket_qua = num + them
+    return ket_qua
+
+for i in range(3):
+    print(i)
+
+cong_sau(5)
+</pre></div>
+  </div>
+  <div class="o v" style="left:280px;top:250px;width:80px;height:62px;font-size:36px" data-s="1" data-a="pop"><div>1</div></div>
+  <div class="o v" style="left:280px;top:535px;width:80px;height:62px;font-size:36px" data-s="2" data-a="pop"><div>2</div></div>
+  <div class="o v" style="left:280px;top:706px;width:80px;height:62px;font-size:36px" data-s="3" data-a="pop"><div>3</div></div>
+  <div class="o v" style="left:280px;top:307px;width:80px;height:62px;font-size:36px" data-s="4" data-a="pop"><div>4</div></div>
+  <div class="t " style="left:1540px;top:260px;width:300px;font-size:28px;" data-s="1" data-a="up"><b>1</b> ghi nhớ hàm, <b>chưa chạy</b> thân</div>
+  <div class="t " style="left:1540px;top:440px;width:300px;font-size:28px;" data-s="2" data-a="up"><b>2</b> chạy vòng lặp</div>
+  <div class="t " style="left:1540px;top:560px;width:300px;font-size:28px;" data-s="3" data-a="up"><b>3</b> gặp lời gọi</div>
+  <div class="t " style="left:1540px;top:680px;width:300px;font-size:28px;" data-s="4" data-a="up"><b>4</b> nhảy vào thân hàm, xong thì quay lại</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phạm vi biến và luồng xử lý" data-title="Đoán thứ tự in">
+<div class="h">Đoán thứ tự in</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[39]</i><pre class="py" style="font-size:30.0px">
+def buoc(ten):
+    print("  đang ở trong hàm:", ten)
+    return ten.upper()
+
+print("1. bắt đầu")
+for i in range(2):
+    print("2. vòng", i)
+x = buoc("abc")
+print("3. quay lại, nhận", x)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">1. bắt đầu
+2. vòng 0
+2. vòng 1
+  đang ở trong hàm: abc
+3. quay lại, nhận ABC</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Ghi thứ tự ra trước, gõ vào chat, rồi mới chạy.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Hàm gọi hàm">
+  <div class="so">04</div>
+  <div class="ten">Hàm gọi hàm</div>
+  <div class="phu">Chia bài toán lớn thành nhiều việc nhỏ.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Cây gọi hàm">
+<div class="h">tong_binh_phuong(1, 2, 3)</div>
+  <div class="o m v" style="left:560px;top:260px;width:800px;height:140px;font-size:40px" data-s="0" data-a="pop"><div>tong_binh_phuong(x, y, z)</div></div>
+  <div class="o m p" style="left:200px;top:560px;width:420px;height:130px;font-size:36px" data-s="1" data-a="pop"><div>binh_phuong(1)</div></div>
+  <div class="o m x" style="left:310px;top:760px;width:200px;height:100px;font-size:48px" data-s="2" data-a="pop"><div>1</div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M960 405 L410 550" data-s="1" data-a="draw" data-d="0" pathLength="1"/>
+    <path d="M410 695 L410 750" data-s="2" data-a="draw" data-d="0" pathLength="1"/></g></svg>
+  <div class="o m p" style="left:760px;top:560px;width:420px;height:130px;font-size:36px" data-s="1" data-a="pop" data-d="200"><div>binh_phuong(2)</div></div>
+  <div class="o m x" style="left:870px;top:760px;width:200px;height:100px;font-size:48px" data-s="2" data-a="pop" data-d="200"><div>4</div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M960 405 L970 550" data-s="1" data-a="draw" data-d="200" pathLength="1"/>
+    <path d="M970 695 L970 750" data-s="2" data-a="draw" data-d="200" pathLength="1"/></g></svg>
+  <div class="o m p" style="left:1320px;top:560px;width:420px;height:130px;font-size:36px" data-s="1" data-a="pop" data-d="400"><div>binh_phuong(3)</div></div>
+  <div class="o m x" style="left:1430px;top:760px;width:200px;height:100px;font-size:48px" data-s="2" data-a="pop" data-d="400"><div>9</div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M960 405 L1530 550" data-s="1" data-a="draw" data-d="400" pathLength="1"/>
+    <path d="M1530 695 L1530 750" data-s="2" data-a="draw" data-d="400" pathLength="1"/></g></svg>
+  <div class="o m v" style="left:660px;top:900px;width:600px;height:100px;font-size:42px" data-s="3" data-a="pop"><div>1 + 4 + 9 = 14</div></div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Làm theo: hàm gọi hàm">
+<div class="h">Làm theo: hàm gọi hàm</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[42]</i><pre class="py" style="font-size:30.0px">
+def binh_phuong(x):
+    return x * x
+
+def tong_binh_phuong(x, y, z):
+    return binh_phuong(x) + binh_phuong(y) + binh_phuong(z)
+
+print(tong_binh_phuong(1, 2, 3))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">14</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Chia bài tính đơn hàng thành 3 hàm">
+<div class="h">Chia bài tính đơn hàng thành 3 hàm</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[43]</i><pre class="py" style="font-size:30.0px">
+def tien_hang(gia, sl):
+    return gia * sl
+
+def tien_giam(tien, hang):
+    return tien * 10 // 100 if hang == "VIP" else 0
+
+def tong_don(gia, sl, hang):
+    t = tien_hang(gia, sl)
+    return t - tien_giam(t, hang)
+
+print(tong_don(9797, 2, "VIP"))
+print(tong_don(9797, 2, "Cá nhân"))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">17635
+19594</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:790px;font-size:26px" data-s="2" data-a="right">Mỗi hàm <b>một việc</b>, dễ thử riêng từng cái.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hàm gọi hàm" data-title="Thực hành: bài 7">
+<div class="h">Thực hành: bài 7<small>khoảng 8 phút · làm trong notebook · lời giải ở notebook giảng viên</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:36px"><b>7</b>Ba hàm báo cáo<small style="font-size:27px"><span class='mono'>doanh_thu(gia, sl)</span> · <span class='mono'>loi_nhuan(gia, gia_von, sl)</span> dùng lại doanh_thu · <span class='mono'>bao_cao(ten, gia, gia_von, sl)</span> in doanh thu, lãi, biên %</small></li>
+  </ol>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: Lambda">
+  <div class="so">05</div>
+  <div class="ten">Lambda</div>
+  <div class="phu">Hàm ẩn danh, viết trong một dòng.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Lambda" data-title="def và lambda">
+<div class="h">def và lambda</div>  <div class="cell" style="left:90px;top:260px;width:800px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:40.0px">
+def cong_sau(num):
+    return num + 6
+</pre></div>
+  </div>  <div class="cell" style="left:1030px;top:260px;width:800px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:40.0px">
+d = lambda num: num + 6
+</pre></div>
+  </div>
+  <div class="t mo" style="left:90px;top:480px;width:800px;font-size:32px;" data-s="0" data-a="up">Có tên, nhiều dòng, có <span class='mono'>return</span></div>
+  <div class="t mo" style="left:1030px;top:480px;width:800px;font-size:32px;" data-s="1" data-a="up">Không cần tên, 1 biểu thức, tự trả về</div>
+  <div class="o m v" style="left:200px;top:640px;width:1520px;height:150px;font-size:56px" data-s="2" data-a="pop"><div>lambda tham_số : biểu_thức</div></div>
+  <div class="o m x" style="left:400px;top:850px;width:1120px;height:110px;font-size:40px" data-s="3" data-a="pop"><div>cong_sau(5) và d(5) cùng ra 11</div></div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Lambda" data-title="Làm theo: lambda">
+<div class="h">Làm theo: lambda</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[49]</i><pre class="py" style="font-size:30.0px">
+def cong_sau(num):
+    return num + 6
+
+d = lambda num: num + 6
+print(cong_sau(5), d(5))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">11 11</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Lambda" data-title="sorted với key: xếp hạng">
+<div class="h">sorted với key: xếp hạng</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[50]</i><pre class="py" style="font-size:30.0px">
+sale = [
+    {"ten": "Hương", "ds": 150},
+    {"ten": "Bách", "ds": 220},
+    {"ten": "Linh", "ds": 180},
+]
+xep = sorted(sale, key=lambda s: s["ds"], reverse=True)
+for s in xep:
+    print(s["ten"], s["ds"])
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">Bách 220
+Linh 180
+Hương 150</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right"><span class='mono'>key</span> là hàm trả lời: “xếp theo cái gì?”</div>
+  <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Đây là chỗ lambda được dùng nhiều nhất.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Lambda" data-title="Thực hành: bài 8">
+<div class="h">Thực hành: bài 8<small>khoảng 5 phút · làm trong notebook · lời giải ở notebook giảng viên</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:36px"><b>8</b>Thuế và xếp giá<small style="font-size:27px"><span class='mono'>thue = lambda tien: ...</span> (8%) · Xếp sản phẩm theo giá tăng dần</small></li>
+  </ol>
+</section>
+
+<section class="slide" data-part="Dự án 1 · Hoa hồng" data-title="Hoa hồng bậc thang">
+<div class="h">Dự án 1: hoa hồng lũy tiến<small>Mỗi bậc chỉ tính trên phần vượt của bậc đó · doanh thu 520 triệu</small></div>
+  <div class="o " style="left:120px;top:560px;width:400px;height:160px;font-size:60px" data-s="0" data-a="pop"><div>0%<br><span style='font-weight:400;font-size:30px'>0 → 100tr</span></div></div>
+  <div class="t xanh" style="left:120px;top:740px;width:400px;font-size:34px;text-align:center;font-weight:800" data-s="4" data-a="up">0</div>
+  <div class="o v" style="left:550px;top:450px;width:400px;height:270px;font-size:60px" data-s="1" data-a="pop"><div>10%<br><span style='font-weight:400;font-size:30px'>100 → 200tr</span></div></div>
+  <div class="t xanh" style="left:550px;top:740px;width:400px;font-size:34px;text-align:center;font-weight:800" data-s="4" data-a="up">10tr</div>
+  <div class="o v" style="left:980px;top:340px;width:400px;height:380px;font-size:60px" data-s="2" data-a="pop"><div>20%<br><span style='font-weight:400;font-size:30px'>200 → 300tr</span></div></div>
+  <div class="t xanh" style="left:980px;top:740px;width:400px;font-size:34px;text-align:center;font-weight:800" data-s="4" data-a="up">20tr</div>
+  <div class="o v" style="left:1410px;top:230px;width:400px;height:490px;font-size:60px" data-s="3" data-a="pop"><div>35%<br><span style='font-weight:400;font-size:30px'>trên 300tr</span></div></div>
+  <div class="t xanh" style="left:1410px;top:740px;width:400px;font-size:34px;text-align:center;font-weight:800" data-s="4" data-a="up">220tr × 35% = 77tr</div>
+  <div class="o " style="left:460px;top:840px;width:1000px;height:120px;font-size:42px" data-s="5" data-a="pop"><div>Tổng: 0 + 10 + 20 + 77 = <b class='nhan'>107 triệu</b></div></div>
+</section>
+
+<section class="slide" data-part="Dự án 1 · Hoa hồng" data-title="Dự án 1: yêu cầu">
+<div class="h">Dự án 1: yêu cầu<small>20 phút · làm trong notebook</small></div>
+  <ol class="steps gon" style="left:90px;top:250px;width:800px">
+    <li class="on ex"><b>1</b><b>P1</b> · hàm <span class='mono'>tinh_hoa_hong(doanh_thu)</span> trả về int</li>
+    <li class="on ex"><b>2</b><b>P2</b> · in hoa hồng cho cả 10 người</li>
+    <li class="on ex"><b>3</b><b>P3</b> · tổng quỹ và 3 người cao nhất</li>
+  </ol>
+  <div class="lbl" style="position:absolute;left:910px;top:250px">Dữ liệu cho sẵn</div>
+  <div class="cell" style="left:910px;top:290px;width:920px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:27.0px">
+bang_sales = [
+    {"ten": "An", "doanh_thu": 520_000_000},
+    {"ten": "Bình", "doanh_thu": 80_000_000},
+    {"ten": "Cúc", "doanh_thu": 150_000_000},
+    ...
+]
+</pre></div>
+  </div>
+  <div class="lbl xanh" style="position:absolute;left:910px;top:603px" data-s="1">Kết quả cần đạt</div>
+  <div class="cell" style="left:910px;top:643px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:26.0px">Tổng quỹ: 258,500,000
+1. An: 107,000,000
+2. Nga: 65,000,000
+3. Hạnh: 33,500,000</div></div>
+</section>
+
+<section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Dự án 2: bốn hàm nối nhau">
+<div class="h">Dự án 2: dây chuyền xử lý đơn hàng<small>Dữ liệu thật có dòng lỗi, chương trình không được chết vì nó</small></div>
+  <div class="o m d" style="left:90px;top:250px;width:1740px;height:100px;font-size:32px" data-s="0" data-a="pop"><div>"ord00002|đồng hồ|7,190|1|5"   ·   "ord00006|Điện Thoại|10,131"  ← thiếu trường</div></div>
+  <div class="o m p" style="left:90px;top:470px;width:390px;height:260px;font-size:34px" data-s="1" data-a="pop"><div>doc_don(dong)<br><span class='mo' style='font-size:28px;font-weight:400'>làm sạch, đổi kiểu<br>lỗi → None</span></div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M490 600 L530 600" data-s="2" data-a="draw" pathLength="1"/></g></svg>
+  <div class="o m p" style="left:540px;top:470px;width:390px;height:260px;font-size:34px" data-s="2" data-a="pop"><div>tinh_tien(don)<br><span class='mo' style='font-size:28px;font-weight:400'>thành tiền<br>sau giảm</span></div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M940 600 L980 600" data-s="3" data-a="draw" pathLength="1"/></g></svg>
+  <div class="o m p" style="left:990px;top:470px;width:390px;height:260px;font-size:34px" data-s="3" data-a="pop"><div>xu_ly(du_lieu)<br><span class='mo' style='font-size:28px;font-weight:400'>tách 2 list<br>hợp lệ / lỗi</span></div></div>
+  <svg class="full"><g stroke="#ffd43b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M1390 600 L1430 600" data-s="4" data-a="draw" pathLength="1"/></g></svg>
+  <div class="o m p" style="left:1440px;top:470px;width:390px;height:260px;font-size:34px" data-s="4" data-a="pop"><div>in_bao_cao()<br><span class='mo' style='font-size:28px;font-weight:400'>doanh thu<br>theo ngành</span></div></div>
+  <div class="o x" style="left:360px;top:830px;width:1200px;height:110px;font-size:36px" data-s="5" data-a="pop"><div>Làm từng hàm, thử xong mới sang hàm sau</div></div>
+</section>
+
+<section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Dự án 2: yêu cầu Q1, Q2">
+<div class="h">Dự án 2: yêu cầu Q1, Q2<small>15 phút · làm trong notebook</small></div>
+  <ol class="steps gon" style="left:90px;top:250px;width:800px">
+    <li class="on ex"><b>1</b><b>Q1</b> · <span class='mono'>doc_don(dong)</span> → dict hoặc None</li>
+    <li class="on ex"><b>2</b><b>Q2</b> · <span class='mono'>tinh_tien(don)</span></li>
+  </ol>
+  <div class="lbl" style="position:absolute;left:910px;top:250px">Dữ liệu cho sẵn</div>
+  <div class="cell" style="left:910px;top:290px;width:920px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:21.5px">
+du_lieu = [
+    " ord00001|Laptop|31,506|1|0 ",
+    "ord00002|đồng hồ|7,190|1|5",
+    "ord00003|phụ kiện|629|3|0",
+    "ord00004|Phụ Kiện|1,192|0|5",
+    "ord00005|điện thoại|9,797|1|5",
+    "ord00006|Điện Thoại|10,131",
+    "ord00007|điện thoại|22,900|1|10",
+]
+</pre></div>
+  </div>
+  <div class="lbl xanh" style="position:absolute;left:910px;top:650px" data-s="1">Kết quả cần đạt</div>
+  <div class="cell" style="left:910px;top:690px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:17.5px">{'ma': 'ORD00001', 'nganh': 'Laptop', 'don_gia': 31506, 'so_luong': 1, 'giam': 0}
+None
+6830.5</div></div>
+</section>
+
+<section class="slide" data-part="Dự án 2 · Xử lý đơn hàng" data-title="Dự án 2: yêu cầu Q3, Q4">
+<div class="h">Dự án 2: yêu cầu Q3, Q4<small>15 phút · làm trong notebook</small></div>
+  <ol class="steps gon" style="left:90px;top:250px;width:800px">
+    <li class="on ex"><b>1</b><b>Q3</b> · trả về đơn hợp lệ và dòng lỗi (thiếu trường hoặc số lượng 0)</li>
+    <li class="on ex"><b>2</b><b>Q4</b> · in số đơn, số lỗi, doanh thu theo ngành</li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:910px;top:250px" data-s="1">Kết quả cần đạt</div>
+  <div class="cell" style="left:910px;top:290px;width:920px" data-s="1"><div class="out" style="border-top:0;padding-left:30px;font-size:23.2px">5 đơn hợp lệ
+['ord00004|Phụ Kiện|1,192|0|5', 'ord00006|Điện Thoại|10,131']
+Đơn hợp lệ: 5 · Dòng lỗi: 2
+Doanh thu : 70,140.6 nghìn đồng
+  - Laptop: 31,506.0
+  - Điện Thoại: 29,917.2
+  - Đồng Hồ: 6,830.5
+  - Phụ Kiện: 1,887.0</div></div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Hôm nay học được gì</div>
+  <table class="tb" style="left:90px;top:220px;width:1100px;font-size:27px">
+    <tr><th>Việc</th><th>Cú pháp mẫu</th></tr>
+    <tr><td>Comprehension</td><td class="mono">[f(x) for x in ds if dk]</td></tr>
+    <tr><td>Định nghĩa hàm</td><td class="mono">def ten(a, b=0):</td></tr>
+    <tr><td>Trả kết quả</td><td class="mono">return x</td></tr>
+    <tr><td>Lambda</td><td class="mono">lambda x: x * 2</td></tr>
+    <tr><td>Xếp theo tiêu chí</td><td class="mono">sorted(ds, key=..., reverse=True)</td></tr>
+    <tr><td>Buổi 2–3</td><td class="mono">str · if · list · dict · for · while</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:220px;width:580px;height:700px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều quan trọng nhất</div>
+    <ul style="margin-top:14px"><li data-s="1"><span class='mono'>return</span> để dùng tiếp, <span class='mono'>print</span> chỉ để xem</li><li data-s="2">Biến trong hàm <b>không ra ngoài</b></li><li data-s="3">Mỗi hàm làm <b>một việc</b></li></ul>
+    <div class="mo" style="font-size:24px;margin-top:24px" data-s="4">Đã xong phần Python cơ bản.</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+<div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b4_btvn_ho_ten.ipynb</span> · nộp trước buổi sau</small></div>
+  <ol class="steps gon" style="left:90px;top:290px;width:1500px">
+    <li class="on"><b>1</b>Xếp loại điểm<small>Hàm xep_loai_diem(diem) trả về A/B/C/D, áp dụng cho list bằng comprehension</small></li>
+    <li class="on"><b>2</b>Tiền điện<small>Hàm tien_dien(so_dien) theo bậc của buổi 2, in bảng cho [40, 80, 150, 320]</small></li>
+    <li class="on"><b>3</b>Máy tính bỏ túi<small>4 hàm cộng, trừ, nhân, chia (chia 0 trả None) và hàm tinh(a, b, phep)</small></li>
+    <li class="on"><b>4</b>Mở rộng dự án 2<small>Thêm khóa nhom: “Lớn” nếu thành tiền từ 20,000; đếm số đơn mỗi nhóm</small></li>
+  </ol>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Pandas: vòng lặp cộng dồn theo ngành bạn vừa viết sẽ thành <b>một dòng</b>.</div>
+</section>
+
+</div>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>
