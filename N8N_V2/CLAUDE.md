@@ -61,3 +61,18 @@ Bố cục GV chốt: **Phần 1** AI Assistant trên n8n Cloud (thực hành, s
 - Trang cấp quyền không có quyền xóa/Publish riêng (nằm trong `workflow:write`). Localhost không dùng được Add to Claude.ai.
 - Chưa kiểm: tab Permissions của plugin trên claude.ai; 2-D2/2-D3 qua Claude; Remove Duplicates nhớ giữa các lần chạy tay; hạn mức Claude Free khi dựng nhiều lần; connector có hiện trong app Claude Desktop không; tên mục Permissions của Assistant trên Cloud; credits từng prompt Phần 1.
 - Chưa có video cho Buổi 5.
+
+## Buổi 6 (V2): nhìn lại, chưa học tới, giữ flow chạy bền, hỏi đáp (dựng 15/12/2026, chưa dạy thử)
+
+Bố cục GV chốt: **Phần 1** tổng quan các node đã học, mỗi node một hoạt hình · **Phần 2** phần nâng cao chưa học (ví dụ Webhook cần xác thực) · **Phần 3** kiến thức Buổi 6 (ngắn gọn) · **Phần 4** hỏi đáp 30 phút. Nội dung Phần 3 lấy theo đề cương cũ `../N8N/TaiLieu_GiangVien/00_DeCuong_n8n.md` (Retry On Fail, On Error, Error Workflow, Schedule, idempotent, bàn giao); GV chưa xác nhận.
+
+| File | Nội dung |
+|---|---|
+| `tai_lieu_giang_vien/buoi_6/b6_slide.html` | 29 slide: mở đầu 1–2, Phần 1 3–11 (5–10 = sáu slide node, mỗi slide 3 thẻ có hoạt hình), Phần 2 12–16, Phần 3 17–26, Phần 4 27–29 (không có đồng hồ đếm ngược: GV tự canh 30 phút) |
+| `tai_lieu_giang_vien/buoi_6/b6_thuyet_minh_slide.md` | Lời giảng từng slide (phím N khi chiếu). Sửa xong chạy `b6_slide_files/tao_thuyet_minh.py` |
+| `tai_lieu_giang_vien/buoi_6/b6_slide_files/nodes.js` | Hoạt hình node: `<div class="nd" data-nd="tên">`, mỗi cảnh khai báo trong `SC` (node, ô dữ liệu, keyframe `[t,x,y,mờ,cỡ,sáng,sáng2]`). Lặp vòng, chỉ chạy khi thẻ đang hiện; `?still`/`?pdf` vẽ một khung ở thời điểm `ts` |
+
+- `b6_slide.html` **sinh bằng script tạm** (không còn trong repo): sửa trực tiếp file HTML. Chụp kiểm: Edge headless `b6_slide.html?still=1#slide.99` (máy không có playwright/PIL cho `chup_slide.py`).
+- Chưa kiểm trên Cloud: Error Workflow chỉ chạy khi flow tự chạy, mã trả về khi Webhook sai khóa (ghi 401/403), múi giờ Cloud, Stop and Error. Chưa có PDF học viên và chưa có `b6_giao_trinh.md`.
+- GV đã bỏ "Bài cuối khóa" và đồng hồ hỏi đáp (15/12/2026).
+- PDF học viên: `tai_lieu_hoc_vien/buoi_6/B6_Slide_NhinLai_GiuFlowBen.pdf` (29 trang, xuất 15/12/2026 bằng Edge `--headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=... b6_slide.html?pdf`). Sửa slide thì xuất lại.

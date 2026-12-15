@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>n8n Mastery · Buổi 6 · Nhìn lại và giữ workflow chạy bền</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<style>
+.nd{width:100%;background:#14151c;border-radius:14px;border:2px solid #ffffff14;overflow:hidden}
+.nd svg{display:block}
+.nc{padding:24px 34px}
+.nc .nd{margin-bottom:16px}
+.nc h3{font-size:40px;margin-bottom:6px}
+.nc .k{font-size:19px;letter-spacing:3px;color:var(--nhan);font-weight:600;margin-top:12px;text-transform:uppercase}
+.nc p{font-size:26px;line-height:1.36;color:#dcdfe9;margin-top:3px}
+.nc p.vd{font-size:24px;color:#aab0c2}
+.tag{display:inline-block;font-size:20px;font-weight:700;padding:3px 14px;border-radius:20px;margin-left:10px;vertical-align:middle;background:#ffffff1a;color:#c9ccd6}
+.tag.b1{background:#3fb68b33;color:#7fe0b8}.tag.m{background:#ff9f4333;color:#ffc88a}.tag.n{background:#a07cff33;color:#c9b4ff}
+.cd{display:inline-block;font:700 24px ui-monospace,Consolas,monospace;background:#14151c;border:2px solid #ffffff22;border-radius:8px;padding:2px 12px;color:#ffb86b}
+.pr{position:absolute;background:#14151c;border:2px solid #ffffff22;border-left:6px solid var(--nhan);border-radius:14px;padding:18px 26px;font:24px/1.55 ui-monospace,Consolas,monospace;color:#e6e8ef;white-space:pre-wrap;box-shadow:0 18px 40px #0006}
+.pr .ma{display:block;font:700 20px BVP,system-ui;letter-spacing:3px;color:var(--nhan);margin-bottom:6px;white-space:normal}
+.tb.nho{font-size:24px}.tb.nho th{font-size:19px}.tb.nho td,.tb.nho th{padding:12px 20px;vertical-align:top}
+.tb.vua td,.tb.vua th{padding:22px 20px}.tb.vua{font-size:26px}.tb.nho td:nth-child(2){color:#dcdfe9;font-weight:400}
+.ck{position:absolute;display:flex;align-items:center;gap:20px;background:var(--the);border:2px solid #ffffff1c;border-radius:16px;padding:0 26px;font-size:27px;line-height:1.3;box-shadow:0 12px 26px #0005}
+.ck i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--xanh);color:#06281d;font:800 30px/46px BVP,system-ui;text-align:center;font-style:normal}
+#tm{position:absolute;left:90px;top:300px;font:800 250px/1 BVP,system-ui;color:var(--nhan);letter-spacing:4px;cursor:pointer;user-select:none}
+#tm.chay{color:var(--xanh)}#tm.het{color:var(--do)}
+</style>
+<body data-label="n8n Mastery · Buổi 6 · GV: Văn Đức Ngọ">
+<div id="stage">
+<section class="slide glow" data-title="Bìa: Buổi 6">
+  <div class="abs lbl cam" style="left:90px;top:330px;font-size:26px">n8n Mastery · Buổi 6</div>
+  <div class="abs" style="left:86px;top:378px;font-size:100px;font-weight:800;line-height:1.05">Nhìn lại và<br>giữ workflow chạy bền</div>
+  <div class="abs mo" style="left:90px;top:640px;width:1000px;font-size:34px;line-height:1.4">Mỗi node đã học làm được gì, phần nâng cao còn chưa học tới, rồi cách để flow <span class="hong b">không chết âm thầm</span></div>
+  <div class="abs mo" style="left:90px;top:860px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
+  <div class="box" style="left:1250px;top:300px;width:560px;height:100px;border-color:#ff9f43aa" data-s="1"><b>1 · Nhìn lại các node</b><small>Mỗi node một animation ngắn</small></div>
+  <div class="box" style="left:1250px;top:425px;width:560px;height:100px;border-color:#a07cffaa" data-s="2"><b>2 · Chưa học tới</b><small>Xác thực Webhook, API, node mới</small></div>
+  <div class="box" style="left:1250px;top:550px;width:560px;height:100px;border-color:#3fb68baa" data-s="3"><b>3 · Giữ flow chạy bền</b><small>Retry · Error Workflow · Lịch chạy</small></div>
+  <div class="box" style="left:1250px;top:675px;width:560px;height:100px;border-color:#ffffff44" data-s="4"><b>4 · Hỏi đáp 30 phút</b><small>Bất cứ điều gì về khóa học</small></div>
+</section>
+
+<section class="slide" data-title="Bảng giờ của buổi">
+  <div class="h">Hôm nay đi thế nào<small>150 phút: ba phần học, một phần hỏi đáp</small></div>
+  <table class="tb" style="left:90px;top:260px;width:1740px">
+    <tr><th>Phần</th><th>Nội dung</th><th>Phút</th></tr>
+    <tr data-s="1"><td class="b">Mở đầu</td><td>Bảng giờ, nhìn bản đồ node</td><td>5</td></tr>
+    <tr data-s="2"><td class="b cam">1 · Nhìn lại</td><td>Các node đã học, mỗi node một animation</td><td>45</td></tr>
+    <tr data-s="3"><td class="b tim">2 · Chưa học tới</td><td>Phần nâng cao của node: xác thực Webhook, API, node chưa gặp</td><td>20</td></tr>
+    <tr data-s="4"><td class="b mo">Giải lao</td><td></td><td>10</td></tr>
+    <tr data-s="5"><td class="b xanh">3 · Kiến thức Buổi 6</td><td>Retry, On Error, Error Workflow, lịch chạy, chạy đúng một lần, demo lỗi</td><td>35</td></tr>
+    <tr data-s="6"><td class="b">Tổng kết khóa</td><td>Checklist bàn giao, con đường tiếp theo</td><td>5</td></tr>
+    <tr data-s="7"><td class="b hong">4 · Hỏi đáp</td><td>Hỏi tự do</td><td>30</td></tr>
+  </table>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Nhìn lại các node đã học">
+  <div class="so">01</div>
+  <div class="ten">Nhìn lại các node đã học</div>
+  <div class="phu">Mỗi node có một animation ngắn: dữ liệu (các ô nhỏ) đi vào, node làm việc, rồi đi ra. Hiểu được animation là hiểu node.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Bản đồ node: bốn nhóm">
+  <div class="h">Năm buổi, bốn nhóm node<small>Mọi workflow đều đi theo đường: Kích hoạt → Biến đổi → Điều khiển → Hành động</small></div>
+  <div class="card" style="left:90px;top:290px;width:410px;height:480px;border-color:#ff9f43aa" data-s="1">
+    <h3 class="cam">Kích hoạt</h3><div class="mo" style="font-size:22px;margin:-6px 0 8px">Khi nào flow chạy</div>
+    <ul><li>Manual Trigger</li><li>Form Trigger</li><li>Webhook</li><li>Telegram Trigger</li><li>Chat Trigger</li></ul>
+  </div>
+  <div class="card" style="left:525px;top:290px;width:410px;height:480px;border-color:#3fb68baa" data-s="2">
+    <h3 class="xanh">Biến đổi</h3><div class="mo" style="font-size:22px;margin:-6px 0 8px">Dữ liệu đổi hình dạng</div>
+    <ul><li>Edit Fields</li><li>Code</li><li>Split Out</li><li>Aggregate</li><li>Summarize</li></ul>
+  </div>
+  <div class="card" style="left:960px;top:290px;width:410px;height:480px;border-color:#f5c542aa" data-s="3">
+    <h3 class="vang">Điều khiển</h3><div class="mo" style="font-size:22px;margin:-6px 0 8px">Đi đường nào, đi lúc nào</div>
+    <ul><li>IF</li><li>Switch</li><li>Loop Over Items</li><li>Wait</li></ul>
+  </div>
+  <div class="card" style="left:1395px;top:290px;width:410px;height:480px;border-color:#a07cffaa" data-s="4">
+    <h3 class="tim">Hành động &amp; AI</h3><div class="mo" style="font-size:22px;margin:-6px 0 8px">Tác động ra ngoài</div>
+    <ul><li>Google Sheets</li><li>Telegram · Gmail · Discord</li><li>HTTP Request</li><li>Respond to Webhook</li><li>AI Chain · AI Agent</li></ul>
+  </div>
+  <div class="chip" style="left:90px;top:820px" data-s="5">Gần 20 node, nhưng chỉ có 4 việc: nhận, biến đổi, điều khiển, hành động</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Kích hoạt: Form, Webhook, Telegram">
+  <div class="h">Nhóm Kích hoạt<small>Mọi flow bắt đầu bằng một Trigger: có "sự kiện" thì sinh ra item</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="form"></div>
+    <h3>Form Trigger<span class="tag b1">Buổi 2</span></h3>
+    <div class="k">Làm gì</div><p>Mở một trang form có link riêng. Mỗi lần có người bấm Gửi, một item chạy vào flow.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Form đăng ký ưu đãi: tên, số điện thoại rồi lưu vào Google Sheets.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="webhook"></div>
+    <h3>Webhook<span class="tag m">Buổi 4</span></h3>
+    <div class="k">Làm gì</div><p>Một địa chỉ URL để hệ thống khác gọi vào. Có thể trả lời lại bằng node Respond to Webhook.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Flow tra đơn: web gửi mã đơn, flow trả JSON. Test URL khác Production URL.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="telegram_tr"></div>
+    <h3>Telegram Trigger<span class="tag m">Buổi 4</span></h3>
+    <div class="k">Làm gì</div><p>Có tin nhắn gửi cho bot là flow chạy ngay. Lấy được nội dung tin và Chat ID.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Khách nhắn bot, trợ lý Tro_Ly_Telegram trả lời.</p>
+  </div>
+  <div class="chip" style="left:90px;top:975px" data-s="4">Còn: Manual Trigger (bấm tay, Buổi 1) · Chat Trigger (khung chat thử, Buổi 4) · Schedule Trigger (hôm nay)</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Biến đổi: Edit Fields, Code, Wait">
+  <div class="h">Nhóm Biến đổi<small>Dữ liệu vào một hình, ra một hình khác</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="sua"></div>
+    <h3>Edit Fields<span class="tag b1">Buổi 1–3</span></h3>
+    <div class="k">Làm gì</div><p>Đổi tên, thêm, bỏ trường. Tạo giá trị mới bằng biểu thức {{ }}. Node dùng nhiều nhất.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Chuan_Hoa: giữ tên, số điện thoại sạch; bỏ cột rác trước khi lưu.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="code"></div>
+    <h3>Code<span class="tag b1">Buổi 3–4</span></h3>
+    <div class="k">Làm gì</div><p>Viết JavaScript khi node có sẵn không đủ: làm sạch chữ, tính toán, ghép chuỗi.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Lam_Sach: email khiếu nại 3.795 ký tự rút còn 1.526 trước khi gửi AI.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="wait"></div>
+    <h3>Wait<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Tạm dừng flow một lúc rồi chạy tiếp. Dùng để giãn nhịp, tránh bị chặn vì gửi quá nhanh.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Chờ giữa các tin nhắn khi gửi hàng loạt.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Điều khiển: IF, Switch, Loop">
+  <div class="h">Nhóm Điều khiển<small>Đi đường nào, mỗi lần mấy item</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="if"></div>
+    <h3>IF<span class="tag b1">Buổi 1–3</span></h3>
+    <div class="k">Làm gì</div><p>Hai nhánh: đúng (true) hoặc sai (false) theo một điều kiện.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Đơn giá trị cao (isHighValue) thì báo Discord, còn lại đi đường thường.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="switch"></div>
+    <h3>Switch<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Nhiều nhánh. Quy tắc được xét từ trên xuống, khớp quy tắc nào đi nhánh đó.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Chia đơn theo trạng thái. Câu đố "7 hay 6 VIP": thứ tự quy tắc quyết định.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="loop"></div>
+    <h3>Loop Over Items<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Xử lý lần lượt từng nhóm item. Hết vòng thì ra nhánh Done.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Gửi tin từng khách một, kèm Wait để không bị chặn.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Tách và gộp: Split Out, Aggregate, Summarize">
+  <div class="h">Nhóm Tách &amp; gộp<small>Một thành nhiều, nhiều thành một, hoặc nhiều thành một con số</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="tach"></div>
+    <h3>Split Out<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Một item có danh sách bên trong thì tách thành nhiều item, mỗi phần tử một item.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Đơn có 3 món thành 3 dòng, mỗi dòng một món.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="gom"></div>
+    <h3>Aggregate<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Nhiều item gom thành một item chứa danh sách. Làm ngược lại Split Out.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Gom 10 khách thành một tin báo cáo duy nhất.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="tong"></div>
+    <h3>Summarize<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Tính tổng, đếm, trung bình, lớn nhất, giống bảng Pivot trong Excel.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Tổng doanh thu và số đơn của ngày.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Hành động: Sheets, Telegram, HTTP">
+  <div class="h">Nhóm Hành động<small>Chỗ flow tác động ra thế giới thật. Cần credential</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="sheets"></div>
+    <h3>Google Sheets<span class="tag b1">Buổi 2–4</span></h3>
+    <div class="k">Làm gì</div><p>Đọc, thêm dòng, cập nhật dòng. "Append or Update" so khớp theo một cột khóa nên không trùng.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Luu_Sheets (đăng ký) và Luu_KhieuNai (khiếu nại đã phân tích).</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="gui_tin"></div>
+    <h3>Gửi tin, gửi thư<span class="tag b1">Buổi 1–3</span></h3>
+    <div class="k">Làm gì</div><p>Telegram, Gmail, Discord: gửi tin hoặc thư tới người hay nhóm. Mỗi ứng dụng một credential riêng.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Bao_Telegram, Bao_Nhom_Telegram, Gui_Email, báo Discord.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="http"></div>
+    <h3>HTTP Request<span class="tag b1">Buổi 3</span></h3>
+    <div class="k">Làm gì</div><p>Gọi bất kỳ API nào: chọn GET hay POST, gắn header, gửi nội dung. Cửa ngõ tới mọi dịch vụ chưa có node.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Gui_Zalo: gọi sendMessage của Zalo Bot. Token nằm trong URL nên đừng chia sẻ file.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="AI: Chain, Agent và phụ kiện">
+  <div class="h">Nhóm AI<small>Node chính điều phối. Model, Memory, Tool cắm vào ổ bên dưới</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:690px" data-s="1">
+    <div class="nd" data-nd="chain"></div>
+    <h3>Basic LLM Chain<span class="tag m">Buổi 4</span></h3>
+    <div class="k">Làm gì</div><p>Một lượt hỏi và một lượt đáp theo khuôn. Muốn kết quả JSON thì thêm Output Parser.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Phan_Tich_AI: phân loại khiếu nại thành cảm xúc, mức gấp, nhóm vấn đề, tóm tắt.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:690px" data-s="2">
+    <div class="nd" data-nd="agent"></div>
+    <h3>AI Agent<span class="tag m">Buổi 4</span></h3>
+    <div class="k">Làm gì</div><p>AI tự chọn công cụ, gọi, đọc kết quả, lặp cho đến khi trả lời được.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Tro_Ly_Shop: tự gọi Tra_Don_Hang khi khách hỏi đơn.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:690px" data-s="3">
+    <div class="nd" data-nd="phukien"></div>
+    <h3>Phụ kiện của Agent<span class="tag m">Buổi 4</span></h3>
+    <div class="k">Làm gì</div><p>Chat Model (Gemini) là bộ não. Memory nhớ hội thoại. Tool là tay chân. Parser ép đầu ra.</p>
+    <div class="k">Ở Lá Nhỏ Store</div><p class="vd">Gemini_Chat và Tra_Don_Hang dùng chung cho cả hai Agent.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Nhìn lại" data-title="Ghép lại: mỗi buổi một workflow">
+  <div class="h">Ghép lại: mỗi buổi một workflow<small>Dự án Lá Nhỏ Store</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1740px">
+    <tr><th>Buổi</th><th>Workflow</th><th>Node mới của buổi</th></tr>
+    <tr data-s="1"><td>1</td><td class="b">01_ThongBao</td><td>Manual Trigger · Edit Fields · IF · Telegram</td></tr>
+    <tr data-s="2"><td>2</td><td class="b">02_DangKy</td><td>Form Trigger · Google Sheets · Gmail · nhóm Telegram</td></tr>
+    <tr data-s="3"><td>3</td><td class="b">03_DonHang</td><td>Switch · Loop · Split Out · Aggregate · Summarize · Wait · HTTP Request · Discord</td></tr>
+    <tr data-s="4"><td>4</td><td class="b">04_KhieuNai</td><td>Webhook · Telegram Trigger · Basic LLM Chain · AI Agent · Code</td></tr>
+    <tr data-s="5"><td>5</td><td class="b">Để AI dựng</td><td>Không có node mới: nhờ Assistant và Claude dựng ra chính các node trên</td></tr>
+    <tr data-s="6"><td>6</td><td class="b cam">06_DangBai + 99_BaoLoi</td><td class="cam">Schedule Trigger · Error Trigger · Retry On Fail · Stop and Error</td></tr>
+  </table>
+  <div class="chip" style="left:90px;top:900px" data-s="7">Học node mới = hiểu "đầu vào, việc làm, đầu ra" của nó</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Chưa học tới">
+  <div class="so">02</div>
+  <div class="ten">Chưa học tới</div>
+  <div class="phu">Lớp đã dùng node ở mức đủ chạy trên máy mình. Muốn đưa ra ngoài đời, mỗi node còn một lớp nữa: khóa cửa, giới hạn, quy mô.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Chưa học tới" data-title="Mỗi node còn gì chưa học">
+  <div class="h">Mỗi node còn gì chưa học<small>Cột phải là lúc bạn sẽ gặp nó ngoài đời</small></div>
+  <table class="tb nho vua" style="left:90px;top:250px;width:1740px">
+    <tr><th>Node</th><th>Đã học</th><th>Chưa học (nâng cao)</th><th>Khi nào gặp</th></tr>
+    <tr data-s="1"><td class="cam b">Webhook</td><td>Nhận POST, trả JSON</td><td>Xác thực (Header, Basic, JWT), kiểm chữ ký, giới hạn IP</td><td>Mở ra internet thật</td></tr>
+    <tr data-s="2"><td class="cam b">HTTP Request</td><td>GET/POST, gắn header</td><td>OAuth2, phân trang, timeout, Import cURL</td><td>API của đối tác</td></tr>
+    <tr data-s="3"><td class="cam b">Google Sheets</td><td>Thêm, cập nhật theo khóa</td><td>Đọc có lọc, hạn mức API, chuyển sang database</td><td>Dữ liệu lớn, nhiều người ghi</td></tr>
+    <tr data-s="4"><td class="cam b">Code</td><td>JavaScript cơ bản</td><td>Chạy một lần cho cả lô, bắt lỗi try/catch</td><td>Xử lý phức tạp</td></tr>
+    <tr data-s="5"><td class="cam b">Loop · Wait</td><td>Từng item, giãn nhịp</td><td>Giới hạn tốc độ (rate limit), chia nhỏ bằng Sub-workflow</td><td>Gửi hàng nghìn tin</td></tr>
+    <tr data-s="6"><td class="cam b">AI Chain · Agent</td><td>Prompt, Model, Memory, Tool</td><td>RAG (Vector Store), kiểm soát chi phí, rào chắn, đánh giá</td><td>AI trả lời khách thật</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Phần 2 · Chưa học tới" data-title="Webhook: ai cũng gọi được thì sao?">
+  <div class="h">Webhook: ai biết URL là gọi được<small>Chưa khóa thì người lạ chạy flow của bạn, gửi tin bằng tài khoản của bạn</small></div>
+  <div class="card" style="left:90px;top:270px;width:1080px;height:420px;padding:20px" data-s="1"><div class="nd" data-nd="webhook_auth"></div></div>
+  <div class="card" style="left:1210px;top:270px;width:620px;height:720px" data-s="2">
+    <h3>Các cách khóa cửa</h3>
+    <ul><li><b>Header Auth</b>: một khóa bí mật trong header. Dễ nhất, nên dùng trước</li><li><b>Basic Auth</b>: tên và mật khẩu</li><li><b>JWT Auth</b>: token có chữ ký, hết hạn được</li><li><b>IP Whitelist</b>: chỉ nhận từ địa chỉ cho phép</li><li><b>Chữ ký HMAC</b>: bên gửi ký nội dung, flow dùng Code để kiểm lại</li></ul>
+  </div>
+  <div class="note do" style="left:90px;top:720px;width:1080px" data-s="3">Khóa bí mật <b>không dán vào ảnh chụp, không đưa vào file JSON chia sẻ</b>. Lộ khóa là coi như không khóa.</div>
+  <div class="note" style="left:90px;top:850px;width:1080px" data-s="4">Nhớ: <b>Test URL</b> chỉ chạy khi bạn bấm lắng nghe. <b>Production URL</b> chỉ chạy khi workflow đã Publish. Hai địa chỉ khác nhau.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Chưa học tới" data-title="HTTP Request: xác thực và phân trang">
+  <div class="h">HTTP Request: bốn điều chưa học<small>Gọi API thật luôn phải xác thực, và dữ liệu thường chia thành nhiều trang</small></div>
+  <div class="card" style="left:90px;top:270px;width:1080px;height:420px;padding:20px" data-s="1"><div class="nd" data-nd="phantrang"></div></div>
+  <div class="card" style="left:1210px;top:270px;width:620px;height:720px" data-s="2">
+    <h3>Cần biết</h3>
+    <ul><li><b>Authentication</b>: dùng credential có sẵn của dịch vụ, hoặc loại chung (Header, Basic, OAuth2)</li><li><b>Pagination</b>: API trả 100 dòng mỗi trang, node tự gọi tiếp trang sau</li><li><b>Timeout &amp; Retry</b>: API chậm hoặc lỗi 429 thì thử lại</li><li><b>Import cURL</b>: dán lệnh curl trong tài liệu API, node tự điền</li></ul>
+  </div>
+  <div class="note" style="left:90px;top:720px;width:1080px" data-s="3">Mẹo: tài liệu API nào cũng có ví dụ <span class="cd">curl</span>. Dán vào <b>Import cURL</b> là có node chạy được trong một phút.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Chưa học tới" data-title="Những node chưa gặp">
+  <div class="h">Những node chưa gặp<small>Có sẵn trong n8n, bạn sẽ cần khi flow lớn dần</small></div>
+  <div class="box" style="left:90px;top:270px;width:410px;height:170px" data-s="1"><b class="cam">Merge</b><small>Ghép hai luồng dữ liệu thành một (theo vị trí hoặc theo khóa)</small></div>
+  <div class="box" style="left:525px;top:270px;width:410px;height:170px" data-s="1" data-d="100"><b class="cam">Filter</b><small>Chỉ cho item đạt điều kiện đi tiếp, không cần hai nhánh như IF</small></div>
+  <div class="box" style="left:960px;top:270px;width:410px;height:170px" data-s="1" data-d="200"><b class="cam">Remove Duplicates</b><small>Bỏ item trùng, kể cả trùng với lần chạy trước</small></div>
+  <div class="box" style="left:1395px;top:270px;width:410px;height:170px" data-s="1" data-d="300"><b class="cam">Sort · Limit</b><small>Sắp xếp, lấy N item đầu</small></div>
+  <div class="box" style="left:90px;top:470px;width:410px;height:170px" data-s="2"><b class="tim">Date &amp; Time</b><small>Cộng trừ ngày, đổi định dạng, đổi múi giờ</small></div>
+  <div class="box" style="left:525px;top:470px;width:410px;height:170px" data-s="2" data-d="100"><b class="tim">Execute Sub-workflow</b><small>Gọi workflow khác như một hàm, tách flow lớn thành khối nhỏ</small></div>
+  <div class="box" style="left:960px;top:470px;width:410px;height:170px" data-s="2" data-d="200"><b class="tim">Stop and Error</b><small>Cố ý báo lỗi. Hôm nay dùng để thử Error Workflow</small></div>
+  <div class="box" style="left:1395px;top:470px;width:410px;height:170px" data-s="2" data-d="300"><b class="tim">Data Table · Database</b><small>Lưu dữ liệu ngay trong n8n hoặc Postgres, thay Google Sheets khi lớn</small></div>
+  <div class="note" style="left:90px;top:700px;width:1715px" data-s="3"><b>Cách tự học một node mới:</b> (1) mở node, đọc mô tả từng ô; (2) tìm Template cùng việc trên n8n; (3) hỏi Assistant hoặc Claude (Buổi 5) "node này làm gì, cho ví dụ", rồi chạy thử với dữ liệu giả.</div>
+  <div class="chip" style="left:90px;top:870px" data-s="4">Không cần thuộc hết: cần biết nó tồn tại để biết đi tìm</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Giữ workflow chạy bền">
+  <div class="so">03</div>
+  <div class="ten">Giữ workflow chạy bền</div>
+  <div class="phu">Workflow chạy được hôm nay chưa chắc chạy được tuần sau. Buổi này học cách để nó tự thử lại, tự báo lỗi, chạy đúng giờ và không làm hai lần.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Chết âm thầm là gì">
+  <div class="h">Lỗi nguy hiểm nhất là lỗi không ai biết<small>Flow tự chạy lúc không ai ngồi nhìn</small></div>
+  <div class="card" style="left:90px;top:270px;width:1130px;height:430px;padding:20px" data-s="1"><div class="nd" data-nd="chet_am_tham"></div></div>
+  <div class="card" style="left:1260px;top:270px;width:570px;height:500px" data-s="2">
+    <h3>Ba lớp phòng vệ</h3>
+    <ul><li><b class="cam">1 · Retry On Fail</b><br>Lỗi vặt thì tự thử lại</li><li><b class="vang">2 · On Error</b><br>Vẫn lỗi thì chọn cách xử lý</li><li><b class="do">3 · Error Workflow</b><br>Không cứu được thì báo cho người</li></ul>
+  </div>
+  <div class="chip" style="left:90px;top:760px" data-s="3">Lỗi không tránh được. Lỗi không ai biết thì tránh được</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Lớp 1: Retry On Fail">
+  <div class="h">Lớp 1: Retry On Fail<small>Mở node, tab Settings. Lỗi mạng, lỗi tạm thời thường tự khỏi sau vài giây</small></div>
+  <div class="card" style="left:90px;top:270px;width:900px;height:540px;padding:20px" data-s="1"><div class="nd" data-nd="retry"></div></div>
+  <table class="tb nho" style="left:1030px;top:270px;width:800px">
+    <tr><th>Ô trong Settings</th><th>Ý nghĩa</th></tr>
+    <tr data-s="2"><td>Retry On Fail</td><td>Bật để node tự thử lại khi lỗi</td></tr>
+    <tr data-s="3"><td>Max Tries</td><td>Thử tối đa mấy lần (mặc định 3)</td></tr>
+    <tr data-s="4"><td>Wait Between Tries</td><td>Chờ bao nhiêu mili giây giữa hai lần</td></tr>
+  </table>
+  <div class="note" style="left:1030px;top:640px;width:800px" data-s="5"><b>Nên bật</b> cho node gọi ra ngoài: HTTP Request, Telegram, Sheets, AI. <b>Cẩn thận</b> node làm việc không rút lại được (gửi tin, đăng bài): nếu đã gửi được mà báo lỗi nhầm, thử lại sẽ gửi lần nữa.</div>
+  <div class="chip" style="left:90px;top:860px" data-s="6">Thử lại 3 lần mà vẫn lỗi thì sang lớp 2</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Lớp 2: On Error">
+  <div class="h">Lớp 2: On Error<small>Node vẫn lỗi sau khi thử lại. Settings → On Error, ba lựa chọn</small></div>
+  <div class="card nc" style="left:70px;top:260px;width:580px;height:600px" data-s="1">
+    <div class="nd" data-nd="on_dung"></div>
+    <h3>Stop Workflow<span class="tag">mặc định</span></h3>
+    <p>Dừng cả flow, execution báo đỏ.</p><p class="vd">Hợp khi bước này mà hỏng thì các bước sau vô nghĩa.</p>
+  </div>
+  <div class="card nc" style="left:670px;top:260px;width:580px;height:600px" data-s="2">
+    <div class="nd" data-nd="on_tiep"></div>
+    <h3>Continue</h3>
+    <p>Bỏ qua lỗi, item vẫn đi tiếp.</p><p class="vd">Hợp khi bước phụ hỏng cũng không sao. Cẩn thận dữ liệu thiếu.</p>
+  </div>
+  <div class="card nc" style="left:1270px;top:260px;width:580px;height:600px" data-s="3">
+    <div class="nd" data-nd="on_rieng"></div>
+    <h3>Continue (error output)</h3>
+    <p>Node có thêm một cổng ra riêng cho lỗi.</p><p class="vd">Hợp khi muốn tự xử lý: ghi nhật ký, báo Telegram, thử đường khác.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Lớp 3: Error Workflow">
+  <div class="h">Lớp 3: Error Workflow<small>Một workflow riêng chuyên "nghe" lỗi của các workflow khác</small></div>
+  <div class="card" style="left:90px;top:260px;width:1400px;height:490px;padding:20px" data-s="1"><div class="nd" data-nd="error_wf"></div></div>
+  <div class="card" style="left:90px;top:780px;width:560px;height:230px;padding:20px 28px" data-s="2"><h3 style="font-size:32px">① Dựng 99_BaoLoi</h3><p style="font-size:25px;line-height:1.35;color:#d6d9e3">Error Trigger → Telegram. Tin báo ghi tên workflow, node lỗi, nội dung lỗi, link execution.</p></div>
+  <div class="card" style="left:680px;top:780px;width:560px;height:230px;padding:20px 28px" data-s="3"><h3 style="font-size:32px">② Gắn vào flow cần canh</h3><p style="font-size:25px;line-height:1.35;color:#d6d9e3">Mở workflow đó, Settings, ô <b>Error workflow</b>, chọn 99_BaoLoi.</p></div>
+  <div class="card" style="left:1270px;top:780px;width:560px;height:230px;padding:20px 28px;border-color:#f5c542aa" data-s="4"><h3 style="font-size:32px" class="vang">③ Chỉ chạy khi tự chạy</h3><p style="font-size:25px;line-height:1.35;color:#d6d9e3">Lỗi do lịch hoặc webhook mới kích hoạt. Bấm chạy tay trong editor thì không.</p></div>
+  <div class="note" style="left:1530px;top:300px;width:300px;font-size:24px" data-s="2">Một Error Workflow dùng chung cho mọi workflow</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Schedule Trigger: chạy theo lịch">
+  <div class="h">Schedule Trigger: chạy theo lịch<small>Thêm vào Kích hoạt: lần này không có ai bấm, đồng hồ bấm thay</small></div>
+  <div class="card" style="left:90px;top:270px;width:760px;height:500px;padding:20px" data-s="1"><div class="nd" data-nd="lich"></div></div>
+  <table class="tb nho" style="left:900px;top:260px;width:930px">
+    <tr><th>Muốn chạy</th><th>Cron</th></tr>
+    <tr data-s="2"><td>Mỗi sáng 9 giờ</td><td><span class="cd">0 0 9 * * *</span></td></tr>
+    <tr data-s="3"><td>Thứ Hai 8 giờ</td><td><span class="cd">0 0 8 * * 1</span></td></tr>
+    <tr data-s="4"><td>Mỗi 15 phút</td><td><span class="cd">0 */15 * * * *</span></td></tr>
+    <tr data-s="5"><td>Ngày 1 hàng tháng</td><td><span class="cd">0 0 9 1 * *</span></td></tr>
+  </table>
+  <div class="note" style="left:900px;top:600px;width:930px" data-s="6"><b>Cron</b> là cách viết lịch chạy bằng sáu ô: <b>giây phút giờ ngày tháng thứ</b> (n8n cho thêm ô giây ở đầu). Dấu * nghĩa là "mọi". Không cần nhớ: chọn Interval trong node, hoặc nhờ AI viết cron.</div>
+  <div class="note do" style="left:90px;top:810px;width:1740px" data-s="7">Hai bẫy: workflow phải <b>Publish</b> thì lịch mới chạy. Và <b>múi giờ</b> lấy theo cài đặt workflow (Settings → Timezone), kiểm lại cho đúng Asia/Ho_Chi_Minh.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Chạy đúng một lần">
+  <div class="h">Thử lại và lịch chạy: coi chừng làm hai lần<small>Retry, chạy lại tay, lịch trùng giờ đều có thể đăng cùng một bài hai lần</small></div>
+  <div class="card" style="left:90px;top:260px;width:1300px;height:440px;padding:20px" data-s="1"><div class="nd" data-nd="mot_lan"></div></div>
+  <div class="box" style="left:90px;top:800px;width:560px;height:170px" data-s="2"><b class="cam">Hỏi trước khi làm</b><small>Sheets có cột da_dang. Chưa đánh dấu mới đăng, đăng xong thì đánh dấu</small></div>
+  <div class="box" style="left:680px;top:800px;width:560px;height:170px" data-s="3"><b class="cam">Remove Duplicates</b><small>Node tự nhớ item đã thấy, bỏ item trùng</small></div>
+  <div class="box" style="left:1270px;top:800px;width:560px;height:170px" data-s="4"><b class="cam">Append or Update</b><small>So khớp theo cột khóa (email, mã bài): có rồi thì cập nhật, không tạo dòng mới</small></div>
+  <div class="chip" style="left:90px;top:705px;font-size:26px" data-s="5"><b>Idempotent</b> = chạy lại bao nhiêu lần, kết quả vẫn như chạy một lần</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Demo: cố ý gây lỗi">
+  <div class="h">Demo: cố ý làm lỗi, xem tin báo về<small>06_DangBai chạy theo lịch, 99_BaoLoi đứng canh</small></div>
+  <ul class="steps gon" style="left:90px;top:270px;width:1000px">
+    <li data-s="1"><b>1</b>Mở 06_DangBai, thêm node <b>Stop and Error</b> sau "Đăng bài"<small>Message: "Cố ý lỗi để thử"</small></li>
+    <li data-s="2"><b>2</b>Settings của 06_DangBai: Error workflow = <b>99_BaoLoi</b></li>
+    <li data-s="3"><b>3</b>Đặt lịch chạy mỗi 2 phút, bấm <b>Publish</b><small>Thử xong nhớ đổi lại lịch thật</small></li>
+    <li data-s="4"><b>4</b>Đợi lịch chạy: Telegram nhận tin báo lỗi<small>Mở link trong tin: thấy đúng node đỏ</small></li>
+    <li data-s="5"><b>5</b>Dọn dẹp: Unpublish, xóa Stop and Error</li>
+  </ul>
+  <div class="pr" style="left:1150px;top:300px;width:680px" data-s="4"><span class="ma">Tin nhận trên Telegram</span>Lỗi workflow: <i style="font-style:normal;color:#ffb86b">06_DangBai</i>
+Node lỗi: <i style="font-style:normal;color:#ffb86b">Stop and Error</i>
+Nội dung: Cố ý lỗi để thử
+Xem: https://…/execution/123</div>
+  <div class="note do" style="left:1150px;top:640px;width:680px" data-s="5">Không để flow thử chạy mỗi 2 phút qua đêm: tốn lượt chạy của gói và gửi tin liên tục.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Checklist bàn giao">
+  <div class="h">Checklist trước khi bàn giao<small>Tám câu hỏi cho mỗi workflow trước khi bạn rời tay</small></div>
+  <div class="ck" style="left:90px;top:260px;width:850px;height:110px" data-s="1"><i>✓</i>Tên workflow và node dễ hiểu: 01_ThongBao, Gui_Zalo</div>
+  <div class="ck" style="left:980px;top:260px;width:850px;height:110px" data-s="2"><i>✓</i>Khóa nằm trong Credentials, không dán vào node hay URL</div>
+  <div class="ck" style="left:90px;top:400px;width:850px;height:110px" data-s="3"><i>✓</i>Node gọi ra ngoài đã bật Retry On Fail</div>
+  <div class="ck" style="left:980px;top:400px;width:850px;height:110px" data-s="4"><i>✓</i>Error Workflow đã gắn và đã thử một lần</div>
+  <div class="ck" style="left:90px;top:540px;width:850px;height:110px" data-s="5"><i>✓</i>Lịch chạy và múi giờ đã kiểm</div>
+  <div class="ck" style="left:980px;top:540px;width:850px;height:110px" data-s="6"><i>✓</i>Chạy hai lần liền không làm hai việc (idempotent)</div>
+  <div class="ck" style="left:90px;top:680px;width:850px;height:110px" data-s="7"><i>✓</i>Sticky Note mô tả: flow làm gì, ai quản, khi lỗi gọi ai</div>
+  <div class="ck" style="left:980px;top:680px;width:850px;height:110px" data-s="8"><i>✓</i>Chỉ Publish bản thật, Unpublish bản thử, đã tải JSON sao lưu</div>
+  <div class="chip" style="left:90px;top:860px" data-s="9">Đủ tám dấu tích mới gọi là "xong"</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Buổi 6" data-title="Tổng kết khóa">
+  <div class="h">Sáu buổi, một đường đi<small>Từ bấm tay đến flow tự chạy, tự báo lỗi</small></div>
+  <div class="box" style="left:90px;top:280px;width:270px;height:170px;border-color:#ff9f43aa" data-s="1"><b>Buổi 1</b><small>Trigger, node, dữ liệu là item</small></div>
+  <div class="box" style="left:385px;top:280px;width:270px;height:170px;border-color:#ff9f43aa" data-s="2"><b>Buổi 2</b><small>Form, Sheets, Telegram, Gmail</small></div>
+  <div class="box" style="left:680px;top:280px;width:270px;height:170px;border-color:#ff9f43aa" data-s="3"><b>Buổi 3</b><small>Rẽ nhánh, lặp, gộp, HTTP</small></div>
+  <div class="box" style="left:975px;top:280px;width:270px;height:170px;border-color:#a07cffaa" data-s="4"><b>Buổi 4</b><small>Webhook, Telegram, AI Agent</small></div>
+  <div class="box" style="left:1270px;top:280px;width:270px;height:170px;border-color:#a07cffaa" data-s="5"><b>Buổi 5</b><small>AI dựng và sửa workflow</small></div>
+  <div class="box" style="left:1565px;top:280px;width:270px;height:170px;border-color:#3fb68baa" data-s="6"><b>Buổi 6</b><small>Retry, lịch, báo lỗi, bàn giao</small></div>
+  <div class="card" style="left:90px;top:500px;width:850px;height:440px" data-s="7">
+    <h3>Bạn làm được</h3>
+    <ul><li>Dựng workflow từ nhận dữ liệu đến hành động</li><li>Nối Sheets, Telegram, Gmail, API, AI</li><li>Nhờ AI dựng và sửa, rồi tự nghiệm thu</li><li>Làm cho flow tự thử lại, tự báo lỗi</li></ul>
+  </div>
+  <div class="card" style="left:980px;top:500px;width:850px;height:440px;border-color:#a07cffaa" data-s="8">
+    <h3 class="tim">Đi tiếp thế nào</h3>
+    <ul><li>Làm một việc thật của bạn, bắt đầu nhỏ</li><li>Học thêm: Sub-workflow, Merge, database</li><li>AI nâng cao: RAG, tìm kiếm trong tài liệu</li><li>Tự cài n8n trên máy hoặc máy chủ riêng</li></ul>
+  </div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Hỏi đáp">
+  <div class="so">04</div>
+  <div class="ten">Hỏi đáp</div>
+  <div class="phu">30 phút. Hỏi bất cứ điều gì về khóa học: workflow của bạn đang kẹt, ý tưởng muốn làm, hay chuyện đi tiếp sau khóa.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hỏi đáp" data-title="Hỏi đáp: đồng hồ 30 phút">
+  <div class="h">Hỏi đáp<small>30 phút. Hỏi bất cứ điều gì về khóa học</small></div>
+  <div class="card" style="left:90px;top:260px;width:1000px;height:600px" data-s="1">
+    <h3>Gợi ý để hỏi</h3>
+    <ul><li>Flow của mình bị lỗi ở node nào đó</li><li>Việc ở chỗ làm của mình có tự động hóa được không</li><li>Nên dùng n8n hay công cụ khác cho việc này</li><li>Chi phí: Cloud, tự cài, khóa AI</li><li>An toàn: khóa API, dữ liệu khách hàng</li><li>Học gì tiếp sau khóa này</li></ul>
+  </div>
+  <div class="note" style="left:1130px;top:260px;width:700px" data-s="2">Có flow đang lỗi: mở lên chiếu cho cả lớp cùng xem. Lỗi của một người thường là lỗi của nhiều người.</div>
+</section>
+
+<section class="slide glow" data-part="Kết" data-title="Cảm ơn và bài tiếp theo">
+  <div class="abs" style="left:86px;top:200px;font-size:96px;font-weight:800;line-height:1.05">Cảm ơn các bạn</div>
+  <div class="abs mo" style="left:90px;top:340px;width:900px;font-size:34px;line-height:1.45">Hết khóa n8n Mastery. Cái còn lại sau khóa là các workflow bạn tự dựng.</div>
+  <div class="box" style="left:90px;top:520px;width:760px;height:130px;border-color:#a07cffaa" data-s="1"><b>Dọn dẹp tài khoản thử</b><small>Unpublish, thu hồi MCP, tải JSON về máy</small></div>
+  <div class="box" style="left:90px;top:680px;width:760px;height:130px;border-color:#3fb68baa" data-s="2"><b>Giảng viên: Văn Đức Ngọ</b><small>MCI · Học Viện Đào Tạo Công Nghệ</small></div>
+</section>
+
+</div>
+<script src="b6_slide_files/nodes.js"></script>
+<script src="b6_slide_files/thuyetminh.js"></script>
+<script src="../../../_chung/slide_engine/notes.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>
