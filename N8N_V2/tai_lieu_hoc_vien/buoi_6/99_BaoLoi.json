@@ -1,0 +1,68 @@
+{
+  "id": "b699BaoLoi",
+  "name": "99_BaoLoi",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b6000000-0000-4000-8000-000000000021",
+      "name": "Nghe_Loi",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "DAN_CHAT_ID_CUA_BAN",
+        "text": "=⚠️ Lỗi workflow: {{ $json.workflow.name }}\nNode lỗi: {{ $json.execution.lastNodeExecuted }}\nNội dung: {{ $json.execution.error.message }}\nXem: {{ $json.execution.url }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b6000000-0000-4000-8000-000000000022",
+      "name": "Bao_Loi_Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 99_BaoLoi · NGƯỜI CANH LỖI\n**Error Trigger → Telegram.**\n1. Gắn credential Telegram, điền Chat ID\n2. **Publish** workflow này\n3. Ở workflow cần canh: Settings → Error workflow → chọn `99_BaoLoi`\n\nChỉ chạy khi workflow kia **tự chạy** (lịch, webhook) và lỗi. Bấm chạy tay thì không.",
+        "height": 320,
+        "width": 560,
+        "color": 4
+      },
+      "id": "b6000000-0000-4000-8000-000000000029",
+      "name": "Ghi_Chu",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -380
+      ]
+    }
+  ],
+  "connections": {
+    "Nghe_Loi": {
+      "main": [
+        [
+          {
+            "node": "Bao_Loi_Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
