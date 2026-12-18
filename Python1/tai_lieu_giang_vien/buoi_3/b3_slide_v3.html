@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV1 · Buổi 3 · Cấu trúc dữ liệu và vòng lặp · bản hoạt hình</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
+.o.m{font-family:var(--mono)}
+.o.v{border-color:var(--nhan)}
+.o.x{border-color:var(--xanh);background:#3fb68b22}
+.o.d{border-color:var(--do);background:#ef535018}
+.o.p{border-color:var(--py);background:#4b8bbe22}
+.t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
+.ex li{font-size:28px}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:#ffd43b;color:#1c2033;font-weight:800;font-size:28px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.cid{display:inline-block;margin-left:14px;background:#ffd43b;color:#1c2033;font-weight:800;font-size:24px;line-height:1;padding:5px 16px;border-radius:999px;vertical-align:3px}
+</style>
+<body data-label="Python LV1 · Buổi 3 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 3">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV1 · Buổi 3</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:970px">List, dict và vòng lặp</div>
+  <div class="abs mo" style="left:90px;top:660px;width:930px;font-size:32px;line-height:1.4">Từ xử lý một đơn hàng đến xử lý cả trăm đơn bằng vài dòng.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell" style="left:1090px;top:250px;width:750px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:30.0px">
+don = [120, 450, 80, 600]
+tong = 0
+for gia_tri in don:
+    tong += gia_tri
+print("Tổng:", tong)
+</pre></div>
+    <div class="out" style="font-size:27.3px">Tổng: 1250</div>
+  </div>
+  <div class="abs mo" style="left:1090px;top:790px;font-size:26px;width:750px;line-height:1.4">Thêm 1.000 đơn nữa vào list, đoạn code không phải sửa chữ nào.</div>
+</section>
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:246px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:240px" data-s="0" data-a="left"><div style="font-size:38px;font-weight:800">Khởi động: xét duyệt vay</div><div class="mo" style="font-size:25px">ôn if lồng nhau</div></div>
+  <div class="num" style="left:90px;top:386px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:380px" data-s="0" data-d="100" data-a="left"><div style="font-size:38px;font-weight:800">list, tuple, set, dict</div><div class="mo" style="font-size:25px">xem từng thao tác chạy thế nào</div></div>
+  <div class="num" style="left:90px;top:526px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:520px" data-s="0" data-d="200" data-a="left"><div style="font-size:38px;font-weight:800">Vòng lặp for</div><div class="mo" style="font-size:25px">3 mẫu: cộng dồn, lọc, đếm theo nhóm</div></div>
+  <div class="num" style="left:90px;top:666px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:660px" data-s="0" data-d="300" data-a="left"><div style="font-size:38px;font-weight:800">Vòng lặp while</div><div class="mo" style="font-size:25px">lặp đến khi đạt điều kiện · break, continue</div></div>
+  <div class="num" style="left:90px;top:806px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:800px" data-s="0" data-d="400" data-a="left"><div style="font-size:38px;font-weight:800">Lab: báo cáo ca bán hàng</div><div class="mo" style="font-size:25px">12 đơn SmartTech</div></div>
+  <div class="note" style="left:1320px;top:420px;width:510px" data-s="1">Mỗi slide có nhãn vàng <b>cell N</b>: mở notebook, làm đúng ô có dòng <span class="mono">▶ cell N</span>.</div>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: đề bài vay">
+<div class="h">Khởi động: xét duyệt vay ngân hàng<small>7 phút · làm trong notebook · gợi ý: if nằm trong if</small></div>
+  <div class="abs" style="left:90px;top:250px;width:820px;font-size:32px;line-height:1.5">Cho 2 biến <span class="mono nhan">tuoi</span> và <span class="mono nhan">thu_nhap</span> (triệu đồng/tháng).<br><br><b class="do">Dưới 18 tuổi</b> → không được vay, khỏi xét thu nhập.<br><b class="xanh">Từ 18 tuổi</b> → xét thu nhập theo bảng bên phải, từ mức <b>cao xuống thấp</b>.</div>
+  <table class="tb" style="left:960px;top:250px;width:870px;font-size:30px">
+    <tr><th>Thu nhập / tháng</th><th>In ra</th></tr>
+    <tr><td>từ 50 triệu</td><td class="mono">Duyệt vay 1 tỷ</td></tr>
+    <tr><td>từ 30 triệu</td><td class="mono">Duyệt vay 500 triệu</td></tr>
+    <tr><td>từ 20 triệu</td><td class="mono">Duyệt vay 200 triệu</td></tr>
+    <tr><td>dưới 20 triệu</td><td class="mono">Không duyệt vay</td></tr>
+  </table>
+  <table class="tb" style="left:90px;top:700px;width:1740px;font-size:28px" data-s="1">
+    <tr><th>Hồ sơ</th><th>tuoi</th><th>thu_nhap</th><th>Kết quả cần ra</th></tr>
+    <tr><td>A</td><td class="mono">25</td><td class="mono">35</td><td class="mono">Duyệt vay 500 triệu</td></tr>
+    <tr><td>B</td><td class="mono">16</td><td class="mono">60</td><td class="mono">Dưới 18 tuổi: không được vay</td></tr>
+    <tr><td>C</td><td class="mono">40</td><td class="mono">15</td><td class="mono">Không duyệt vay</td></tr>
+  </table>
+  <div class="thbadge">Thực hành cell 1</div>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: lời giải">
+<div class="h">Lời giải: if lồng trong if<small>Bấm để chạy 3 hồ sơ, xem đường đi qua từng điều kiện</small></div>
+  <div class="hh" data-hh="vay" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">cell 1</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Cấu trúc dữ liệu có sẵn">
+  <div class="so">01</div>
+  <div class="ten">Cấu trúc dữ liệu có sẵn</div>
+  <div class="phu">Một biến chứa được nhiều giá trị.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Vì sao cần list">
+<div class="h">Một biến, nhiều giá trị</div>
+  <div class="o m d" style="left:150px;top:300px;width:460px;height:140px;font-size:36px" data-s="0" data-a="pop"><div>thang_1 = 150</div></div>
+  <div class="o m d" style="left:710px;top:300px;width:460px;height:140px;font-size:36px" data-s="0" data-a="pop" data-d="150"><div>thang_2 = 200</div></div>
+  <div class="o m d" style="left:1270px;top:300px;width:460px;height:140px;font-size:36px" data-s="0" data-a="pop" data-d="300"><div>thang_3 = 180</div></div>
+  <div class="t do" style="left:150px;top:480px;width:1600px;font-size:36px;" data-s="1" data-a="up">12 tháng là 12 biến, 1.000 đơn là 1.000 biến?</div>
+  <div class="o m v" style="left:150px;top:620px;width:1580px;height:150px;font-size:50px" data-s="2" data-a="pop"><div>doanh_thu = [150, 200, 180, 250, 220]</div></div>
+  <div class="t " style="left:150px;top:810px;width:1600px;font-size:36px;" data-s="2" data-a="up"><b>List</b>: một cái tên, nhiều ngăn.</div>
+</section>
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="4 cấu trúc">
+<div class="h">4 cấu trúc</div>
+  <table class="tb" style="left:90px;top:250px;width:1740px;font-size:30px">
+    <tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr>
+    <tr data-s="1"><td>Viết bằng</td><td><span class='mono'>[a, b]</span></td><td><span class='mono'>(a, b)</span></td><td><span class='mono'>{a, b}</span></td><td><span class='mono'>{khóa: giá trị}</span></td></tr>
+    <tr data-s="2"><td>Sửa được?</td><td><b class='xanh'>Có</b></td><td><b class='do'>Không</b></td><td><b class='xanh'>Có</b></td><td><b class='xanh'>Có</b></td></tr>
+    <tr data-s="3"><td>Cho trùng?</td><td>Có</td><td>Có</td><td><b class='do'>Không</b></td><td>Khóa không trùng</td></tr>
+    <tr data-s="4"><td>Lấy theo</td><td>vị trí</td><td>vị trí</td><td>không có vị trí</td><td>khóa</td></tr>
+    <tr data-s="5"><td>Dùng khi</td><td>danh sách thay đổi</td><td>dữ liệu cố định</td><td>lọc trùng</td><td>tra cứu</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:900px;width:1740px" data-s="6">Cả 4 đều duyệt được bằng <span class='mono'>for</span>. Set rỗng viết là <span class='mono'>set()</span>, còn <span class='mono'>{}</span> là dict rỗng.</div>
+</section>
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="list: vị trí và cắt">
+<div class="h">list: dãy ngăn có đánh số<small>Lấy theo vị trí, cắt một đoạn</small></div>
+  <div class="hh" data-hh="list-vitri" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+  <div class="thbadge">Làm theo cell 2</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="list: thêm, chèn, sửa, xóa">
+<div class="h">list: thêm, chèn, sửa, xóa<small>Mỗi lệnh làm gì với các ngăn</small></div>
+  <div class="hh" data-hh="list-sua" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="6"></i>
+  <div class="thbadge">Làm theo cell 3</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Thực hành: bài 1–2">
+<div class="h">Thực hành: bài 1–2<small>khoảng 12 phút</small></div>
+  <div class="cell" style="left:90px;top:250px;width:760px">
+    <div class="in"><i>[4]</i><pre class="py" style="font-size:26px">
+doanh_thu = [150, 200, 180, 250, 220]
+print(sum(doanh_thu), len(doanh_thu))
+print(max(doanh_thu), min(doanh_thu))
+print(sum(doanh_thu) / len(doanh_thu))
+print(200 in doanh_thu)
+</pre></div>
+    <div class="out" data-s="0" style="font-size:23.4px">1000 5
+250 150
+200.0
+True</div>
+  </div>
+  <ol class="steps dan" style="left:890px;top:250px;width:940px">
+    <li data-s="1" style="font-size:34px"><b>1</b>Doanh thu theo tháng<span class="cid">cell 5</span><small style="font-size:26px">In tháng 2 · Thêm tháng 4 là 250 · Sửa tháng 1 thành 160 · In list, tổng, trung bình</small></li>
+    <li data-s="2" style="font-size:34px"><b>2</b>Hàng đợi đơn hàng<span class="cid">cell 6</span><small style="font-size:26px">Thêm ORD105 · Chèn ORD-VIP lên đầu · <span class='mono'>pop(0)</span> lấy đơn đầu · Xóa ORD102 · In hàng đợi, số đơn còn lại</small></li>
+  </ol>
+  <div class="abs mo" style="left:90px;top:680px;width:760px;font-size:26px">Cell 4: gõ theo trước, bài 1 cần <span class="mono">sum</span> và <span class="mono">len</span>.</div>
+  <div class="thbadge">Thực hành cell 4–6</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="tuple: danh sách khóa cứng">
+<div class="h">tuple: danh sách khóa cứng</div>
+  <div class="cell" style="left:90px;top:220px;width:1190px">
+    <div class="in"><i>[18]</i><pre class="py" style="font-size:30.0px">
+san_pham = ("SP01", "Laptop", 31506)
+print(san_pham[1])
+ma, ten, gia = san_pham
+print(ma, ten, gia)
+# ❌ Bỏ dấu # để xem lỗi TypeError:
+# san_pham[2] = 30000
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.3px">Laptop
+SP01 Laptop 31506</div>
+  </div>
+  <div class="note" style="left:1310px;top:220px;width:520px;max-height:385px;font-size:26px" data-s="2" data-a="right">Bỏ dấu #: <span class='mono'>TypeError: 'tuple' object does not support item assignment</span></div>
+  <div class="note" style="left:1310px;top:625px;width:520px;max-height:385px;font-size:26px" data-s="3" data-a="right">Gán <span class='mono'>a, b, c = tuple</span> gọi là <b>unpacking</b>.</div>
+  <div class="thbadge">Làm theo cell 7</div>
+</section>
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="set: bỏ trùng, so hai tập">
+<div class="h">set: tự bỏ trùng<small>Ai mua cả hai tháng? Ai là khách mới?</small></div>
+  <div class="hh" data-hh="set" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="11"></i>
+  <div class="thbadge">Làm theo cell 8</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Thực hành: bài 3">
+<div class="h">Thực hành: bài 3<small>khoảng 5 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>3</b>Đếm khách thật<span class="cid">cell 9</span><small style="font-size:26px">Tổng số đơn · Số khách khác nhau (dùng set) · Danh sách mã khách không trùng, đã sắp xếp</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 9</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="dict: khóa → giá trị">
+<div class="h">dict: tra theo khóa, không theo số<small>Giống danh bạ: tìm tên, ra số</small></div>
+  <div class="hh" data-hh="dict" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="6"></i>
+  <div class="thbadge">Làm theo cell 10</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Cấu trúc dữ liệu có sẵn" data-title="Thực hành: bài 4–5">
+<div class="h">Thực hành: bài 4–5<small>khoảng 11 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>4</b>Hồ sơ nhân sự<span class="cid">cell 11</span><small style="font-size:26px">In phòng ban · Tăng lương thêm 2 triệu · Thêm khóa <span class='mono'>thuong</span> · In thu nhập tháng</small></li>
+    <li data-s="2" style="font-size:34px"><b>5</b>Tính tiền giỏ hàng<span class="cid">cell 12</span><small style="font-size:26px">Thêm “Balo” giá 450 vào bảng giá · Lấy giá từng món trong giỏ từ bảng giá · In tổng</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 11–12</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Vòng lặp for">
+  <div class="so">02</div>
+  <div class="ten">Vòng lặp for</div>
+  <div class="phu">Làm cùng một việc cho từng phần tử.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="for chạy từng vòng">
+<div class="h">for: mỗi vòng lấy một phần tử<small>Bấm từng lần: mon trỏ vào phần tử tiếp theo</small></div>
+  <div class="hh" data-hh="for" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+  <div class="thbadge">Làm theo cell 13</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Mẫu 1: cộng dồn">
+<div class="h">Mẫu 1: cộng dồn<small>tong = 0 đặt TRƯỚC vòng lặp, mỗi vòng cộng thêm</small></div>
+  <div class="hh" data-hh="cong-don" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="6"></i>
+  <div class="thbadge">Làm theo cell 14</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Mẫu 2: lọc">
+<div class="h">Mẫu 2: lọc<small>List rỗng trước, đạt điều kiện thì append</small></div>
+  <div class="hh" data-hh="loc" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="6"></i>
+  <div class="thbadge">Làm theo cell 15</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Mẫu 3: đếm theo nhóm">
+<div class="h">Mẫu 3: đếm theo nhóm bằng dict<small>Chưa có khóa: tạo = 1 · Có rồi: cộng 1</small></div>
+  <div class="hh" data-hh="dem-nhom" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+  <div class="thbadge">Làm theo cell 16</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Duyệt dict bằng .items()">
+<div class="h">Duyệt dict bằng .items()<small>Mỗi vòng lấy ra một cặp khóa, giá trị</small></div>
+  <div class="hh" data-hh="for-dict" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 17</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Đoán xem: vì sao tổng ra sai?">
+<div class="h">Đoán xem: vì sao tổng ra sai?<small>Code không báo lỗi nhưng kết quả sai: loại lỗi nguy hiểm nhất</small></div>
+  <div class="hh" data-hh="tong-sai" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+  <div class="thbadge">Sửa lỗi cell 18</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="range và sorted">
+<div class="h">range và sorted<small>Hai công cụ hay đi cùng vòng lặp</small></div>
+  <div class="cell" style="left:90px;top:250px;width:1100px">
+    <div class="in"><i>[19]</i><pre class="py" style="font-size:28px">
+for thang in range(1, 4):
+    print("Đang xuất báo cáo tháng", thang)
+print(list(range(1, 6)))
+diem = [75, 90, 60, 85, 95]
+print(sorted(diem, reverse=True))
+print(diem)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:25.2px">Đang xuất báo cáo tháng 1
+Đang xuất báo cáo tháng 2
+Đang xuất báo cáo tháng 3
+[1, 2, 3, 4, 5]
+[95, 90, 85, 75, 60]
+[75, 90, 60, 85, 95]</div>
+  </div>
+  <div class="note" style="left:1230px;top:250px;width:600px;font-size:26px" data-s="2" data-a="right"><span class="mono">range(1, 4)</span> → 1, 2, 3: dừng <b>trước</b> 4. Dùng khi cần lặp N lần.</div>
+  <div class="note" style="left:1230px;top:450px;width:600px;font-size:26px" data-s="3" data-a="right"><span class="mono">sorted()</span> trả về list <b>mới</b>, list gốc giữ nguyên.</div>
+  <div class="note" style="left:1230px;top:650px;width:600px;font-size:24px" data-s="4" data-a="right">🔎 Đọc thêm ở <b>cell 20</b>, không bắt buộc: <span class="mono">enumerate</span> (số thứ tự), <span class="mono">zip</span> (ghép 2 list), <span class="mono">pass</span> (giữ chỗ).</div>
+  <div class="thbadge">Làm theo cell 19</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Vòng lặp for" data-title="Thực hành: bài 6–9">
+<div class="h">Thực hành: bài 6–9<small>khoảng 23 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:250px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>6</b>Đơn ca sáng<span class="cid">cell 21</span><small style="font-size:26px">Cộng dồn vào <span class='mono'>tong_tien</span> · Đơn từ 300,000: in “Đơn lớn … cần đóng gói kỹ” · In tổng (mẫu 1 + mẫu 2)</small></li>
+    <li data-s="2" style="font-size:34px"><b>7</b>Cao nhất, thấp nhất<span class="cid">cell 22</span><small style="font-size:26px"><b>Không</b> dùng max(), min() · Giả sử phần tử đầu là cao nhất và thấp nhất · Gặp số tốt hơn thì thay</small></li>
+    <li data-s="3" style="font-size:34px"><b>8</b>Đếm đơn theo kênh<span class="cid">cell 23</span><small style="font-size:26px">Làm sạch tên kênh bằng strip, lower · rồi đếm theo mẫu 3</small></li>
+    <li data-s="4" style="font-size:34px"><b>9</b>Bảng cửu chương 7<span class="cid">cell 24</span><small style="font-size:26px">for + <span class='mono'>range</span> · In từ 7 x 1 đến 7 x 10</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 21–24</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Vòng lặp while">
+  <div class="so">03</div>
+  <div class="ten">Vòng lặp while</div>
+  <div class="phu">Lặp khi điều kiện còn đúng.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Vòng lặp while" data-title="while: hỏi, làm, hỏi lại">
+<div class="h">while: hỏi, làm, hỏi lại<small>Để dành 3 triệu mỗi tháng, bao lâu đủ 20 triệu?</small></div>
+  <div class="hh" data-hh="while" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="8"></i>
+  <div class="thbadge">Làm theo cell 25</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Vòng lặp while" data-title="for hay while?">
+<div class="h">for hay while?</div>
+  <table class="tb" style="left:90px;top:250px;width:1740px;font-size:32px">
+    <tr><th></th><th>for</th><th>while</th></tr>
+    <tr data-s="1"><td>Lặp khi</td><td>còn phần tử trong list, dict…</td><td>điều kiện còn đúng</td></tr>
+    <tr data-s="2"><td>Biết trước số vòng?</td><td><b class="xanh">Có</b> (bằng số phần tử)</td><td><b class="do">Không</b>, lặp đến khi đạt</td></tr>
+    <tr data-s="3"><td>Ví dụ</td><td>cộng tiền 100 đơn hàng</td><td>bao lâu đủ tiền, hết ngân sách</td></tr>
+  </table>
+  <div class="cell" style="left:90px;top:690px;width:1040px" data-s="4"><div class="in"><i>[?]</i><pre class="py" style="font-size:28px">
+da_co = 0
+while da_co &lt; 20:
+    print("Đang để dành...")   # quên da_co += 3
+</pre></div></div>
+  <div class="note do" style="left:1170px;top:690px;width:660px;font-size:28px" data-s="4" data-a="right"><span class="mono">da_co</span> mãi bằng 0 → điều kiện mãi đúng → <b>lặp vô hạn</b>. Gặp thì bấm <b>Interrupt</b> trên notebook.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Vòng lặp while" data-title="break và continue">
+<div class="h">break và continue<small>continue: bỏ qua vòng này · break: thoát hẳn</small></div>
+  <div class="hh" data-hh="break-continue" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 26</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Vòng lặp while" data-title="Thực hành: bài 10–11">
+<div class="h">Thực hành: bài 10–11<small>khoảng 13 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>10</b>Ngân sách quảng cáo<span class="cid">cell 27</span><small style="font-size:26px">25 triệu, mỗi ngày tiêu 3 triệu · Không đủ 1 ngày thì dừng · In số ngày chạy và tiền dư</small></li>
+    <li data-s="2" style="font-size:34px"><b>11</b>Lãi kép<span class="cid">cell 28</span><small style="font-size:26px">Gửi 100 triệu, lãi 6%/năm · Lặp đến khi số dư từ 150 triệu · In số dư từng năm</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 27–28</div>
+</section>
+
+<section class="slide" data-part="Lab tổng hợp" data-title="Lab: đề bài">
+<div class="h">Lab: báo cáo ca bán hàng SmartTech<small>12 đơn đầu tiên trong smarttech_sales.csv · 30 phút · chạy cell 29 trước</small></div>  <div class="cell" style="left:90px;top:260px;width:1000px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:23.1px">
+don_hang = [
+    ("ORD00001", "Laptop", "Online", "Cá nhân", 31506.0),
+    ("ORD00002", "Đồng hồ", "Cửa hàng", "VIP", 6830.5),
+    ("ORD00003", "Phụ kiện", "Online", "Doanh nghiệp", 1887.0),
+    ...
+]
+</pre></div>
+  </div>
+  <ol class="steps gon" style="left:1130px;top:260px;width:700px">
+    <li class="on"><b>1</b>Tổng doanh thu, đơn trung bình<span class="cid">cell 30</span></li>
+    <li class="on"><b>2</b>Doanh thu theo kênh<span class="cid">cell 31</span></li>
+    <li class="on"><b>3</b>Số đơn theo ngành<span class="cid">cell 32</span></li>
+    <li class="on"><b>4</b>Mã các đơn từ 20,000 nghìn<span class="cid">cell 33</span></li>
+    <li class="on"><b>5</b>Đơn lớn nhất (không dùng max)<span class="cid">cell 34</span></li>
+    <li class="on"><b>6</b>⭐ Xếp hạng ngành theo doanh thu<span class="cid">cell 35</span></li>
+  </ol>
+  <div class="thbadge">Lab cell 29–35</div>
+</section>
+<section class="slide" data-part="Lab tổng hợp" data-title="Lab: lời giải (1/3) L1–L2">
+<div class="h">Lab: lời giải (1/3) L1–L2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[30]</i><pre class="py" style="font-size:30px">
+tong = 0
+for ma, nganh, kenh, nhom, tien in don_hang:
+    tong += tien
+print(f"Tổng: {tong:,.1f}")
+print(f"Trung bình: {tong / len(don_hang):,.1f}")
+
+dt_kenh = {}
+for ma, nganh, kenh, nhom, tien in don_hang:
+    dt_kenh[kenh] = dt_kenh.get(kenh, 0) + tien
+for kenh, tien in dt_kenh.items():
+    print(f"{kenh}: {tien:,.1f}")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Tổng: 193,355.3
+Trung bình: 16,112.9
+Online: 183,880.6
+Cửa hàng: 9,474.7</div>
+  </div>
+  <div class="thbadge">cell 30–31</div>
+</section>
+
+<section class="slide" data-part="Lab tổng hợp" data-title="Lab: lời giải (2/3) L3–L4">
+<div class="h">Lab: lời giải (2/3) L3–L4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[32]</i><pre class="py" style="font-size:30px">
+so_don = {}
+for ma, nganh, kenh, nhom, tien in don_hang:
+    so_don[nganh] = so_don.get(nganh, 0) + 1
+print(so_don)
+
+don_lon = []
+for ma, nganh, kenh, nhom, tien in don_hang:
+    if tien &gt;= 20000:
+        don_lon.append(ma)
+print(don_lon)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">{'Laptop': 1, 'Đồng hồ': 2, 'Phụ kiện': 4, 'Điện thoại': 4, 'Tablet': 1}
+['ORD00001', 'ORD00006', 'ORD00007']</div>
+  </div>
+  <div class="thbadge">cell 32–33</div>
+</section>
+
+<section class="slide" data-part="Lab tổng hợp" data-title="Lab: lời giải (3/3) L5–L6">
+<div class="h">Lab: lời giải (3/3) L5–L6</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[34]</i><pre class="py" style="font-size:20px">
+lon_nhat = don_hang[0]
+for don in don_hang:
+    if don[4] &gt; lon_nhat[4]:
+        lon_nhat = don
+print(f"{lon_nhat[0]} - {lon_nhat[1]} - {lon_nhat[4]:,.1f}")
+
+dt_nganh = {}
+for ma, nganh, kenh, nhom, tien in don_hang:
+    dt_nganh[nganh] = dt_nganh.get(nganh, 0) + tien
+
+bang = []
+for nganh, tien in dt_nganh.items():
+    bang.append((tien, nganh))
+
+hang = 0
+for tien, nganh in sorted(bang, reverse=True):
+    hang += 1
+    print(f"{hang}. {nganh}: {tien:,.1f}")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.0px">ORD00006 - Điện thoại - 86,620.0
+1. Điện thoại: 134,902.6
+2. Laptop: 31,506.0
+3. Tablet: 12,500.0
+4. Đồng hồ: 8,758.3
+5. Phụ kiện: 5,688.4</div>
+  </div>
+  <div class="thbadge">cell 34–35</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Hôm nay học được gì</div>
+  <table class="tb" style="left:90px;top:220px;width:1100px;font-size:27px">
+    <tr><th>Việc</th><th>Cú pháp mẫu</th></tr>
+    <tr><td>List</td><td class="mono">ds.append(x) · ds[0] · ds[-1] · ds[1:3]</td></tr>
+    <tr><td>Set</td><td class="mono">set(ds) để bỏ trùng</td></tr>
+    <tr><td>Dict</td><td class="mono">d["k"] · d.get("k", 0) · d.items()</td></tr>
+    <tr><td>Lặp</td><td class="mono">for x in ds: · while dk:</td></tr>
+    <tr><td>Điều khiển</td><td class="mono">break · continue</td></tr>
+    <tr><td>3 mẫu for</td><td>cộng dồn · lọc · đếm theo nhóm</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:220px;width:580px;height:700px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều quan trọng nhất</div>
+    <ul style="margin-top:14px"><li data-s="1">Vị trí đếm từ <b>0</b></li><li data-s="2">Biến cộng dồn đặt <b>trước</b> vòng lặp</li><li data-s="3"><span class='mono'>while</span> phải có dòng làm điều kiện thành sai</li></ul>
+    <div class="mo" style="font-size:24px;margin-top:24px" data-s="4">Lỗi mới gặp: <span class='mono'>IndexError</span>, <span class='mono'>KeyError</span>.</div>
+  </div>
+</section>
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+<div class="h">Bài tập về nhà<small>Notebook mới: <span class="mono">b3_btvn_ho_ten.ipynb</span> · nộp trước buổi sau</small></div>
+  <ol class="steps gon" style="left:90px;top:290px;width:1500px">
+    <li class="on"><b>1</b>Bảng điểm<small>diem = [6.5, 8, 4, 9.5, 7, 3.5]: số người đạt, điểm trung bình, điểm cao nhất (không dùng max)</small></li>
+    <li class="on"><b>2</b>Đếm từ<small>Cho một câu bất kỳ, đếm số lần xuất hiện mỗi từ bằng dict (mẫu 3)</small></li>
+    <li class="on"><b>3</b>Cần nhập hàng<small>Dict ton_kho (ít nhất 5 sản phẩm): dùng for + .items(), lọc tồn dưới 10</small></li>
+    <li class="on"><b>4</b>Trả nợ<small>Vay 50 triệu, trả 4 triệu/tháng, lãi 1%/tháng trên dư nợ: bao nhiêu tháng thì hết?</small></li>
+  </ol>
+</section>
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Hàm và comprehension: viết công thức <b>một lần</b>, dùng mãi.</div>
+</section></div>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="b3_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

@@ -9,7 +9,7 @@ Mọi môn trong repo dùng chung thư mục này. Slide của một buổi (`<M
 | `notes.js` | Tùy chọn: phím **N** mở cửa sổ thuyết minh cho giảng viên, tự theo slide. Nạp `bN_slide_files/thuyetminh.js` rồi `notes.js`, TRƯỚC `engine.js`; không nạp thì deck không đổi | n8n Buổi 5 |
 | `fonts/` | Be Vietnam Pro (engine.css tự nạp) | Tất cả |
 | `nen_sang.css` + `nen_sang.js` | Tùy chọn: nền sáng, phím **B** đổi sáng/tối (`?toi` ép tối, `?pdf` luôn sáng). Ô code vẫn tối. Màu nhấn đang chỉnh theo vàng Python | Python LV2 |
-| `hoat_hinh.css` + `hoat_hinh.js` | Tùy chọn: khung hoạt hình giải thích khái niệm, từng nấc bấm (xem dưới) | Python LV2 |
+| `hoat_hinh.css` + `hoat_hinh.js` | Tùy chọn: khung hoạt hình giải thích khái niệm, từng nấc bấm (xem dưới) | Python LV2, Python LV1 Buổi 3 (mẫu hoạt hình có ô code tô dòng đang chạy: `Python1/tai_lieu_giang_vien/buoi_3/b3_slide_files/hoat_hinh.js`) |
 | `bieu_do.js` | Tùy chọn, nạp sau `hoat_hinh.js`: `BD.khung` (trục, lưới, nhãn), `BD.bang` (bảng gồm các ô di chuyển được), `BD.nhiet` (màu bản đồ nhiệt), `BD.cung` (cung tròn) để vẽ biểu đồ trong hoạt hình | Python LV2 |
 | `chay_code.py` | Chạy lại mọi ô code của deck theo thứ tự để lấy kết quả thật: `python chay_code.py <deck.html> [ô_bắt_đầu]` (cwd = thư mục deck; `<pre data-khongchay>` thì bỏ qua) | Python LV2 |
 | `chup_slide.py` | Chụp mọi slide ở bước cuối, báo tràn khung, ô code bị cắt và lỗi JS; ra `bang_N.png` 12 slide/tấm | mọi môn |

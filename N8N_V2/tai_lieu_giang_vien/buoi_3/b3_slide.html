@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>n8n Mastery · Buổi 3 · Xử lý 50 đơn hàng</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<style>
+.cd{display:inline-block;font:700 24px ui-monospace,Consolas,monospace;background:#14151c;border:2px solid #ffffff22;border-radius:8px;padding:2px 12px;color:#ffb86b;white-space:nowrap}
+.pr{position:absolute;background:#14151c;border:2px solid #ffffff22;border-left:6px solid var(--nhan);border-radius:14px;padding:18px 26px;font:22px/1.5 ui-monospace,Consolas,monospace;color:#e6e8ef;white-space:pre-wrap;box-shadow:0 18px 40px #0006}
+.pr .ma{display:block;font:700 20px BVP,system-ui;letter-spacing:3px;color:var(--nhan);margin-bottom:6px;white-space:normal}
+.pr i{font-style:normal;color:#7f8699}
+.tb.nho{font-size:24px}.tb.nho th{font-size:19px}.tb.nho td,.tb.nho th{padding:11px 20px;vertical-align:top}
+.tb.vua{font-size:27px}.tb.vua td,.tb.vua th{padding:16px 22px;vertical-align:top}
+.tb td.ok{color:#7fe0b8}.tb td.ko{color:#ffb3ad}
+.tb td .cd{font-size:21px}
+.card p{font-size:26px;line-height:1.4;color:#d6d9e3}
+.cum{position:absolute;border-radius:16px;border:2px dashed;padding:12px 16px}
+.cum .t{font-size:19px;letter-spacing:3px;font-weight:600;text-transform:uppercase;margin-bottom:8px}
+.cum .n{display:inline-block;font:700 20px ui-monospace,Consolas,monospace;background:var(--the);border:2px solid #ffffff28;border-radius:10px;padding:8px 12px;margin:0 6px 8px 0;color:#eceef4}
+</style>
+<body data-label="n8n Mastery · Buổi 3 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 3">
+  <div class="abs lbl cam" style="left:90px;top:300px;font-size:26px">n8n Mastery · Buổi 3</div>
+  <div class="abs" style="left:86px;top:348px;font-size:96px;font-weight:800;line-height:1.05">Xử lý 50 đơn hàng<br>và rẽ nhánh</div>
+  <div class="abs mo" style="left:90px;top:590px;width:1050px;font-size:34px;line-height:1.4">Làm sạch, tính tiền, chia đơn đúng người, gửi theo đợt, viết báo cáo: <span class="hong b">một workflow 20 node</span></div>
+  <div class="abs mo" style="left:90px;top:860px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
+  <div class="box" style="left:1250px;top:250px;width:560px;height:100px;border-color:#ff9f43aa" data-s="1"><b>1 · Lấy và làm sạch</b><small>Google Sheets, item, Edit Fields</small></div>
+  <div class="box" style="left:1250px;top:375px;width:560px;height:100px;border-color:#f5c542aa" data-s="2"><b>2 · Tính toán</b><small>Node Code</small></div>
+  <div class="box" style="left:1250px;top:500px;width:560px;height:100px;border-color:#4a8cffaa" data-s="3"><b>3 · Phân loại</b><small>If, Switch, Fallback</small></div>
+  <div class="box" style="left:1250px;top:625px;width:560px;height:100px;border-color:#3fb68baa" data-s="4"><b>4 · Hành động và báo cáo</b><small>Aggregate, Loop, Summarize, HTTP Request</small></div>
+</section>
+
+<section class="slide" data-title="Bốn kỹ năng, cách học mới">
+  <div class="h">Bốn kỹ năng sau Buổi 3</div>
+  <div class="card" style="left:90px;top:230px;width:405px;height:330px;border-color:#ff9f43aa" data-s="1"><h3 class="cam">Nhiều item</h3><p>Đọc 50 dòng, hiểu n8n tự chạy từng item, gom và tách danh sách.</p></div>
+  <div class="card" style="left:525px;top:230px;width:405px;height:330px;border-color:#4a8cffaa" data-s="2"><h3 class="lam">Rẽ nhánh</h3><p>If hai đường, Switch nhiều đường, Fallback hứng ca lạ.</p></div>
+  <div class="card" style="left:960px;top:230px;width:405px;height:330px;border-color:#f5c542aa" data-s="3"><h3 class="vang">Code</h3><p>Đọc hiểu, sửa con số, kiểm kết quả của một đoạn JavaScript.</p></div>
+  <div class="card" style="left:1395px;top:230px;width:405px;height:330px;border-color:#3fb68baa" data-s="4"><h3 class="xanh">Vòng lặp</h3><p>Gửi theo đợt, nghỉ giữa các đợt để không bị chặn.</p></div>
+  <div class="card" style="left:90px;top:610px;width:1710px;height:300px;border-color:#a07cffaa" data-s="5">
+    <h3 class="tim">Từ Buổi 3: học trên một workflow đã dựng sẵn</h3>
+    <p>Buổi 1–2 làm tay từng node để quen thao tác. Từ hôm nay: <b>nhìn toàn bộ flow trước</b>, chạy thử, rồi đi từng node theo dòng chảy dữ liệu. Mỗi node: <b>là gì, vì sao có, vào gì, ra gì, thử phá rồi sửa</b>.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Bài toán 50 đơn hàng">
+  <div class="h">Bài toán: sổ 50 đơn của Lá Nhỏ Store<small>Mỗi ngày một người đọc từng dòng rồi nhắn đúng người. Làm tay, chậm, dễ sót</small></div>
+  <div class="card" style="left:90px;top:270px;width:840px;height:560px" data-s="1">
+    <h3 class="cam">Trong sổ có</h3>
+    <ul><li>Đơn đã thanh toán</li><li>Đơn chờ chuyển khoản</li><li>Đơn đã hoàn tiền</li><li>Đơn giá trị lớn (VIP, từ 10 triệu)</li><li>Vài dòng nhập sai: thiếu tiền, thiếu số điện thoại</li></ul>
+  </div>
+  <div class="card" style="left:990px;top:270px;width:840px;height:560px;border-color:#3fb68baa" data-s="2">
+    <h3 class="xanh">Workflow phải làm</h3>
+    <ul><li>Làm sạch tên, số điện thoại, email, ngày</li><li>Tính phí ship, hoa hồng 5%, đánh dấu VIP</li><li>Đơn lỗi: ghi lại và báo người xử lý</li><li>Chờ tiền: một email cho kế toán</li><li>Hoàn tiền, VIP: báo nhóm từng đơn</li><li>Đơn thường: nhắc nhân viên, gửi theo đợt</li><li>Báo cáo tổng: doanh thu, hoa hồng, xếp hạng</li></ul>
+  </div>
+</section>
+
+<section class="slide" data-title="Bản đồ workflow">
+  <div class="h">Bản đồ workflow: năm cụm<small>Đọc workflow như một câu chuyện: lấy và làm sạch → tính toán → phân loại → hành động → báo cáo</small></div>
+  <div class="cum" style="left:90px;top:270px;width:560px;height:190px;border-color:#ff9f43aa" data-s="1"><div class="t cam">Lấy và làm sạch</div><span class="n">Bat_Dau</span><span class="n">Doc_DonHang</span><span class="n">Chuan_Hoa_Don</span></div>
+  <div class="cum" style="left:680px;top:270px;width:330px;height:190px;border-color:#f5c542aa" data-s="2"><div class="t vang">Tính toán</div><span class="n">Tinh_Hoa_Hong</span></div>
+  <div class="cum" style="left:1040px;top:270px;width:400px;height:190px;border-color:#4a8cffaa" data-s="3"><div class="t lam">Phân loại</div><span class="n">Du_Lieu_Hop_Le</span><span class="n">Switch</span></div>
+  <div class="cum" style="left:90px;top:500px;width:1350px;height:200px;border-color:#3fb68baa" data-s="4"><div class="t xanh">Hành động theo nhánh</div><span class="n">Ghi_DonLoi</span><span class="n">Gom_DonLoi</span><span class="n">Bao_DonLoi</span><span class="n">Gom_ChoCK</span><span class="n">Email_KeToan</span><span class="n">Bao_HoanTien</span><span class="n">Bao_VIP</span><span class="n">Chia_Lo</span><span class="n">Discord</span><span class="n">Wait</span></div>
+  <div class="cum" style="left:90px;top:740px;width:1350px;height:140px;border-color:#a07cffaa" data-s="5"><div class="t tim">Báo cáo</div><span class="n">Tong_Theo_NV</span><span class="n">Soan_Bao_Cao</span><span class="n">Bao_Cao_Nhom</span><span class="n">HTTP Request (Zalo)</span></div>
+  <div class="card" style="left:1480px;top:270px;width:350px;height:610px" data-s="6">
+    <h3 style="font-size:30px">Đặt tên node</h3>
+    <p style="font-size:23px">Bốn node còn tên mặc định. Đổi khi học tới:</p>
+    <p style="font-size:22px;margin-top:10px" class="mono">Switch → Phan_Loai<br>Discord → Bao_Sale_Discord<br>Wait → Nghi_2s<br>HTTP Request → Gui_Zalo</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Chạy thử: 50 đơn đi đâu">
+  <div class="h">Chạy thử: 50 đơn đi đâu?<small>Bấm Execute workflow, nhìn con số trên từng dây</small></div>
+  <table class="tb vua" style="left:90px;top:260px;width:1740px">
+    <tr><th>Nơi nhận</th><th>Thấy gì</th><th>Vì sao</th></tr>
+    <tr data-s="1"><td>Gmail kế toán</td><td>1 email, 8 đơn</td><td>Gom 8 đơn chờ tiền vào một email</td></tr>
+    <tr data-s="2"><td>Telegram nhóm</td><td>2 tin hoàn tiền, 6 tin VIP</td><td>Mỗi đơn một tin, chăm từng khách</td></tr>
+    <tr data-s="3"><td>Discord</td><td>31 tin, theo đợt 5</td><td>Nhắc nhân viên; gửi theo đợt để không bị chặn</td></tr>
+    <tr data-s="4"><td>Telegram cá nhân, tab DonLoi</td><td>1 tin, 3 dòng</td><td>Dòng sai không làm sập flow, được ghi lại</td></tr>
+    <tr data-s="5"><td>Telegram nhóm, Zalo</td><td>Báo cáo, xếp hạng</td><td>Một nội dung, hai kênh</td></tr>
+  </table>
+  <div class="chip" style="left:90px;top:860px" data-s="6">47 sạch + 3 lỗi = 50. Switch: 8 + 2 + 6 + 31 + 0 = 47. Không mất đơn nào</div>
+</section>
+
+<section class="slide" data-title="Import và gắn credential">
+  <div class="h">Import và gắn credential<small>Create workflow → menu ⋯ → Import from file → Buoi_3_DonHang_Demo.json → Ctrl + S</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1740px">
+    <tr><th>Node</th><th>Credential</th><th>Phải điền</th></tr>
+    <tr data-s="1"><td>Doc_DonHang, Ghi_DonLoi</td><td><span class="cd">GoogleSheets_LaNho</span></td><td>Document LaNho_DonHang; Sheet DonHang, DonLoi</td></tr>
+    <tr data-s="2"><td>Email_KeToan</td><td><span class="cd">Gmail_LaNho</span></td><td>Email của chính bạn</td></tr>
+    <tr data-s="3"><td>Bao_DonLoi</td><td><span class="cd">Telegram_LaNho</span></td><td>Chat ID cá nhân</td></tr>
+    <tr data-s="3"><td>Bao_HoanTien, Bao_VIP, Bao_Cao_Nhom</td><td><span class="cd">Telegram_LaNho</span></td><td>Chat ID nhóm (số âm)</td></tr>
+    <tr data-s="4"><td>Discord</td><td><span class="cd">Discord_LaNho</span></td><td>Webhook URL trong credential</td></tr>
+    <tr data-s="4"><td>HTTP Request</td><td>không</td><td>Token Zalo Bot, Zalo chat_id</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:780px;width:1740px" data-s="5">File JSON chứa sơ đồ, <b>không chứa chìa khóa</b>: node có cảnh báo đỏ là cần chọn credential. Thiếu dịch vụ nào thì chọn node, bấm <b>D</b> để tắt; vẫn học được toàn bộ phần xử lý dữ liệu.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Lấy và làm sạch">
+  <div class="so">01</div>
+  <div class="ten">Lấy và làm sạch đơn</div>
+  <div class="phu">Bat_Dau → Doc_DonHang → Chuan_Hoa_Don. Dữ liệu từ ngoài vào là dữ liệu bẩn cho đến khi được làm sạch.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Lấy và làm sạch" data-title="Một item hay nhiều item">
+  <div class="h">Một item hay nhiều item?<small>Doc_DonHang (Google Sheets, Get Row(s)): 1 item vào, 50 item ra</small></div>
+  <div class="card" style="left:90px;top:270px;width:840px;height:380px" data-s="1">
+    <h3>Một item</h3>
+    <p>Một bản ghi: các cặp tên trường và giá trị. Buổi 1–2: một lời chào, một khách đăng ký.</p>
+  </div>
+  <div class="card" style="left:990px;top:270px;width:840px;height:380px;border-color:#ff9f43aa" data-s="2">
+    <h3 class="cam">Nhiều item</h3>
+    <p>Hàng 1 của Sheet thành tên trường, mỗi hàng sau là một item. Node phía sau <b>tự chạy cho từng item</b>: không cần tự viết vòng lặp.</p>
+  </div>
+  <table class="tb nho" style="left:90px;top:700px;width:1740px">
+    <tr><th>Cần gì</th><th>Mở cách xem</th><th>Để làm gì</th></tr>
+    <tr data-s="3"><td>Soi dữ liệu</td><td><b>Table</b></td><td>Mỗi hàng một item: đếm, dò một đơn, thấy ô trống</td></tr>
+    <tr data-s="3"><td>Lấy tên trường</td><td><b>Schema</b></td><td>Kéo thả vào ô cấu hình, n8n tự viết {{ $json.tenKhach }}</td></tr>
+    <tr data-s="3"><td>Tìm lỗi kiểu, cấu trúc</td><td><b>JSON</b></td><td><span class="cd">"3450000"</span> có ngoặc kép là chữ; <span class="cd">3450000</span> là số</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Phần 1 · Lấy và làm sạch" data-title="Chuan_Hoa_Don">
+  <div class="h">Chuan_Hoa_Don (Edit Fields)<small>50 vào, 50 ra. Include Other Input Fields: bật, để giữ các cột còn lại</small></div>
+  <div class="pr" style="left:90px;top:270px;width:1740px" data-s="1"><span class="ma">Bốn trường được làm sạch</span>tenKhach  {{ ($json.tenKhach || '').trim() }}
+sdt       {{ String($json.sdt || '').replace(/\D/g, '') }}
+email     {{ ($json.email || '').trim().toLowerCase() }}
+ngayDat   {{ DateTime.fromISO($json.ngayDat).toFormat('dd/MM/yyyy') }}   <i>// 2026-11-01 → 01/11/2026</i></div>
+  <div class="note" style="left:90px;top:530px;width:840px" data-s="2">Trùng tên cột cũ là <b>ghi đè</b>. Cần sắp xếp theo ngày thì giữ ngày gốc, tạo trường mới <span class="cd">ngayDatVN</span>.</div>
+  <div class="note do" style="left:990px;top:530px;width:840px" data-s="3">Tắt Include Other Input Fields: OUTPUT chỉ còn 4 trường, mất <span class="cd">tongTien</span>, chạy cả flow thì <b>cả 50 đơn thành đơn lỗi</b> mà không có báo lỗi đỏ nào.</div>
+  <div class="abs" style="left:90px;top:760px;font-size:28px;line-height:1.5;width:1740px" data-s="4">Hai đơn lạ trong sổ: <span class="cd">DH0027</span> tongTien = "3.450.000" (có dấu chấm) · <span class="cd">DH0041</span> tongTien trống. Workflow phải xử lý được cả hai.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Tính toán bằng Code">
+  <div class="so">02</div>
+  <div class="ten">Tính toán bằng node Code</div>
+  <div class="phu">Không cần biết lập trình. Việc của bạn: đọc hiểu, sửa con số, kiểm kết quả. AI viết mã được, nhưng người chịu trách nhiệm con số là mình.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Code" data-title="Tinh_Hoa_Hong">
+  <div class="h">Tinh_Hoa_Hong (Code)<small>Mode: Run Once for Each Item. 50 vào, 50 ra, mỗi đơn thêm 6 trường</small></div>
+  <div class="pr" style="left:90px;top:250px;width:1050px;font-size:21px" data-s="1">const NGUONG_VIP = 10000000;       <i>// từ 10 triệu là VIP</i>
+const NGUONG_MIEN_SHIP = 5000000;  <i>// trên 5 triệu miễn ship</i>
+const TY_LE_HOA_HONG = 0.05;       <i>// hoa hồng 5%</i>
+const don = $input.item.json;
+<i>// Ép tiền về SỐ: ô trống hoặc "3.450.000" thành 0</i>
+const tongTienSo = Number(don.tongTien) || 0;
+const thieuTien = tongTienSo &lt;= 0;
+const thieuSdt = !don.sdt;
+return { json: {
+  ...don,
+  tongTienSo,
+  loiDuLieu: thieuTien || thieuSdt,
+  lyDoLoi: thieuTien ? 'Tiền trống hoặc sai định dạng'
+         : (thieuSdt ? 'Thiếu số điện thoại' : ''),
+  shippingFee: tongTienSo &gt; NGUONG_MIEN_SHIP ? 0 : 30000,
+  commission: Math.round(tongTienSo * TY_LE_HOA_HONG),
+  isHighValue: tongTienSo &gt;= NGUONG_VIP
+} };</div>
+  <table class="tb nho" style="left:1180px;top:250px;width:650px">
+    <tr><th>Đoạn mã</th><th>Nghĩa</th></tr>
+    <tr data-s="2"><td><span class="cd">const X = …</span></td><td>Đặt tên cho con số, sửa một chỗ</td></tr>
+    <tr data-s="2"><td><span class="cd">$input.item.json</span></td><td>Đơn đang xử lý</td></tr>
+    <tr data-s="3"><td><span class="cd">Number(…) || 0</span></td><td>Đổi chữ thành số; không được thì 0</td></tr>
+    <tr data-s="3"><td><span class="cd">...don</span></td><td>Giữ mọi trường cũ</td></tr>
+    <tr data-s="4"><td><span class="cd">đk ? A : B</span></td><td>Đúng thì A, sai thì B</td></tr>
+    <tr data-s="4"><td><span class="cd">Math.round</span></td><td>Làm tròn</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Phần 2 · Code" data-title="Số neo và lỗi im lặng">
+  <div class="h">Chạy xanh chưa chắc đúng<small>Số neo: vài con số biết chắc, dùng để kiểm máy</small></div>
+  <table class="tb nho" style="left:90px;top:250px;width:1740px">
+    <tr><th>Thử</th><th>Làm gì</th><th>Phải thấy</th></tr>
+    <tr data-s="1"><td>Số neo</td><td>Tính tay hoa hồng DH0001: 2.120.000 × 5%</td><td class="ok">commission = 106000</td></tr>
+    <tr data-s="2"><td>Đổi quy định</td><td><span class="cd">NGUONG_VIP</span> = 15000000</td><td>Đơn VIP từ 7 còn 3</td></tr>
+    <tr data-s="3"><td>Đổi hoa hồng</td><td><span class="cd">TY_LE_HOA_HONG</span> = 0.1</td><td>Tổng hoa hồng 27.898.000đ</td></tr>
+    <tr data-s="4"><td>Lỗi im lặng</td><td>Sửa <span class="cd">don.tongTien</span> thành <span class="cd">don.tongtien</span></td><td class="ko">Không chữ đỏ; doanh thu 0đ, 50 đơn lỗi</td></tr>
+  </table>
+  <div class="note do" style="left:90px;top:650px;width:1740px" data-s="5">Sai một chữ hoa: máy không báo lỗi, báo cáo toàn số 0. <b>Lỗi im lặng là loại nguy hiểm nhất.</b> Cách bắt: so với số neo. Thử xong nhớ trả lại như cũ.</div>
+  <div class="note" style="left:90px;top:800px;width:1740px" data-s="6">Code chỉ ra <b>1 item</b>: Mode đang là Run Once for All Items, đổi lại Run Once for Each Item. Kiểm thêm tab Settings: <b>Execute Once</b> phải tắt.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Code" data-title="Hai chế độ của Code">
+  <div class="h">Hai chế độ của node Code</div>
+  <table class="tb vua" style="left:90px;top:220px;width:1740px">
+    <tr><th></th><th>Run Once for Each Item</th><th>Run Once for All Items</th></tr>
+    <tr data-s="1"><td>Chạy</td><td>Mỗi item một lần</td><td>Một lần cho tất cả</td></tr>
+    <tr data-s="2"><td>Lấy dữ liệu</td><td><span class="cd">$input.item.json</span></td><td><span class="cd">$input.all()</span></td></tr>
+    <tr data-s="3"><td>Dùng khi</td><td>Tính trên từng dòng</td><td>Tổng hợp, xếp hạng</td></tr>
+    <tr data-s="4"><td>Ở flow này</td><td><span class="cd">Tinh_Hoa_Hong</span></td><td><span class="cd">Soan_Bao_Cao</span></td></tr>
+  </table>
+  <div class="note" style="left:90px;top:660px;width:1740px" data-s="5">Lấy dữ liệu từ một node <b>ở xa</b>: gọi bằng tên, ví dụ <span class="cd">$('Tinh_Hoa_Hong').all()</span>. Đổi tên node thì phải sửa lại dòng này.</div>
+  <div class="note" style="left:90px;top:800px;width:1740px" data-s="6">Nhờ AI sửa code: dán đoạn mã, nói rõ yêu cầu, ví dụ "Thêm trường giamGia bằng 3% nếu kenhBan là Fanpage". Dán lại, chạy, rồi <b>tự kiểm một đơn bằng tay</b>.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Phân loại">
+  <div class="so">03</div>
+  <div class="ten">Phân loại: If và Switch</div>
+  <div class="phu">Đơn lỗi không được đi vào luồng nghiệp vụ. Mỗi loại đơn sạch có một việc riêng.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phân loại" data-title="If hay Switch">
+  <div class="h">If hay Switch?</div>
+  <table class="tb vua" style="left:90px;top:200px;width:1740px">
+    <tr><th></th><th>If</th><th>Switch</th></tr>
+    <tr data-s="1"><td>Số nhánh</td><td>2: true, false</td><td>Nhiều nhánh, thêm Fallback</td></tr>
+    <tr data-s="2"><td>Điều kiện</td><td>Kết hợp AND / OR</td><td>Từng quy tắc, xét từ trên xuống</td></tr>
+    <tr data-s="3"><td>Hợp với</td><td>Câu hỏi có/không</td><td>Phân loại nhiều loại</td></tr>
+    <tr data-s="4"><td>Ở flow này</td><td><span class="cd">Du_Lieu_Hop_Le</span>: sạch hay lỗi</td><td><span class="cd">Switch</span>: chờ tiền, hoàn tiền, VIP, thường</td></tr>
+  </table>
+  <div class="card" style="left:90px;top:620px;width:840px;height:330px" data-s="5">
+    <h3 style="font-size:32px">Du_Lieu_Hop_Le (If)</h3>
+    <p>Điều kiện <span class="cd">{{ $json.loiDuLieu }}</span> · Boolean · <b>is false</b>. 50 vào: true <b>47</b>, false <b>3</b>.</p>
+  </div>
+  <div class="note do" style="left:990px;top:620px;width:840px" data-s="6">So sánh số với <span class="cd">tongTien</span> (chữ) báo lỗi <b>Wrong type: '2120000' is a string but was expecting a number</b>. Dùng <span class="cd">tongTienSo</span> đã ép kiểu.</div>
+  <div class="note" style="left:990px;top:830px;width:840px" data-s="7">Không bỏ đơn lỗi: đơn lỗi vẫn là tiền và khách thật, phải có người xử lý.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Phân loại" data-title="Switch và câu đố 7 hay 6">
+  <div class="h">Switch: khớp quy tắc nào trước thì đi cổng đó<small>Mode Rules. 47 vào; ra 8 / 2 / 6 / 31 / 0</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1100px">
+    <tr><th>Cổng</th><th>Tên</th><th>Điều kiện</th><th>Đi đến</th></tr>
+    <tr data-s="1"><td>0</td><td>Cho_CK</td><td>trangThai = Chờ chuyển khoản</td><td>Email kế toán</td></tr>
+    <tr data-s="1"><td>1</td><td>Hoan_Tien</td><td>trangThai = Đã hoàn tiền</td><td>Telegram</td></tr>
+    <tr data-s="1"><td>2</td><td>VIP</td><td>isHighValue là true</td><td>Telegram</td></tr>
+    <tr data-s="1"><td>3</td><td>Thuong</td><td>trangThai = Đã thanh toán</td><td>Discord</td></tr>
+    <tr data-s="2"><td>+</td><td>Khong_Ro</td><td>Fallback: không khớp quy tắc nào</td><td>Báo lỗi</td></tr>
+  </table>
+  <div class="card" style="left:1230px;top:260px;width:600px;height:500px;border-color:#f5c542aa" data-s="3">
+    <h3 class="vang">Câu đố "7 hay 6?"</h3>
+    <p>Code ra 7 đơn VIP, cổng VIP chỉ có 6. Một đơn đi đâu?</p>
+    <p class="xanh" style="margin-top:14px" data-s="4"><b>DH0015</b>, 11,9 triệu, đang chờ chuyển khoản. Quy tắc Cho_CK đứng trên nên giữ đơn này.</p>
+  </div>
+  <div class="chip" style="left:90px;top:800px" data-s="5">Thứ tự quy tắc chính là quy định của công ty</div>
+  <div class="note" style="left:90px;top:890px;width:1740px" data-s="6"><b>Fallback</b> là cái rổ hứng trường hợp chưa nghĩ tới (ví dụ đơn "Đã huỷ"). Không có nó, đơn lạ biến mất không dấu vết.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Hành động và báo cáo">
+  <div class="so">04</div>
+  <div class="ten">Hành động, gom, lặp, báo cáo</div>
+  <div class="phu">Từ đây workflow chạm ra ngoài: ghi sổ, gửi tin, gửi thư. Execute step ở node gửi là gửi thật.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hành động" data-title="Ghi đơn lỗi, gom danh sách">
+  <div class="h">Ghi đơn lỗi và gom danh sách</div>
+  <div class="card" style="left:90px;top:220px;width:840px;height:390px" data-s="1">
+    <h3 style="font-size:32px">Ghi_DonLoi (Append or Update Row)</h3>
+    <ul><li>Sheet <b>DonLoi</b>, Column to match on: <span class="cd">maDon</span></li><li>Chạy hai lần vẫn 3 dòng: có rồi thì sửa, chưa có thì thêm</li><li>Ghi <span class="cd">tongTien</span> gốc để người sửa thấy sai ở đâu</li></ul>
+  </div>
+  <div class="card" style="left:990px;top:220px;width:840px;height:390px;border-color:#ff9f43aa" data-s="2">
+    <h3 class="cam" style="font-size:32px">Gom_ChoCK (Aggregate) → Email_KeToan</h3>
+    <ul><li>8 item vào, <b>1 item</b> ra, chứa danh sách <span class="cd">data</span></li><li>Một email, 8 đơn, tổng chờ về 34.490.000đ</li><li>Bỏ Aggregate: kế toán nhận <b>8 email</b></li></ul>
+  </div>
+  <div class="pr" style="left:90px;top:650px;width:1740px;font-size:21px" data-s="3"><span class="ma">Viết danh sách trong một tin</span>{{ $json.data.length }} đơn chờ chuyển khoản
+{{ $json.data.map(d =&gt; '• ' + d.maDon + ' · ' + d.tenKhach).join('\n') }}
+Tổng: {{ $json.data.reduce((s, d) =&gt; s + d.tongTienSo, 0).toLocaleString('vi-VN') }}đ</div>
+  <div class="note" style="left:90px;top:900px;width:1740px" data-s="4">Bao_HoanTien, Bao_VIP không gom: mỗi đơn cần một người xử lý. Không có Aggregate thì n8n tự lặp: 6 item là 6 tin.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hành động" data-title="Split Out, Aggregate, Summarize">
+  <div class="h">Tách và gom item<small>Ba node đổi số lượng item</small></div>
+  <div class="card" style="left:90px;top:260px;width:555px;height:470px" data-s="1">
+    <h3 class="cam">Split Out</h3>
+    <p>1 item có danh sách bên trong thành <b>nhiều item</b>.</p>
+    <p class="mo" style="font-size:23px;margin-top:12px">1 đơn có 5 món → 5 dòng riêng</p>
+  </div>
+  <div class="card" style="left:680px;top:260px;width:555px;height:470px" data-s="2">
+    <h3 class="vang">Aggregate</h3>
+    <p>Nhiều item thành <b>1 item chứa danh sách</b>.</p>
+    <p class="mo" style="font-size:23px;margin-top:12px">8 đơn chờ tiền → 1 email</p>
+  </div>
+  <div class="card" style="left:1270px;top:260px;width:560px;height:470px" data-s="3">
+    <h3 class="xanh">Summarize</h3>
+    <p>Giống Pivot Table: cộng, đếm theo nhóm, ra <b>con số</b>.</p>
+    <p class="mo" style="font-size:23px;margin-top:12px">50 đơn → 4 dòng doanh thu theo nhân viên</p>
+  </div>
+  <div class="chip" style="left:90px;top:790px" data-s="4">Aggregate gom thành danh sách. Summarize gom thành con số</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Hành động" data-title="Vòng lặp: Loop Over Items, Wait">
+  <div class="h">Vòng lặp: gửi theo đợt<small>Chia_Lo (Loop Over Items) → Discord → Wait → quay lại Chia_Lo</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1100px">
+    <tr><th>Node</th><th>Cấu hình</th></tr>
+    <tr data-s="1"><td>Chia_Lo</td><td>Batch Size <b>5</b>. Cổng <b>loop</b> nối Discord, cổng <b>done</b> để trống</td></tr>
+    <tr data-s="2"><td>Discord</td><td>Webhook; "Đơn {{ $json.maDon }} · NV {{ $json.nhanVien }}: nhớ xác nhận giao hàng"</td></tr>
+    <tr data-s="3"><td>Wait</td><td>After Time Interval, <b>2</b> giây; dây quay lại <b>đầu vào</b> của Chia_Lo</td></tr>
+  </table>
+  <div class="card" style="left:1230px;top:260px;width:600px;height:420px" data-s="4">
+    <h3>Vì sao cần Loop?</h3>
+    <p>Gửi đủ 31 tin thì không cần (n8n tự lặp). Cần Loop để <b>điều khiển nhịp</b>: 5 tin, nghỉ 2 giây, 5 tin tiếp. Gửi dồn có thể bị từ chối vì quá nhanh.</p>
+  </div>
+  <div class="note" style="left:90px;top:620px;width:1100px" data-s="5">Giống shipper chở 5 hộp một chuyến: giao xong quay về lấy tiếp, hết hàng thì ra cổng done. 31 đơn = 7 đợt (6 đợt 5 tin, 1 đợt 1 tin).</div>
+  <div class="note do" style="left:90px;top:800px;width:1740px" data-s="6">Thiếu dây quay lại: chỉ gửi <b>5</b> tin, không báo lỗi. Dây quay lại vào cổng ra thay vì đầu vào: vòng lặp không đúng.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Báo cáo" data-title="Báo cáo: Summarize và Code">
+  <div class="h">Báo cáo: một chỗ tính, nhiều chỗ dùng<small>Lấy dữ liệu từ Tinh_Hoa_Hong, trước khi chia nhánh, nên đủ 50 đơn</small></div>
+  <ul class="steps gon" style="left:90px;top:260px;width:900px">
+    <li data-s="1"><b>1</b><b>Tong_Theo_NV</b> (Summarize)<small>Sum tongTienSo, Sum commission; nhóm theo nhanVien. 50 vào, 4 ra</small></li>
+    <li data-s="2"><b>2</b><b>Soan_Bao_Cao</b> (Code, All Items)<small>Xếp hạng, đếm đơn lỗi, VIP; viết trường noiDung</small></li>
+    <li data-s="3"><b>3</b><b>Bao_Cao_Nhom</b> (Telegram)<small>Text: {{ $json.noiDung }}</small></li>
+    <li data-s="4"><b>4</b><b>HTTP Request</b> (Zalo)<small>Cùng nội dung, kênh thứ hai</small></li>
+  </ul>
+  <div class="pr" style="left:1040px;top:260px;width:790px" data-s="3"><span class="ma">Tin nhận được</span>📊 Báo cáo đơn hàng Lá Nhỏ Store
+Tổng 50 đơn (3 đơn lỗi dữ liệu cần xem lại)
+Doanh thu (48 đơn có tiền): 278.980.000đ
+Hoa hồng 5%: 13.949.000đ
+Đơn VIP: 7
+Xếp hạng nhân viên:
+1. Tuấn … 2. Linh … 3. Mai … 4. Huy (kèm doanh thu)</div>
+  <div class="note" style="left:1040px;top:680px;width:790px" data-s="5">Thử thêm dòng: <span class="cd">Đơn trung bình: ${vnd(Math.round(tong / soDonCoTien))}</span>, khoảng 5.812.083đ.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Báo cáo" data-title="HTTP Request: gửi Zalo">
+  <div class="h">HTTP Request: nối bất kỳ ứng dụng nào có API<small>Telegram có node sẵn, n8n lo hết. Zalo chưa có node: tự điền theo tài liệu của Zalo</small></div>
+  <table class="tb vua" style="left:90px;top:280px;width:1740px">
+    <tr><th>Ô</th><th>Giá trị</th><th>Ví như lá thư</th></tr>
+    <tr data-s="1"><td>Method</td><td>POST</td><td>Cách gửi</td></tr>
+    <tr data-s="1"><td>URL</td><td><span class="cd">https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</span></td><td>Địa chỉ</td></tr>
+    <tr data-s="2"><td>Send Body</td><td>JSON, Using Fields Below</td><td>Ruột thư</td></tr>
+    <tr data-s="2"><td><span class="cd">chat_id</span></td><td>Mã người nhận Zalo</td><td>Người nhận</td></tr>
+    <tr data-s="2"><td><span class="cd">text</span></td><td><span class="cd">{{ $json.noiDung }}</span></td><td>Nội dung</td></tr>
+  </table>
+  <div class="note do" style="left:90px;top:760px;width:1740px" data-s="3">Không mở ô URL khi chia sẻ màn hình: token nằm trong đó. Xóa token trước khi gửi file JSON cho người khác.</div>
+  <div class="chip" style="left:90px;top:890px" data-s="4">Biết HTTP Request là nối được cả phần mềm nội bộ, miễn có API</div>
+</section>
+
+<section class="slide" data-title="Thử thách">
+  <div class="h">Thử thách theo cặp<small>Chọn một bài</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1740px">
+    <tr><th>Mức</th><th>Đề bài</th><th>Gợi ý</th><th>Xong khi</th></tr>
+    <tr data-s="1"><td class="xanh">Dễ</td><td>Tự chạy 18 giờ mỗi ngày</td><td>Thêm Schedule Trigger nối vào Doc_DonHang; không Publish trong lớp</td><td>Giải thích được hai trigger cùng một luồng</td></tr>
+    <tr data-s="2"><td class="vang">Vừa</td><td>Giữ ngày gốc</td><td>Đổi trường ngày ở Chuan_Hoa_Don thành ngayDatVN</td><td>OUTPUT có cả ngayDat và ngayDatVN</td></tr>
+    <tr data-s="3"><td class="vang">Vừa</td><td>Báo riêng đơn TikTok Shop</td><td>Thêm quy tắc vào Switch; chọn vị trí đúng</td><td>Giải thích được vì sao đặt ở vị trí đó</td></tr>
+    <tr data-s="4"><td class="do">Khó</td><td>Doanh thu theo kênh bán</td><td>Thêm Summarize nhóm theo kenhBan</td><td>Có một tin riêng</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="Tổng kết và bài về nhà">
+  <div class="h">Tổng kết Buổi 3</div>
+  <table class="tb nho" style="left:90px;top:200px;width:900px">
+    <tr><th>Câu hỏi</th><th>Node trả lời</th></tr>
+    <tr data-s="1"><td>Khi nào chạy?</td><td>Trigger</td></tr>
+    <tr data-s="1"><td>Dữ liệu ở đâu?</td><td>Google Sheets</td></tr>
+    <tr data-s="2"><td>Dữ liệu bẩn thì sao?</td><td>Edit Fields, Code, If</td></tr>
+    <tr data-s="2"><td>Muốn gộp hoặc cộng?</td><td>Aggregate, Summarize</td></tr>
+    <tr data-s="3"><td>Dòng nào đi đâu?</td><td>If, Switch, Fallback</td></tr>
+    <tr data-s="3"><td>Gửi nhiều thì sao?</td><td>Loop Over Items, Wait</td></tr>
+    <tr data-s="3"><td>App không có node?</td><td>HTTP Request</td></tr>
+  </table>
+  <div class="card" style="left:1030px;top:200px;width:800px;height:470px;border-color:#a07cffaa" data-s="4">
+    <h3 class="tim">Bài về nhà</h3>
+    <ul><li>Từ canvas trống, dựng lại 6 node đầu: Bat_Dau → … → Switch. Nộp ảnh số 47 / 3 và 8 / 2 / 6 / 31 / 0</li><li>Thêm ít nhất một kênh gửi thật</li><li>Viết 3 dòng: quy trình nào ở công ty bạn làm được tương tự</li></ul>
+  </div>
+  <div class="note do" style="left:1030px;top:710px;width:800px" data-s="5">Trước khi nộp file JSON: xóa token Zalo, Chat ID, email.</div>
+  <div class="chip" style="left:90px;top:900px" data-s="6">Buổi 4: lên n8n Cloud, đưa AI vào giữa luồng</div>
+</section>
+
+</div>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

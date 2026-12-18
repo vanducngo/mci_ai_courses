@@ -17,8 +17,14 @@ N8N_V2/
 
 - Slide HTML và file thuyết minh luôn ở **cùng một thư mục buổi**.
 - File phát lớp giữ nguyên tên đã gửi học viên (ví dụ `04_KhieuNai_V2.json`), vì slide và thư mục Drive của lớp dùng đúng tên đó.
-- Buổi 1–3 **chưa chuyển**, vẫn ở `../N8N/`. Khi có lớp mới, giảng viên sẽ làm lại theo khuôn này.
+- Buổi 1–3: kịch bản, PDF phụ lục, JSON vẫn ở `../N8N/`. Riêng **slide HTML nền tối** đã dựng 17/12/2026 ở `tai_lieu_giang_vien/buoi_{1,2,3}/bN_slide.html` (24, 21, 24 slide; chưa có thuyết minh), nội dung theo kịch bản đã sửa chứ không theo slide MCI: fair-code, không Airtable, B3 theo `n8n_B3_KichBan_TrenFlow.md` (flow `03_DonHang` 20 node, số 47/3, 8/2/6/31/0). Khóa sau sẽ làm lại cả bộ bằng nền sáng.
 - Bản Buổi 4 cũ (V1, phương án Assistant) vẫn ở `../N8N/` làm lưu trữ.
+
+## Bộ slide PDF phát học viên (17/12/2026)
+
+`tai_lieu_hoc_vien/slides/n8n_Buoi{1..6}_*.pdf`: 6 file, mỗi slide một trang ở bước cuối, xuất từ HTML bằng Edge (chạy từ thư mục bất kỳ, N = số buổi):
+`"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=20000 --print-to-pdf=<file.pdf> "file:///D:/GiangDay/MCI/AI_Course/N8N_V2/tai_lieu_giang_vien/buoi_N/bN_slide.html?pdf"`
+Sửa slide buổi nào thì xuất lại file buổi đó. PDF Buổi 4 có ảnh chụp lộ email, tên instance Cloud của GV (trang 17–19, 28; trang 10 là ảnh VPS); Buổi 5 đã che.
 
 ## Buổi 4 (V2): Trigger và AI, chạy trên n8n Cloud
 

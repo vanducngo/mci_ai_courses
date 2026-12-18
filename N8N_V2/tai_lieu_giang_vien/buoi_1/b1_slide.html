@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>n8n Mastery · Buổi 1 · Nhập môn n8n</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<style>
+.cd{display:inline-block;font:700 24px ui-monospace,Consolas,monospace;background:#14151c;border:2px solid #ffffff22;border-radius:8px;padding:2px 12px;color:#ffb86b;white-space:nowrap}
+.pr{position:absolute;background:#14151c;border:2px solid #ffffff22;border-left:6px solid var(--nhan);border-radius:14px;padding:18px 26px;font:24px/1.55 ui-monospace,Consolas,monospace;color:#e6e8ef;white-space:pre-wrap;box-shadow:0 18px 40px #0006}
+.pr .ma{display:block;font:700 20px BVP,system-ui;letter-spacing:3px;color:var(--nhan);margin-bottom:6px;white-space:normal}
+.tb.nho{font-size:24px}.tb.nho th{font-size:19px}.tb.nho td,.tb.nho th{padding:12px 20px;vertical-align:top}
+.tb.vua{font-size:27px}.tb.vua td,.tb.vua th{padding:16px 22px;vertical-align:top}
+.tb td.ok{color:#7fe0b8}.tb td.ko{color:#ffb3ad}
+.mui{position:absolute;font-size:60px;font-weight:800;color:var(--nhan);line-height:1}
+.vung{position:absolute;border:2px dashed #ffffff40;border-radius:12px;padding:10px 16px;font-size:22px;color:#c9ccd6;background:#ffffff06}
+.vung b{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--nhan);color:#1b1206;text-align:center;line-height:34px;font-size:20px;margin-right:10px}
+.card p{font-size:26px;line-height:1.4;color:#d6d9e3}
+</style>
+<body data-label="n8n Mastery · Buổi 1 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 1">
+  <div class="abs lbl cam" style="left:90px;top:300px;font-size:26px">n8n Mastery · Buổi 1</div>
+  <div class="abs" style="left:86px;top:348px;font-size:100px;font-weight:800;line-height:1.05">Nhập môn n8n</div>
+  <div class="abs mo" style="left:90px;top:490px;width:1050px;font-size:34px;line-height:1.4">Hiểu n8n là gì, chạy n8n trên máy mình, làm ra workflow đầu tiên <span class="hong b">tự gửi tin nhắn</span></div>
+  <div class="abs mo" style="left:90px;top:860px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
+  <div class="box" style="left:1250px;top:250px;width:560px;height:100px;border-color:#ff9f43aa" data-s="1"><b>1 · Tổng quan</b><small>n8n, Zapier, Make, fair-code</small></div>
+  <div class="box" style="left:1250px;top:375px;width:560px;height:100px;border-color:#a07cffaa" data-s="2"><b>2 · Cài đặt</b><small>Cloud hay tự cài, n8n trên máy</small></div>
+  <div class="box" style="left:1250px;top:500px;width:560px;height:100px;border-color:#4a8cffaa" data-s="3"><b>3 · Workspace</b><small>Giao diện, Trigger, Credentials</small></div>
+  <div class="box" style="left:1250px;top:625px;width:560px;height:100px;border-color:#3fb68baa" data-s="4"><b>4 · Workflow đầu tiên</b><small>Lab 01 Hello World · Lab 02 Telegram, Discord</small></div>
+</section>
+
+<section class="slide" data-title="Bốn kết quả sau buổi 1">
+  <div class="h">Bốn kết quả sau Buổi 1<small>Hiểu n8n là gì, chạy được trên máy mình, làm ra workflow đầu tiên</small></div>
+  <div class="card" style="left:90px;top:290px;width:405px;height:400px;border-color:#ff9f43aa" data-s="1"><h3 class="cam">Hiểu bản chất</h3><p>Nói được n8n là gì và khác Zapier, Make ở đâu.</p></div>
+  <div class="card" style="left:525px;top:290px;width:405px;height:400px;border-color:#a07cffaa" data-s="2"><h3 class="tim">Cài đặt</h3><p>Biết hai cách dùng: Cloud và tự cài. Chạy được n8n trên máy mình.</p></div>
+  <div class="card" style="left:960px;top:290px;width:405px;height:400px;border-color:#4a8cffaa" data-s="3"><h3 class="lam">Workspace</h3><p>Biết giao diện, biết phân quyền, biết cất khóa API an toàn.</p></div>
+  <div class="card" style="left:1395px;top:290px;width:405px;height:400px;border-color:#3fb68baa" data-s="4"><h3 class="xanh">Workflow đầu tiên</h3><p>Chạy được luồng gửi thông báo ra Telegram và Discord.</p></div>
+  <div class="chip" style="left:90px;top:760px" data-s="5">Dữ liệu đi vào, được xử lý ở giữa, rồi đi ra. Cả khóa chỉ là câu này</div>
+</section>
+
+<section class="slide" data-title="n8n là gì">
+  <div class="h">n8n là gì?<small>n8n = "node to node": nền tảng tự động hóa quy trình, nối các ứng dụng bằng luồng kéo thả</small></div>
+  <div class="box" style="left:90px;top:300px;width:500px;height:260px;border-color:#ff9f43aa" data-s="1"><b class="cam" style="font-size:34px">1 · Nhận việc</b><small style="font-size:25px;margin-top:10px">Khi có điều gì xảy ra: bạn bấm nút, đến giờ hẹn, khách điền form, có tin nhắn hay email mới</small></div>
+  <div class="mui" style="left:612px;top:395px" data-s="2">→</div>
+  <div class="box" style="left:700px;top:300px;width:500px;height:260px;border-color:#f5c542aa" data-s="2"><b class="vang" style="font-size:34px">2 · Xử lý ở giữa</b><small style="font-size:25px;margin-top:10px">Chuẩn hóa họ tên, bỏ khoảng trắng trong số điện thoại, tính tiền ship, lọc đơn lớn, nhờ AI đọc</small></div>
+  <div class="mui" style="left:1222px;top:395px" data-s="3">→</div>
+  <div class="box" style="left:1310px;top:300px;width:500px;height:260px;border-color:#3fb68baa" data-s="3"><b class="xanh" style="font-size:34px">3 · Hành động</b><small style="font-size:25px;margin-top:10px">Ghi vào bảng tính, gửi Telegram, gửi email, đăng bài, báo lỗi</small></div>
+  <div class="note" style="left:90px;top:640px;width:1720px;font-size:30px" data-s="4">n8n <b>không thay</b> chatbot, không thay Excel, không thay phần mềm bán hàng. n8n là <b>đường ống ở giữa</b>, để những hệ thống đó nói chuyện được với nhau.</div>
+</section>
+
+<section class="slide" data-title="Dự án xuyên suốt: Lá Nhỏ Store">
+  <div class="h">Dự án xuyên suốt: Lá Nhỏ Store<small>Cửa hàng online bán gốm, trà, quà tặng. Mỗi buổi n8n thay một việc làm tay</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1740px">
+    <tr><th>Buổi</th><th>Việc của shop</th><th>n8n làm thay</th><th>Workflow</th></tr>
+    <tr data-s="1"><td class="b cam">1</td><td>Gửi thông báo cho nhóm</td><td>Tự gửi lên Telegram và Discord</td><td><span class="cd">01_ThongBao</span></td></tr>
+    <tr data-s="2"><td class="b cam">2</td><td>Khách điền form đăng ký ưu đãi</td><td>Chuẩn hóa tên, số điện thoại, lưu Google Sheets, báo "có khách mới"</td><td><span class="cd">02_DangKy</span></td></tr>
+    <tr data-s="3"><td class="b cam">3</td><td>Cuối ngày có 50 đơn hàng</td><td>Làm sạch, tính ship và hoa hồng, chia đơn đúng người, báo cáo</td><td><span class="cd">03_DonHang</span></td></tr>
+    <tr data-s="4"><td class="b tim">4</td><td>Email khiếu nại đổ về</td><td>AI đọc, chấm mức khẩn; ca nặng báo ngay</td><td><span class="cd">04_KhieuNai</span></td></tr>
+    <tr data-s="5"><td class="b tim">5</td><td>Muốn làm workflow nhanh hơn</td><td>Nhờ AI dựng và sửa workflow</td><td><span class="cd">05_...</span></td></tr>
+    <tr data-s="6"><td class="b xanh">6</td><td>Đăng bài mỗi sáng</td><td>Tự đăng đúng giờ; có lỗi thì báo Telegram</td><td><span class="cd">06_DangBai</span> <span class="cd">99_BaoLoi</span></td></tr>
+  </table>
+  <div class="chip" style="left:90px;top:900px" data-s="7">Buổi 1 chỉ gửi một tin nhắn, nhưng bạn sẽ thấy một dòng dữ liệu đi qua một luồng</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Tổng quan và lợi thế">
+  <div class="so">01</div>
+  <div class="ten">Tổng quan và lợi thế</div>
+  <div class="phu">n8n khác các nền tảng đóng như Zapier, Make ở đâu, và "miễn phí" thật ra nghĩa là gì.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Tổng quan" data-title="Thuê dây chuyền hay tự dựng">
+  <div class="h">Thuê dây chuyền hay tự dựng?<small>Tự động hóa = một dây chuyền: dữ liệu vào một đầu, việc xong ở đầu kia</small></div>
+  <div class="card" style="left:90px;top:280px;width:840px;height:480px" data-s="1">
+    <h3 class="mo">Zapier, Make (dịch vụ thuê)</h3>
+    <ul><li><b>Chi phí tăng dần</b>: tính tiền theo từng bước chạy</li><li><b>Dữ liệu</b> đi qua máy chủ của hãng</li><li><b>Viết code</b> bị hạn chế</li><li>Dễ nhất cho người mới</li></ul>
+  </div>
+  <div class="card" style="left:990px;top:280px;width:840px;height:480px;border-color:#ff9f43aa" data-s="2">
+    <h3 class="cam">n8n (fair-code)</h3>
+    <ul><li><b>Tự cài được</b>: phần mềm không đếm số lần chạy</li><li><b>Toàn quyền dữ liệu</b>: đặt trên máy hoặc máy chủ của mình</li><li><b>Viết code</b> JavaScript, Python ngay trong node</li><li>Có bản Cloud nếu không muốn tự cài</li></ul>
+  </div>
+  <div class="chip" style="left:90px;top:820px" data-s="3">Zapier và Make cho bạn thuê dây chuyền. n8n cho bạn tự dựng dây chuyền trong nhà mình</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Tổng quan" data-title="So sánh n8n, Zapier, Make">
+  <div class="h">n8n, Zapier và Make khác nhau ở đâu?</div>
+  <table class="tb vua" style="left:90px;top:200px;width:1740px">
+    <tr><th>Tiêu chí</th><th>n8n</th><th>Zapier</th><th>Make</th></tr>
+    <tr data-s="1"><td>Mô hình</td><td><b class="cam">Fair-code</b>: công khai mã nguồn, tự cài được</td><td>Dịch vụ trên mạng (SaaS)</td><td>Dịch vụ trên mạng (SaaS)</td></tr>
+    <tr data-s="1"><td>Tự cài trên máy chủ riêng</td><td class="ok">Có</td><td class="ko">Không</td><td class="ko">Không</td></tr>
+    <tr data-s="2"><td>Cách tính phí bản thuê</td><td>Theo <b>lần chạy cả workflow</b></td><td>Theo từng task</td><td>Theo từng operation</td></tr>
+    <tr data-s="2"><td>Khi tự cài</td><td class="ok">Không đếm lần chạy</td><td>Không áp dụng</td><td>Không áp dụng</td></tr>
+    <tr data-s="3"><td>Viết code</td><td class="ok">JavaScript, Python</td><td>Hạn chế</td><td>Hạn chế</td></tr>
+    <tr data-s="3"><td>AI</td><td class="ok">AI Agent (LangChain)</td><td>Có, mức cơ bản</td><td>Có, mức vừa phải</td></tr>
+    <tr data-s="4"><td>Dễ cho người mới</td><td>Trung bình</td><td class="ok">Dễ nhất</td><td>Dễ</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:900px;width:1740px" data-s="5">Ví dụ 50 đơn hàng, mỗi đơn qua 10 bước. Đếm từng bước: có thể tới khoảng <b>500 đơn vị</b>. n8n Cloud xử lý cả 50 đơn trong một lần chạy: <b>1 execution</b>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Tổng quan" data-title="0 đồng là phí phần mềm">
+  <div class="h">"0 đồng" là phí phần mềm<small>Không phải chi phí vận hành</small></div>
+  <table class="tb vua" style="left:90px;top:260px;width:1740px">
+    <tr><th>Cách dùng</th><th>Chi phí</th><th>Ghi chú</th></tr>
+    <tr data-s="1"><td>n8n Cloud dùng thử</td><td>Miễn phí, không cần thẻ</td><td>14 ngày, 1.000 lần chạy</td></tr>
+    <tr data-s="2"><td>n8n Cloud Starter</td><td>20€/tháng, trả theo năm</td><td>2.500 lần chạy mỗi tháng</td></tr>
+    <tr data-s="2"><td>n8n Cloud Pro</td><td>50€/tháng, trả theo năm</td><td>10.000 lần chạy mỗi tháng</td></tr>
+    <tr data-s="3"><td>Tự cài bản Community</td><td class="ok">0 đồng phí phần mềm</td><td>Vẫn tốn: máy chủ, điện, Internet, cập nhật, sao lưu, bảo mật, người quản trị</td></tr>
+  </table>
+  <div class="abs mo" style="left:90px;top:760px;font-size:22px">Giá theo n8n.io/pricing ngày 23/11/2026, có thể thay đổi.</div>
+  <div class="note do" style="left:90px;top:820px;width:1740px" data-s="4">Lịch chạy <b>mỗi phút</b> trên bản dùng thử ăn hết 1.000 lần chạy trong khoảng <b>17 tiếng</b>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Tổng quan" data-title="Bốn trụ cột">
+  <div class="h">Bốn trụ cột của n8n<small>Mỗi trụ cột gắn với một buổi trong khóa</small></div>
+  <div class="card" style="left:90px;top:280px;width:405px;height:430px" data-s="1"><h3 class="cam">Dữ liệu ở nhà mình</h3><p>Tự cài thì dữ liệu nằm trên máy hoặc máy chủ của mình.</p><p class="mo" style="font-size:22px;margin-top:14px">Lớp: bản cài trên máy mỗi bạn</p></div>
+  <div class="card" style="left:525px;top:280px;width:405px;height:430px" data-s="2"><h3 class="vang">Viết code</h3><p>Node Code chạy JavaScript, Python khi node có sẵn không đủ.</p><p class="mo" style="font-size:22px;margin-top:14px">Buổi 3: tính ship, hoa hồng 50 đơn</p></div>
+  <div class="card" style="left:960px;top:280px;width:405px;height:430px" data-s="3"><h3 class="lam">Hàng trăm tích hợp</h3><p>Node dựng sẵn cho rất nhiều ứng dụng.</p><p class="mo" style="font-size:22px;margin-top:14px">Hôm nay: Telegram, Discord. Buổi 2: Sheets, Gmail</p></div>
+  <div class="card" style="left:1395px;top:280px;width:405px;height:430px" data-s="4"><h3 class="tim">AI Agent</h3><p>Node AI Agent có bộ nhớ, có công cụ.</p><p class="mo" style="font-size:22px;margin-top:14px">Buổi 4: AI đọc khiếu nại. Buổi 5: AI dựng flow</p></div>
+  <div class="chip" style="left:90px;top:780px" data-s="5">Dify làm bộ não AI. n8n làm đường ống. Hai cái ghép được với nhau</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: Cài đặt">
+  <div class="so">02</div>
+  <div class="ten">Cài đặt và triển khai</div>
+  <div class="phu">Cloud là n8n chạy giúp bạn trên mạng. Tự cài (self-host) là bạn tự chạy.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Cài đặt" data-title="Cloud hay tự cài">
+  <div class="h">Cloud hay tự cài?</div>
+  <table class="tb vua" style="left:90px;top:200px;width:1740px">
+    <tr><th></th><th>n8n Cloud</th><th>Tự cài (máy mình hoặc VPS)</th></tr>
+    <tr data-s="1"><td>Bắt đầu</td><td>Đăng ký là dùng</td><td>Phải cài đặt</td></tr>
+    <tr data-s="1"><td>Máy chủ</td><td>Hãng lo</td><td><b>Bạn lo</b>: cập nhật, sao lưu, bảo mật</td></tr>
+    <tr data-s="2"><td>Nhận tin từ bên ngoài</td><td class="ok">Có địa chỉ công khai sẵn</td><td>Máy cá nhân: không. Cần VPS có tên miền và HTTPS</td></tr>
+    <tr data-s="2"><td>Chạy 24/7</td><td class="ok">Có</td><td>Chỉ khi máy bật và n8n đang chạy</td></tr>
+    <tr data-s="3"><td>Chi phí</td><td>Dùng thử 14 ngày, sau đó theo gói</td><td>Phần mềm miễn phí; tốn máy chủ và công quản trị</td></tr>
+    <tr data-s="3"><td>Giới hạn</td><td>Số lần chạy theo gói</td><td>Không giới hạn số lần chạy</td></tr>
+    <tr data-s="4"><td>Hợp với</td><td>Người mới, nhóm nhỏ</td><td>Doanh nghiệp có kỹ thuật, dữ liệu nhạy cảm, khối lượng lớn</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:910px;width:1740px" data-s="5"><b>Lớp mình:</b> Buổi 1–3 dùng bản cài trên máy (miễn phí, không hết hạn). Từ Buổi 4 dùng n8n Cloud dùng thử, vì cần nhận tin từ bên ngoài và cần AI Assistant.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Cài đặt" data-title="Cài n8n trên máy">
+  <div class="h">Cài n8n trên máy: ba bước<small>Làm theo file "Hướng dẫn cài đặt n8n" đã gửi. Cả lớp dùng đúng một phiên bản</small></div>
+  <ul class="steps" style="left:90px;top:280px;width:1000px">
+    <li data-s="1"><b>1</b>Cài Node.js <b>24</b> bằng công cụ <b>fnm</b><small>n8n cần Node.js từ 20.19 đến 24.x. Bản "mới nhất" có thể nằm ngoài khoảng này</small></li>
+    <li data-s="2"><b>2</b>Cài n8n đúng phiên bản <span class="cd">npm install -g n8n@2.48.7</span></li>
+    <li data-s="3"><b>3</b>Chạy <span class="cd">n8n start</span>, mở Chrome vào <span class="cd">localhost:5678</span><small>Chờ dòng "Editor is now accessible via..." rồi mới mở</small></li>
+  </ul>
+  <table class="tb nho" style="left:1150px;top:280px;width:680px">
+    <tr><th>Thành phần</th><th>Hiểu như</th></tr>
+    <tr data-s="4"><td>Node.js</td><td>Động cơ, n8n là xe</td></tr>
+    <tr data-s="4"><td>fnm</td><td>Kệ chứa nhiều bản Node</td></tr>
+    <tr data-s="4"><td>localhost</td><td>"Nhà mình"</td></tr>
+    <tr data-s="4"><td>5678</td><td>"Số phòng" (cổng)</td></tr>
+  </table>
+  <div class="note do" style="left:90px;top:830px;width:1740px" data-s="5">n8n trên máy <b>không phải</b> phần mềm có biểu tượng để bấm. Nó chạy trong cửa sổ PowerShell, giao diện là một trang web. <b>Đóng PowerShell là n8n tắt</b>, workflow cũng dừng.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · Cài đặt" data-title="n8n Cloud">
+  <div class="h">n8n Cloud: ba bước<small>Không cài gì, nhưng bản dùng thử chỉ có 14 ngày</small></div>
+  <div class="box" style="left:90px;top:300px;width:540px;height:200px" data-s="1"><b class="cam" style="font-size:34px">1 · Đăng ký</b><small style="font-size:25px">Vào n8n.io, đăng ký dùng thử, không cần thẻ</small></div>
+  <div class="box" style="left:690px;top:300px;width:540px;height:200px" data-s="2"><b class="cam" style="font-size:34px">2 · Chọn tên</b><small style="font-size:25px">Đặt tên instance: địa chỉ riêng <span class="mono">ten-cua-ban.app.n8n.cloud</span></small></div>
+  <div class="box" style="left:1290px;top:300px;width:540px;height:200px" data-s="3"><b class="cam" style="font-size:34px">3 · Vào Workspace</b><small style="font-size:25px">Giao diện giống hệt bản trên máy</small></div>
+  <div class="note" style="left:90px;top:570px;width:1740px" data-s="4"><b>Đăng ký sát lúc cần</b> (Buổi 4), đừng đăng ký sớm: 14 ngày và 1.000 lần chạy tính từ lúc đăng ký.</div>
+  <div class="chip" style="left:90px;top:720px" data-s="5">Cloud giống thuê nhà có người quản lý. Tự cài giống tự xây nhà</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Workspace">
+  <div class="so">03</div>
+  <div class="ten">Workspace và quản trị</div>
+  <div class="phu">Overview là sảnh: thấy mọi thứ mình có. Bấm vào một workflow là vào xưởng. Khóa thì cất trong tủ Credentials.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Workspace" data-title="Trang Overview: sáu vùng">
+  <div class="h">Trang Overview: sáu vùng<small>Nhớ hai vùng lớn: thanh bên trái để đi lại, khung giữa để làm việc</small></div>
+  <div class="abs" style="left:90px;top:250px;width:1100px;height:720px;border:2px solid #ffffff30;border-radius:16px;background:#14151c"></div>
+  <div class="vung" style="left:110px;top:268px;width:1060px;height:56px" data-s="1"><b>1</b>Thanh thông báo</div>
+  <div class="vung" style="left:110px;top:340px;width:250px;height:610px" data-s="2"><b>2</b>Thanh bên trái<br><br><span class="mo">Overview<br>Templates<br>Insights<br>Help<br>Settings</span></div>
+  <div class="vung" style="left:380px;top:340px;width:790px;height:70px" data-s="3"><b>3</b>Tiêu đề · nút Create workflow</div>
+  <div class="vung" style="left:380px;top:425px;width:790px;height:90px" data-s="4"><b>4</b>Thẻ số liệu: Prod. executions, Failed, Failure rate, Time saved</div>
+  <div class="vung" style="left:380px;top:530px;width:790px;height:70px" data-s="5"><b>5</b>Tab: Workflows · Credentials · Executions …</div>
+  <div class="vung" style="left:380px;top:615px;width:790px;height:335px" data-s="6"><b>6</b>Danh sách workflow<br><br><span class="mono" style="color:#ffb86b">01_ThongBao</span></div>
+  <div class="card" style="left:1240px;top:250px;width:590px;height:560px" data-s="7">
+    <h3>Ba tab quan trọng</h3>
+    <ul><li><b class="cam">Workflows</b>: việc mình làm</li><li><b class="cam">Credentials</b>: tủ khóa (token, mật khẩu)</li><li><b class="cam">Executions</b>: lịch sử chạy</li></ul>
+    <p class="mo" style="font-size:22px;margin-top:16px">Prod. executions chỉ đếm lần chạy thật (đã Publish). Bấm tay để thử thì không tính.</p>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Workspace" data-title="Bốn từ và các loại Trigger">
+  <div class="h">Bốn từ nghe suốt khóa</div>
+  <div class="box" style="left:90px;top:210px;width:405px;height:150px" data-s="1"><b class="cam">Workflow</b><small>Cả dây chuyền</small></div>
+  <div class="box" style="left:525px;top:210px;width:405px;height:150px" data-s="1" data-d="100"><b class="cam">Node</b><small>Một máy, làm một việc</small></div>
+  <div class="box" style="left:960px;top:210px;width:405px;height:150px" data-s="1" data-d="200"><b class="cam">Trigger</b><small>Cổng vào: khi nào chạy</small></div>
+  <div class="box" style="left:1395px;top:210px;width:405px;height:150px" data-s="1" data-d="300"><b class="cam">Execution</b><small>Một mẻ chạy</small></div>
+  <table class="tb nho" style="left:90px;top:400px;width:1710px">
+    <tr><th>Trigger (bấm "Add first step")</th><th>Workflow chạy khi…</th><th>Dùng ở</th></tr>
+    <tr data-s="2"><td>Trigger manually</td><td>Bạn bấm nút Execute</td><td>Hôm nay</td></tr>
+    <tr data-s="2"><td>On a schedule</td><td>Đến giờ hẹn: mỗi sáng 8:00, mỗi giờ…</td><td>Bài về nhà, Buổi 6</td></tr>
+    <tr data-s="2"><td>On form submission</td><td>Có người điền form do n8n tạo</td><td>Buổi 2</td></tr>
+    <tr data-s="3"><td>On app event</td><td>Có sự kiện ở ứng dụng khác: thư mới, dòng mới, tin nhắn mới</td><td>Buổi 4</td></tr>
+    <tr data-s="3"><td>On webhook call</td><td>Một hệ thống khác gọi vào địa chỉ riêng của workflow</td><td>Buổi 4</td></tr>
+    <tr data-s="3"><td>On chat message</td><td>Có người chat với bot ngay trong n8n</td><td>Buổi 4</td></tr>
+    <tr data-s="3"><td>Other ways… → Error Trigger</td><td>Một workflow khác bị lỗi</td><td>Buổi 6</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Phần 3 · Workspace" data-title="Credentials và API key">
+  <div class="h">Credentials: tủ khóa<small>API là "bồi bàn" của phần mềm. API key (token) là thẻ thành viên: ai cầm thẻ là được phục vụ nhân danh bạn</small></div>
+  <div class="card" style="left:90px;top:300px;width:840px;height:470px" data-s="1">
+    <h3 class="cam">Ba lợi ích</h3>
+    <ul><li><b>Tạo một lần, dùng nhiều nơi</b>: cả 6 workflow dùng chung <span class="cd">Telegram_LaNho</span></li><li><b>Đổi một chỗ</b>: token bị lộ thì đổi token, sửa một credential, mọi workflow chạy tiếp</li><li><b>Tải workflow không lộ khóa</b>: file JSON chỉ có tên credential</li></ul>
+  </div>
+  <div class="card" style="left:990px;top:300px;width:840px;height:470px;border-color:#ef535088" data-s="2">
+    <h3 class="do">Ba quy tắc bảo mật</h3>
+    <ul><li>Không dán token vào ô thường. <b>Luôn tạo Credential</b></li><li>Không chụp màn hình có token, Chat ID, Webhook URL</li><li>Lỡ lộ thì <b>đổi ngay</b>: Telegram nhắn BotFather <span class="cd">/revoke</span>, Discord xóa webhook tạo cái mới</li></ul>
+  </div>
+  <div class="note" style="left:90px;top:820px;width:1740px" data-s="3">n8n lưu credential <b>đã mã hóa</b>. Chìa giải mã nằm trong thư mục <span class="cd">.n8n</span> trên máy bạn: sao lưu thì sao lưu cả thư mục này. Phân quyền: <b>Owner/Admin</b> quản trị hệ thống, <b>Member</b> dựng và chạy workflow được cấp.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Workflow đầu tiên">
+  <div class="so">04</div>
+  <div class="ten">Workflow đầu tiên</div>
+  <div class="phu">Một hình phải nhớ cả khóa: Trigger → Transform → Action. Và dữ liệu đi qua luồng theo từng item.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Workflow" data-title="Ba mắt xích, item, JSON">
+  <div class="h">Ba mắt xích của mọi workflow</div>
+  <div class="box" style="left:90px;top:210px;width:480px;height:160px;border-color:#ff9f43aa" data-s="1"><b class="cam">Trigger</b><small>Khi nào chạy? Hôm nay: bấm nút</small></div>
+  <div class="mui" style="left:592px;top:255px" data-s="2">→</div>
+  <div class="box" style="left:680px;top:210px;width:480px;height:160px;border-color:#f5c542aa" data-s="2"><b class="vang">Transform</b><small>Biến đổi dữ liệu. Hôm nay: Edit Fields</small></div>
+  <div class="mui" style="left:1182px;top:255px" data-s="3">→</div>
+  <div class="box" style="left:1270px;top:210px;width:530px;height:160px;border-color:#3fb68baa" data-s="3"><b class="xanh">Action</b><small>Gửi, lưu. Hôm nay: Telegram, Discord</small></div>
+  <div class="pr" style="left:90px;top:430px;width:720px" data-s="4"><span class="ma">Một item viết bằng JSON</span>{ "ten": "Lan",
+  "san_pham": "Bình gốm",
+  "gia": 250000 }</div>
+  <table class="tb nho" style="left:860px;top:420px;width:940px">
+    <tr><th>Khái niệm</th><th>Nhớ một câu</th></tr>
+    <tr data-s="5"><td>Item</td><td>Dữ liệu là danh sách các dòng. Node nhận 10 item thì tự chạy 10 lần</td></tr>
+    <tr data-s="6"><td><span class="cd">{{ $json.ten }}</span></td><td>Lấy trường <b>ten</b> của item hiện tại, từ node ngay trước</td></tr>
+    <tr data-s="7"><td>Fixed</td><td>Chữ cố định, gõ gì gửi nấy</td></tr>
+    <tr data-s="7"><td>Expression</td><td>Ô có tính toán, đọc được <b>{{ }}</b></td></tr>
+  </table>
+  <div class="note do" style="left:90px;top:700px;width:720px" data-s="8">Lỗi số 1 của người mới: gõ <b>{{ }}</b> vào ô đang ở <b>Fixed</b>. Kết quả hiện nguyên chuỗi, không tính.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Workflow" data-title="Lab 01: Hello World">
+  <div class="h">Lab 01: Hello World<small>Workflow 01_ThongBao: nút bấm → Edit Fields</small></div>
+  <ul class="steps gon" style="left:90px;top:250px;width:1000px">
+    <li data-s="1"><b>1</b>Create workflow, đặt tên <span class="cd">01_ThongBao</span></li>
+    <li data-s="2"><b>2</b>Add first step → <b>Trigger manually</b><small>Trigger bấm tay không mang dữ liệu, chỉ là cú hích</small></li>
+    <li data-s="3"><b>3</b>Bấm + → <b>Edit Fields (Set)</b>, Add Field <span class="cd">loi_chao</span> (Fixed)</li>
+    <li data-s="4"><b>4</b>Add Field <span class="cd">gio</span>, chuyển <b>Expression</b><small>Ô đổi màu và có dòng xem trước là đúng</small></li>
+    <li data-s="5"><b>5</b><b>Execute step</b>: OUTPUT có 1 item, hai trường</li>
+    <li data-s="6"><b>6</b>Xem bằng <b>Schema</b>, <b>Table</b>, <b>JSON</b>; nhớ Ctrl + S</li>
+  </ul>
+  <div class="pr" style="left:1140px;top:260px;width:690px" data-s="3"><span class="ma">loi_chao · Fixed</span>Xin chào Lá Nhỏ Store!</div>
+  <div class="pr" style="left:1140px;top:430px;width:690px" data-s="4"><span class="ma">gio · Expression</span>{{ $now.toFormat('HH:mm dd/MM/yyyy') }}</div>
+  <div class="note" style="left:1140px;top:620px;width:690px" data-s="4"><b>HH</b> giờ, <b>mm</b> phút, <b>MM</b> tháng. Nhầm hoa thường là sai.</div>
+  <div class="note" style="left:1140px;top:760px;width:690px" data-s="6">Cửa sổ node có ba vùng: <b>INPUT</b> (vào), <b>Parameters</b> (cài đặt), <b>OUTPUT</b> (ra). Tên trường viết không dấu, không khoảng trắng.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Workflow" data-title="Lab 02: Telegram và Discord">
+  <div class="h">Lab 02: gửi ra Telegram và Discord<small>Token cho biết bot nào gửi. Chat ID cho biết gửi cho ai</small></div>
+  <div class="card" style="left:90px;top:270px;width:840px;height:440px" data-s="1">
+    <h3 class="lam">Telegram</h3>
+    <ul><li>Tạo bot với <b>@BotFather</b>, lấy token</li><li>Lấy Chat ID của bạn bằng <b>@userinfobot</b></li><li>Node Telegram → <b>Send a text message</b>, credential <span class="cd">Telegram_LaNho</span></li><li>Text: <span class="cd">{{ $json.loi_chao }} ({{ $json.gio }})</span></li></ul>
+  </div>
+  <div class="card" style="left:990px;top:270px;width:840px;height:440px" data-s="2">
+    <h3 class="tim">Discord</h3>
+    <ul><li>Server của bạn → Integrations → <b>New Webhook</b>, chép URL</li><li>Node Discord, Connection Type <b>Webhook</b>, credential <span class="cd">Discord_LaNho</span></li><li>Nối <b>từ Edit Fields</b>, song song với Telegram</li></ul>
+  </div>
+  <div class="note do" style="left:90px;top:750px;width:1740px" data-s="3"><b>Bẫy $json:</b> nối Discord sau Telegram thì tin bị trống, vì <span class="cd">$json</span> lúc này là kết quả của Telegram. Sửa: nối song song, hoặc gọi tên node <span class="cd">{{ $('Edit Fields').item.json.loi_chao }}</span></div>
+  <div class="chip" style="left:90px;top:900px" data-s="4">$json là node ngay trước. Muốn lấy từ node xa hơn thì gọi tên node</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Workflow" data-title="Telegram hay Discord">
+  <div class="h">Telegram hay Discord?<small>Hai kiểu kết nối khác nhau</small></div>
+  <table class="tb vua" style="left:90px;top:260px;width:1740px">
+    <tr><th></th><th>Telegram Bot</th><th>Discord Webhook</th></tr>
+    <tr data-s="1"><td>Cần gì</td><td>Bot + token + Chat ID</td><td>Chỉ một URL</td></tr>
+    <tr data-s="1"><td>Gửi tới</td><td>Một người hoặc một nhóm cụ thể</td><td>Một kênh cố định</td></tr>
+    <tr data-s="2"><td>Nhận tin trả lời</td><td class="ok">Có (Telegram Trigger)</td><td class="ko">Không, chỉ một chiều</td></tr>
+    <tr data-s="2"><td>Độ khó</td><td>Trung bình</td><td class="ok">Dễ nhất</td></tr>
+    <tr data-s="3"><td>Dùng khi</td><td>Báo riêng cho người; cần hai chiều</td><td>Báo vào kênh chung của nhóm</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:800px;width:1740px" data-s="4">Chat ID của <b>nhóm</b> bắt đầu bằng dấu trừ (<span class="cd">-100…</span>). Dùng <b>bot mới</b> cho n8n: một bot chỉ nhận tin qua một webhook. Gửi Zalo: dùng Zalo Bot qua node HTTP Request (Buổi 2–3).</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Workflow" data-title="Lịch chạy, Publish, Executions">
+  <div class="h">Cho workflow tự chạy theo lịch<small>Trigger đổi, các node sau y nguyên</small></div>
+  <ul class="steps gon" style="left:90px;top:260px;width:1050px">
+    <li data-s="1"><b>1</b>Thêm trigger <b>On a schedule</b>, nối vào Edit Fields<small>Ví dụ mỗi ngày 8:00</small></li>
+    <li data-s="2"><b>2</b>Settings của workflow → <b>Timezone</b>: <span class="cd">Asia/Ho_Chi_Minh</span></li>
+    <li data-s="3"><b>3</b>Bấm <b>Publish</b>: từ giờ workflow tự chạy</li>
+    <li data-s="4"><b>4</b>Xem lịch sử ở tab <b>Executions</b> của workflow</li>
+    <li data-s="5"><b>5</b>Thử xong thì <b>Unpublish</b> ngay</li>
+    <li data-s="6"><b>6</b>Tải về: menu ⋯ → <b>Download</b> ra file JSON</li>
+  </ul>
+  <div class="card" style="left:1190px;top:260px;width:640px;height:380px" data-s="3">
+    <h3>Execute step hay Execute workflow?</h3>
+    <ul><li><b>Execute step</b>: chạy một node, dùng dữ liệu cũ của node trước</li><li><b>Execute workflow</b>: chạy cả luồng từ trigger</li></ul>
+  </div>
+  <div class="note do" style="left:1190px;top:680px;width:640px" data-s="5">Bản trên máy <b>tắt là dừng</b>: tắt máy hoặc đóng PowerShell thì lịch không chạy.</div>
+</section>
+
+<section class="slide" data-title="Tổng kết và bài về nhà">
+  <div class="h">Tổng kết Buổi 1</div>
+  <div class="card" style="left:90px;top:220px;width:900px;height:640px" data-s="1">
+    <h3 class="cam">Năm điều cần nhớ</h3>
+    <ul><li>n8n <b>nối các ứng dụng</b> và xử lý dữ liệu bằng luồng kéo thả</li><li>Mọi workflow: <b>Trigger → Transform → Action</b>. Dữ liệu là JSON, đi theo từng item</li><li><b>$json</b> là dữ liệu của node ngay trước</li><li><b>Credentials</b> giữ khóa. Lộ thì đổi ngay</li><li><b>Trên máy</b> để học, tắt là dừng. <b>Cloud</b> có địa chỉ công khai, chạy 24/7</li></ul>
+  </div>
+  <div class="card" style="left:1030px;top:220px;width:800px;height:640px;border-color:#a07cffaa" data-s="2">
+    <h3 class="tim">Bài về nhà</h3>
+    <ul><li>Làm lại Lab 01, Lab 02 một mình</li><li>Bot gửi lời chào <b>mỗi ngày 8:00</b> bằng On a schedule; Publish để thử, rồi tắt</li><li>Tải <span class="cd">01_ThongBao.json</span>, gửi giảng viên</li><li>Tạo sẵn một tài khoản Google riêng cho khóa học (Buổi 2 dùng)</li></ul>
+  </div>
+  <div class="chip" style="left:90px;top:910px" data-s="3">Buổi 2: thay nút bấm bằng form, lưu vào Google Sheets</div>
+</section>
+
+</div>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

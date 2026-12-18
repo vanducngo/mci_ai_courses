@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>n8n Mastery · Buổi 2 · Đồng bộ dữ liệu</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<style>
+.cd{display:inline-block;font:700 24px ui-monospace,Consolas,monospace;background:#14151c;border:2px solid #ffffff22;border-radius:8px;padding:2px 12px;color:#ffb86b;white-space:nowrap}
+.pr{position:absolute;background:#14151c;border:2px solid #ffffff22;border-left:6px solid var(--nhan);border-radius:14px;padding:18px 26px;font:23px/1.55 ui-monospace,Consolas,monospace;color:#e6e8ef;white-space:pre-wrap;box-shadow:0 18px 40px #0006}
+.pr .ma{display:block;font:700 20px BVP,system-ui;letter-spacing:3px;color:var(--nhan);margin-bottom:6px;white-space:normal}
+.tb.nho{font-size:24px}.tb.nho th{font-size:19px}.tb.nho td,.tb.nho th{padding:12px 20px;vertical-align:top}
+.tb.vua{font-size:27px}.tb.vua td,.tb.vua th{padding:16px 22px;vertical-align:top}
+.tb td.ok{color:#7fe0b8}.tb td.ko{color:#ffb3ad}
+.tb td .cd{font-size:21px}
+.mui{position:absolute;font-size:60px;font-weight:800;color:var(--nhan);line-height:1}
+.card p{font-size:26px;line-height:1.4;color:#d6d9e3}
+.nut{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--the);border:2px solid #ffffff30;font:700 25px ui-monospace,Consolas,monospace;color:#eceef4;box-shadow:0 10px 24px #0005}
+.nut small{display:block;font:400 19px BVP,system-ui;color:var(--mo)}
+.nut div{text-align:center}
+</style>
+<body data-label="n8n Mastery · Buổi 2 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 2">
+  <div class="abs lbl cam" style="left:90px;top:300px;font-size:26px">n8n Mastery · Buổi 2</div>
+  <div class="abs" style="left:86px;top:348px;font-size:96px;font-weight:800;line-height:1.05">Đồng bộ dữ liệu<br>giữa các ứng dụng</div>
+  <div class="abs mo" style="left:90px;top:590px;width:1050px;font-size:34px;line-height:1.4">Khách điền form, n8n làm sạch, lưu vào Google Sheets, rồi <span class="hong b">báo Telegram và gửi email</span></div>
+  <div class="abs mo" style="left:90px;top:860px;font-size:26px">Giảng viên: Văn Đức Ngọ</div>
+  <div class="box" style="left:1250px;top:250px;width:560px;height:100px;border-color:#ff9f43aa" data-s="1"><b>1 · Data mapping</b><small>Edit Fields, làm sạch dữ liệu</small></div>
+  <div class="box" style="left:1250px;top:375px;width:560px;height:100px;border-color:#a07cffaa" data-s="2"><b>2 · CRUD</b><small>Thêm, đọc, sửa, xóa trong Google Sheets</small></div>
+  <div class="box" style="left:1250px;top:500px;width:560px;height:100px;border-color:#4a8cffaa" data-s="3"><b>3 · Kết nối Google</b><small>OAuth cho Sheets và Gmail</small></div>
+  <div class="box" style="left:1250px;top:625px;width:560px;height:100px;border-color:#3fb68baa" data-s="4"><b>4 · Thực chiến</b><small>Workflow 02_DangKy</small></div>
+</section>
+
+<section class="slide" data-title="Bốn kỹ năng sau buổi 2">
+  <div class="h">Bốn kỹ năng sau Buổi 2</div>
+  <div class="card" style="left:90px;top:240px;width:405px;height:400px;border-color:#ff9f43aa" data-s="1"><h3 class="cam">Data mapping</h3><p>Chép đúng dữ liệu từ ứng dụng A sang đúng chỗ ở ứng dụng B.</p></div>
+  <div class="card" style="left:525px;top:240px;width:405px;height:400px;border-color:#f5c542aa" data-s="2"><h3 class="vang">Chuẩn hóa</h3><p>Dùng Edit Fields đổi tên, ghép, làm sạch, ép kiểu dữ liệu.</p></div>
+  <div class="card" style="left:960px;top:240px;width:405px;height:400px;border-color:#a07cffaa" data-s="3"><h3 class="tim">CRUD</h3><p>Thêm, đọc, sửa, xóa dòng trong Google Sheets; chống ghi trùng.</p></div>
+  <div class="card" style="left:1395px;top:240px;width:405px;height:400px;border-color:#4a8cffaa" data-s="4"><h3 class="lam">Kết nối an toàn</h3><p>Nối Google Sheets, Gmail bằng OAuth; báo Telegram cá nhân và nhóm.</p></div>
+  <div class="abs lbl" style="left:90px;top:700px" data-s="5">Workflow hôm nay: 02_DangKy</div>
+  <div class="nut" style="left:90px;top:790px;width:270px;height:110px" data-s="5"><div>Form_DangKy<small>khách điền</small></div></div>
+  <div class="mui" style="left:380px;top:812px" data-s="5">→</div>
+  <div class="nut" style="left:460px;top:790px;width:250px;height:110px;border-color:#f5c542aa" data-s="5"><div>Chuan_Hoa<small>làm sạch</small></div></div>
+  <div class="mui" style="left:730px;top:812px" data-s="5">→</div>
+  <div class="nut" style="left:810px;top:745px;width:240px;height:90px;border-color:#3fb68baa" data-s="6"><div>Luu_Sheets</div></div>
+  <div class="nut" style="left:1070px;top:745px;width:250px;height:90px;border-color:#4a8cffaa" data-s="6"><div>Bao_Telegram</div></div>
+  <div class="nut" style="left:1340px;top:745px;width:330px;height:90px;border-color:#4a8cffaa" data-s="6"><div>Bao_Nhom_Telegram</div></div>
+  <div class="nut" style="left:810px;top:855px;width:240px;height:90px;border-color:#ff6d5aaa" data-s="6"><div>Gui_Email</div></div>
+  <div class="nut" style="left:1070px;top:855px;width:250px;height:90px;border-color:#a07cff66" data-s="6"><div>Gui_Zalo<small>Lab D</small></div></div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Data mapping">
+  <div class="so">01</div>
+  <div class="ten">Data mapping và biến đổi dữ liệu</div>
+  <div class="phu">Dữ liệu khách gõ luôn lộn xộn. Sổ của shop thì có khuôn cố định. Việc của n8n là chép cho đúng.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Data mapping" data-title="Chép phiếu của khách sang sổ shop">
+  <div class="h">Data mapping: chép phiếu khách sang sổ shop</div>
+  <table class="tb nho" style="left:90px;top:200px;width:1740px">
+    <tr><th>Form (nguồn)</th><th>Khách gõ</th><th>Sổ (đích)</th><th>Lưu thành</th><th>Việc phải làm</th></tr>
+    <tr data-s="1"><td>Họ + Tên</td><td>nguyễn + thị LAN</td><td><span class="cd">fullName</span></td><td>Nguyễn Thị Lan</td><td>Ghép, bỏ khoảng trắng, viết hoa chữ đầu</td></tr>
+    <tr data-s="2"><td>Email</td><td>Lan.Nguyen@Gmail.com</td><td><span class="cd">email</span></td><td>lan.nguyen@gmail.com</td><td>Bỏ khoảng trắng, chữ thường</td></tr>
+    <tr data-s="3"><td>Số điện thoại</td><td>090.123.4567</td><td><span class="cd">phone</span></td><td>0901234567</td><td>Chỉ giữ chữ số</td></tr>
+    <tr data-s="4"><td>Sản phẩm quan tâm</td><td>Bộ ấm trà</td><td><span class="cd">sanPham</span></td><td>Bộ ấm trà</td><td>Đổi tên</td></tr>
+    <tr data-s="4"><td>Ngày nhận ưu đãi</td><td>chọn trên lịch</td><td><span class="cd">ngayUuDai</span></td><td>2026-12-05</td><td>Giữ dạng ISO</td></tr>
+    <tr data-s="5"><td>(không có)</td><td></td><td><span class="cd">createdAt</span></td><td>giờ xử lý</td><td>Thêm</td></tr>
+    <tr data-s="5"><td>(không có)</td><td></td><td><span class="cd">trangThai</span></td><td>Mới</td><td>Thêm</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:850px;width:1740px" data-s="6">Quy tắc ngày: cất vào sổ thì dùng ISO <b>2026-12-05</b> (máy đọc không nhầm); viết cho người đọc thì dùng <b>05/12/2026</b>.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Data mapping" data-title="Ba bước ánh xạ">
+  <div class="h">Ba bước trong dòng chảy ánh xạ</div>
+  <ul class="steps" style="left:90px;top:230px;width:1000px">
+    <li data-s="1"><b>1</b>Đọc dữ liệu vào<small>Mở OUTPUT của node form, xem bằng JSON hoặc Schema để biết có những trường nào</small></li>
+    <li data-s="2"><b>2</b>Kéo thả trường vào ô đích<small>Kéo từ cột INPUT thả vào ô Value; n8n tự viết biểu thức {{ }}</small></li>
+    <li data-s="3"><b>3</b>Gửi bản ghi hoàn chỉnh đi<small>Ghi Sheets, báo Telegram, gửi email</small></li>
+  </ul>
+  <div class="pr" style="left:1150px;top:240px;width:680px" data-s="2"><span class="ma">Tên trường có dấu</span>{{ $json.Email }}
+{{ $json['Họ'] }}
+{{ $json['Số điện thoại'] }}</div>
+  <div class="note" style="left:1150px;top:470px;width:680px" data-s="2">Tên có dấu hoặc khoảng trắng phải viết trong ngoặc vuông. Kéo thả thì n8n tự viết, không cần nhớ.</div>
+  <div class="note do" style="left:1150px;top:650px;width:680px" data-s="4">Nhãn ô của form <b>chính là tên trường</b>. Đã map rồi thì đừng đổi nhãn: đổi là mọi biểu thức phía sau gãy.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Data mapping" data-title="Edit Fields làm 4 việc">
+  <div class="h">Edit Fields làm bốn việc</div>
+  <table class="tb vua" style="left:90px;top:220px;width:1740px">
+    <tr><th>Việc</th><th>Làm thế nào</th><th>Ví dụ</th></tr>
+    <tr data-s="1"><td>Bỏ trường thừa</td><td>Tắt <b>Include Other Input Fields</b></td><td>Bỏ <span class="cd">submittedAt</span>, <span class="cd">formMode</span></td></tr>
+    <tr data-s="2"><td>Đổi tên</td><td>Trường mới, tên theo đích, giá trị kéo từ trường cũ</td><td>Sản phẩm quan tâm → <span class="cd">sanPham</span></td></tr>
+    <tr data-s="3"><td>Ghép, tính</td><td>Biểu thức <b>{{ }}</b></td><td><span class="cd">fullName</span> = Họ + Tên</td></tr>
+    <tr data-s="4"><td>Ép kiểu</td><td>Chọn <b>Type</b>: String, Number, Boolean…</td><td><span class="cd">phone</span> là String</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:720px;width:1740px" data-s="5">Số điện thoại là <b>chữ</b>, không phải số. Lưu kiểu số sẽ mất số 0 đầu. Thứ gì không cộng trừ nhân chia thì lưu là chữ.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: CRUD">
+  <div class="so">02</div>
+  <div class="ten">CRUD: thêm, đọc, sửa, xóa</div>
+  <div class="phu">Bốn việc với mọi cuốn sổ dữ liệu. Lớp mình dùng Google Sheets.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · CRUD" data-title="CRUD trong Google Sheets">
+  <div class="h">CRUD trong Google Sheets</div>
+  <table class="tb vua" style="left:90px;top:220px;width:1740px">
+    <tr><th>CRUD</th><th>Thao tác của node Google Sheets</th><th>Cần biết "dòng nào"?</th></tr>
+    <tr data-s="1"><td>Create (thêm)</td><td>Append row in sheet</td><td>Không: thêm vào cuối</td></tr>
+    <tr data-s="2"><td>Read (đọc)</td><td>Get row(s) in sheet</td><td>Lọc theo điều kiện</td></tr>
+    <tr data-s="3"><td>Update (sửa)</td><td>Update row in sheet</td><td><b>Có</b>: cột khóa (Column to match on)</td></tr>
+    <tr data-s="4"><td>Delete (xóa)</td><td>Delete rows or columns</td><td><b>Có</b></td></tr>
+    <tr data-s="5"><td class="cam">Chống trùng</td><td><b>Append or update row in sheet</b></td><td><b>Có</b>: cột so trùng (<span class="cd">email</span>)</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:780px;width:1740px" data-s="6"><b>Cột khóa</b> là cột mà mỗi dòng một giá trị, không trùng: email, số điện thoại, mã đơn. Sửa theo tên người là sửa nhầm. Có rồi thì sửa, chưa có thì thêm.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · CRUD" data-title="Google Sheets hay Airtable">
+  <div class="h">Google Sheets hay Airtable?</div>
+  <table class="tb vua" style="left:90px;top:200px;width:1740px">
+    <tr><th></th><th>Google Sheets</th><th>Airtable</th></tr>
+    <tr data-s="1"><td>Giống</td><td>Tờ giấy kẻ ô</td><td>Cuốn sổ có mẫu in sẵn</td></tr>
+    <tr data-s="1"><td>Kiểu cột</td><td>Lỏng, ghi gì cũng được</td><td>Chặt: sai kiểu là báo lỗi</td></tr>
+    <tr data-s="2"><td>Liên kết bảng</td><td>VLOOKUP</td><td>Linked Record</td></tr>
+    <tr data-s="2"><td>Chi phí</td><td class="ok">Miễn phí</td><td>Bản miễn phí có giới hạn; trả phí theo người dùng</td></tr>
+    <tr data-s="3"><td>Ai dùng được</td><td class="ok">Ai cũng quen</td><td>Ở Việt Nam ít người biết</td></tr>
+    <tr data-s="3"><td>Hợp với</td><td>Shop nhỏ, ghi nhanh, báo cáo, chia sẻ</td><td>Đội làm dữ liệu, nhiều bảng</td></tr>
+  </table>
+  <div class="chip" style="left:90px;top:840px" data-s="4">Lá Nhỏ Store dùng Google Sheets. Sheets lỏng, nên n8n phải gác cửa: làm sạch trước khi ghi</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · CRUD" data-title="Webhook và polling">
+  <div class="h">n8n biết có dữ liệu mới bằng cách nào?</div>
+  <div class="card" style="left:90px;top:250px;width:840px;height:430px;border-color:#3fb68baa" data-s="1">
+    <h3 class="xanh">Webhook: chuông cửa</h3>
+    <p>Có khách thì chuông reo ngay. Form của n8n chạy kiểu này: khách bấm gửi là n8n nhận <b>gần như tức thì</b>.</p>
+  </div>
+  <div class="card" style="left:990px;top:250px;width:840px;height:430px;border-color:#f5c542aa" data-s="2">
+    <h3 class="vang">Polling: ra mở cửa xem</h3>
+    <p>Cứ vài phút n8n hỏi một lần: "có dòng mới trong Google Sheets không?". Khách điền 9:00:05, có khi 9:01 n8n mới biết.</p>
+  </div>
+  <div class="note" style="left:90px;top:730px;width:1740px" data-s="3">"Dưới 1 giây" là thời gian <b>nhận</b>. Cả luồng ghi Sheets, báo Telegram, gửi email mất <b>vài giây</b>, vì mỗi bước chờ ứng dụng kia trả lời. Xem thời gian thật trong tab <b>Executions</b>.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Kết nối Google">
+  <div class="so">03</div>
+  <div class="ten">Kết nối Google Sheets và Gmail</div>
+  <div class="phu">OAuth: không đưa mật khẩu cho n8n. Google đưa n8n một thẻ ra vào, có giới hạn quyền và có hạn dùng.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Kết nối" data-title="OAuth: thẻ phòng khách sạn">
+  <div class="h">OAuth giống thẻ phòng khách sạn<small>Lễ tân không đưa chìa khóa tổng. Thẻ chỉ mở phòng của bạn, chỉ dùng đến ngày trả phòng</small></div>
+  <ul class="steps" style="left:90px;top:280px;width:1000px">
+    <li data-s="1"><b>1</b>Tạo project trên Google Cloud, bật Sheets, Drive, Gmail API<small>Giảng viên đã làm sẵn cho lớp</small></li>
+    <li data-s="2"><b>2</b>Tạo OAuth Client ID, khai báo Redirect URI của n8n<small>Giảng viên đã làm sẵn, thêm email học viên vào Test users</small></li>
+    <li data-s="3"><b>3</b>Trong n8n: tạo credential, dán Client ID, Secret, bấm <b>Sign in with Google</b>, tick đủ quyền<small>Bạn tự làm</small></li>
+  </ul>
+  <div class="card" style="left:1150px;top:280px;width:680px;height:440px" data-s="4">
+    <h3>Tủ khóa sau buổi</h3>
+    <ul><li><span class="cd">Telegram_LaNho</span> (Buổi 1)</li><li><span class="cd">GoogleSheets_LaNho</span></li><li><span class="cd">Gmail_LaNho</span></li></ul>
+    <p class="mo" style="font-size:22px;margin-top:14px">Mỗi thẻ một quyền riêng: thẻ Sheets không gửi được email.</p>
+  </div>
+  <div class="note do" style="left:90px;top:800px;width:1740px" data-s="5">Dùng <b>một tài khoản Google</b> cho cả buổi: Sheet tạo ở tài khoản A mà đăng nhập credential bằng tài khoản B thì n8n không thấy file. Thẻ Google ở chế độ thử nghiệm hết hạn sau khoảng <b>7 ngày</b>: thấy <span class="cd">invalid_grant</span> thì Sign in lại.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Kết nối" data-title="Chuẩn bị Sheet LaNho_KhachHang">
+  <div class="h">Chuẩn bị Sheet LaNho_KhachHang<small>Tạo bản sao từ Sheet mẫu, tab tên DangKy, hàng 1 có đúng 7 tiêu đề</small></div>
+  <table class="tb vua" style="left:90px;top:280px;width:1740px">
+    <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+    <tr data-s="1"><td><span class="cd">fullName</span></td><td><span class="cd">email</span></td><td><span class="cd">phone</span></td><td><span class="cd">sanPham</span></td><td><span class="cd">ngayUuDai</span></td><td><span class="cd">createdAt</span></td><td><span class="cd">trangThai</span></td></tr>
+  </table>
+  <div class="note" style="left:90px;top:480px;width:1740px" data-s="2">Cột <b>C</b> (phone) và <b>E</b> (ngày): Định dạng → Số → <b>Văn bản thuần túy</b>. Không làm thì Sheets tự đổi 0901234567 thành số và <b>xóa số 0 đầu, không báo gì</b>.</div>
+  <div class="note" style="left:90px;top:620px;width:1740px" data-s="3">Tên cột viết <b>đúng từng chữ</b>, kể cả chữ hoa giữa: n8n tìm cột theo đúng tên này. Tên tab không dấu, không cách.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Thực chiến 02_DangKy">
+  <div class="so">04</div>
+  <div class="ten">Thực chiến: 02_DangKy</div>
+  <div class="phu">Khách điền form đăng ký ưu đãi. n8n làm sạch, lưu không trùng, báo chủ shop, báo cả nhóm, gửi email cảm ơn.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Google Form hay form n8n">
+  <div class="h">Ngoài đời: Google Form hay form của n8n?<small>Lớp dùng form của n8n, vì n8n không có trigger riêng cho Google Forms</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:1740px">
+    <tr><th></th><th>Google Form</th><th>Form của n8n</th></tr>
+    <tr data-s="1"><td>Hợp với</td><td>Khách bên ngoài: đăng ký, khảo sát, phản hồi</td><td>Việc nội bộ: báo cáo, đề xuất, báo sự cố, xin nghỉ</td></tr>
+    <tr data-s="2"><td>n8n nhận dữ liệu</td><td>Qua Google Sheet, chậm khoảng 1 phút</td><td class="ok">Ngay lập tức</td></tr>
+    <tr data-s="2"><td>Khi n8n tắt</td><td class="ok">Câu trả lời vẫn lưu vào Sheet</td><td class="ko">Form không mở được</td></tr>
+    <tr data-s="3"><td>Trả kết quả ngay sau khi nộp</td><td>Không</td><td class="ok">Có</td></tr>
+    <tr data-s="3"><td>Cần tài khoản Google</td><td>Có</td><td>Không</td></tr>
+    <tr data-s="4"><td>Chạy trên n8n cài ở máy</td><td>Được (bài về nhà)</td><td>Được, nhưng chỉ máy bạn mở được form</td></tr>
+  </table>
+  <div class="chip" style="left:90px;top:830px" data-s="5">Khách bên ngoài → Google Form. Việc nội bộ cần chạy ngay → form n8n. Phần xử lý phía sau giống hệt</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Lab A: form và Chuan_Hoa">
+  <div class="h">Lab A: form và làm sạch<small>On form submission → Edit Fields tên Chuan_Hoa (Include Other Input Fields: tắt)</small></div>
+  <table class="tb nho" style="left:90px;top:260px;width:700px">
+    <tr><th>Ô của form</th><th>Kiểu</th><th>Bắt buộc</th></tr>
+    <tr data-s="1"><td>Họ</td><td>Text</td><td>Có</td></tr>
+    <tr data-s="1"><td>Tên</td><td>Text</td><td>Có</td></tr>
+    <tr data-s="1"><td>Email</td><td>Email</td><td>Có</td></tr>
+    <tr data-s="1"><td>Số điện thoại</td><td>Text</td><td>Không</td></tr>
+    <tr data-s="1"><td>Sản phẩm quan tâm</td><td>Dropdown</td><td>Có</td></tr>
+    <tr data-s="1"><td>Ngày nhận ưu đãi</td><td>Date</td><td>Có</td></tr>
+  </table>
+  <div class="pr" style="left:840px;top:260px;width:990px;font-size:21px" data-s="2"><span class="ma">Chuan_Hoa · 7 trường</span>fullName  {{ ($json['Họ'] + ' ' + $json['Tên']).trim().toTitleCase() }}
+email     {{ $json.Email.trim().toLowerCase() }}
+phone     {{ ($json['Số điện thoại'] || '').replace(/\D/g, '') }}
+sanPham   {{ $json['Sản phẩm quan tâm'] }}
+ngayUuDai {{ $json['Ngày nhận ưu đãi'] }}
+createdAt {{ $now.toISO() }}
+trangThai Mới   (Fixed)</div>
+  <table class="tb nho" style="left:840px;top:640px;width:990px">
+    <tr data-s="3"><td><span class="cd">.trim()</span></td><td>Cắt khoảng trắng hai đầu</td></tr>
+    <tr data-s="3"><td><span class="cd">.replace(/\D/g, '')</span></td><td>Xóa mọi ký tự không phải chữ số</td></tr>
+    <tr data-s="3"><td><span class="cd">|| ''</span></td><td>Trống thì dùng chuỗi rỗng, bước sau không lỗi</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:760px;width:700px" data-s="4"><b>Test URL</b> chỉ sống khi vừa bấm Execute, nhận một lần gửi. Form mở bằng localhost: chỉ máy bạn mở được.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Lab B: lưu Sheets, chống trùng">
+  <div class="h">Lab B: lưu vào Google Sheets, không ghi trùng</div>
+  <ul class="steps gon" style="left:90px;top:220px;width:1050px">
+    <li data-s="1"><b>1</b>Từ <b>Chuan_Hoa</b> thêm node <b>Google Sheets</b> → Append row in sheet<small>Credential GoogleSheets_LaNho · Document LaNho_KhachHang · Sheet DangKy</small></li>
+    <li data-s="2"><b>2</b>Mapping: <b>Map Each Column Manually</b>, kéo 7 trường vào 7 ô cùng tên</li>
+    <li data-s="3"><b>3</b>Đổi tên <span class="cd">Luu_Sheets</span>, Execute step: Sheet có dòng mới, số 0 đầu còn nguyên</li>
+    <li data-s="4"><b>4</b>Đổi Operation sang <b>Append or Update Row</b>, Column to match on: <span class="cd">email</span></li>
+    <li data-s="5"><b>5</b>Gửi form lần hai, cùng email, đổi số điện thoại<small>Không có dòng mới; dòng cũ đổi số</small></li>
+  </ul>
+  <div class="note do" style="left:1190px;top:230px;width:640px" data-s="3">Lỗi <b>403</b> ở ô Document hoặc Sheet kèm "…API has not been used": project chưa bật API đó. Không phải lỗi của bạn, báo giảng viên.</div>
+  <div class="note" style="left:1190px;top:470px;width:640px" data-s="5">Vẫn thêm dòng mới thay vì sửa: email lần hai khác lần một (chưa làm sạch), hoặc chưa chọn cột so khớp.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Lab C: Telegram và Gmail">
+  <div class="h">Lab C: báo Telegram và gửi email<small>Ô thay đổi theo từng khách là Expression. Ô giống nhau cho mọi khách là Fixed</small></div>
+  <div class="pr" style="left:90px;top:260px;width:840px" data-s="1"><span class="ma">Bao_Telegram · Text</span>Lá Nhỏ: khách mới đăng ký ưu đãi
+Tên: {{ $json.fullName }}
+SĐT: {{ $json.phone }}
+Quan tâm: {{ $json.sanPham }}
+Nhận ưu đãi ngày: {{ DateTime.fromISO(
+  $json.ngayUuDai).toFormat('dd/MM/yyyy') }}</div>
+  <div class="card" style="left:90px;top:640px;width:840px;height:330px" data-s="2">
+    <h3 style="font-size:32px">Bao_Nhom_Telegram</h3>
+    <ul><li>Tạo nhóm, thêm bot, cho bot làm quản trị viên</li><li>Chat ID nhóm là số <b>âm</b> (<span class="cd">-100…</span>)</li><li>Chép node Bao_Telegram, chỉ đổi Chat ID</li></ul>
+  </div>
+  <div class="pr" style="left:990px;top:260px;width:840px;font-size:21px" data-s="3"><span class="ma">Gui_Email · Gmail, Email Type HTML</span>To:      {{ $json.email }}
+Subject: Lá Nhỏ Store đã nhận đăng ký ưu đãi của bạn
+
+&lt;p&gt;Chào &lt;b&gt;{{ $json.fullName }}&lt;/b&gt;,&lt;/p&gt;
+&lt;p&gt;Cảm ơn bạn đã quan tâm {{ $json.sanPham }}.&lt;/p&gt;
+&lt;p&gt;Mã giảm 10%: &lt;b&gt;LANHO10&lt;/b&gt;&lt;/p&gt;</div>
+  <div class="note" style="left:990px;top:640px;width:840px" data-s="4">Lỗi "Forbidden - perhaps check your credentials?" kèm "Gmail API has not been used": project chưa bật Gmail API, credential không sai. <b>Luôn đọc hết thông báo lỗi.</b></div>
+  <div class="note" style="left:990px;top:840px;width:840px" data-s="5">Chỉ gửi thử tới email của chính bạn. Xong: Ctrl + S, tải <span class="cd">02_DangKy.json</span>.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Lab D: Zalo bằng HTTP Request">
+  <div class="h">Lab D: gửi Zalo bằng HTTP Request<small>n8n chưa có node Zalo. Không có node sẵn thì tự viết "lá thư" theo tài liệu API</small></div>
+  <table class="tb vua" style="left:90px;top:280px;width:1740px">
+    <tr><th>Lá thư</th><th>Ô trong node HTTP Request</th><th>Gửi Zalo</th></tr>
+    <tr data-s="1"><td>Địa chỉ</td><td>URL</td><td><span class="cd">https://bot-api.zaloplatforms.com/bot&lt;TOKEN&gt;/sendMessage</span></td></tr>
+    <tr data-s="2"><td>Cách gửi</td><td>Method</td><td>POST</td></tr>
+    <tr data-s="3"><td>Gửi cho ai</td><td>Body: <span class="cd">chat_id</span></td><td>Mã của người đã nhắn bot</td></tr>
+    <tr data-s="3"><td>Gửi gì</td><td>Body: <span class="cd">text</span></td><td>Nội dung như tin Telegram</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:720px;width:1740px" data-s="4">Tạo Zalo Bot trên <b>app điện thoại</b>. Gói miễn phí: 3 bot, 50 người dùng mỗi bot, 3.000 tin/tháng. Bot trong nhóm Zalo còn thử nghiệm (Beta).</div>
+  <div class="note do" style="left:90px;top:860px;width:1740px" data-s="5">Token nằm <b>trong URL</b>: file JSON tải về có token. Xóa token trước khi gửi file cho người khác.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Thực chiến" data-title="Ba lỗi khi đồng bộ dữ liệu">
+  <div class="h">Ba lỗi hay gặp khi đồng bộ dữ liệu</div>
+  <div class="card" style="left:90px;top:230px;width:555px;height:560px;border-color:#ef535088" data-s="1">
+    <h3 class="do">Sai kiểu</h3>
+    <p>Sheets thấy toàn chữ số thì đổi thành số, <b>xóa số 0 đầu</b>. Không có báo lỗi đỏ.</p>
+    <p class="xanh" style="margin-top:16px">Chữa: phone là String; cột định dạng Văn bản thuần túy; ghi xong mở Sheet ra nhìn.</p>
+  </div>
+  <div class="card" style="left:680px;top:230px;width:555px;height:560px;border-color:#ef535088" data-s="2">
+    <h3 class="do">Giá trị rỗng</h3>
+    <p>Đổi nhãn form "Số điện thoại" thành "SĐT": Chuan_Hoa không tìm thấy trường, phone ra rỗng. Bỏ phao <span class="cd">|| ''</span> thì luồng dừng.</p>
+    <p class="xanh" style="margin-top:16px">Chữa: ô quan trọng bật Required; ô không bắt buộc đặt phao; đã map thì không đổi nhãn.</p>
+  </div>
+  <div class="card" style="left:1270px;top:230px;width:560px;height:560px;border-color:#ef535088" data-s="3">
+    <h3 class="do">Thẻ hết hạn</h3>
+    <p>Thẻ Google bị thu hồi hoặc hết hạn (khoảng 7 ngày ở chế độ thử nghiệm): lỗi <span class="cd">invalid_grant</span> hoặc 401.</p>
+    <p class="xanh" style="margin-top:16px">Chữa: mở credential, Sign in with Google lại.</p>
+  </div>
+  <div class="chip" style="left:90px;top:850px" data-s="4">Sai kiểu thì ép kiểu. Rỗng thì đặt phao. Hết hạn thì đăng nhập lại. Luôn đọc hết thông báo lỗi</div>
+</section>
+
+<section class="slide" data-title="Tổng kết và bài về nhà">
+  <div class="h">Tổng kết Buổi 2</div>
+  <div class="card" style="left:90px;top:220px;width:860px;height:640px" data-s="1">
+    <h3 class="cam">Cần nhớ</h3>
+    <ul><li>Dữ liệu từ ngoài vào là <b>dữ liệu bẩn</b> cho đến khi được làm sạch</li><li>Edit Fields: bỏ, đổi tên, ghép, ép kiểu</li><li>Append or Update + <b>cột khóa</b> = không ghi trùng</li><li>OAuth: thẻ có phạm vi và có hạn</li><li>Nhiều nhánh nối song song từ một node đều nhận cùng dữ liệu sạch</li></ul>
+  </div>
+  <div class="card" style="left:990px;top:220px;width:840px;height:640px;border-color:#a07cffaa" data-s="2">
+    <h3 class="tim">Bài về nhà</h3>
+    <ul><li><b>Bắt buộc</b>: làm lại 02_DangKy một mình (form, Chuan_Hoa, Sheets chống trùng, Telegram riêng và nhóm, Gmail)</li><li><b>Khuyến khích</b>: nhận phản hồi Google Form, ghi sang tab khác, gửi thư cảm ơn. Đừng ghi vào chính Sheet đang được theo dõi</li><li><b>Khuyến khích</b>: tạo Zalo Bot, thêm nhánh Gui_Zalo</li><li><b>Bắt buộc</b>: tải 02_DangKy.json gửi giảng viên (xóa token Zalo)</li></ul>
+  </div>
+  <div class="chip" style="left:90px;top:910px" data-s="3">Buổi 3: từ một khách lên 50 đơn hàng, rẽ nhánh, vòng lặp, báo cáo</div>
+</section>
+
+</div>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>
