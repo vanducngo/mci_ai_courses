@@ -16,9 +16,10 @@
     {
       "parameters": {
         "chatId": "DAN_CHAT_ID_CUA_BAN",
-        "text": "=⚠️ Lỗi workflow: {{ $json.workflow.name }}\nNode lỗi: {{ $json.execution.lastNodeExecuted }}\nNội dung: {{ $json.execution.error.message }}\nXem: {{ $json.execution.url }}",
+        "text": "=⚠️ Lỗi workflow: {{ $json.workflow.name }}\nNode lỗi: {{ $json.execution.lastNodeExecuted }}\nNội dung: {{ String($json.execution.error.message).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nXem: {{ $json.execution.url }}",
         "additionalFields": {
-          "appendAttribution": false
+          "appendAttribution": false,
+          "parse_mode": "HTML"
         }
       },
       "id": "b6000000-0000-4000-8000-000000000022",

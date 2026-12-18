@@ -220,14 +220,14 @@ HTTP Request là cánh cửa tới mọi dịch vụ chưa có node riêng. Nó 
 **Animation:**
 - *Chain:* ô "prompt" vào, hỏi Gemini ("hỏi"/"đáp"), ra `{ JSON }`.
 - *Agent:* câu hỏi vào; Agent gọi **Tra đơn** (công cụ) và đọc **Nhớ chat** (trí nhớ), lặp, rồi mới "trả lời".
-- *Phụ kiện:* AI Agent ở giữa, lần lượt sáng bốn ổ: Model, Memory, Tool, Parser.
+- *Phụ kiện:* AI Agent ở giữa, lần lượt sáng ba ổ: Model, Memory, Tool.
 
 **Lời thoại:**
 "Basic LLM Chain là một lượt hỏi đáp theo khuôn: bạn đưa prompt, model trả lời, xong. Muốn kết quả là JSON có cấu trúc thì thêm Output Parser. Ở Buổi 4, Phan_Tich_AI phân loại khiếu nại thành cảm xúc, mức gấp, nhóm vấn đề, tóm tắt.
 
 AI Agent khác ở chỗ nó **tự quyết định** gọi công cụ nào. Nhìn animation: có câu hỏi, Agent gọi công cụ tra đơn, đọc kết quả, xem lại trí nhớ cuộc trò chuyện, có thể gọi nhiều lần, rồi mới trả lời. Tro_Ly_Shop gọi Tra_Don_Hang khi khách hỏi đơn.
 
-Bốn ổ phụ kiện: Chat Model là bộ não, mình dùng Gemini. Memory là trí nhớ hội thoại. Tool là tay chân. Output Parser ép đầu ra đúng khuôn. Một model hay một tool có thể dùng chung cho nhiều Agent."
+Ba ổ phụ kiện của Agent: Chat Model là bộ não, mình dùng Gemini. Memory là trí nhớ hội thoại. Tool là tay chân. Ổ thứ tư, Output Parser, không có sẵn: muốn ép đầu ra đúng khuôn thì bật Require Specific Output Format trong Options, lúc đó ổ mới hiện ra. Một model hay một tool có thể dùng chung cho nhiều Agent."
 
 **Giải thích sâu:**
 - *Chain vs Agent:* Chain là dây chuyền cố định, rẻ, dễ đoán. Agent linh hoạt, nhưng tốn nhiều lượt gọi model, khó đoán hơn, cần mô tả công cụ và rào chắn rõ.
@@ -584,12 +584,13 @@ Cho lớp thấy trọn vòng: **flow tự chạy theo lịch → có node lỗi
 
 ## A.2. File JSON có sẵn
 
-Có hai file, thư mục `N8N_V2/tai_lieu_hoc_vien/buoi_6/`:
+Có ba file (hai file chính cho demo slide 24, file thứ ba là ví dụ lỗi thật ở A.9), thư mục `N8N_V2/tai_lieu_hoc_vien/buoi_6/`:
 
 | File | Chứa | Credential cần gắn |
 |---|---|---|
 | `06_DangBai.json` | `Lich_Chay` (Schedule Trigger, mỗi 2 phút) → `Soan_Bai` (Edit Fields: tạo `maBai`, `noiDung`) → `Dang_Bai` (Telegram, **đã bật Retry On Fail**: 3 lần, chờ 3 giây) → `Co_Y_Gay_Loi` (Stop and Error, **đang tắt**) + ghi chú | Telegram (node `Dang_Bai`) |
 | `99_BaoLoi.json` | `Nghe_Loi` (Error Trigger) → `Bao_Loi_Telegram` (Telegram) + ghi chú | Telegram (node `Bao_Loi_Telegram`) |
+| `06_VD_LoiThat.json` | `Nhan_Yeu_Cau` (Webhook GET `/thu-loi`) → `Goi_API_Doi_Tac` (HTTP Request tới tên miền không tồn tại, Retry 3 lần) | Không cần. Xem **A.9** |
 
 - **Chưa nối sẵn Error Workflow trong JSON** (vì cần ID của workflow trên máy mỗi người): bước 2 ở A.5 làm tay.
 - **Chat ID** trong cả hai node Telegram đang là chữ `DAN_CHAT_ID_CUA_BAN`: phải thay bằng Chat ID thật (A.4).
@@ -678,6 +679,7 @@ Xem: https://<tên-instance>.app.n8n.cloud/workflow/.../executions/...
 | Publish xong chờ lâu vẫn không có execution mới | Lịch chưa chạy (còn dưới 2 phút); chưa Publish thật; lỗi múi giờ không ảnh hưởng với "mỗi 2 phút" | Đợi đủ 2 phút; kiểm nút Publish; xem tab Executions |
 | Có execution đỏ nhưng không có tin báo lỗi | Chưa gắn Error workflow ở Settings; `99_BaoLoi` chưa Publish; Telegram trong `99_BaoLoi` chưa có credential hoặc Chat ID sai | Làm lại Bước 2; Publish `99_BaoLoi`; mở tab Executions của `99_BaoLoi` xem có lần chạy lỗi không |
 | Ô Error workflow không có `99_BaoLoi` | `99_BaoLoi` chưa Save, hoặc chưa có Error Trigger | Save; kiểm node `Nghe_Loi` |
+| Node `Bao_Loi_Telegram` đỏ: "Bad request: can't parse entities: Can't find end of the entity" | Telegram đọc tin theo **Markdown**; tên có dấu gạch dưới (`06_VD_LoiThat`, `Goi_API_Doi_Tac`) bị hiểu là dấu in nghiêng chưa đóng. **Đã gặp thật khi chạy thử 18/12/2026** (Error Trigger vẫn chạy đúng, chỉ bước gửi tin lỗi) | Mở node → **Add Field** → **Parse Mode** → **HTML**, Save, chạy lại. File JSON bản mới đã đặt sẵn HTML và escape nội dung lỗi |
 | Tin báo lỗi hiện `undefined` hoặc trống ở "Node lỗi"/"Nội dung" | Lần chạy thử trực tiếp `99_BaoLoi` (không phải do lỗi thật) nên Error Trigger dùng dữ liệu mẫu | Không sao: kiểm bằng lỗi thật từ `06_DangBai` |
 | Tin Telegram bị chèn "This message was sent automatically with n8n" | Tùy chọn Append n8n attribution | File mẫu đã tắt (`appendAttribution: false`); nếu vẫn thấy, tắt trong Additional Fields |
 | Hết lượt chạy của gói | Quên Unpublish flow mỗi 2 phút | Unpublish ngay; kiểm Usage trong cài đặt tài khoản |
@@ -707,6 +709,33 @@ Xem: https://<tên-instance>.app.n8n.cloud/workflow/.../executions/...
 | Múi giờ mặc định của tài khoản | |
 
 ---
+
+## A.9. Ví dụ lỗi thật, bấm link là lỗi ngay (`06_VD_LoiThat.json`)
+
+**Dùng khi:** muốn lớp thấy `99_BaoLoi` chạy **ngay**, không phải đợi lịch 2 phút; hoặc muốn một lỗi "thật" (không phải do Stop and Error cố ý). Không cần credential, không cần Telegram cho workflow này (Telegram chỉ nằm ở `99_BaoLoi`).
+
+**Workflow gồm hai node:** `Nhan_Yeu_Cau` (Webhook, GET, đường dẫn `thu-loi`) nối `Goi_API_Doi_Tac` (HTTP Request gọi `https://api-doi-tac-khong-ton-tai.invalid/don-hang`, một tên miền **không tồn tại**, nên chắc chắn lỗi). Node HTTP đã bật **Retry On Fail: 3 lần, chờ 2 giây**, nên lớp thấy đủ cả hai lớp: thử lại rồi mới báo lỗi.
+
+**Các bước:**
+1. Nhập `06_VD_LoiThat.json` như A.4 (không cần gắn credential nào). Save.
+2. Mở **Settings** của workflow này → ô **Error workflow** → chọn `99_BaoLoi` → Save. (`99_BaoLoi` phải đã Publish.)
+3. Bấm **Publish**.
+4. Mở node `Nhan_Yeu_Cau`, tab **Production URL**, chép đường link (dạng `https://<tên-instance>.app.n8n.cloud/webhook/thu-loi`). **Không dùng Test URL** (Test URL chạy kiểu thử, không tính là chạy tự động).
+5. Dán link vào thanh địa chỉ trình duyệt, Enter.
+
+**Kết quả cần thấy:**
+- Trình duyệt **quay khoảng 6 giây** (3 lần thử, mỗi lần cách 2 giây), rồi hiện thông báo lỗi dạng JSON (ví dụ có chữ "Workflow could not be started" hoặc mã 500). Đó là lỗi mong đợi.
+- Tab **Executions** của `06_VD_LoiThat`: một lần chạy **đỏ**, node `Goi_API_Doi_Tac` đỏ, nội dung lỗi nói không tìm thấy máy chủ (dạng "ENOTFOUND" hoặc "The service refused the connection").
+- **Telegram nhận tin ngay** từ `99_BaoLoi`: tên workflow `06_VD_LoiThat`, node lỗi `Goi_API_Doi_Tac`, nội dung lỗi, link execution.
+- Mỗi lần F5 trình duyệt là thêm một lỗi và một tin báo.
+
+**Lời thoại gợi ý:** "Mình vừa mở một đường link, flow gọi sang một đối tác không tồn tại, thử lại ba lần rồi thất bại. Các bạn để ý: không ai bấm gì trong n8n, vậy mà điện thoại nhận được tin báo, nói đúng node nào lỗi. Đó là Error Workflow."
+
+**Dọn dẹp:** **Unpublish** `06_VD_LoiThat` khi xong, vì link vẫn còn hiệu lực: ai có link là kích hoạt được (nối lại chủ đề xác thực Webhook ở slide 14).
+
+**Nếu không thấy tin báo:** làm theo bảng A.6 (chưa gắn Error workflow, `99_BaoLoi` chưa Publish, Telegram trong `99_BaoLoi` chưa có credential hoặc Chat ID). Nếu trình duyệt không quay mà báo lỗi 404: workflow chưa Publish hoặc đang dùng Test URL.
+
+⚠ **Chưa kiểm trên Cloud:** thông báo chính xác trình duyệt hiện ra, và thời gian (vài giây) tùy bản n8n. Nội dung lỗi trong tin Telegram cũng nên xem thử một lần.
 
 ## PHỤ LỤC B · HỎI ĐÁP TỔNG HỢP (câu học viên hay hỏi)
 

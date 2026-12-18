@@ -183,7 +183,7 @@
       return { vb: [400, 240], T: 8, ts: 7.2, els };
     },
     phukien: () => {
-      const els = [], sat = [['Model', 70, 50, C.lam, 0.6], ['Memory', 330, 50, C.xanh, 2.2], ['Tool', 70, 190, C.cam, 3.8], ['Parser', 330, 190, C.tim, 5.4]];
+      const els = [], sat = [['Model', 70, 50, C.lam, 0.6], ['Memory', 330, 50, C.xanh, 2.2], ['Tool', 200, 195, C.cam, 3.8]];
       sat.forEach(([n, x, y, c, t0]) => {
         els.push(L(200, 120, x, y, { d: '5 5' }));
       });
@@ -192,7 +192,7 @@
         els.push(N(x, y, n, c, { w: 104, h: 46, fs: 17, gc: c, keys: [[0, , , , , 0], [t0 + 0.5, , , , , 0], [t0 + 0.8, , , , , 1], [t0 + 1.4, , , , , 0]] }));
         els.push(T(c, '•', [[0, 200, 120, 0], [t0, 200, 120, 0], [t0 + 0.1, 200, 120, 1], [t0 + 0.7, x, y, 1], [t0 + 0.8, x, y, 0], [8, x, y, 0]], { w: 26 }));
       });
-      return { vb: [400, 240], T: 7.2, ts: 6.8, els: els.map(e => e) };
+      return { vb: [400, 240], T: 5.8, ts: 5.4, els: els.map(e => e) };
     },
 
     /* ----- phần nâng cao ----- */

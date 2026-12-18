@@ -72,7 +72,7 @@
 ### Slide 10: Nhóm AI
 - ▶ **Basic LLM Chain**: một lượt hỏi đáp, đi qua Gemini rồi ra JSON. Phan_Tich_AI.
 - ▶ **AI Agent**: khác ở chỗ nó **tự quyết gọi công cụ** (Tra đơn hàng) và đọc lại trí nhớ hội thoại (Nhớ chat), có thể nhiều lần rồi mới trả lời. Tro_Ly_Shop gọi Tra_Don_Hang, nhớ qua Nho_Hoi_Thoai.
-- ▶ **Phụ kiện**: bốn ổ cắm. Gemini_Chat và Tra_Don_Hang dùng chung cho hai Agent.
+- ▶ **Phụ kiện**: AI Agent có ba ổ cắm: Chat Model, Memory, Tool (đúng như trên canvas). Gemini_Chat và Tra_Don_Hang dùng chung cho hai Agent. Ổ **Output Parser** không có sẵn: chỉ hiện khi bật "Require Specific Output Format" trong Options của node (Chain cũng vậy).
 - **Chốt:** Chain là dây chuyền cố định, Agent là nhân viên tự xoay xở.
 
 ### Slide 11: Ghép lại

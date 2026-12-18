@@ -2,6 +2,7 @@
 // Sinh ra (ghi vào N8N_V2/tai_lieu_hoc_vien/buoi_6/):
 //   06_DangBai.json  : Schedule Trigger (mỗi 2 phút) → Soan_Bai (Edit Fields) → Dang_Bai (Telegram, bật Retry) → Co_Y_Gay_Loi (Stop and Error, ĐANG TẮT)
 //   99_BaoLoi.json   : Error Trigger → Bao_Loi_Telegram (Telegram)
+//   06_VD_LoiThat.json : Webhook (GET /thu-loi) → Goi_API_Doi_Tac (HTTP Request tới tên miền không tồn tại, bật Retry 3 lần) — LỖI THẬT, không cần credential, mở link là lỗi ngay
 // Chạy (từ AI_Course/): node N8N/DuAn_CuaHang/WorkflowMau/tao_06_BaoLoi.js
 const fs = require("fs");
 const path = require("path");
@@ -43,8 +44,10 @@ const baoLoi = {
     { parameters: {}, id: id(21), name: "Nghe_Loi", type: "n8n-nodes-base.errorTrigger", typeVersion: 1, position: [0, 0] },
     { parameters: {
         chatId: CHAT_ID,
-        text: "=⚠️ Lỗi workflow: {{ $json.workflow.name }}\nNode lỗi: {{ $json.execution.lastNodeExecuted }}\nNội dung: {{ $json.execution.error.message }}\nXem: {{ $json.execution.url }}",
-        additionalFields: { appendAttribution: false } },
+        // Parse Mode = HTML: tên workflow/node có dấu gạch dưới (06_VD_LoiThat) sẽ làm Telegram báo "can't parse entities" nếu để Markdown mặc định.
+        // Nội dung lỗi được escape &, <, > để không vỡ HTML.
+        text: "=⚠️ Lỗi workflow: {{ $json.workflow.name }}\nNode lỗi: {{ $json.execution.lastNodeExecuted }}\nNội dung: {{ String($json.execution.error.message).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nXem: {{ $json.execution.url }}",
+        additionalFields: { appendAttribution: false, parse_mode: "HTML" } },
       id: id(22), name: "Bao_Loi_Telegram", type: "n8n-nodes-base.telegram", typeVersion: 1.2, position: [240, 0] },
     { parameters: { content: "## 99_BaoLoi · NGƯỜI CANH LỖI\n**Error Trigger → Telegram.**\n1. Gắn credential Telegram, điền Chat ID\n2. **Publish** workflow này\n3. Ở workflow cần canh: Settings → Error workflow → chọn `99_BaoLoi`\n\nChỉ chạy khi workflow kia **tự chạy** (lịch, webhook) và lỗi. Bấm chạy tay thì không.", height: 320, width: 560, color: 4 },
       id: id(29), name: "Ghi_Chu", type: "n8n-nodes-base.stickyNote", typeVersion: 1, position: [-80, -380] },
@@ -53,6 +56,25 @@ const baoLoi = {
   active: false, settings: { executionOrder: "v1" }, pinData: {},
 };
 
+
+// ---------- 06_VD_LoiThat: lỗi thật, kích hoạt bằng một đường link ----------
+const loiThat = {
+  id: "b6VDLoiThat", name: "06_VD_LoiThat",
+  nodes: [
+    { parameters: { httpMethod: "GET", path: "thu-loi", responseMode: "lastNode", options: {} },
+      id: id(31), name: "Nhan_Yeu_Cau", type: "n8n-nodes-base.webhook", typeVersion: 2, position: [0, 0],
+      webhookId: "b6000000-0000-4000-8000-00000000bbbb" },
+    { parameters: { method: "GET", url: "https://api-doi-tac-khong-ton-tai.invalid/don-hang", options: {} },
+      id: id(32), name: "Goi_API_Doi_Tac", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [240, 0],
+      retryOnFail: true, maxTries: 3, waitBetweenTries: 2000 },
+    { parameters: { content: "## 06_VD_LoiThat · LỖI THẬT\n**Webhook → gọi một API không tồn tại.** Không cần credential.\n1. Settings → Error workflow = `99_BaoLoi`, Save\n2. **Publish** workflow này\n3. Mở node `Nhan_Yeu_Cau`, chép **Production URL**, dán vào trình duyệt\n4. Trình duyệt báo lỗi sau ~6 giây (đã thử lại 3 lần), Telegram nhận tin từ `99_BaoLoi`\n5. Xong: **Unpublish**", height: 330, width: 700, color: 4 },
+      id: id(39), name: "Ghi_Chu", type: "n8n-nodes-base.stickyNote", typeVersion: 1, position: [-80, -400] },
+  ],
+  connections: { Nhan_Yeu_Cau: noi("Goi_API_Doi_Tac") },
+  active: false, settings: { executionOrder: "v1" }, pinData: {},
+};
+
+fs.writeFileSync(path.join(DIR, "06_VD_LoiThat.json"), JSON.stringify(loiThat, null, 2), "utf8");
 fs.writeFileSync(path.join(DIR, "06_DangBai.json"), JSON.stringify(dangBai, null, 2), "utf8");
 fs.writeFileSync(path.join(DIR, "99_BaoLoi.json"), JSON.stringify(baoLoi, null, 2), "utf8");
-console.log("Đã ghi 06_DangBai.json và 99_BaoLoi.json vào", DIR);
+console.log("Đã ghi 06_DangBai.json, 99_BaoLoi.json, 06_VD_LoiThat.json vào", DIR);
