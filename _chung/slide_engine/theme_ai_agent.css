@@ -1,0 +1,9 @@
+/* Theme khóa AI Agent (Dify): màu nhấn xanh lam. Nạp SAU engine.css và SAU nen_sang.css (để đè màu vàng của nền sáng). */
+:root{--nhan:#6f9bff;--tren-nhan:#0b1530;--glow1:#6f9bff1c;--glow2:#a07cff1a}
+html.sang{--nhan:#1f4fd1;--tren-nhan:#fff;--glow1:#3b6cf026;--glow2:#8b5cf61c}
+html.sang .card li:before,html.sang .num{background:#2f62e6}
+html.sang .num{color:#fff}
+html.sang .steps li.on{border-left-color:#2f62e6}
+html.sang .steps li.on>b:first-child{background:#2f62e6;color:#fff}
+html.sang .chip,html.sang .stamp{border-color:#2f62e6;color:#173a9c;background:#2f62e61a}
+html.sang #prog{background:#2f62e6}

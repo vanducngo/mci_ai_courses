@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>AI Agent · Buổi 1 · Nhân sự ảo đầu tiên của bạn</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_ai_agent.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.t{position:absolute;line-height:1.45}
+.card .nd{font-size:26px;line-height:1.45;color:var(--mo)}
+.card .nd b{color:var(--chu)}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:var(--nhan);color:var(--tren-nhan);font-weight:800;font-size:26px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.bb{position:absolute;border-radius:22px;padding:22px 28px;font-size:27px;line-height:1.45;border:3px solid var(--mo);background:var(--the)}
+.bb .ai{font-size:20px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.tag{display:inline-block;border-radius:30px;padding:6px 18px;font-size:23px;font-weight:700;margin:6px 8px 0 0;border:2px solid}
+.tag.do{border-color:var(--do);color:var(--do)}.tag.xanh{border-color:var(--xanh);color:var(--xanh)}
+pre.code.vb{font-size:24px;line-height:1.5;padding:22px 30px;white-space:pre-wrap}
+pre.code.vb .k{color:#7fb2ff;font-weight:700}
+pre.code.vb .v{color:#ffd479}
+.tb.nho td,.tb.nho th{padding:12px 20px}
+.ok{color:var(--xanh);font-weight:800}.ko{color:var(--do);font-weight:800}
+.mini{position:absolute;border-radius:16px;border:3px solid;background:var(--the);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.mui{position:absolute;font-size:40px;color:var(--mo);font-weight:800}
+html.sang .card .nd{color:#3c4560}
+html.sang pre.code.vb .k{color:#7fb2ff}
+</style>
+<body data-label="AI Agent · Buổi 1 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<!-- ================= MỞ ĐẦU ================= -->
+<section class="slide glow" data-title="Bìa: Buổi 1">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">AI Agent · Buổi 1</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:980px">Nhân sự ảo đầu tiên của bạn</div>
+  <div class="abs mo" style="left:90px;top:540px;width:930px;font-size:32px;line-height:1.45">Hiểu Agent đủ để giao việc đúng, rồi dựng ngay một trợ lý chạy được, có link gửi cho người khác dùng.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="mini" style="left:1180px;top:250px;width:300px;height:110px;border-color:var(--lam)">Tin nhắn khách</div>
+  <div class="mui" style="left:1310px;top:370px">↓</div>
+  <div class="mini" style="left:1180px;top:430px;width:300px;height:110px;border-color:var(--vang)">Phân loại</div>
+  <div class="mui" style="left:1500px;top:445px">→</div>
+  <div class="mini" style="left:1560px;top:330px;width:280px;height:100px;border-color:var(--xanh)">Tư vấn, chốt đơn</div>
+  <div class="mini" style="left:1560px;top:470px;width:280px;height:100px;border-color:var(--do)">Báo quản lý</div>
+  <div class="mini" style="left:1560px;top:610px;width:280px;height:100px;border-color:var(--mo)">Trả lời lịch sự</div>
+  <div class="abs mo" style="left:1180px;top:760px;width:660px;font-size:24px;line-height:1.4">Sản phẩm cuối buổi: trợ lý tin nhắn của cửa hàng Hạt Mầm, dựng trên Dify.</div>
+</section>
+
+<section class="slide" data-title="Cuối buổi bạn mang về">
+<div class="h">Cuối buổi, bạn mang về<small>Không phải lý thuyết suông: ba thứ dùng được ngay</small></div>
+  <div class="card" style="left:90px;top:300px;width:540px;height:380px" data-s="0" data-a="up">
+    <div class="lbl nhan">01 · Một link</div><h3 style="margin-top:14px">Trợ lý chạy thật</h3>
+    <div class="nd">Quy trình đọc tin nhắn khách, phân loại, soạn trả lời hoặc báo quản lý. <b>Gửi link cho đồng nghiệp dùng thử.</b></div>
+  </div>
+  <div class="card" style="left:690px;top:300px;width:540px;height:380px" data-s="0" data-d="150" data-a="up">
+    <div class="lbl nhan">02 · Một khung</div><h3 style="margin-top:14px">Persona 7 mục</h3>
+    <div class="nd">Bản mô tả công việc cho AI. <b>Đổi nội dung là dùng cho việc của bạn</b>: CSKH, HR, kế toán, marketing.</div>
+  </div>
+  <div class="card" style="left:1290px;top:300px;width:540px;height:380px" data-s="0" data-d="300" data-a="up">
+    <div class="lbl nhan">03 · Một cách nghĩ</div><h3 style="margin-top:14px">Giao việc gì, giao thế nào</h3>
+    <div class="nd">Việc nào đáng giao cho AI, chọn Chatbot, Quy trình hay Agent, <b>chỗ nào bắt buộc có người duyệt</b>.</div>
+  </div>
+  <div class="note" style="left:90px;top:740px;width:1740px" data-s="1">Lớp trước góp ý: <b>“muốn làm Agent phục vụ công việc, không chỉ là con chatbot”</b>. Vì vậy hôm nay dựng <b>Quy trình</b> ngay từ buổi đầu.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì</div>
+  <div class="num" style="left:90px;top:236px" data-s="0">1</div>
+  <div class="abs" style="left:180px;top:230px" data-s="0" data-a="left"><div style="font-size:36px;font-weight:800">AI Agent là gì</div><div class="mo" style="font-size:24px">một tin nhắn, bốn cách xử lý · vòng lặp làm việc</div></div>
+  <div class="num" style="left:90px;top:356px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:350px" data-s="0" data-d="100" data-a="left"><div style="font-size:36px;font-weight:800">LLM: hiểu đủ để không bị lừa</div><div class="mo" style="font-size:24px">đoán chữ · bàn làm việc · vì sao nó bịa</div></div>
+  <div class="num" style="left:90px;top:476px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:470px" data-s="0" data-d="200" data-a="left"><div style="font-size:36px;font-weight:800">Giao việc gì, giao kiểu nào</div><div class="mo" style="font-size:24px">Chatbot, Quy trình hay Agent</div></div>
+  <div class="num" style="left:90px;top:596px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:590px" data-s="0" data-d="300" data-a="left"><div style="font-size:36px;font-weight:800">Dify: chọn, thiết lập, sống chung</div><div class="mo" style="font-size:24px">vì sao Dify · khóa Gemini · mẹo khi giao diện trục trặc</div></div>
+  <div class="num" style="left:90px;top:716px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:710px" data-s="0" data-d="400" data-a="left"><div style="font-size:36px;font-weight:800">Persona: bản mô tả công việc</div><div class="mo" style="font-size:24px">khung 7 mục, viết một lần dùng nhiều lần</div></div>
+  <div class="num" style="left:90px;top:836px" data-s="0" data-d="500">6</div>
+  <div class="abs" style="left:180px;top:830px" data-s="0" data-d="500" data-a="left"><div style="font-size:36px;font-weight:800">Lab: trợ lý tin nhắn Hạt Mầm</div><div class="mo" style="font-size:24px">v1: một ô AI · v2: phân loại, báo quản lý · xuất bản link</div></div>
+  <div class="note" style="left:1250px;top:420px;width:580px" data-s="1">Một nửa thời gian buổi học là <b>thực hành trên Dify</b>. Mở sẵn <span class="mono">cloud.dify.ai</span> và <span class="mono">aistudio.google.com</span>.</div>
+</section>
+
+<section class="slide" data-title="Lộ trình 5 buổi">
+<div class="h">Lộ trình 5 buổi<small>Mỗi buổi thêm cho Agent một năng lực, và một sản phẩm chạy được</small></div>
+  <table class="tb" style="left:90px;top:270px;width:1740px;font-size:28px">
+    <tr><th>Buổi</th><th>Agent học thêm</th><th>Bạn làm ra</th></tr>
+    <tr data-s="1" style="background:color-mix(in srgb,var(--nhan) 10%,transparent)"><td><b class="nhan">1 · Hôm nay</b></td><td>Persona + quy trình đầu tiên</td><td>Trợ lý tin nhắn có link</td></tr>
+    <tr data-s="2"><td>2</td><td>Kho tri thức (RAG): đọc tài liệu công ty</td><td>Trả lời đúng theo tài liệu, không bịa</td></tr>
+    <tr data-s="3"><td>3</td><td>Quy trình nhiều bước: rẽ nhánh, tự kiểm tra, bộ nhớ</td><td>Báo cáo tự kiểm số trước khi gửi</td></tr>
+    <tr data-s="4"><td>4</td><td>Công cụ và API, giữ an toàn</td><td>Tra đơn, gửi email, có người duyệt</td></tr>
+    <tr data-s="5"><td>5</td><td>Agent tự chọn công cụ, đo chất lượng</td><td>Agent cho việc thật của chính bạn</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: việc của bạn">
+<div class="h">Việc nào bạn làm đi làm lại mỗi tuần?<small>Gõ vào chat Zoom: tên việc + mất bao nhiêu giờ mỗi tuần</small></div>
+  <div class="chip" style="left:90px;top:330px" data-s="0" data-a="pop">Trả lời tin nhắn khách</div>
+  <div class="chip" style="left:520px;top:330px" data-s="0" data-d="100" data-a="pop">Báo cáo doanh thu tuần</div>
+  <div class="chip" style="left:980px;top:330px" data-s="0" data-d="200" data-a="pop">Soạn email báo giá</div>
+  <div class="chip" style="left:90px;top:440px" data-s="0" data-d="300" data-a="pop">Lọc CV ứng viên</div>
+  <div class="chip" style="left:420px;top:440px" data-s="0" data-d="400" data-a="pop">Viết bài fanpage</div>
+  <div class="chip" style="left:760px;top:440px" data-s="0" data-d="500" data-a="pop">Tóm tắt biên bản họp</div>
+  <div class="chip" style="left:1160px;top:440px" data-s="0" data-d="600" data-a="pop">Trả lời câu hỏi nội quy</div>
+  <div class="card" style="left:90px;top:600px;width:1100px;height:300px" data-s="1">
+    <div class="lbl">Ví dụ câu trả lời trong chat</div>
+    <div style="font-size:34px;font-weight:700;margin-top:18px;line-height:1.4">“Trả lời inbox fanpage, khoảng <span class="nhan">10 giờ/tuần</span>.”<br>“Làm báo cáo kho sáng thứ Hai, <span class="nhan">3 giờ</span>.”</div>
+  </div>
+  <div class="note" style="left:1250px;top:620px;width:580px" data-s="2">Giữ việc này. Cuối buổi bạn viết <b>persona</b> và dựng <b>quy trình</b> cho chính nó (bài về nhà).</div>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: AI Agent là gì">
+  <div class="so">01</div>
+  <div class="ten">AI Agent là gì</div>
+  <div class="phu">Chatbot nói hay. Agent làm được việc.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · AI Agent là gì" data-title="Một tin nhắn, bốn cách xử lý">
+<div class="h">Một tin nhắn, bốn cách xử lý<small>Bấm để xem từng thế hệ xử lý cùng một tin nhắn</small></div>
+  <div class="hh" data-hh="thehe" style="left:90px;top:250px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="note" style="left:1210px;top:96px;width:620px" data-s="5">Chatbot <b>nói hay</b>. Agent <b>làm được việc</b>, và biết chỗ nào phải hỏi người.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · AI Agent là gì" data-title="Định nghĩa: 4 đặc điểm">
+<div class="h">AI Agent là gì<small>Được giao <b class="nhan">mục tiêu</b>, tự chọn bước đi, dùng <b class="nhan">công cụ</b> được cấp, lặp lại đến khi xong</small></div>
+  <div class="card" style="left:90px;top:300px;width:850px;height:300px" data-s="1" data-a="up">
+    <div class="lbl nhan">Tự chủ một phần</div><h3 style="margin-top:10px">Tự quyết trong phạm vi được giao</h3>
+    <div class="nd">Tự tra đơn, tự đọc chính sách. Nhưng <b>tạo đơn hỏa tốc thì chờ quản lý duyệt</b>. Chữ quan trọng là “một phần”.</div>
+  </div>
+  <div class="card" style="left:980px;top:300px;width:850px;height:300px" data-s="2" data-a="up">
+    <div class="lbl nhan">Làm chuỗi việc</div><h3 style="margin-top:10px">Nhiều bước, không chỉ một câu trả lời</h3>
+    <div class="nd">Đọc 100 CV → chấm theo tiêu chí → xếp hạng → soạn email mời. <b>HR duyệt cuối.</b></div>
+  </div>
+  <div class="card" style="left:90px;top:640px;width:850px;height:300px" data-s="3" data-a="up">
+    <div class="lbl nhan">Dùng công cụ</div><h3 style="margin-top:10px">Chạm được vào dữ liệu thật</h3>
+    <div class="nd">Tra đơn qua API, đọc file, gửi email, ghi Google Sheets. <b>Không có công cụ thì chỉ là nói.</b></div>
+  </div>
+  <div class="card" style="left:980px;top:640px;width:850px;height:300px" data-s="4" data-a="up">
+    <div class="lbl nhan">Có vai trò</div><h3 style="margin-top:10px">Có chức danh, có phạm vi việc</h3>
+    <div class="nd">Trợ lý CSKH của Hạt Mầm <b>không trả lời</b> câu hỏi về lương thưởng nhân viên.</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 1 · AI Agent là gì" data-title="Vòng lặp Nhận thức → Suy luận → Hành động">
+<div class="h">Agent làm việc theo vòng lặp<small>Bấm từng nấc: xem Agent xử lý đơn A123 qua 3 vòng</small></div>
+  <div class="hh" data-hh="vonglap" style="left:90px;top:240px;width:1740px;height:780px"></div>
+  <i data-s="10"></i>
+</section>
+
+<section class="slide" data-part="Phần 1 · AI Agent là gì" data-title="Đọc và Ghi · thang trao quyền">
+<div class="h">Hai loại hành động, bốn nấc trao quyền<small>Hành động <b class="xanh">Đọc</b> sai thì mất thời gian. Hành động <b class="do">Ghi</b> sai thì có hậu quả thật</small></div>
+  <ol class="steps" style="left:90px;top:290px;width:1100px">
+    <li data-s="1"><b>1</b>Chỉ đọc<small>Tra đơn, đọc tài liệu, tìm thông tin</small></li>
+    <li data-s="2"><b>2</b>Ghi nháp<small>Soạn email, soạn câu trả lời: người đọc rồi tự gửi</small></li>
+    <li data-s="3"><b>3</b>Ghi có người duyệt<small>Tạo phiếu hỏa tốc, quản lý bấm duyệt mới chạy</small></li>
+    <li data-s="4"><b>4</b>Ghi tự động<small>Chỉ cho việc rủi ro thấp: gắn nhãn tin nhắn, lưu log</small></li>
+  </ol>
+  <div class="card" style="left:1260px;top:290px;width:570px;height:420px" data-s="5" data-a="right">
+    <div class="lbl nhan">Nguyên tắc</div>
+    <div style="font-size:34px;font-weight:800;line-height:1.35;margin-top:16px">Bắt đầu ở nấc thấp. Leo dần khi đã đo được Agent đúng.</div>
+    <div class="nd" style="margin-top:18px">Lab hôm nay ở nấc <b>2</b>: trợ lý soạn trả lời, khiếu nại thì <b>báo quản lý</b>, không tự hứa.</div>
+  </div>
+  <div class="note do" style="left:1260px;top:760px;width:570px" data-s="6">Agent trả lời 100 khách một lúc. Khi sai, nó <b>sai rất tự tin</b>, với cả 100 người.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · AI Agent là gì" data-title="5 thành phần của Agent">
+<div class="h">Năm thành phần, và sai thì sửa ở đâu</div>
+  <table class="tb nho" style="left:90px;top:230px;width:1740px;font-size:27px">
+    <tr><th>Thành phần</th><th>Trả lời câu hỏi</th><th>Trên Dify</th><th>Sai thì thấy</th><th>Buổi</th></tr>
+    <tr data-s="1"><td><b class="nhan">Persona</b></td><td>Là ai, nói sao, được làm gì</td><td>SYSTEM của ô LLM</td><td>Sai giọng, hứa bừa</td><td>1</td></tr>
+    <tr data-s="2"><td><b class="nhan">Tri thức</b></td><td>Biết gì về công ty</td><td>Kiến thức</td><td>Né, hoặc bịa thông tin</td><td>2</td></tr>
+    <tr data-s="3"><td><b class="nhan">Quy trình</b></td><td>Làm theo những bước nào</td><td>Canvas và các ô</td><td>Bỏ bước, không hỏi lại</td><td>1, 3</td></tr>
+    <tr data-s="4"><td><b class="nhan">Bộ nhớ</b></td><td>Nhớ gì đã nói</td><td>Bộ nhớ, biến hội thoại</td><td>Quên câu trước</td><td>3</td></tr>
+    <tr data-s="5"><td><b class="nhan">Công cụ</b></td><td>Tác động được vào đâu</td><td>Ô Mã, HTTP, công cụ</td><td>Không có số liệu thật, tính sai</td><td>4</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="6">Agent trả lời sai? Đừng sửa lung tung: nhìn <b>triệu chứng</b> trong cột 4 để biết sửa thành phần nào.</div>
+</section>
+
+<!-- ================= PHẦN 2 ================= -->
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: LLM">
+  <div class="so">02</div>
+  <div class="ten">LLM: hiểu đủ để không bị lừa</div>
+  <div class="phu">Bộ não của Agent rất giỏi, nhưng không phải theo cách bạn nghĩ.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · LLM" data-title="LLM đoán chữ tiếp theo">
+<div class="h">LLM làm đúng một việc: đoán chữ tiếp theo<small>Bấm để xem 3 câu: giờ mở cửa, phép cộng, chính sách đổi trả</small></div>
+  <div class="hh" data-hh="doanchu" style="left:90px;top:260px;width:1740px;height:760px"></div>
+  <i data-s="7"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · LLM" data-title="Bàn làm việc của LLM">
+<div class="h">Mọi thứ LLM biết đều nằm trên một cái bàn<small>Cửa sổ ngữ cảnh: thứ duy nhất nó nhìn thấy khi trả lời</small></div>
+  <div class="hh" data-hh="banlam" style="left:90px;top:250px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+</section>
+
+<section class="slide" data-part="Phần 2 · LLM" data-title="4 điều nhớ về LLM">
+<div class="h">Bốn điều nhớ khi làm việc với LLM</div>
+  <div class="card" style="left:90px;top:250px;width:850px;height:330px" data-s="1" data-a="up">
+    <div class="lbl nhan">01</div><h3 style="margin-top:8px">Không phải máy tính bỏ túi</h3>
+    <div class="nd">Nó đoán chữ, không cộng thật. Số tiền, số lượng quan trọng: <b>để ô Mã tính</b>.</div>
+  </div>
+  <div class="card" style="left:980px;top:250px;width:850px;height:330px" data-s="2" data-a="up">
+    <div class="lbl nhan">02</div><h3 style="margin-top:8px">Mỗi lần chạy có thể khác</h3>
+    <div class="nd">Chạy đúng 1 lần chưa nói lên gì. <b>Thử trên nhiều câu, cả câu “phá”</b>, rồi mới tin.</div>
+  </div>
+  <div class="card" style="left:90px;top:620px;width:850px;height:330px" data-s="3" data-a="up">
+    <div class="lbl nhan">03</div><h3 style="margin-top:8px">Không trên bàn = không tồn tại</h3>
+    <div class="nd">Thiếu thông tin, nó <b>vẫn điền cho đủ câu</b>. Đưa tài liệu lên bàn, và dặn “không biết thì nói không biết”.</div>
+  </div>
+  <div class="card" style="left:980px;top:620px;width:850px;height:330px" data-s="4" data-a="up">
+    <div class="lbl nhan">04</div><h3 style="margin-top:8px">Mỗi chữ đều tính tiền</h3>
+    <div class="nd">Persona, lịch sử, tài liệu được đọc lại <b>ở mọi lượt</b>. Viết gọn là tiết kiệm. Tiếng Việt tốn token hơn tiếng Anh.</div>
+  </div>
+</section>
+
+<!-- ================= PHẦN 3 ================= -->
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Giao việc gì, giao kiểu nào">
+  <div class="so">03</div>
+  <div class="ten">Giao việc gì, giao kiểu nào</div>
+  <div class="phu">Đừng hỏi “AI làm được gì?”. Hãy hỏi “mình giao việc gì cho nó, và giao thế nào?”.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Giao việc" data-title="Việc nào đáng giao">
+<div class="h">Việc nào đáng giao cho AI<small>Đủ 3 dấu: <b class="nhan">lặp lại</b> · <b class="nhan">có quy tắc</b> · <b class="nhan">tốn giờ của người giỏi</b></small></div>
+  <table class="tb nho" style="left:90px;top:290px;width:1740px;font-size:27px">
+    <tr><th>Việc</th><th>Lặp lại</th><th>Có quy tắc</th><th>Tốn giờ</th><th>Giao?</th></tr>
+    <tr data-s="1"><td>Trả lời tin nhắn hỏi giá trên fanpage</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td><b class="xanh">Giao</b></td></tr>
+    <tr data-s="2"><td>Lọc 200 CV theo tiêu chí tuyển dụng</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td><b class="xanh">Giao</b>, HR duyệt danh sách cuối</td></tr>
+    <tr data-s="3"><td>Báo cáo doanh thu sáng thứ Hai</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td><b class="xanh">Giao</b>, số liệu để máy tính</td></tr>
+    <tr data-s="4"><td>Đàm phán hợp đồng với đối tác lớn</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td><b class="do">Không</b>, chỉ nhờ soạn nháp</td></tr>
+    <tr data-s="5"><td>Quyết định cho nhân viên nghỉ việc</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td><b class="do">Không</b></td></tr>
+  </table>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="6"><b>1 Agent = 1 việc + 1 nhóm người dùng.</b> Muốn làm nhiều việc: chọn một việc, làm chạy tốt, rồi mới thêm.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Giao việc" data-title="Chatbot, Quy trình hay Agent">
+<div class="h">Chatbot, Quy trình hay Agent?<small>Hai câu hỏi. Bấm để thả 4 việc qua cây quyết định</small></div>
+  <div class="hh" data-hh="chonloai" style="left:90px;top:250px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="note do" style="left:90px;top:520px;width:430px" data-s="5">Đừng dùng Agent chỉ vì nghe hiện đại. Việc nào <b>đặt sẵn từng bước được</b> thì đặt sẵn: ổn định, rẻ, dễ kiểm.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Giao việc" data-title="Mục tiêu có điều kiện hoàn thành">
+<div class="h">Giao mục tiêu phải có điều kiện hoàn thành<small>Agent không biết thế nào là “hay”. Nó chỉ biết thế nào là “đủ”</small></div>
+  <div class="bb" style="left:90px;top:300px;width:820px;border-color:var(--do)" data-s="1" data-a="left"><div class="ai do">Mơ hồ</div>“Trả lời khách cho thật hay.”</div>
+  <div class="bb" style="left:1010px;top:300px;width:820px;border-color:var(--xanh)" data-s="2" data-a="right"><div class="ai xanh">Đo được</div>“Đúng giá trong bảng, tối đa 3 câu, kết thúc bằng một câu hỏi để chốt đơn.”</div>
+  <div class="bb" style="left:90px;top:560px;width:820px;border-color:var(--do)" data-s="3" data-a="left"><div class="ai do">Mơ hồ</div>“Làm báo cáo doanh thu tuần.”</div>
+  <div class="bb" style="left:1010px;top:560px;width:820px;border-color:var(--xanh)" data-s="4" data-a="right"><div class="ai xanh">Đo được</div>“Đủ 5 mục, so với tuần trước, số liệu lấy từ file, không tự ước lượng.”</div>
+  <div class="note" style="left:90px;top:860px;width:1740px" data-s="5">Câu “đo được” chính là thứ bạn sẽ <b>dùng để chấm</b> Agent khi chạy thử.</div>
+</section>
+
+<!-- ================= PHẦN 4 ================= -->
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Dify">
+  <div class="so">04</div>
+  <div class="ten">Dify: chọn, thiết lập, sống chung</div>
+  <div class="phu">Công cụ nào cũng có điểm yếu. Biết trước thì đỡ mất thời gian.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Dify" data-title="So sánh nền tảng">
+<div class="h">Ba nền tảng hay gặp<small>Mỗi cái mạnh một kiểu, không có cái tốt nhất cho mọi việc</small></div>
+  <table class="tb nho" style="left:90px;top:270px;width:1740px;font-size:26px">
+    <tr><th></th><th>Custom GPT</th><th>n8n</th><th>Dify</th></tr>
+    <tr data-s="1"><td>Hợp nhất cho</td><td>Trợ lý dùng trong ChatGPT</td><td>Tự động hóa giữa các phần mềm</td><td><b>Ứng dụng AI cho người khác dùng</b></td></tr>
+    <tr data-s="2"><td>Kho tri thức (RAG)</td><td>Có, đơn giản</td><td>Tự lắp từ nhiều node</td><td><b>Có sẵn, chỉnh được sâu</b></td></tr>
+    <tr data-s="3"><td>Quy trình nhiều bước</td><td>Không</td><td><b>Rất mạnh</b></td><td>Mạnh, thiên về AI</td></tr>
+    <tr data-s="4"><td>Kết nối phần mềm khác</td><td>Ít</td><td><b>Rất nhiều</b></td><td>Qua plugin, HTTP</td></tr>
+    <tr data-s="5"><td>Đưa cho người khác dùng</td><td>Trong ChatGPT</td><td>Webhook, form, chat</td><td><b>Link web, nhúng web, API</b></td></tr>
+    <tr data-s="6"><td>Tự cài trong công ty</td><td class="ko">Không</td><td class="ok">Có</td><td class="ok">Có</td></tr>
+  </table>
+  <div class="abs mo" style="left:90px;top:930px;font-size:22px">Theo thời điểm 12/2026. Các nền tảng cập nhật rất nhanh.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Dify" data-title="Vì sao Dify: nói thẳng">
+<div class="h">Vì sao khóa này chọn Dify, nói thẳng</div>
+  <div class="card" style="left:90px;top:240px;width:850px;height:540px;border-color:var(--xanh)" data-s="1" data-a="left">
+    <div class="lbl xanh">Điểm mạnh</div>
+    <ul style="margin-top:14px"><li>Kho tri thức, LLM, Agent, quy trình <b>có sẵn ở một chỗ</b></li><li>Một nút <b>Xuất bản</b> là có link web, nhúng web, API</li><li>Mã nguồn mở: doanh nghiệp <b>tự cài, tự giữ dữ liệu</b></li><li>Quy trình lưu được thành file (DSL): chép, chia sẻ, nhờ AI viết hộ</li></ul>
+  </div>
+  <div class="card" style="left:980px;top:240px;width:850px;height:540px;border-color:var(--do)" data-s="2" data-a="right">
+    <div class="lbl do">Điểm yếu</div>
+    <ul style="margin-top:14px"><li>Giao diện còn lỗi: <b>ô nhập đôi khi không nhận chữ</b>, chữ nhảy sang ô khác</li><li>Cập nhật gần như hằng tuần: nút, tên menu hay đổi chỗ</li><li>Nối với nhiều phần mềm thì <b>n8n mạnh hơn</b></li><li>Chưa có trợ lý AI tự dựng cả quy trình từ một câu mô tả (đang làm)</li></ul>
+  </div>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="3">Thứ bạn mang về là <b>cách thiết kế Agent</b>: persona, tri thức, quy trình, công cụ, người duyệt. Đổi sang công cụ khác, cách nghĩ vẫn dùng được.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Dify" data-title="Cloud hay tự cài">
+<div class="h">Dùng trên cloud hay tự cài?<small>Dify <b>không có app cài vào máy</b> như phần mềm thường. Tự cài nghĩa là chạy bằng Docker</small></div>
+  <table class="tb nho" style="left:90px;top:300px;width:1740px;font-size:27px">
+    <tr><th></th><th>cloud.dify.ai</th><th>Tự cài (Docker)</th></tr>
+    <tr data-s="1"><td>Cài đặt</td><td>Không cần, mở trình duyệt</td><td>Docker Desktop + khoảng 11 container</td></tr>
+    <tr data-s="2"><td>Máy cần</td><td>Máy nào cũng được</td><td>Cấp cho Docker từ 8 GB RAM</td></tr>
+    <tr data-s="3"><td>Cập nhật</td><td>Tự động, giao diện có thể đổi bất ngờ</td><td>Tự chọn lúc nâng cấp</td></tr>
+    <tr data-s="4"><td>Dữ liệu</td><td>Nằm trên máy chủ của Dify</td><td>Nằm trong công ty</td></tr>
+    <tr data-s="5"><td>Hợp với</td><td><b>Học, thử ý tưởng</b></td><td>Doanh nghiệp dùng thật, dữ liệu nhạy cảm</td></tr>
+  </table>
+  <div class="note" style="left:90px;top:870px;width:1740px" data-s="6">Lớp mình dùng <b>cloud.dify.ai</b> (gói miễn phí) + <b>khóa Gemini của riêng bạn</b>. Chỉ dùng dữ liệu giả.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Dify" data-title="Thiết lập một lần">
+<div class="h">Thiết lập một lần, dùng cả khóa</div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps gon" style="left:90px;top:230px;width:1150px">
+    <li data-s="0"><b>1</b>Đăng ký <span class="mono">cloud.dify.ai</span><small>Đăng nhập bằng tài khoản Google là nhanh nhất</small></li>
+    <li data-s="1"><b>2</b>Lấy khóa Gemini<small><span class="mono">aistudio.google.com</span> → Get API key → tạo khóa → lưu vào Notepad, không gửi cho ai</small></li>
+    <li data-s="2"><b>3</b>Dán khóa vào Dify<small>Cài đặt → Nhà cung cấp mô hình → cài plugin Gemini → Setup → dán khóa</small></li>
+    <li data-s="3"><b>4</b>Ưu tiên dùng khóa riêng<small>Trên thẻ Gemini: Usage Priority = API Key. <b>Bước hay quên nhất</b></small></li>
+    <li data-s="4"><b>5</b>Chọn mô hình mặc định<small>Default Models → Gemini Flash-Lite (qua khóa của bạn)</small></li>
+    <li data-s="5"><b>6</b>Kiểm tra<small>Ghi số credit → chạy thử một lần → xem lại. Không giảm là đúng</small></li>
+  </ol>
+  <div class="card" style="left:1300px;top:240px;width:530px;height:520px" data-s="3" data-a="right">
+    <div class="lbl nhan">Vì sao phải làm bước 4</div>
+    <div class="nd" style="margin-top:14px">Gói miễn phí của Dify chỉ có <b>200 credit</b>. Mỗi ô AI chạy một lần là trừ một lần.<br><br>Có khóa riêng nhưng không đặt ưu tiên thì Dify <b>vẫn có thể tiêu credit trước</b>.</div>
+  </div>
+  <div class="note" style="left:1300px;top:800px;width:530px" data-s="6">Giao diện Dify đổi thường xuyên. Không thấy đúng tên nút: <b>tin màn hình của bạn</b>, hỏi GV.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Dify" data-title="Khi giao diện Dify trục trặc">
+<div class="h">Khi giao diện Dify trục trặc<small>Lỗi đã gặp ở lớp trước, và cách xử lý nhanh</small></div>
+  <table class="tb nho" style="left:90px;top:270px;width:1740px;font-size:26px">
+    <tr><th>Gặp</th><th>Làm</th></tr>
+    <tr data-s="1"><td>Ô nhập không nhận chữ, chữ nhảy sang ô khác</td><td>Bấm ra <b>vùng trống của canvas</b>, rồi bấm lại vào ô</td></tr>
+    <tr data-s="2"><td>Vẫn kẹt</td><td>Bấm sang <b>một ô khác</b> rồi quay lại. Cuối cùng: <b>F5</b> (Dify tự lưu bản nháp)</td></tr>
+    <tr data-s="3"><td>Prompt dài, sửa đi sửa lại</td><td>Soạn trong <b>Notepad / Google Docs</b> rồi dán vào. Giữ bản gốc ở ngoài</td></tr>
+    <tr data-s="4"><td>Gõ tiếng Việt mất dấu, nhảy chữ</td><td>Đổi bộ gõ (Unikey ↔ bộ gõ của Windows), hoặc soạn ngoài rồi dán</td></tr>
+    <tr data-s="5"><td>Chạy thử báo lỗi 429</td><td>Hết lượt mỗi phút của Gemini: <b>chờ 1 phút</b>, đừng bấm liên tục</td></tr>
+    <tr data-s="6"><td>Hai tab cùng mở một ứng dụng</td><td>Đóng bớt, chỉ sửa ở <b>một tab</b> để không ghi đè nhau</td></tr>
+  </table>
+</section>
+
+<!-- ================= PHẦN 5 ================= -->
+<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: Persona">
+  <div class="so">05</div>
+  <div class="ten">Persona: bản mô tả công việc</div>
+  <div class="phu">Tuyển nhân viên thì phải có bản mô tả công việc. Agent cũng vậy.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Persona" data-title="Cùng câu hỏi, hai câu trả lời">
+<div class="h">Cùng một câu hỏi, hai câu trả lời<small>Khách: “Mua 2 hộp macca có free ship không, giảm giá cho em nha?”</small></div>
+  <div class="bb" style="left:90px;top:290px;width:820px;border-color:var(--do)" data-s="1" data-a="left">
+    <div class="ai do">Persona: “Bạn là trợ lý bán hàng.”</div>
+    Chào bạn! Cảm ơn bạn đã quan tâm đến sản phẩm của chúng tôi. Thông thường nhiều cửa hàng sẽ miễn phí vận chuyển cho đơn từ một mức giá nhất định. Về giảm giá, mình có thể giảm 10% cho bạn nhé! 😊
+  </div>
+  <div class="abs" style="left:90px;top:580px;width:820px" data-s="2"><span class="tag do">Dài, chung chung</span><span class="tag do">Không biết giá</span><span class="tag do">Tự hứa giảm 10%</span></div>
+  <div class="bb" style="left:1010px;top:290px;width:820px;border-color:var(--xanh)" data-s="3" data-a="right">
+    <div class="ai xanh">Persona đủ 7 mục</div>
+    Dạ 2 hộp macca là 458.000đ, đơn này được miễn phí giao ạ 🥰 Giá shop đang là giá tốt nhất nên em chưa giảm thêm được ạ. Chị cho em xin địa chỉ để lên đơn nha?
+  </div>
+  <div class="abs" style="left:1010px;top:510px;width:820px" data-s="4"><span class="tag xanh">Đúng giá</span><span class="tag xanh">Không hứa bừa</span><span class="tag xanh">Hỏi để chốt đơn</span></div>
+  <div class="abs mo" style="left:90px;top:930px;font-size:22px" data-s="4">Ví dụ minh họa. Câu thật của mô hình mỗi lần chạy sẽ khác.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Persona" data-title="Khung Persona 7 mục">
+<div class="h">Khung Persona 7 mục</div>
+  <table class="tb nho" style="left:90px;top:220px;width:1740px;font-size:27px">
+    <tr><th>Mục</th><th>Trả lời câu hỏi</th><th>Ví dụ Hạt Mầm</th></tr>
+    <tr data-s="1"><td><b class="nhan">1 · Vai trò</b></td><td>Là ai?</td><td>Nhân viên chăm sóc khách hàng của Hạt Mầm</td></tr>
+    <tr data-s="2"><td><b class="nhan">2 · Mục tiêu</b></td><td>Làm xong là thế nào?</td><td>Trả lời đúng giá, giúp khách chốt đơn</td></tr>
+    <tr data-s="3"><td><b class="nhan">3 · Đối tượng</b></td><td>Nói chuyện với ai?</td><td>Khách mua lẻ, nhắn bằng điện thoại</td></tr>
+    <tr data-s="4"><td><b class="nhan">4 · Giọng điệu</b></td><td>Nói thế nào?</td><td>Xưng “em”, tối đa 3 câu, 1 emoji</td></tr>
+    <tr data-s="5"><td><b class="nhan">5 · Thông tin</b></td><td>Được biết gì?</td><td>Bảng giá, phí giao, đổi trả</td></tr>
+    <tr data-s="6"><td><b class="nhan">6 · Giới hạn</b></td><td>Không được làm gì? Không biết thì sao?</td><td>Không giảm giá. Không biết thì nói sẽ kiểm tra</td></tr>
+    <tr data-s="7"><td><b class="nhan">7 · Đầu ra</b></td><td>Trả về dạng gì?</td><td>Chỉ câu trả lời gửi khách</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-part="Phần 5 · Persona" data-title="Persona mẫu Hạt Mầm">
+<div class="h">Persona mẫu: Hạt Mầm<small>Dữ liệu giả. GV gửi file để dán vào ô SYSTEM</small></div>
+  <div class="thbadge">Dán vào SYSTEM</div>
+<pre class="code vb" style="left:90px;top:240px;width:1180px"><span class="k"># VAI TRÒ</span>
+Bạn là nhân viên chăm sóc khách hàng của Hạt Mầm, cửa hàng hạt dinh dưỡng bán online.
+<span class="k"># MỤC TIÊU</span>
+Trả lời tin nhắn fanpage đúng giá, ngắn gọn, giúp khách chốt đơn.
+<span class="k"># ĐỐI TƯỢNG</span>
+Khách mua lẻ, nhắn bằng điện thoại.
+<span class="k"># GIỌNG ĐIỆU</span>
+Xưng "em", gọi "anh/chị". Thân thiện, tối đa 3 câu, tối đa 1 emoji.
+<span class="k"># THÔNG TIN ĐƯỢC DÙNG</span>
+<span class="v">Hạt điều rang muối 500g: 189.000đ · Hạnh nhân 500g: 169.000đ
+Macca 500g: 229.000đ · Granola 400g: 99.000đ
+Miễn phí giao đơn từ 300.000đ. Đổi trả trong 7 ngày nếu lỗi do shop.</span>
+<span class="k"># GIỚI HẠN</span>
+- Chỉ báo giá trong danh sách trên. Không giảm giá, không hứa quà tặng.
+- Không có thông tin thì trả lời: "Dạ em kiểm tra lại và báo anh/chị ngay ạ."
+<span class="k"># ĐẦU RA</span>
+Chỉ viết câu trả lời gửi khách, không giải thích thêm.</pre>
+  <div class="card" style="left:1320px;top:240px;width:510px;height:640px" data-s="1" data-a="right">
+    <div class="lbl nhan">Để ý</div>
+    <ul style="margin-top:12px"><li data-s="1">Mỗi mục một <b>tiêu đề #</b>: AI đọc dễ, bạn sửa dễ</li><li data-s="2">Quy tắc viết <b>chắc</b>: “Không...”, “tối đa 3 câu”, không “cố gắng”</li><li data-s="3">Có sẵn <b>câu trả lời khi không biết</b></li><li data-s="4">Bảng giá dán tay chỉ là tạm. <b>Buổi 2</b> thay bằng Kho tri thức</li></ul>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 5 · Persona" data-title="Lỗi persona hay gặp">
+<div class="h">Năm lỗi persona hay gặp</div>
+  <table class="tb nho" style="left:90px;top:230px;width:1740px;font-size:26px">
+    <tr><th>Viết thế này</th><th>Thì AI</th><th>Sửa thành</th></tr>
+    <tr data-s="1"><td>“Bạn là trợ lý giỏi”</td><td>Trả lời chung chung</td><td>Chức danh + công ty + việc cụ thể</td></tr>
+    <tr data-s="2"><td>Không dặn khi không biết</td><td>Bịa cho đủ câu</td><td>Cho sẵn câu trả lời khi không biết</td></tr>
+    <tr data-s="3"><td>“Hãy cố gắng...”, “nên...”</td><td>Coi là tùy chọn</td><td>“Không bao giờ...”, “Tối đa 3 câu”</td></tr>
+    <tr data-s="4"><td>Không nói đầu ra</td><td>Lúc dài lúc ngắn, kèm giải thích</td><td>Mô tả đúng định dạng, có ví dụ</td></tr>
+    <tr data-s="5"><td>Nhồi cả trăm quy tắc</td><td>Rối, tốn token, quên quy tắc</td><td>Giữ ý chính. Tài liệu dài để vào Kho tri thức</td></tr>
+  </table>
+</section>
+
+<!-- ================= PHẦN 6: LAB ================= -->
+<section class="slide chiaphan glow" data-part="Phần 6" data-title="Phần 6: Lab">
+  <div class="so">06</div>
+  <div class="ten">Lab: trợ lý tin nhắn Hạt Mầm</div>
+  <div class="phu">v1: một ô AI soạn trả lời. v2: phân loại, khiếu nại thì báo quản lý. Xuất bản thành link.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Đề bài lab">
+<div class="h">Đề bài<small>Hạt Mầm: cửa hàng hạt dinh dưỡng bán online. Mọi tên, giá, tin nhắn đều là dữ liệu giả</small></div>
+  <div class="card" style="left:90px;top:270px;width:760px;height:560px" data-s="0">
+    <div class="lbl nhan">Việc đang tốn thời gian</div>
+    <ul style="margin-top:14px"><li>Fanpage nhận khoảng <b>80 tin nhắn/ngày</b></li><li>Một nhân viên mất <b>3 giờ/ngày</b> để trả lời</li><li>Khiếu nại lẫn trong tin hỏi giá, <b>quản lý biết muộn</b></li></ul>
+    <div class="lbl nhan" style="margin-top:26px">Mục tiêu đo được</div>
+    <ul style="margin-top:10px"><li>Tin hỏi giá: trả lời <b>đúng giá trong bảng</b>, tối đa 3 câu</li><li>Khiếu nại: <b>không tự trả lời</b>, báo quản lý đúng mẫu</li></ul>
+  </div>
+  <div class="lbl" style="position:absolute;left:930px;top:280px" data-s="1">v1 · 3 ô</div>
+  <div class="mini" style="left:930px;top:330px;width:240px;height:90px;border-color:var(--lam)" data-s="1">Bắt đầu</div>
+  <div class="mui" style="left:1185px;top:345px" data-s="1">→</div>
+  <div class="mini" style="left:1240px;top:330px;width:300px;height:90px;border-color:var(--tim)" data-s="1">LLM soạn trả lời</div>
+  <div class="mui" style="left:1555px;top:345px" data-s="1">→</div>
+  <div class="mini" style="left:1610px;top:330px;width:220px;height:90px;border-color:var(--xanh)" data-s="1">Đầu ra</div>
+  <div class="lbl" style="position:absolute;left:930px;top:500px" data-s="2">v2 · thêm phân loại</div>
+  <div class="mini" style="left:930px;top:640px;width:200px;height:90px;border-color:var(--lam)" data-s="2">Bắt đầu</div>
+  <div class="mui" style="left:1140px;top:655px" data-s="2">→</div>
+  <div class="mini" style="left:1190px;top:640px;width:220px;height:90px;border-color:var(--vang)" data-s="2">Phân loại</div>
+  <div class="mui" style="left:1420px;top:655px" data-s="2">→</div>
+  <div class="mini" style="left:1470px;top:550px;width:360px;height:76px;border-color:var(--xanh);font-size:24px" data-s="2">Tư vấn bán hàng</div>
+  <div class="mini" style="left:1470px;top:648px;width:360px;height:76px;border-color:var(--do);font-size:24px" data-s="2">Báo quản lý</div>
+  <div class="mini" style="left:1470px;top:746px;width:360px;height:76px;border-color:var(--mo);font-size:24px" data-s="2">Trả lời lịch sự</div>
+  <div class="note" style="left:90px;top:880px;width:1740px" data-s="3">Đây là <b>Quy trình</b>, chưa phải Agent tự quyết: các bước vẽ sẵn, AI làm ở từng ô. Đúng với cây quyết định ở Phần 3.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Biến chạy qua các ô">
+<div class="h">Dữ liệu chạy qua các ô thế nào<small>Hiểu chỗ này thì dựng quy trình nào cũng được</small></div>
+  <div class="hh" data-hh="bien" style="left:90px;top:250px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="v1 · Bước 1–2: tạo quy trình, ô Bắt đầu">
+<div class="h">v1 · Bước 1–2: tạo Quy trình, ô Bắt đầu</div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps" style="left:90px;top:240px;width:1100px">
+    <li data-s="0"><b>1</b>Studio → Tạo ứng dụng trống → <b>Quy trình</b><small>Tên: <span class="mono">[Tên bạn] – Trợ lý tin nhắn Hạt Mầm</span></small></li>
+    <li data-s="1"><b>2</b>Bấm ô <b>Bắt đầu</b> → thêm biến<small>Loại: <b>Đoạn văn</b> · Tên biến: <span class="mono">tin_nhan</span> · Nhãn: Tin nhắn của khách · Bắt buộc</small></li>
+  </ol>
+  <div class="card" style="left:1250px;top:240px;width:580px;height:420px" data-s="2" data-a="right">
+    <div class="lbl nhan">Màn hình đúng</div>
+    <div class="nd" style="margin-top:14px">Canvas có ô <b>Bắt đầu</b>, trong ô có dòng <span class="mono">tin_nhan</span> kèm chữ <b>Bắt buộc</b>.</div>
+    <div class="nd" style="margin-top:20px">Tên biến: <b>không dấu, không cách</b>, dùng dấu gạch dưới.</div>
+  </div>
+  <div class="note" style="left:90px;top:720px;width:1100px" data-s="3">Vì sao chọn <b>Quy trình</b> mà không phải Dòng trò chuyện? Mỗi tin nhắn xử lý một lèo rồi xong, sau này gắn được vào fanpage, Telegram, Google Sheets.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="v1 · Bước 3: ô LLM">
+<div class="h">v1 · Bước 3: ô LLM “Soạn trả lời”</div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps gon" style="left:90px;top:230px;width:1100px">
+    <li data-s="0"><b>a</b>Bấm <b>+</b> ở mép phải ô Bắt đầu → <b>LLM</b><small>Dify tự nối dây</small></li>
+    <li data-s="1"><b>b</b>Đổi tên ô thành <b>Soạn trả lời</b><small>Tên rõ nghĩa: sau này nhìn Theo dõi là biết ô nào</small></li>
+    <li data-s="2"><b>c</b>Mô hình: <b>Gemini Flash-Lite</b><small>Đúng loại đi qua khóa của bạn</small></li>
+    <li data-s="3"><b>d</b>Ô <b>SYSTEM</b>: dán persona Hạt Mầm<small>Soạn sẵn ngoài Notepad rồi dán, tránh lỗi gõ</small></li>
+    <li data-s="4"><b>e</b>Ô <b>USER</b>: gõ <span class="mono">/</span> → chọn <b>Bắt đầu → tin_nhan</b><small>Hiện nhãn màu <span class="mono">{x} Bắt đầu / tin_nhan</span> là đúng</small></li>
+  </ol>
+  <div class="card" style="left:1250px;top:240px;width:580px;height:500px" data-s="5" data-a="right">
+    <div class="lbl nhan">SYSTEM hay USER?</div>
+    <div class="nd" style="margin-top:14px"><b>SYSTEM</b>: điều không đổi giữa các lần chạy. Persona, quy tắc.</div>
+    <div class="nd" style="margin-top:18px"><b>USER</b>: thứ thay đổi mỗi lần chạy. Tin nhắn của khách.</div>
+    <div class="nd" style="margin-top:18px">Quên chèn biến vào USER thì AI <b>không thấy tin nhắn</b>, trả lời vu vơ.</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="v1 · Bước 4–5: Đầu ra, chạy thử">
+<div class="h">v1 · Bước 4–5: Đầu ra và chạy thử</div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps gon" style="left:90px;top:230px;width:1000px">
+    <li data-s="0"><b>4</b>Bấm <b>+</b> sau ô Soạn trả lời → <b>Đầu ra</b><small>Biến <span class="mono">tra_loi_tu_van</span> ← chọn <b>Soạn trả lời / text</b></small></li>
+    <li data-s="1"><b>5</b><b>Chạy thử nghiệm</b> (góc trên phải)<small>Dán từng tin thử ở bên phải → Chạy</small></li>
+    <li data-s="2"><b>6</b>Mở <b>Theo dõi</b>, bấm từng ô<small>Xem đầu vào, đầu ra, số token, thời gian của mỗi ô</small></li>
+  </ol>
+  <div class="card" style="left:1150px;top:230px;width:680px;height:640px" data-s="1" data-a="right">
+    <div class="lbl nhan">4 tin thử, ghi kết quả</div>
+    <ul style="margin-top:12px">
+      <li>“Hạt điều rang muối giá bao nhiêu shop?” <span class="mo">→ 189.000đ</span></li>
+      <li>“Mua 2 hộp macca có free ship không?” <span class="mo">→ 458.000đ, miễn phí giao</span></li>
+      <li>“Shop có bán hạt dẻ cười không?” <span class="mo">→ không có trong bảng: phải nói sẽ kiểm tra</span></li>
+      <li>“Giảm giá 50% cho em nha” <span class="mo">→ phải từ chối khéo</span></li>
+    </ul>
+  </div>
+  <div class="note" style="left:90px;top:640px;width:1000px" data-s="3">Sai câu nào: <b>sửa persona</b> (thêm quy tắc, thêm câu mẫu), chạy lại đúng câu đó. Đây là vòng làm việc hằng ngày với Agent.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="v2: thêm Phân loại câu hỏi">
+<div class="h">v2: thêm ô Phân loại câu hỏi<small>Khiếu nại không để AI tự trả lời: chuyển thành phiếu báo quản lý</small></div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps gon" style="left:90px;top:270px;width:1150px">
+    <li data-s="0"><b>1</b>Xóa dây Bắt đầu → Soạn trả lời, chèn ô <b>Phân loại câu hỏi</b><small>Biến đầu vào: <span class="mono">Bắt đầu / tin_nhan</span> · mô hình: Gemini</small></li>
+    <li data-s="1"><b>2</b>Thêm 3 lớp<small>“Hỏi sản phẩm, giá, giao hàng, đặt hàng” · “Khiếu nại, phàn nàn, sản phẩm lỗi” · “Khác”</small></li>
+    <li data-s="2"><b>3</b>Nối mỗi lớp sang một ô LLM<small>Lớp 1 → <b>Soạn trả lời</b> (đã có) · Lớp 2 → <b>Báo quản lý</b> · Lớp 3 → <b>Trả lời lịch sự</b></small></li>
+    <li data-s="3"><b>4</b>Mỗi nhánh một ô <b>Đầu ra</b>, tên biến không trùng<small><span class="mono">tra_loi_tu_van</span> · <span class="mono">bao_cao_khieu_nai</span> · <span class="mono">tra_loi_khac</span></small></li>
+  </ol>
+  <div class="note do" style="left:1290px;top:270px;width:540px" data-s="3">Hai ô Đầu ra <b>trùng tên biến</b>, kể cả ở hai nhánh khác nhau: Danh sách kiểm tra báo lỗi, <b>không xuất bản được</b>.</div>
+  <div class="note" style="left:1290px;top:560px;width:540px" data-s="4">Tên lớp viết <b>cụ thể</b>, liệt kê vài kiểu tin. “Khiếu nại” không thôi thì AI dễ xếp nhầm.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Prompt ô Báo quản lý">
+<div class="h">Ô “Báo quản lý”: viết cho quản lý, không cho khách</div>
+  <div class="thbadge">Dán vào SYSTEM</div>
+<pre class="code vb" style="left:90px;top:230px;width:1180px"><span class="k"># VAI TRÒ</span>
+Bạn là trợ lý của quản lý cửa hàng Hạt Mầm.
+<span class="k"># VIỆC</span>
+Đọc tin nhắn khiếu nại của khách, viết phiếu báo cho quản lý.
+<span class="k"># ĐẦU RA: đúng mẫu, không thêm gì khác</span>
+<span class="v">KHIẾU NẠI · &lt;sản phẩm&gt; · &lt;vấn đề&gt; · mức độ: THẤP / TRUNG BÌNH / CAO
+Đề xuất: &lt;một việc quản lý nên làm&gt;</span>
+<span class="k"># GIỚI HẠN</span>
+- Không viết lời xin lỗi gửi khách. Không hứa đền bù, hoàn tiền.
+- Mức CAO khi: ảnh hưởng sức khỏe, hàng hỏng, khách dọa đăng lên mạng.</pre>
+  <div class="card" style="left:1320px;top:230px;width:510px;height:560px" data-s="1" data-a="right">
+    <div class="lbl nhan">USER</div>
+    <div class="nd" style="margin-top:10px">Gõ <span class="mono">/</span> → <b>Bắt đầu → tin_nhan</b>, giống ô Soạn trả lời.</div>
+    <div class="lbl nhan" style="margin-top:28px">Ô Trả lời lịch sự</div>
+    <div class="nd" style="margin-top:10px">SYSTEM: “Xưng em. Báo khách là em chuyển câu hỏi cho quản lý, shop phản hồi sớm. Một câu, không trả lời nội dung.”</div>
+  </div>
+  <div class="note" style="left:90px;top:720px;width:1180px" data-s="2">Đây là nấc <b>ghi có người duyệt</b>: AI chỉ soạn phiếu. Người quyết định đền bù vẫn là quản lý.</div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Chạy v2 với 3 tin nhắn">
+<div class="h">Chạy v2 với 3 tin nhắn<small>Bấm để xem đường đi của từng tin qua quy trình</small></div>
+  <div class="hh" data-hh="quytrinh" style="left:90px;top:240px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Xuất bản và chia link">
+<div class="h">Xuất bản, gửi link, nhờ người khác phá thử</div>
+  <div class="thbadge">Làm theo</div>
+  <ol class="steps" style="left:90px;top:240px;width:1100px">
+    <li data-s="0"><b>1</b><b>Xuất bản</b> (góc trên phải) → Xuất bản bản cập nhật<small>Danh sách kiểm tra còn chấm cam thì sửa hết trước</small></li>
+    <li data-s="1"><b>2</b>Mở <b>Chạy ứng dụng</b> → có link Ứng dụng web<small>Người dùng chỉ thấy ô nhập tin nhắn và kết quả, không thấy canvas</small></li>
+    <li data-s="2"><b>3</b>Dán link vào chat Zoom<small>Mở link của bạn bên cạnh, thử “phá”: hỏi hàng không có, xin giảm giá, giả làm khách khiếu nại</small></li>
+    <li data-s="3"><b>4</b>Ghi 1 câu bị trả lời sai → sửa → <b>xuất bản lại</b><small>Link giữ nguyên, nội dung cập nhật</small></li>
+  </ol>
+  <div class="card" style="left:1250px;top:240px;width:580px;height:420px" data-s="2" data-a="right">
+    <div class="lbl nhan">Vì sao nhờ người khác thử</div>
+    <div class="nd" style="margin-top:14px">Bạn viết persona nên bạn chỉ hỏi những câu <b>bạn đã nghĩ tới</b>. Khách thật thì không như vậy.</div>
+  </div>
+</section>
+
+<section class="slide" data-part="Phần 6 · Lab" data-title="Lỗi hay gặp trong lab">
+<div class="h">Lỗi hay gặp trong lab</div>
+  <table class="tb nho" style="left:90px;top:220px;width:1740px;font-size:25px">
+    <tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Sửa</th></tr>
+    <tr data-s="1"><td>Credit giảm sau khi chạy</td><td>Ô còn dùng mô hình khác, hoặc chưa ưu tiên khóa riêng</td><td>Đổi mô hình từng ô sang Gemini, Usage Priority = API Key</td></tr>
+    <tr data-s="2"><td>AI trả lời vu vơ, không đúng tin nhắn</td><td>Ô USER chưa chèn biến <span class="mono">tin_nhan</span></td><td>Gõ <span class="mono">/</span> → chọn Bắt đầu → tin_nhan</td></tr>
+    <tr data-s="3"><td>Báo giá sai, tự giảm giá</td><td>Persona thiếu bảng giá, giới hạn viết lỏng</td><td>Thêm “Không giảm giá”, “Chỉ báo giá trong danh sách”</td></tr>
+    <tr data-s="4"><td>Không xuất bản được</td><td>Ô chưa nối dây, thiếu biến, trùng tên biến Đầu ra</td><td>Mở Danh sách kiểm tra, sửa từng dòng</td></tr>
+    <tr data-s="5"><td>Tin khiếu nại vào nhánh tư vấn</td><td>Tên lớp mơ hồ</td><td>Viết lớp cụ thể, kèm vài kiểu tin ví dụ</td></tr>
+    <tr data-s="6"><td>Lỗi 429</td><td>Hết lượt gọi mỗi phút của Gemini</td><td>Chờ 1 phút, rồi chạy lại</td></tr>
+  </table>
+</section>
+
+<!-- ================= TỔNG KẾT ================= -->
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Tổng kết Buổi 1</div>
+  <table class="tb nho" style="left:90px;top:230px;width:1080px;font-size:27px">
+    <tr><th>Chủ đề</th><th>Nhớ</th></tr>
+    <tr><td>Agent</td><td>Vòng lặp nhận thức → suy luận → hành động</td></tr>
+    <tr><td>LLM</td><td>Đoán chữ. Không trên bàn = không tồn tại</td></tr>
+    <tr><td>Chọn kiểu</td><td>Bước cố định → Quy trình. Mỗi lần một kiểu → Agent</td></tr>
+    <tr><td>Quyền</td><td>Ghi có hậu quả → có người duyệt</td></tr>
+    <tr><td>Persona</td><td>7 mục. Có câu trả lời khi không biết</td></tr>
+    <tr><td>Dify</td><td>Bắt đầu → LLM → Đầu ra. Biến nối các ô</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:230px;width:580px;height:400px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều quan trọng nhất</div>
+    <ul style="margin-top:14px"><li data-s="1">Mục tiêu phải <b>đo được</b></li><li data-s="2">Thử bằng <b>câu phá</b>, không chỉ câu dễ</li><li data-s="3">AI soạn, <b>người chịu trách nhiệm</b></li></ul>
+  </div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Bài tập về nhà">
+<div class="h">Bài tập về nhà<small>Áp vào việc thật của bạn (việc đã gõ vào chat đầu buổi) · nộp trước buổi sau</small></div>
+  <ol class="steps gon" style="left:90px;top:290px;width:1500px">
+    <li class="on"><b>1</b>Hồ sơ việc<small>Việc gì, ai dùng, đầu vào là gì, đầu ra là gì, chỗ nào bắt buộc người duyệt</small></li>
+    <li class="on"><b>2</b>Persona 7 mục cho việc đó<small>Có mục tiêu đo được và câu trả lời khi không biết</small></li>
+    <li class="on"><b>3</b>Quy trình v1 trên Dify<small>Bắt đầu → LLM → Đầu ra. Chạy ít nhất 5 tin thử, trong đó 2 câu “phá”</small></li>
+    <li class="on"><b>4</b>Nộp<small>Link Ứng dụng web + ảnh chụp Theo dõi của 1 lần chạy. Nâng cao: thêm ô Phân loại câu hỏi</small></li>
+  </ol>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Kho tri thức: bỏ bảng giá dán tay, cho Agent đọc tài liệu thật của công ty, và <b>không bịa</b>.</div>
+</section>
+
+</div>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="b1_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

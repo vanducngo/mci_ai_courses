@@ -9,12 +9,13 @@ Mọi môn trong repo dùng chung thư mục này. Slide của một buổi (`<M
 | `notes.js` | Tùy chọn: phím **N** mở cửa sổ thuyết minh cho giảng viên, tự theo slide. Nạp `bN_slide_files/thuyetminh.js` rồi `notes.js`, TRƯỚC `engine.js`; không nạp thì deck không đổi | n8n Buổi 5 |
 | `fonts/` | Be Vietnam Pro (engine.css tự nạp) | Tất cả |
 | `nen_sang.css` + `nen_sang.js` | Tùy chọn: nền sáng, phím **B** đổi sáng/tối (`?toi` ép tối, `?pdf` luôn sáng). Ô code vẫn tối. Màu nhấn đang chỉnh theo vàng Python | Python LV2 |
-| `hoat_hinh.css` + `hoat_hinh.js` | Tùy chọn: khung hoạt hình giải thích khái niệm, từng nấc bấm (xem dưới) | Python LV2, Python LV1 Buổi 3 (mẫu hoạt hình có ô code tô dòng đang chạy: `Python1/tai_lieu_giang_vien/buoi_3/b3_slide_files/hoat_hinh.js`) |
+| `hoat_hinh.css` + `hoat_hinh.js` | Tùy chọn: khung hoạt hình giải thích khái niệm, từng nấc bấm (xem dưới) | Python LV2, AI Agent Buổi 1, Python LV1 Buổi 3 (mẫu hoạt hình có ô code tô dòng đang chạy: `Python1/tai_lieu_giang_vien/buoi_3/b3_slide_files/hoat_hinh.js`; Buổi 4 thêm phòng biến cục bộ, chip giá trị bay vào tham số / ra return: `Python1/tai_lieu_giang_vien/buoi_4/b4_slide_files/hoat_hinh.js`) |
 | `bieu_do.js` | Tùy chọn, nạp sau `hoat_hinh.js`: `BD.khung` (trục, lưới, nhãn), `BD.bang` (bảng gồm các ô di chuyển được), `BD.nhiet` (màu bản đồ nhiệt), `BD.cung` (cung tròn) để vẽ biểu đồ trong hoạt hình | Python LV2 |
 | `chay_code.py` | Chạy lại mọi ô code của deck theo thứ tự để lấy kết quả thật: `python chay_code.py <deck.html> [ô_bắt_đầu]` (cwd = thư mục deck; `<pre data-khongchay>` thì bỏ qua) | Python LV2 |
 | `chup_slide.py` | Chụp mọi slide ở bước cuối, báo tràn khung, ô code bị cắt và lỗi JS; ra `bang_N.png` 12 slide/tấm | mọi môn |
 | `chup_slide.py` | Chụp mọi slide, báo chỗ tràn khung và lỗi JavaScript: `python chup_slide.py <deck.html> <thư mục ảnh>` | Tất cả |
 | `theme_python.css` | Đổi màu nhấn sang vàng Python, thêm màu phụ `--py` | Python |
+| `theme_ai_agent.css` | Màu nhấn xanh lam, có đè màu cho nền sáng: nạp **sau** `nen_sang.css` | AI Agent |
 | `code.css` + `code.js` | Khối code, ô notebook VS Code, terminal, phím `<kbd>`, tô màu Python | Môn lập trình |
 
 Khuôn đầu file slide:
