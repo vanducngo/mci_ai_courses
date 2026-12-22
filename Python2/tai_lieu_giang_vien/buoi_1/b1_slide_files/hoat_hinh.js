@@ -327,6 +327,161 @@ HOAT_HINH(({ tao, g, chu, hop, dat, rng, tinh, VANG, XANH, DO, LUC }) => {
         khac.forEach((n, i) => dat(n, st >= 4 ? { y: 486 + i * 36, tre: i * 180 } : { y: 520 + i * 36, o: 0 }));
         dat(tong, { o: st >= 4 ? 1 : 0, tre: st >= 4 ? 700 : 0 });
       };
+    },
+
+    /* 9. Một bông hoa thành một hàng số; 150 bông thành bảng X và cột y (số thật của iris) */
+    'hoa-thanh-so'(svg, w, h) {
+      const C = [200, 300], TIM = '#9b87d9', TIM2 = '#6a4fc0';
+      const canh = (goc, kc, rx, ry, mau, cha) => {
+        const n = g(cha, { transform: `translate(${C[0]} ${C[1]}) rotate(${goc}) translate(0 ${-kc})` });
+        tao('ellipse', { rx, ry, fill: mau, stroke: '#fff', 'stroke-width': 3 }, n);
+        return n;
+      };
+      const khungHoa = g(svg, { transform: 'translate(240 290) scale(1.22) translate(-200 -300)' }), hoa = g(khungHoa);
+      [0, 120, 240].forEach(a => canh(a, 112, 46, 112, TIM, hoa));       // đài hoa (sepal): to, nhạt
+      [60, 180, 300].forEach(a => canh(a, 50, 15, 48, TIM2, hoa));        // cánh hoa (petal): nhỏ, đậm
+      tao('circle', { cx: C[0], cy: C[1], r: 16, fill: VANG }, hoa);
+      const tenHoa = chu(svg, 240, 610, 'Một bông hoa iris', { 'font-weight': 800 });
+      // thước đo: [x1,y1,x2,y2,màu]
+      const THUOC = [[128, 302, 128, 74, VANG], [154, 186, 246, 186, VANG], [242, 330, 242, 426, DO], [185, 392, 215, 392, DO]];
+      const thuoc = THUOC.map(([x1, y1, x2, y2, c]) => {
+        const n = g(khungHoa);
+        tao('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': 6, 'stroke-linecap': 'round' }, n);
+        [[x1, y1], [x2, y2]].forEach(([x, y]) => tao('circle', { cx: x, cy: y, r: 6, fill: c }, n));
+        return n;
+      });
+      // bảng bên phải
+      const T0 = 770, CW = 195, YC = 1665, hy = r => 150 + r * 56;
+      const DONG = [[5.1, 3.5, 1.4, 0.2, 0], [4.9, 3.0, 1.4, 0.2, 0], [4.7, 3.2, 1.3, 0.2, 0], [7.0, 3.2, 4.7, 1.4, 1], [6.4, 3.2, 4.5, 1.5, 1], [6.3, 3.3, 6.0, 2.5, 2], [5.8, 2.7, 5.1, 1.9, 2]];
+      const bang = g(svg);
+      [['sepal length', 'đài: dài'], ['sepal width', 'đài: rộng'], ['petal length', 'cánh: dài'], ['petal width', 'cánh: rộng']].forEach(([en, vi], k) => {
+        chu(bang, T0 + CW * k + CW / 2, 62, en, { 'font-size': 21, style: 'fill:var(--mo);font-family:var(--mono)' });
+        chu(bang, T0 + CW * k + CW / 2, 96, vi, { 'font-size': 25, 'font-weight': 700 });
+      });
+      chu(bang, YC, 62, 'target', { 'font-size': 21, style: 'fill:var(--mo);font-family:var(--mono)' });
+      chu(bang, YC, 96, 'loài', { 'font-size': 25, 'font-weight': 700 });
+      tao('line', { x1: T0, x2: YC + 70, y1: 114, y2: 114, style: 'stroke:var(--mo);stroke-width:2' }, bang);
+      const hang = DONG.map((d, r) => {
+        const n = g(svg);
+        if (r) d.forEach((v, k) => chu(n, k < 4 ? T0 + CW * k + CW / 2 : YC, hy(r) + 9, k < 4 ? v.toFixed(1) : v, { 'font-size': 28, style: 'font-family:var(--mono);fill:var(--chu)' }));
+        return n;
+      });
+      const conLai = chu(svg, (T0 + YC + 70) / 2, hy(7) + 6, '…  còn 143 hàng nữa, tổng 150 hàng (150 bông)  …', { 'font-size': 24, style: 'fill:var(--mo)' });
+      // 5 con chip: 4 số đo + loài, ban đầu nằm cạnh bông hoa rồi bay vào hàng đầu của bảng
+      const CHIP = [['đài dài', 5.1, VANG], ['đài rộng', 3.5, VANG], ['cánh dài', 1.4, DO], ['cánh rộng', 0.2, DO], ['loài setosa', 0, XANH]];
+      const chip = CHIP.map(([ten, v, c], k) => {
+        const n = g(svg), r = hop(n, -118, -26, 236, 52, { rx: 26, style: `fill:var(--the);stroke:${c};stroke-width:3` });
+        const t = chu(n, 0, 9, '', { 'font-size': 24, 'font-weight': 700 });
+        return { n, r, t, ten, v, k };
+      });
+      // khối X, y và nhãn hàng / cột
+      const dayY = hy(0) - 28, cao = hy(6) + 28 - dayY;
+      const khoiX = g(svg), khoiY = g(svg);
+      hop(khoiX, T0 - 6, dayY, CW * 4 + 12, cao, { rx: 10, style: `fill:${VANG}22;stroke:${VANG};stroke-width:4` });
+      chu(khoiX, T0 + CW * 2, hy(7) + 60, 'X = df.drop(columns="target")  ·  150 hàng × 4 cột', { 'font-size': 25, 'font-weight': 700, style: 'font-family:var(--mono);fill:var(--chu)' });
+      hop(khoiY, YC - 55, dayY, 110, cao, { rx: 10, style: `fill:${XANH}22;stroke:${XANH};stroke-width:4` });
+      chu(khoiY, YC, hy(7) + 60, 'y = df["target"]', { 'font-size': 25, 'font-weight': 700, style: 'font-family:var(--mono);fill:var(--chu)' });
+      const motHang = g(svg), motCot = g(svg);
+      hop(motHang, T0 - 4, hy(3) - 26, YC + 68 - T0, 52, { rx: 8, style: `fill:none;stroke:${LUC};stroke-width:4` });
+      chu(motHang, T0 - 16, hy(3) - 4, '1 hàng', { 'font-size': 23, 'font-weight': 700, 'text-anchor': 'end', style: `fill:${LUC}` });
+      chu(motHang, T0 - 16, hy(3) + 24, '= 1 mẫu (sample)', { 'font-size': 23, 'font-weight': 700, 'text-anchor': 'end', style: `fill:${LUC}` });
+      hop(motCot, T0 + CW * 2 + 10, 40, CW - 20, hy(6) + 32 - 40, { rx: 8, style: `fill:none;stroke:${TIM2};stroke-width:4` });
+      chu(motCot, T0 + CW * 2.5, 26, '1 cột = 1 đặc trưng (feature)', { 'font-size': 23, 'font-weight': 700, style: `fill:${TIM2}` });
+      return st => {
+        thuoc.forEach((n, k) => dat(n, { o: st >= 1 ? 1 : 0, tre: st === 1 ? k * 250 : 0 }));
+        chip.forEach(({ n, r, t, ten, v, k }) => {
+          const vao = st >= 2;
+          t.textContent = vao ? (k < 4 ? v.toFixed(1) : v) : `${ten}: ${k < 4 ? v.toFixed(1) : '→ 0'}`;
+          r.style.opacity = vao ? 0 : 1;
+          dat(n, vao ? { x: k < 4 ? T0 + CW * k + CW / 2 : YC, y: hy(0), s: 1.15, tre: k * 120 }
+                     : { x: 610, y: 110 + k * 82, o: st >= 1 ? 1 : 0, tre: st === 1 ? 300 + k * 200 : 0 });
+        });
+        dat(bang, { o: st >= 2 ? 1 : 0 });
+        hang.forEach((n, r) => dat(n, { o: st >= 3 ? 1 : 0, y: st >= 3 ? 0 : 20, tre: st === 3 ? r * 150 : 0 }));
+        dat(conLai, { o: st >= 3 ? 1 : 0, tre: st === 3 ? 1100 : 0 });
+        tenHoa.textContent = ['Một bông hoa iris', 'Lấy thước đo 4 chỗ', '1 bông hoa = 1 hàng số', '150 bông = 150 hàng', '150 bông = 150 hàng', 'Tách bảng làm hai: X và y'][Math.min(st, 5)];
+        dat(motHang, { o: st === 4 ? 1 : 0 }); dat(motCot, { o: st === 4 ? 1 : 0, tre: st === 4 ? 500 : 0 });
+        dat(khoiX, { o: st >= 5 ? 1 : 0 }); dat(khoiY, { o: st >= 5 ? 1 : 0, tre: st >= 5 ? 400 : 0 });
+      };
+    },
+
+    /* 10. Bốn hàm, bốn biến: train_test_split → fit → predict → accuracy_score (sơ đồ 16 hàng thay cho 150) */
+    'bon-ham'(svg, w, h) {
+      const N = 16, CH = 30, CW = 42, GAP = 60, HC = (CW - 3) / 2, L = 40, MAU = [VANG, XANH, DO];
+      const Y = [0, 0, 1, 2, 1, 0, 2, 1, 2, 0, 1, 2, 0, 1, 2, 0];
+      const TEST = [2, 7, 11, 13], DOAN = [1, 1, 2, 2];               // đoán sai 1 ô: hàng 13 thật là 1, máy đoán 2
+      const TRAIN = [...Array(N).keys()].filter(i => !TEST.includes(i));
+      const veHang = (cha, i, coX = true, coY = true) => {
+        if (coX) for (let k = 0; k < 4; k++) tao('rect', { x: k * CW, y: 0, width: CW - 3, height: CH - 3, rx: 4, fill: VANG, 'fill-opacity': .55 }, cha);
+        if (coY) { tao('rect', { x: 4 * CW + GAP, y: 0, width: CW - 3, height: CH - 3, rx: 4, fill: MAU[Y[i]] }, cha); chu(cha, 4 * CW + GAP + HC, 22, Y[i], { 'font-size': 21, 'font-weight': 800, style: 'fill:#fff' }); }
+      };
+      const hang = [...Array(N).keys()].map(i => { const n = g(svg); veHang(n, i); return n; });
+      const nhan = (t, x, y, c = 'var(--chu)') => chu(svg, x, y, t, { 'font-size': 24, 'font-weight': 800, style: `fill:${c};font-family:var(--mono)` });
+      const xX = L + 2 * CW, xY = L + 4 * CW + GAP + HC, TR = 100, TE = 520;
+      const nX = nhan('X', xX, 86), nY = nhan('y', xY, 86, XANH);
+      const nXtr = nhan('X_train', xX, 86), nYtr = nhan('y_train', xY + 20, 86, XANH);
+      const nXte = nhan('X_test', xX, TE - 14), nYte = nhan('y_test', xY + 20, TE - 14, XANH);
+      const khoaTest = hop(svg, L - 12, TE - 46, 4 * CW + GAP + CW + 70, 4 * CH + 58, { rx: 12, style: `fill:none;stroke:${DO};stroke-width:3;stroke-dasharray:10 8` });
+      // dòng code ở trên cùng
+      const banner = g(svg);
+      hop(banner, 560, 0, 1150, 70, { rx: 12, style: 'fill:#1e2030;stroke:none' });
+      const code = chu(banner, 1135, 46, '', { 'font-size': 32, style: `fill:${'#ffd43b'};font-family:var(--mono)` });
+      const doi = chu(svg, 1135, 118, '', { 'font-size': 30, 'font-weight': 700 });
+      // mô hình
+      const MX = 820, MY = 170, may = g(svg);
+      hop(may, MX - 190, MY, 380, 200, { style: 'fill:#4b8bbe22;stroke:#2f7fc1;stroke-width:4' });
+      chu(may, MX, MY + 44, 'model', { 'font-weight': 800, 'font-size': 30, style: 'fill:var(--chu);font-family:var(--mono)' });
+      const num = [-80, 0, 80].map(dx => {
+        const q = g(g(may, { transform: `translate(${MX + dx} ${MY + 112})` }));
+        tao('circle', { r: 30, style: 'fill:var(--the);stroke:var(--chu);stroke-width:4' }, q);
+        tao('line', { x1: 0, y1: 0, x2: 0, y2: -24, stroke: VANG, 'stroke-width': 7, 'stroke-linecap': 'round' }, q);
+        return q;
+      });
+      const tt = chu(may, MX, MY + 178, '', { 'font-size': 22, style: 'fill:var(--mo)' });
+      // bóng dữ liệu bay vào mô hình
+      const bongTrain = g(svg), bongTest = g(svg), bongYtest = g(svg);
+      TRAIN.forEach((i, k) => veHang(g(bongTrain, { transform: `translate(0 ${k * CH})` }), i));
+      TEST.forEach((i, k) => veHang(g(bongTest, { transform: `translate(0 ${k * CH})` }), i, true, false));
+      TEST.forEach((i, k) => veHang(g(bongYtest, { transform: `translate(${-(4 * CW + GAP)} ${k * CH})` }), i, false, true));
+      // y_du_doan và chấm điểm
+      const PX = 1180, PY = 250, du = g(svg);
+      chu(du, PX + HC, PY - 18, 'y_du_doan', { 'font-size': 24, 'font-weight': 800, style: `fill:${LUC};font-family:var(--mono)` });
+      DOAN.forEach((v, k) => { tao('rect', { x: PX, y: PY + k * CH, width: CW - 3, height: CH - 3, rx: 4, fill: MAU[v] }, du); chu(du, PX + HC, PY + k * CH + 22, v, { 'font-size': 21, 'font-weight': 800, style: 'fill:#fff' }); });
+      const day1 = tao('path', { d: `M${MX + 195} ${MY + 100} L${PX - 14} ${PY + 50}`, style: `fill:none;stroke:${LUC};stroke-width:5;stroke-dasharray:10 8` }, svg);
+      const QX = 1350, cham = g(svg);
+      chu(cham, QX + HC, PY - 18, 'y_test', { 'font-size': 24, 'font-weight': 800, style: `fill:${XANH};font-family:var(--mono)` });
+      TEST.forEach((i, k) => { const dung = Y[i] === DOAN[k]; chu(cham, QX + 80, PY + k * CH + 25, dung ? '✓' : '✗', { 'font-size': 30, 'font-weight': 800, style: `fill:${dung ? LUC : DO}` }); });
+      const kq = g(svg);
+      chu(kq, 1630, PY + 40, '3 / 4 đúng', { 'font-size': 52, 'font-weight': 800, style: `fill:${LUC}` });
+      chu(kq, 1630, PY + 90, '= 0.75', { 'font-size': 34, 'font-weight': 700, style: 'fill:var(--chu);font-family:var(--mono)' });
+      chu(svg, w - 10, h - 8, 'sơ đồ: 16 hàng thay cho 150 bông', { 'font-size': 20, 'text-anchor': 'end', style: 'fill:var(--mo)' });
+      const CODE = ['X, y', 'train_test_split(X, y)', 'model = GaussianNB()', 'model.fit(X_train, y_train)', 'y_du_doan = model.predict(X_test)', 'accuracy_score(y_test, y_du_doan)'];
+      const DOI = ['Dữ liệu: X là đề, y là đáp án', 'Để dành 1/4 làm đề thi, cất đi', 'Tạo một mô hình trống, chưa biết gì', 'Ôn bài: đưa đề KÈM đáp án', 'Làm bài thi: chỉ đưa đề, máy tự điền đáp án', 'Chấm điểm: so đáp án thật với bài làm'];
+      const bay = (e, tre) => { e.style.transitionDelay = `0ms, ${tre}ms`; };
+      return st => {
+        hang.forEach((n, i) => {
+          const kTr = TRAIN.indexOf(i), kTe = TEST.indexOf(i);
+          const p = st === 0 ? { x: L, y: TR + i * CH } : kTr >= 0 ? { x: L, y: TR + kTr * CH } : { x: L, y: TE + kTe * CH };
+          dat(n, { ...p, tre: st === 1 ? i * 40 : 0 });
+        });
+        dat(nX, { o: st === 0 ? 1 : 0 }); dat(nY, { o: st === 0 ? 1 : 0 });
+        [nXtr, nYtr, nXte, nYte].forEach(n => dat(n, { o: st >= 1 ? 1 : 0, tre: st === 1 ? 900 : 0 }));
+        dat(khoaTest, { o: st >= 1 && st < 4 ? 1 : 0, tre: st === 1 ? 900 : 0 });
+        code.textContent = CODE[Math.min(st, 5)]; doi.textContent = DOI[Math.min(st, 5)];
+        dat(may, { o: st >= 2 ? 1 : 0, s: st >= 2 ? 1 : .8 });
+        num.forEach((q, i) => dat(q, { r: st >= 3 ? [130, -75, 45][i] : [-40, 20, -15][i], tre: st === 3 ? 700 : 0 }));
+        tt.textContent = st >= 3 ? 'đã học xong' : 'mô hình trống';
+        // fit: bóng X_train + y_train bay vào; predict: bóng X_test bay vào
+        dat(bongTrain, st >= 3 ? { x: MX - 60, y: MY + 60, s: .25, o: 0 } : { x: L, y: TR, o: st === 2 ? 1 : 0 });
+        if (st === 3) bay(bongTrain, 600);
+        dat(bongTest, st >= 4 ? { x: MX - 40, y: MY + 80, s: .25, o: 0 } : { x: L, y: TE, o: st >= 2 ? 1 : 0 });
+        if (st === 4) bay(bongTest, 600);
+        dat(du, { o: st >= 4 ? 1 : 0, tre: st === 4 ? 1000 : 0 });
+        day1.style.opacity = st >= 4 ? 1 : 0;
+        dat(bongYtest, st >= 5 ? { x: QX, y: PY } : { x: L + 4 * CW + GAP, y: TE, o: st >= 2 ? 1 : 0 });
+        dat(cham, { o: st >= 5 ? 1 : 0, tre: st >= 5 ? 900 : 0 });
+        dat(kq, { o: st >= 5 ? 1 : 0, tre: st >= 5 ? 1500 : 0 });
+      };
     }
   };
 });

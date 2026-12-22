@@ -1,9 +1,11 @@
 /* Bật nền sáng. Nạp trong phần đầu file, ngay sau nen_sang.css (để không nháy nền tối lúc mở).
-   Phím B đổi sáng/tối (trình duyệt nhớ lựa chọn). ?toi ép nền tối, ?pdf luôn sáng. */
+   Mở ra luôn sáng. Phím B đổi sáng/tối tạm thời, KHÔNG nhớ (trước đây trình duyệt nhớ lựa chọn,
+   bấm nhầm một lần là mọi deck mở ra đều tối). Muốn nền tối hẳn thì mở với ?toi. */
 (() => {
   const g = document.documentElement, q = location.search;
-  if (!/[?&]toi\b/.test(q) && (/[?&]pdf\b/.test(q) || localStorage.getItem('nen') !== 'toi')) g.classList.add('sang');
+  try { localStorage.removeItem('nen'); } catch (e) {}
+  if (!/[?&]toi\b/.test(q)) g.classList.add('sang');
   addEventListener('keydown', e => {
-    if (e.key === 'b' || e.key === 'B') localStorage.setItem('nen', g.classList.toggle('sang') ? 'sang' : 'toi');
+    if (e.key === 'b' || e.key === 'B') g.classList.toggle('sang');
   });
 })();

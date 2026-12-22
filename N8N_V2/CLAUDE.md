@@ -17,8 +17,12 @@ N8N_V2/
 
 - Slide HTML và file thuyết minh luôn ở **cùng một thư mục buổi**.
 - File phát lớp giữ nguyên tên đã gửi học viên (ví dụ `04_KhieuNai_V2.json`), vì slide và thư mục Drive của lớp dùng đúng tên đó.
-- Buổi 1–3: kịch bản, PDF phụ lục, JSON vẫn ở `../N8N/`. Riêng **slide HTML nền tối** đã dựng 17/12/2026 ở `tai_lieu_giang_vien/buoi_{1,2,3}/bN_slide.html` (24, 21, 24 slide; chưa có thuyết minh), nội dung theo kịch bản đã sửa chứ không theo slide MCI: fair-code, không Airtable, B3 theo `n8n_B3_KichBan_TrenFlow.md` (flow `03_DonHang` 20 node, số 47/3, 8/2/6/31/0). Khóa sau sẽ làm lại cả bộ bằng nền sáng.
+- Buổi 1–3: kịch bản, PDF phụ lục, JSON vẫn ở `../N8N/`. Riêng **slide HTML** đã dựng 17/12/2026 ở `tai_lieu_giang_vien/buoi_{1,2,3}/bN_slide.html` (24, 21, 24 slide; chưa có thuyết minh), nội dung theo kịch bản đã sửa chứ không theo slide MCI: fair-code, không Airtable, B3 theo `n8n_B3_KichBan_TrenFlow.md` (flow `03_DonHang` 20 node, số 47/3, 8/2/6/31/0).
 - Bản Buổi 4 cũ (V1, phương án Assistant) vẫn ở `../N8N/` làm lưu trữ.
+
+## Nền sáng (22/12/2026)
+
+Cả 6 deck nạp `nen_sang.css` + `theme_n8n.css` + `nen_sang.js` (xem README bộ máy). Khung workflow, hoạt hình node, khung prompt và ảnh chụp n8n vẫn tối. Các PDF học viên, `b5_slide.pdf`, ảnh `b4_anh_pdf/` xuất trước ngày này vẫn là **nền tối**: muốn đồng bộ thì xuất lại.
 
 ## Bộ slide PDF phát học viên (17/12/2026)
 

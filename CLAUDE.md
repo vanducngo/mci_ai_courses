@@ -11,4 +11,4 @@ Kho tài liệu giảng dạy của giảng viên Văn Đức Ngọ tại Học 
 | `Python2/` | Khóa **Python LV2** (Machine Learning, 10 buổi). Có pptx gốc và slide HTML Buổi 1; cả khóa dùng slide nền sáng + hoạt hình. **Đọc `Python2/CLAUDE.md`** |
 | `_chung/` | Dùng chung mọi môn. `_chung/slide_engine/`: bộ máy slide HTML (engine, font, theme, mô-đun code, nền sáng, khung hoạt hình). **Đọc `_chung/slide_engine/README.md`** trước khi làm slide hay sửa bộ máy |
 
-Repo dùng chung cho nhiều môn: môn mới theo khuôn `mci_slide/` + `tai_lieu_hoc_vien/buoi_N/` + `tai_lieu_giang_vien/buoi_N/`. Slide HTML mọi môn dùng chung `_chung/slide_engine/`; mỗi môn chỉ thêm `theme_<môn>.css` nếu cần màu riêng. Sửa bộ máy chung thì chụp lại các deck đang dùng để so trước/sau.
+Repo dùng chung cho nhiều môn: môn mới theo khuôn `mci_slide/` + `tai_lieu_hoc_vien/buoi_N/` + `tai_lieu_giang_vien/buoi_N/`. Slide HTML mọi môn dùng chung `_chung/slide_engine/`, **mặc định nền sáng** (`nen_sang.css` + `nen_sang.js`, GV chốt 22/12/2026); chỉ làm nền tối khi GV nói rõ; mỗi môn chỉ thêm `theme_<môn>.css` nếu cần màu riêng. Sửa bộ máy chung thì chụp lại các deck đang dùng để so trước/sau.

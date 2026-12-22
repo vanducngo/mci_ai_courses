@@ -388,47 +388,18 @@ html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
   <div class="note" style="left:90px;top:900px;width:1740px" data-s="2"><b>sepal</b> = đài hoa, <b>petal</b> = cánh hoa. <b>target</b> = loài, đã đổi thành số 0, 1, 2.</div>
 </section>
 
-<section class="slide" data-part="Phần 3 · Dữ liệu" data-title="Ma trận X và mảng y">
-  <div class="h">Scikit-Learn cần hai thứ: X và y</div>
-  <div class="abs" id="luoi-x">
-    <div class="abs lbl nhan" style="left:200px;top:240px;white-space:nowrap">Ma trận đặc trưng X</div>
-    <div class="abs mono mo" style="left:200px;top:284px;font-size:26px;white-space:nowrap">n_features = 4 (cột) →</div>
-    <svg class="full">
-      <g fill="#ffd43b22" stroke="#ffd43b" stroke-width="2">
-        <rect x="200" y="330" width="420" height="480"/>
-        <path d="M305 330V810M410 330V810M515 330V810M200 390H620M200 450H620M200 510H620M200 570H620M200 630H620M200 690H620M200 750H620" fill="none"/>
-      </g>
-      <rect x="200" y="390" width="420" height="60" fill="#ffd43b88" data-s="1" data-a="fade"/>
-      <rect x="410" y="330" width="105" height="480" fill="#6aa7d888" data-s="2" data-a="fade"/>
-    </svg>
-    <div class="abs mono mo" style="left:150px;top:560px;font-size:26px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap">← n_samples = 150 (hàng)</div>
-  </div>
-  <div class="abs lbl py-xanh" style="left:700px;top:240px;white-space:nowrap" data-s="3">Mục tiêu y</div>
-  <svg class="full" data-s="3" data-a="right">
-    <g fill="#4b8bbe44" stroke="#6aa7d8" stroke-width="2"><rect x="700" y="330" width="100" height="480"/><path d="M700 390H800M700 450H800M700 510H800M700 570H800M700 630H800M700 690H800M700 750H800" fill="none"/></g>
-  </svg>
-  <div class="card" style="left:900px;top:240px;width:930px;height:290px" data-s="1">
-    <div class="lbl nhan">X</div>
-    <ul style="margin-top:8px"><li data-s="1">Mỗi <b>hàng</b> là một mẫu (sample): một bông hoa</li><li data-s="2">Mỗi <b>cột</b> là một đặc trưng (feature): một số đo</li><li data-s="2">Luôn <b>2 chiều</b>: DataFrame hoặc mảng NumPy</li></ul>
-  </div>
-  <div class="card" style="left:900px;top:560px;width:930px;height:250px" data-s="3">
-    <div class="lbl py-xanh">y</div>
-    <ul style="margin-top:8px"><li>Đáp án cần đoán, mỗi mẫu một giá trị</li><li><b>1 chiều</b>: Series hoặc mảng NumPy</li><li>Là số liên tục (hồi quy) hoặc nhãn (phân loại)</li></ul>
-  </div>
-  <div class="note" style="left:90px;top:890px;width:1740px" data-s="4">Số hàng của X và số phần tử của y phải <b>bằng nhau</b>. Không giám sát thì chỉ có X.</div>
+<section class="slide" data-part="Phần 3 · Dữ liệu" data-title="Một bông hoa thành một hàng số">
+  <div class="h">Bông hoa biến thành bảng số như thế nào<small>Máy không nhìn thấy hoa, máy chỉ thấy các con số đo được</small></div>
+  <div class="hh" data-hh="hoa-thanh-so" style="left:90px;top:230px;width:1740px;height:640px"></div>
+  <div class="note" style="left:90px;top:910px;width:1740px" data-s="5">Số hàng của <b>X</b> và số phần tử của <b>y</b> phải <b>bằng nhau</b>: hàng thứ 5 của X đi với đáp án thứ 5 của y. Không giám sát thì chỉ có X.</div>
+  <i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i>
 </section>
 
-<section class="slide" data-part="Phần 3 · Estimator API" data-title="Các hàm thường dùng">
-  <div class="h">Các hàm thường dùng của Scikit-Learn<small>Mỗi mô hình là một “Estimator”: học một lần, rồi đem ra dùng</small></div>
-  <table class="tb" style="left:90px;top:300px;width:1740px;font-size:31px">
-    <tr><th>Hàm</th><th>Làm gì</th><th>Nói kiểu đời thường</th></tr>
-    <tr data-s="1"><td class="mono nhan">train_test_split()</td><td>Chia dữ liệu</td><td>Để dành đề thi</td></tr>
-    <tr data-s="2"><td class="mono nhan">fit()</td><td>Cho mô hình học</td><td>Ôn bài</td></tr>
-    <tr data-s="3"><td class="mono nhan">predict()</td><td>Đoán trên dữ liệu mới</td><td>Làm bài thi</td></tr>
-    <tr data-s="4"><td class="mono nhan">accuracy_score()</td><td>Tính tỉ lệ đoán đúng</td><td>Chấm điểm</td></tr>
-    <tr data-s="5"><td class="mono nhan">transform()</td><td>Biến đổi dữ liệu (ví dụ nén cột)</td><td>Chụp bóng</td></tr>
-  </table>
-  <div class="note" style="left:90px;top:880px;width:1740px" data-s="6">Điểm hay nhất: <b>nhất quán</b>. Học cách dùng một mô hình là dùng được các mô hình còn lại.</div>
+<section class="slide" data-part="Phần 3 · Estimator API" data-title="Bốn hàm, bốn biến">
+  <div class="h">Bốn hàm thường dùng, theo đúng thứ tự<small>Mỗi mô hình trong Scikit-Learn là một “Estimator”: tạo ra, cho học, rồi đem ra dùng</small></div>
+  <div class="hh" data-hh="bon-ham" style="left:90px;top:240px;width:1740px;height:640px"></div>
+  <div class="note" style="left:90px;top:910px;width:1740px" data-s="5">Mô hình nào trong Scikit-Learn cũng dùng đúng các hàm này. Còn một hàm nữa: <b class="mono">transform()</b> để biến đổi dữ liệu, gặp lại ở Buổi 3.</div>
+  <i data-s="1"></i><i data-s="2"></i><i data-s="3"></i><i data-s="4"></i>
 </section>
 
 <section class="slide" data-part="Phần 3 · Estimator API" data-title="Làm theo: mô hình đầu tiên">
@@ -552,10 +523,24 @@ html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
       plt.show()
     </pre></div>
   </div>
-  <div class="ve" data-ve="mt" style="left:970px;top:210px;width:790px;height:800px" data-s="1" data-a="fade"></div>
-  <div class="note" style="left:90px;top:560px;width:800px" data-s="1">Trên hình bên: đường chéo <b class="xanh">xanh</b> là đoán đúng. Ô <b class="do">đỏ</b> là nhầm.</div>
-  <div class="note" style="left:90px;top:680px;width:800px" data-s="2">Nhầm nhiều nhất: <b>15 lần số 2 bị đọc thành số 8</b>.</div>
-  <div class="abs mo" style="left:90px;top:830px;width:800px;font-size:30px;line-height:1.45" data-s="3">Một con số accuracy không cho biết điều này.</div>
+  <div class="ve" data-ve="mt" data-hang="2" style="left:970px;top:210px;width:790px;height:800px" data-s="1" data-a="fade"></div>
+  <div class="note" style="left:90px;top:560px;width:800px" data-s="1"><b>Hàng</b> = số thật, <b>cột</b> = máy đoán. Đường chéo <b class="xanh">xanh</b> là đoán đúng, ô <b class="do">đỏ</b> là nhầm.</div>
+  <div class="note" style="left:90px;top:690px;width:800px" data-s="2">Đọc hàng số 2: có 44 ảnh số 2 thật. Máy đọc đúng 20, đọc thành số 1 bảy lần, thành số 8 <b>15 lần</b>.</div>
+  <div class="abs mo" style="left:90px;top:860px;width:800px;font-size:30px;line-height:1.45" data-s="3">Nhầm nhiều nhất là <b>2 → 8</b>. Một con số accuracy không cho biết điều này.</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Từ điển nhỏ">
+  <div class="h">Từ điển nhỏ: 7 từ gặp suốt khóa<small>Tài liệu tiếng Anh dùng các từ này, nên nhớ cả hai cách gọi</small></div>
+  <table class="tb" style="left:90px;top:250px;width:1740px;font-size:31px">
+    <tr><th style="width:420px">Tiếng Anh</th><th style="width:480px">Tiếng Việt</th><th>Trong bài hoa iris</th></tr>
+    <tr><td class="mono nhan">sample</td><td>mẫu</td><td>một bông hoa = một hàng</td></tr>
+    <tr><td class="mono nhan">feature</td><td>đặc trưng</td><td>một số đo = một cột của <b>X</b></td></tr>
+    <tr><td class="mono nhan">target, label</td><td>nhãn, đáp án</td><td>loài hoa = <b>y</b></td></tr>
+    <tr><td class="mono nhan">model</td><td>mô hình</td><td class="mono">GaussianNB()</td></tr>
+    <tr><td class="mono nhan">train, fit</td><td>huấn luyện, cho học</td><td class="mono">model.fit(X_train, y_train)</td></tr>
+    <tr><td class="mono nhan">predict</td><td>dự đoán</td><td class="mono">model.predict(X_test)</td></tr>
+    <tr><td class="mono nhan">accuracy</td><td>độ chính xác</td><td>0.97: đúng 37 / 38 bông</td></tr>
+  </table>
 </section>
 
 <section class="slide" data-part="Tổng kết" data-title="Tổng kết buổi 1">
@@ -589,6 +574,8 @@ html.sang .ve svg [fill="#9aa1b5"]{fill:#566076}
 <script src="b1_slide_files/ve.js"></script>
 <script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
 <script src="b1_slide_files/hoat_hinh.js"></script>
+<script src="b1_slide_files/thuyetminh.js"></script>
+<script src="../../../_chung/slide_engine/notes.js"></script>
 <script src="../../../_chung/slide_engine/code.js"></script>
 <script src="../../../_chung/slide_engine/engine.js"></script>
 </body></html>

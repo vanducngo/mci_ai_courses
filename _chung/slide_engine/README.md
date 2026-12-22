@@ -8,13 +8,14 @@ Mọi môn trong repo dùng chung thư mục này. Slide của một buổi (`<M
 | `engine.js` | Điều khiển bước, phím, mục lục, URL `#slide.bước` | Tất cả |
 | `notes.js` | Tùy chọn: phím **N** mở cửa sổ thuyết minh cho giảng viên, tự theo slide. Nạp `bN_slide_files/thuyetminh.js` rồi `notes.js`, TRƯỚC `engine.js`; không nạp thì deck không đổi | n8n Buổi 5 |
 | `fonts/` | Be Vietnam Pro (engine.css tự nạp) | Tất cả |
-| `nen_sang.css` + `nen_sang.js` | Tùy chọn: nền sáng, phím **B** đổi sáng/tối (`?toi` ép tối, `?pdf` luôn sáng). Ô code vẫn tối. Màu nhấn đang chỉnh theo vàng Python | Python LV2 |
+| `nen_sang.css` + `nen_sang.js` | **Mặc định cho mọi deck mới** (GV chốt 22/12/2026; chỉ bỏ khi GV nói rõ cần nền tối). Mở ra luôn sáng; phím **B** đổi sáng/tối tạm thời, không nhớ (`?toi` mở nền tối). Ô code vẫn tối. Màu nhấn đang chỉnh theo vàng Python | Python LV1, LV2, AI Agent |
 | `hoat_hinh.css` + `hoat_hinh.js` | Tùy chọn: khung hoạt hình giải thích khái niệm, từng nấc bấm (xem dưới) | Python LV2, AI Agent Buổi 1, Python LV1 Buổi 3 (mẫu hoạt hình có ô code tô dòng đang chạy: `Python1/tai_lieu_giang_vien/buoi_3/b3_slide_files/hoat_hinh.js`; Buổi 4 thêm phòng biến cục bộ, chip giá trị bay vào tham số / ra return: `Python1/tai_lieu_giang_vien/buoi_4/b4_slide_files/hoat_hinh.js`) |
 | `bieu_do.js` | Tùy chọn, nạp sau `hoat_hinh.js`: `BD.khung` (trục, lưới, nhãn), `BD.bang` (bảng gồm các ô di chuyển được), `BD.nhiet` (màu bản đồ nhiệt), `BD.cung` (cung tròn) để vẽ biểu đồ trong hoạt hình | Python LV2 |
 | `chay_code.py` | Chạy lại mọi ô code của deck theo thứ tự để lấy kết quả thật: `python chay_code.py <deck.html> [ô_bắt_đầu]` (cwd = thư mục deck; `<pre data-khongchay>` thì bỏ qua) | Python LV2 |
 | `chup_slide.py` | Chụp mọi slide ở bước cuối, báo tràn khung, ô code bị cắt và lỗi JS; ra `bang_N.png` 12 slide/tấm | mọi môn |
 | `chup_slide.py` | Chụp mọi slide, báo chỗ tràn khung và lỗi JavaScript: `python chup_slide.py <deck.html> <thư mục ảnh>` | Tất cả |
 | `theme_python.css` | Đổi màu nhấn sang vàng Python, thêm màu phụ `--py` | Python |
+| `theme_n8n.css` | Nền sáng cho khóa n8n, giữ màu nhấn cam; nạp **sau** `nen_sang.css`. Khung workflow `.wf`, hoạt hình node `.nd`, khung prompt `.pr` giữ nền tối như màn hình n8n | n8n (N8N_V2 Buổi 1–6, từ 22/12/2026) |
 | `theme_ai_agent.css` | Màu nhấn xanh lam, có đè màu cho nền sáng: nạp **sau** `nen_sang.css` | AI Agent |
 | `code.css` + `code.js` | Khối code, ô notebook VS Code, terminal, phím `<kbd>`, tô màu Python | Môn lập trình |
 
@@ -42,7 +43,7 @@ Khuôn đầu file slide:
 
 ## Nền sáng và hoạt hình
 
-Khuôn đầu file khi dùng (Python LV2 dùng cả hai):
+Deck mới của mọi môn **luôn nạp nền sáng** (trừ khi GV dặn nền tối). Khuôn đầu file (Python LV2 dùng cả nền sáng lẫn hoạt hình):
 
 ```html
 <link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
@@ -67,4 +68,4 @@ Khuôn đầu file khi dùng (Python LV2 dùng cả hai):
 
 ## Sửa file trong thư mục này
 
-Sửa ở đây là sửa cho mọi deck. Trước khi sửa, chụp vài slide của các deck đang dùng (Edge headless, `bN_slide.html?still=1#slide.bước`), sửa xong chụp lại và so. Deck đang dùng: `N8N_V2/tai_lieu_giang_vien/buoi_4/b4_slide.html`, `Python1/tai_lieu_giang_vien/buoi_1/b1_slide.html`, `Python2/tai_lieu_giang_vien/buoi_1/b1_slide.html` (deck duy nhất dùng nền sáng và hoạt hình).
+Sửa ở đây là sửa cho mọi deck. Trước khi sửa, chụp vài slide của các deck đang dùng (Edge headless, `bN_slide.html?still=1#slide.bước`), sửa xong chụp lại và so. Deck đang dùng: `N8N_V2/tai_lieu_giang_vien/buoi_4/b4_slide.html`, `Python1/tai_lieu_giang_vien/buoi_1/b1_slide.html`, `Python2/tai_lieu_giang_vien/buoi_1/b1_slide.html` (mọi deck đều nền sáng từ 22/12/2026).

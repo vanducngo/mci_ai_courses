@@ -1,0 +1,47 @@
+/* Theme khóa n8n trên nền sáng: giữ màu nhấn cam n8n. Nạp SAU engine.css và SAU nen_sang.css (để đè màu vàng Python).
+   Khung workflow (.wf), hoạt hình node (.nd), khung prompt (.pr) và ảnh chụp giữ nền tối như ô code: đó là màn hình n8n / ô để chép. */
+html.sang{--nhan:#c95a00;--tren-nhan:#fff;--cam:#d36400;--hong:#d8442f;--xanh:#16825a;--lam:#2463d6;--tim:#7447d9;
+  --vang:#a87400;--do:#c8302d;--glow1:#ff8a1f1f;--glow2:#4a8cff14}
+html.sang .card li:before,html.sang .num{background:#f07d12}
+html.sang .num{color:#fff}
+html.sang .steps li.on{border-left-color:#f07d12}
+html.sang .steps li.on>b:first-child{background:#f07d12;color:#fff}
+html.sang .chip,html.sang .stamp{border-color:#f07d12;color:#8a3c00;background:#ff8a1f1a}
+html.sang .stamp{color:#c95a00}
+html.sang #prog{background:#f07d12}
+html.sang .hi{border-color:#f07d12}
+html.sang .pill{background:#1c203312;color:#566076}
+
+/* phần riêng các deck n8n (class dùng chung giữa các buổi) */
+html.sang .card p{color:#2b3148}
+html.sang .cd{background:#fff3e6;border-color:#f07d1255;color:#a64b00}
+html.sang .tb td.ok{color:#16825a}html.sang .tb td.ko{color:#c8302d}
+html.sang .vung{border-color:#1c203340;color:#3a4259;background:#ffffff99}
+html.sang .vung b{color:#fff;background:#f07d12}
+html.sang .nut{border-color:#1c203330;color:#1c2033;box-shadow:0 8px 20px #1c203318}
+html.sang .cum .n{border-color:#1c203328;color:#1c2033}
+html.sang .tag{background:#1c203312;color:#3a4259}
+html.sang .tag.th,html.sang .tag.b1{background:#16825a1f;color:#0f6b49}
+html.sang .tag.de,html.sang .tag.n{background:#7447d91f;color:#5b33b8}
+html.sang .tag.m{background:#f07d1222;color:#8a3c00}
+html.sang .field .v{background:#fff;border-color:#1c203330}
+html.sang .browser{box-shadow:0 20px 44px #1c203340;border-color:#1c203330}
+
+/* khung giữ tối: đặt lại màu chữ bên trong */
+html.sang .pr,html.sang .nd,html.sang .wf{--nhan:#ff9f43;--tren-nhan:#1b1206;--mo:#9aa1b5;--chu:#eceef4;--cam:#ff9f43;--xanh:#3fb68b;--do:#ef5350;--tim:#a07cff;--lam:#4a8cff;color:#eceef4}
+html.sang .pr{box-shadow:0 14px 30px #1c203333}
+html.sang .wf{background:#191b24;background-image:radial-gradient(#2a2d3a 2px,transparent 2.2px);background-size:40px 40px;border-radius:16px;box-shadow:0 14px 30px #1c203333}
+
+/* màu chữ sáng viết cứng trong style="" */
+html.sang .slide [style*="color:#eceef4"]:not([style*="background"]){color:#1c2033!important}
+html.sang .slide [style*="color:#d6d9e3"],html.sang .slide [style*="color:#dcdfe9"],html.sang .slide [style*="color:#c9ccd6"],html.sang .slide [style*="color:#e6e8ef"]{color:#2b3148!important}
+html.sang .slide [style*="color:#aab0c2"],html.sang .slide [style*="color:#9aa1b5"]{color:#566076!important}
+html.sang .slide [style*="color:#7fe0b8"]{color:#0f6b49!important}
+html.sang .slide [style*="color:#ffb3ad"],html.sang .slide [style*="color:#ffc9c7"]{color:#b3261e!important}
+html.sang .slide [style*="color:#ffb86b"],html.sang .slide [style*="color:#ffc88a"]{color:#a64b00!important}
+html.sang .slide [style*="color:#c9b4ff"]{color:#5b33b8!important}
+html.sang .slide [style*="color:#f5c542"]{color:#8a6200!important}
+html.sang .slide [style*="background:#14151c"]:not(.wf):not(.nd){background:#fff!important;border:2px solid #1c203322}
+html.sang .slide [style*="background:#3a3d4c"]{background:#1c2033!important}
+html.sang .slide [style*="box-shadow:0 22px 50px #000a"]{box-shadow:0 18px 40px #1c203340!important}
+html.sang svg.full g[fill="#eceef4"] text,html.sang svg.full text[fill="#eceef4"]{fill:#1c2033}

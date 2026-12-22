@@ -64,8 +64,11 @@
       const anh = el.dataset.sai !== undefined ? D.sai[+el.dataset.sai].anh : D.so.mau[+el.dataset.i || 0];
       return svg(w, w, pixel(anh, w, el.dataset.so));
     },
-    mt(w, h) {
+    mt(w, h, el) {
       const o = Math.floor((Math.min(w, h) - 70) / 10), L = 70, lon = 51;
+      // data-hang="n": ở bước n tô cả hàng số 2 (đọc theo hàng), ô khoanh lùi sang bước n+1
+      const nHang = +el.dataset.hang || 0, nKhoanh = nHang ? nHang + 1 : 2;
+      const dai = nHang ? `<rect x="${L - 8}" y="${L - 40 + 2 * o - 6}" width="${10 * o + 10}" height="${o + 9}" rx="10" fill="#ffd43b26" stroke="#e0a000" stroke-width="3"${buoc(nHang)}/>` : '';
       let s = chu(L + 5 * o, L + 10 * o + 48, 'mô hình đoán', 'text-anchor="middle"') + chu(0, 0, 'số thật', `text-anchor="middle" transform="translate(16 ${L - 40 + 5 * o}) rotate(-90)"`);
       D.mt.forEach((hang, r) => {
         s += chu(L - 16, L - 40 + r * o + o / 2 + 8, r, 'text-anchor="end"') + chu(L + r * o + o / 2, L - 40 + 10 * o + 24, r, 'text-anchor="middle"');
@@ -75,8 +78,9 @@
           if (v) s += `<text x="${L + c * o + o / 2 - 1}" y="${L - 40 + r * o + o / 2 + 8}" text-anchor="middle" font-size="22" font-weight="600" fill="#fff">${v}</text>`;
         });
       });
+      s += dai;
       // khoanh ô nhầm nhiều nhất: số 2 bị đoán thành 8
-      s += `<rect x="${L + 8 * o - 3}" y="${L - 40 + 2 * o - 3}" width="${o + 3}" height="${o + 3}" rx="8" fill="none" stroke="#ffd43b" stroke-width="5" data-s="2" data-a="pop"/>`;
+      s += `<rect x="${L + 8 * o - 3}" y="${L - 40 + 2 * o - 3}" width="${o + 3}" height="${o + 3}" rx="8" fill="none" stroke="#ffd43b" stroke-width="5" data-s="${nKhoanh}" data-a="pop"/>`;
       return svg(w, h, s);
     }
   };

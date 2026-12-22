@@ -41,17 +41,20 @@ Phạm vi Buổi 1 (GV chốt): làm quen ML, phân loại ML, tổng quan và h
 
 | File (`tai_lieu_giang_vien/buoi_1/`) | Nội dung |
 |---|---|
-| `b1_slide.html` | **Bản dùng dạy**, 38 slide, 7 ô code |
+| `b1_slide.html` | **Bản dùng dạy**, 39 slide, 7 ô code. Phím **N** mở lời giảng |
+| `b1_thuyet_minh_slide.md` | Kịch bản giảng từng slide, từng nấc bấm, mốc giờ, chỗ người mới hay vấp, câu hỏi hay gặp. Sửa xong chạy `b1_slide_files/tao_thuyet_minh.py` để sinh `thuyetminh.js` |
 | `b1_slide_day_du.html` | Bản đầy đủ 54 slide (quá tải, giữ để lấy lại slide: hồi quy, PCA, K-Means bằng code, lab rượu vang...) |
-| `b1_slide_files/hoat_hinh.js` | Hoạt hình của buổi (cả hai bản dùng chung) |
+| `b1_slide_files/hoat_hinh.js` | Hoạt hình của buổi (cả hai bản dùng chung). Từ 22/12/2026 thêm `hoa-thanh-so` (bông hoa → hàng số → X, y) và `bon-ham` (train_test_split → fit → predict → accuracy_score) |
 | `b1_slide_files/ve.js`, `du_lieu.js` | Biểu đồ, ảnh chữ số, ma trận nhầm lẫn |
 | `b1_slide_files/tao_du_lieu.py` | Chạy code của bản đầy đủ (gồm cả code bản v2 dùng), sinh `du_lieu.js` |
 
-Số liệu trong hoạt hình vặn núm, train/test (11/12), K-Means, KNN là minh họa. Kết quả trên slide lấy với scikit-learn 1.10.0.
+Bản 22/12/2026 (làm cho người mới dễ hiểu hơn): slide 27 thay lưới X/y trừu tượng bằng hoạt hình bông hoa (số iris thật), slide 28 thay bảng hàm bằng hoạt hình 4 hàm / 4 biến, slide 35 thêm nấc đọc theo hàng (`data-hang` trong `ve.js`), thêm slide 36 "Từ điển nhỏ".
 
-Dự kiến thời lượng (chưa dạy thử): mở đầu 10', ML là gì 35', phân loại 35', nghỉ 10', Scikit-Learn 30', chữ số 22', tổng kết 8'.
+Số liệu trong hoạt hình vặn núm, train/test (11/12), K-Means, KNN, sơ đồ 16 hàng ở slide 28 (3/4 đúng) là minh họa. Kết quả trên slide lấy với scikit-learn 1.10.0.
 
-**Chưa có:** notebook thực hành, thuyết minh, bản PDF cho học viên (xuất bằng `?pdf`, xem README bộ máy).
+Dự kiến thời lượng (chưa dạy thử): mở đầu 10', ML là gì 35', phân loại 30', nghỉ 10', Scikit-Learn 35', chữ số 22', tổng kết 8'.
+
+**Chưa có:** notebook thực hành, bản PDF cho học viên (xuất bằng `?pdf`, xem README bộ máy).
 
 ## Buổi 2–4 (soạn 15/12/2026, chưa dạy thử, GV chưa duyệt phạm vi)
 
