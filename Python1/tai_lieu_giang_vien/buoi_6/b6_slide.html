@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV1 · Buổi 6 · groupby, agg, pivot table · bản hoạt hình</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
+.o.m{font-family:var(--mono)}
+.o.v{border-color:var(--nhan)}
+.o.x{border-color:var(--xanh);background:#3fb68b22}
+.o.d{border-color:var(--do);background:#ef535018}
+.o.p{border-color:var(--py);background:#4b8bbe22}
+.t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
+.ex li{font-size:28px}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:#ffd43b;color:#1c2033;font-weight:800;font-size:28px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.cid{display:inline-block;margin-left:14px;background:#ffd43b;color:#1c2033;font-weight:800;font-size:24px;line-height:1;padding:5px 16px;border-radius:999px;vertical-align:3px}
+</style>
+<body data-label="Python LV1 · Buổi 6 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 6">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV1 · Buổi 6</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:970px">Gom nhóm: groupby, agg, pivot table</div>
+  <div class="abs mo" style="left:90px;top:620px;width:930px;font-size:32px;line-height:1.4">Từ 5.000 dòng đơn hàng ra báo cáo theo ngành, theo kênh, theo tháng.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell" style="left:1060px;top:250px;width:780px">
+    <div class="in"><i>[3]</i><pre class="py" style="font-size:25px">
+don.groupby("nhan_vien")["doanh_thu"].sum()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:21.2px">nhan_vien
+An      40
+Bình    50
+Cúc     35
+Name: doanh_thu, dtype: int64</div>
+  </div>
+  <div class="abs mo" style="left:1060px;top:560px;font-size:26px;width:780px;line-height:1.4">Doanh thu từng nhân viên: một dòng, bao nhiêu nhân viên cũng được.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì<small>2 giờ 30 phút, có 10 phút nghỉ</small></div>
+  <div class="num" style="left:90px;top:246px" data-s="0" data-d="0">1</div>
+  <div class="abs" style="left:180px;top:240px" data-s="0" data-d="0" data-a="left"><div style="font-size:37px;font-weight:800">Khởi động <span class="mo" style="font-size:25px;font-weight:600">· 5 phút</span></div><div class="mo" style="font-size:25px">lọc từng người thì mệt</div></div>
+  <div class="num" style="left:90px;top:358px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:352px" data-s="0" data-d="100" data-a="left"><div style="font-size:37px;font-weight:800">groupby <span class="mo" style="font-size:25px;font-weight:600">· 35 phút</span></div><div class="mo" style="font-size:25px">tách → tính → gộp</div></div>
+  <div class="num" style="left:90px;top:470px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:464px" data-s="0" data-d="200" data-a="left"><div style="font-size:37px;font-weight:800">agg <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:25px">nhiều chỉ số, đặt tên cột</div></div>
+  <div class="num" style="left:90px;top:582px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:576px" data-s="0" data-d="300" data-a="left"><div style="font-size:37px;font-weight:800">apply theo nhóm <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:25px">top N, điền ô trống theo nhóm</div></div>
+  <div class="num" style="left:90px;top:694px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:688px" data-s="0" data-d="400" data-a="left"><div style="font-size:37px;font-weight:800">pivot_table <span class="mo" style="font-size:25px;font-weight:600">· 30 phút</span></div><div class="mo" style="font-size:25px">bảng chéo như Excel</div></div>
+  <div class="num" style="left:90px;top:806px" data-s="0" data-d="500">6</div>
+  <div class="abs" style="left:180px;top:800px" data-s="0" data-d="500" data-a="left"><div style="font-size:37px;font-weight:800">Lab <span class="mo" style="font-size:25px;font-weight:600">· 20 phút</span></div><div class="mo" style="font-size:25px">báo cáo năm 2024 SmartTech</div></div>
+  <div class="note" style="left:1250px;top:300px;width:580px" data-s="1">Dữ liệu: bảng nhỏ <b>8 đơn</b> gõ trong notebook để thấy cơ chế, rồi <span class="mono">smarttech_sales.csv</span> <b>5.000 đơn</b> năm 2024 để làm thật.</div>
+  <div class="note" style="left:1250px;top:580px;width:580px" data-s="2">Mỗi slide có nhãn vàng <b>cell N</b>: mở notebook, làm đúng ô có dòng <span class="mono">▶ cell N</span>.</div>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: lọc từng người">
+<div class="h">Khởi động: doanh thu từng nhân viên<small>Doanh thu tính bằng triệu đồng</small></div>
+  <div class="cell" style="left:90px;top:220px;width:1000px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:14px">
+import pandas as pd
+
+don = pd.DataFrame({
+    "ma": ["DH1", "DH2", "DH3", "DH4", "DH5", "DH6", "DH7", "DH8"],
+    "nhan_vien": ["An", "Bình", "An", "Cúc", "Bình", "An", "Cúc", "Bình"],
+    "kenh": ["Online", "Cửa hàng", "Cửa hàng", "Online", "Online", "Online", "Cửa hàng", "Online"],
+    "doanh_thu": [12, 30, 8, 25, 15, 20, 10, 5],
+})
+don
+</pre></div>
+    <div class="out" data-s="1" style="font-size:11.9px">    ma nhan_vien      kenh  doanh_thu
+0  DH1        An    Online         12
+1  DH2      Bình  Cửa hàng         30
+2  DH3        An  Cửa hàng          8
+3  DH4       Cúc    Online         25
+4  DH5      Bình    Online         15
+5  DH6        An    Online         20
+6  DH7       Cúc  Cửa hàng         10
+7  DH8      Bình    Online          5</div>
+  </div>
+  <div class="cell" style="left:1130px;top:220px;width:700px">
+    <div class="in"><i>[2]</i><pre class="py" style="font-size:15px">
+for ten in ["An", "Bình", "Cúc"]:
+    print(ten, don[don["nhan_vien"] == ten]["doanh_thu"].sum())
+</pre></div>
+    <div class="out" data-s="1" style="font-size:12.8px">An 40
+Bình 50
+Cúc 35</div>
+  </div>
+  <div class="note" style="left:1130px;top:500px;width:700px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Cách Buổi 5: lọc từng người rồi cộng. 3 người là 3 lần lọc.<br>Công ty <b>50 nhân viên</b>, cần theo cả tháng, cả kênh thì sao?</div>
+  <div class="thbadge">Làm theo cell 1–2</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: groupby">
+  <div class="so">01</div>
+  <div class="ten">groupby</div>
+  <div class="phu">Tách theo nhóm, tính từng nhóm, gộp lại.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Tách → tính → gộp">
+<div class="h">groupby: tách → tính → gộp<small>Ba bước pandas làm hộ, mình chỉ viết một dòng</small></div>
+  <div class="hh" data-hh="tach-tinh-gop" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 3</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Đổi phép tính">
+<div class="h">Đổi phép tính: mean, count, max…</div>
+  <div class="cell" style="left:90px;top:220px;width:1000px">
+    <div class="in"><i>[4]</i><pre class="py" style="font-size:24px">
+print(don.groupby("nhan_vien")["doanh_thu"].mean())
+print(don.groupby("nhan_vien")["doanh_thu"].count())
+print(don.groupby("kenh")["doanh_thu"].max())
+</pre></div>
+    <div class="out" data-s="1" style="font-size:20.4px">nhan_vien
+An      13.333333
+Bình    16.666667
+Cúc     17.500000
+Name: doanh_thu, dtype: float64
+nhan_vien
+An      3
+Bình    3
+Cúc     2
+Name: doanh_thu, dtype: int64
+kenh
+Cửa hàng    30
+Online      25
+Name: doanh_thu, dtype: int64</div>
+  </div>
+  <div class="note" style="left:1140px;top:220px;width:690px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Chỉ đổi chữ cuối: <span class='mono'>sum</span> tổng · <span class='mono'>mean</span> trung bình · <span class='mono'>count</span> số dòng · <span class='mono'>max</span>, <span class='mono'>min</span></div>
+  <div class="note" style="left:1140px;top:500px;width:690px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Đổi cột nhóm cũng vậy: dòng cuối nhóm theo <b>kênh</b>, lấy đơn lớn nhất của mỗi kênh</div>
+  <div class="thbadge">Làm theo cell 4</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Nhóm theo 2 cột">
+<div class="h">Nhóm theo 2 cột: nhãn 2 tầng, rồi bảng phẳng<small>Doanh thu từng nhân viên ở từng kênh</small></div>
+  <div class="hh" data-hh="nhom-2-cot" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 5–6</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Sắp xếp: sort_values">
+<div class="h">Sắp xếp kết quả: sort_values<small>Báo cáo nào cũng nên xếp: cái quan trọng nhất ở trên cùng</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1100px">
+    <div class="in"><i>[7]</i><pre class="py" style="font-size:28px">
+theo_nv_kenh.sort_values("doanh_thu", ascending=False)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:23.8px">  nhan_vien      kenh  doanh_thu
+1        An    Online         32
+2      Bình  Cửa hàng         30
+5       Cúc    Online         25
+3      Bình    Online         20
+4       Cúc  Cửa hàng         10
+0        An  Cửa hàng          8</div>
+  </div>
+  <div class="note" style="left:1240px;top:230px;width:590px;font-size:28px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>sort_values("cột")</span> xếp tăng dần, thêm <span class='mono'>ascending=False</span> để xếp giảm dần</div>
+  <div class="note" style="left:1240px;top:470px;width:590px;font-size:27px;line-height:1.45" data-s="3" data-a="right">Nhãn dòng (1, 2, 5…) đi theo dòng của nó, không đánh số lại. Kết quả groupby một cột (Series) thì không cần tên cột: <span class='mono'>.sort_values(ascending=False)</span></div>
+  <div class="thbadge">Làm theo cell 7</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Dữ liệu thật SmartTech">
+<div class="h">Dữ liệu thật: 5.000 đơn SmartTech</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:25px">
+df = pd.read_csv("smarttech_sales.csv")
+df["Doanh_Thu_Trieu"] = df["Total_Amount_k"] / 1000
+print(df.shape)
+df[["Order_ID", "Category", "Channel", "Customer_Segment", "Quantity", "Doanh_Thu_Trieu", "Month"]].head()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:21.2px">(5000, 11)
+   Order_ID    Category   Channel Customer_Segment  Quantity  Doanh_Thu_Trieu    Month
+0  ORD00001      Laptop    Online          Cá nhân         1          31.5060  01/2024
+1  ORD00002     Đồng hồ  Cửa hàng              VIP         1           6.8305  01/2024
+2  ORD00003    Phụ kiện    Online     Doanh nghiệp         3           1.8870  01/2024
+3  ORD00004    Phụ kiện    Online              VIP         2           2.2648  01/2024
+4  ORD00005  Điện thoại    Online          Cá nhân         1           9.3072  01/2024</div>
+  </div>
+  <div class="note" style="left:90px;top:720px;width:860px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Tiền trong file tính bằng <b>nghìn đồng</b>. Chia 1000 ra cột <span class='mono'>Doanh_Thu_Trieu</span> cho dễ đọc.</div>
+  <div class="note" style="left:990px;top:720px;width:840px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Cột hay dùng để nhóm: <span class='mono'>Category</span> ngành · <span class='mono'>Channel</span> kênh · <span class='mono'>Customer_Segment</span> nhóm khách · <span class='mono'>Month</span> tháng</div>
+  <div class="thbadge">Làm theo cell 8</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Doanh thu theo ngành, lỗi mean">
+<div class="h">Doanh thu theo ngành · thử lỗi: mean cả bảng</div>
+  <div class="cell" style="left:90px;top:210px;width:1000px">
+    <div class="in"><i>[9]</i><pre class="py" style="font-size:26px">
+nganh = df.groupby("Category")["Doanh_Thu_Trieu"].sum()
+nganh.sort_values(ascending=False).round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.1px">Category
+Điện thoại    91315.0
+Laptop        67161.0
+Tablet        22526.0
+Đồng hồ        6068.0
+Phụ kiện       3517.0
+Name: Doanh_Thu_Trieu, dtype: float64</div>
+  </div>
+  <div class="cell" style="left:90px;top:640px;width:1000px">
+    <div class="in"><i>[10]</i><pre class="py" style="font-size:26px">
+df.groupby("Category").mean()
+</pre></div>
+    <div class="out loi" data-s="3" style="font-size:22.1px">TypeError: dtype 'str' does not support operation 'mean'</div>
+  </div>
+  <div class="note" style="left:1140px;top:220px;width:690px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Báo cáo ngành: nhóm → tổng, rồi xếp giảm dần → làm tròn. Điện thoại dẫn đầu, hơn 91 tỷ.</div>
+  <div class="note" style="left:1140px;top:640px;width:690px;font-size:27px;line-height:1.45" data-s="4" data-a="right">Không chọn cột thì pandas tính trung bình <b>mọi cột</b>, gặp cột chữ (Order_ID, Channel…) là báo lỗi. Luôn chọn cột trước: <span class='mono'>["cột"]</span></div>
+  <div class="thbadge">cell 9–10</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Thực hành: bài 1">
+<div class="h">Thực hành: bài 1<small>khoảng 6 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>1a</b>Số đơn mỗi kênh<span class="cid">cell 11</span><small style="font-size:26px">Nhóm theo <span class='mono'>Channel</span>, đếm <span class='mono'>Order_ID</span></small></li>
+    <li data-s="2" style="font-size:34px"><b>1b</b>Doanh thu mỗi nhóm khách<span class="cid">cell 11</span><small style="font-size:26px">Nhóm theo <span class='mono'>Customer_Segment</span>, tổng <span class='mono'>Doanh_Thu_Trieu</span>, xếp giảm dần, làm tròn</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:560px" data-s="3">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:600px;width:900px" data-s="3"><div class="out" style="border-top:0;padding-left:30px;font-size:26px">Channel
+Cửa hàng    2230
+Online      2770
+Name: Order_ID, dtype: int64
+Customer_Segment
+Doanh nghiệp    84097.0
+Cá nhân         73389.0
+VIP             33101.0
+Name: Doanh_Thu_Trieu, dtype: float64</div></div>
+  <div class="thbadge">Thực hành cell 11</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · groupby" data-title="Đáp án: bài 1">
+<div class="h">Đáp án: bài 1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[11]</i><pre class="py" style="font-size:29px">
+print(df.groupby("Channel")["Order_ID"].count())
+df.groupby("Customer_Segment")["Doanh_Thu_Trieu"].sum().sort_values(ascending=False).round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:26.1px">Channel
+Cửa hàng    2230
+Online      2770
+Name: Order_ID, dtype: int64
+Customer_Segment
+Doanh nghiệp    84097.0
+Cá nhân         73389.0
+VIP             33101.0
+Name: Doanh_Thu_Trieu, dtype: float64</div>
+  </div>
+  <div class="thbadge">cell 11</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: agg: nhiều chỉ số cùng lúc">
+  <div class="so">02</div>
+  <div class="ten">agg: nhiều chỉ số cùng lúc</div>
+  <div class="phu">Một báo cáo, nhiều cột, tên cột do mình đặt.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · agg" data-title="agg với list phép tính">
+<div class="h">agg: nhiều phép tính cho một cột</div>
+  <div class="cell" style="left:90px;top:230px;width:1000px">
+    <div class="in"><i>[12]</i><pre class="py" style="font-size:18px">
+df.groupby("Category")["Doanh_Thu_Trieu"].agg(["sum", "mean", "count"]).round(1)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:15.3px">                sum  mean  count
+Category                        
+Laptop      67160.5  68.7    977
+Phụ kiện     3517.4   2.8   1253
+Tablet      22526.1  37.2    606
+Điện thoại  91315.1  51.6   1771
+Đồng hồ      6067.7  15.4    393</div>
+  </div>
+  <div class="note" style="left:1140px;top:230px;width:690px;font-size:28px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>.agg(["sum", "mean", "count"])</span>: mỗi phép tính thành một cột</div>
+  <div class="note" style="left:1140px;top:460px;width:690px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Đọc báo cáo: Phụ kiện bán nhiều đơn (1253) nhưng mỗi đơn chỉ 2,8 triệu, Laptop ít đơn hơn nhưng 68,7 triệu mỗi đơn</div>
+  <div class="thbadge">Làm theo cell 12</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · agg" data-title="agg đặt tên cột">
+<div class="h">agg đặt tên: tên_mới=("cột", "phép_tính")<small>Báo cáo ngành hàng: mỗi cột tính trên một cột gốc khác nhau</small></div>
+  <div class="hh" data-hh="agg-ten" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 13</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · agg" data-title="Hàm tự viết trong agg">
+<div class="h">Hàm tự viết trong agg · describe theo nhóm</div>
+  <div class="cell" style="left:90px;top:220px;width:1000px">
+    <div class="in"><i>[14]</i><pre class="py" style="font-size:22px">
+def chenh_lech(cot):
+    return cot.max() - cot.min()
+
+df.groupby("Category")["Price_k"].agg(["min", "max", chenh_lech])
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.7px">              min    max  chenh_lech
+Category                            
+Laptop      12010  34993       22983
+Phụ kiện      150   1499        1349
+Tablet       6011  17987       11976
+Điện thoại   8002  24963       16961
+Đồng hồ      2012   7992        5980</div>
+  </div>
+  <div class="note" style="left:1140px;top:220px;width:690px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Hàm nhận <b>cả cột giá của một ngành</b>, trả về <b>một số</b>. Đưa tên hàm vào list, không có ngoặc tròn.</div>
+  <div class="cell" style="left:90px;top:620px;width:1000px">
+    <div class="in"><i>[15]</i><pre class="py" style="font-size:23px">
+df.groupby("Channel")["Doanh_Thu_Trieu"].describe().round(1)
+</pre></div>
+    <div class="out" data-s="3" style="font-size:19.6px">           count  mean   std  min  25%   50%   75%    max
+Channel                                                  
+Cửa hàng  2230.0  38.7  70.5  0.2  5.6  18.3  37.1  647.8
+Online    2770.0  37.6  66.0  0.1  5.4  18.3  38.2  595.9</div>
+  </div>
+  <div class="note" style="left:1140px;top:620px;width:690px;font-size:27px;line-height:1.45" data-s="3" data-a="right">🔎 <span class='mono'>describe()</span>: 8 chỉ số thống kê một lúc (đếm, trung bình, độ lệch, nhỏ nhất, các mốc 25–50–75%, lớn nhất)</div>
+  <div class="thbadge">Làm theo cell 14–15</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · agg" data-title="Thực hành: bài 2">
+<div class="h">Thực hành: bài 2<small>khoảng 7 phút · làm giống slide agg đặt tên cột</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>2</b>Báo cáo theo nhóm khách<span class="cid">cell 16</span><small style="font-size:26px">Nhóm theo <span class='mono'>Customer_Segment</span>, 4 cột: <span class='mono'>doanh_thu</span> (tổng), <span class='mono'>so_don</span> (đếm Order_ID), <span class='mono'>don_tb</span> (trung bình doanh thu), <span class='mono'>giam_tb</span> (trung bình Discount_Pct) · xếp doanh_thu giảm dần, làm tròn 1 chữ số</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:560px" data-s="2">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:600px;width:1100px" data-s="2"><div class="out" style="border-top:0;padding-left:30px;font-size:28px">                  doanh_thu  so_don  don_tb  giam_tb
+Customer_Segment                                    
+Doanh nghiệp        84096.9    1311    64.1      4.2
+Cá nhân             73389.2    3195    23.0      4.3
+VIP                 33100.6     494    67.0      4.4</div></div>
+  <div class="thbadge">Thực hành cell 16</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · agg" data-title="Đáp án: bài 2">
+<div class="h">Đáp án: bài 2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[16]</i><pre class="py" style="font-size:30px">
+bc_khach = df.groupby("Customer_Segment").agg(
+    doanh_thu=("Doanh_Thu_Trieu", "sum"),
+    so_don=("Order_ID", "count"),
+    don_tb=("Doanh_Thu_Trieu", "mean"),
+    giam_tb=("Discount_Pct", "mean"),
+)
+bc_khach.sort_values("doanh_thu", ascending=False).round(1)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">                  doanh_thu  so_don  don_tb  giam_tb
+Customer_Segment                                    
+Doanh nghiệp        84096.9    1311    64.1      4.2
+Cá nhân             73389.2    3195    23.0      4.3
+VIP                 33100.6     494    67.0      4.4</div>
+  </div>
+  <div class="thbadge">cell 16</div>
+</section>
+
+<section class="slide glow" data-part="Nghỉ" data-title="Nghỉ giải lao">
+  <div class="abs" style="left:90px;top:360px;font-size:110px;font-weight:800">☕ Nghỉ 10 phút</div>
+  <div class="abs mo" style="left:90px;top:540px;font-size:36px;width:1500px;line-height:1.5">Sau giờ nghỉ: mỗi nhóm không chỉ trả về một số, mà trả về cả một bảng nhỏ. Rồi bảng chéo như Excel.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: apply theo nhóm">
+  <div class="so">03</div>
+  <div class="ten">apply theo nhóm</div>
+  <div class="phu">Mỗi nhóm trả về một bảng nhỏ.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · apply theo nhóm" data-title="apply: top 2 mỗi ngành">
+<div class="h">apply: 2 đơn lớn nhất của mỗi ngành<small>Hàm nhận bảng con của một nhóm, trả về bảng con đã lọc</small></div>
+  <div class="hh" data-hh="apply-top" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 17</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · apply theo nhóm" data-title="Truyền tham số, reset_index">
+<div class="h">Truyền thêm tham số · đưa tên nhóm về thành cột<small>Đơn có số lượng lớn nhất của mỗi kênh</small></div>
+  <div class="cell" style="left:90px;top:220px;width:1140px">
+    <div class="in"><i>[18]</i><pre class="py" style="font-size:22px">
+def top(bang, n=2, cot="Doanh_Thu_Trieu"):
+    return bang.sort_values(cot, ascending=False).head(n)
+
+top_sl = df.groupby("Channel").apply(top, n=1, cot="Quantity")
+top_sl.reset_index(level=0)[["Channel", "Order_ID", "Category", "Quantity"]]
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.7px">       Channel  Order_ID    Category  Quantity
+1947  Cửa hàng  ORD01948  Điện thoại        24
+2572    Online  ORD02573  Điện thoại        23</div>
+  </div>
+  <div class="note" style="left:1270px;top:220px;width:560px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Tham số thêm của hàm viết <b>sau tên hàm</b>: <span class='mono'>apply(top, n=1, cot="Quantity")</span>. Một hàm top dùng cho mọi cột.</div>
+  <div class="note" style="left:1270px;top:520px;width:560px;font-size:27px;line-height:1.45" data-s="3" data-a="right"><span class='mono'>reset_index(level=0)</span>: đưa tầng nhãn ngoài cùng (tên nhóm) về thành cột thường</div>
+  <div class="thbadge">Làm theo cell 18</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · apply theo nhóm" data-title="Điền ô trống theo nhóm">
+<div class="h">Điền ô trống theo trung bình của nhóm<small>Buổi 5 điền một giá trị cho cả cột. Giờ mỗi nhóm một giá trị</small></div>
+  <div class="hh" data-hh="dien-nhom" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 19</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · apply theo nhóm" data-title="Thực hành: bài 3">
+<div class="h">Thực hành: bài 3<small>khoảng 6 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>3</b>Khách mua số lượng lớn<span class="cid">cell 20</span><small style="font-size:26px">2 đơn có <span class='mono'>Quantity</span> lớn nhất của mỗi <span class='mono'>Customer_Segment</span> · dùng lại hàm top · chỉ hiện Order_ID, Category, Quantity</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 20</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · apply theo nhóm" data-title="Đáp án: bài 3">
+<div class="h">Đáp án: bài 3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[20]</i><pre class="py" style="font-size:27px">
+df.groupby("Customer_Segment").apply(top, n=2, cot="Quantity")[["Order_ID", "Category", "Quantity"]]
+</pre></div>
+    <div class="out" data-s="1" style="font-size:24.3px">                       Order_ID    Category  Quantity
+Customer_Segment                                     
+Cá nhân          4933  ORD04934      Laptop         5
+                 3624  ORD03625  Điện thoại         5
+Doanh nghiệp     1947  ORD01948  Điện thoại        24
+                 310   ORD00311      Laptop        24
+VIP              500   ORD00501    Phụ kiện        23
+                 4434  ORD04435  Điện thoại        23</div>
+  </div>
+  <div class="thbadge">cell 20</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: pivot_table">
+  <div class="so">04</div>
+  <div class="ten">pivot_table</div>
+  <div class="phu">Bảng chéo: dòng một chiều, cột một chiều.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="pivot_table">
+<div class="h">pivot_table: từ bảng dọc sang bảng chéo<small>Giống PivotTable trong Excel: kéo nhân viên vào Rows, kênh vào Columns</small></div>
+  <div class="hh" data-hh="pivot" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 21–22</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="Sửa lỗi im lặng: aggfunc">
+<div class="h">Sửa lỗi im lặng: số sai mà không báo lỗi<small>Chạy thử cell 23, so ô An × Online với dữ liệu</small></div>
+  <div class="hh" data-hh="pivot-mean" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="2"></i>
+  <div class="thbadge">Sửa lỗi cell 23</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="Pivot dữ liệu thật">
+<div class="h">Pivot dữ liệu thật: doanh thu ngành × kênh</div>
+  <div class="cell" style="left:90px;top:230px;width:1150px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:22px">
+df.pivot_table(index="Category", columns="Channel", values="Doanh_Thu_Trieu",
+               aggfunc="sum", margins=True).round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.7px">Channel     Cửa hàng    Online       All
+Category                                
+Laptop       29062.0   38098.0   67161.0
+Phụ kiện      1418.0    2100.0    3517.0
+Tablet        9927.0   12600.0   22526.0
+Điện thoại   43255.0   48060.0   91315.0
+Đồng hồ       2721.0    3347.0    6068.0
+All          86382.0  104204.0  190587.0</div>
+  </div>
+  <div class="note" style="left:1280px;top:230px;width:550px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Ngành nào cũng bán Online nhiều hơn Cửa hàng. Dòng và cột <b>All</b> là tổng: cả năm khoảng 190,6 tỷ.</div>
+  <div class="thbadge">Làm theo cell 24</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="count và mean trong pivot">
+<div class="h">aggfunc khác: đếm đơn, trung bình chiết khấu</div>
+  <div class="cell" style="left:90px;top:210px;width:820px">
+    <div class="in"><i>[25]</i><pre class="py" style="font-size:23px">
+df.pivot_table(index="Month", columns="Channel",
+               values="Order_ID", aggfunc="count")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:19.6px">Channel  Cửa hàng  Online
+Month                    
+01/2024       183     242
+02/2024       164     233
+03/2024       189     236
+04/2024       193     218
+05/2024       195     229
+06/2024       187     224
+07/2024       199     226
+08/2024       188     236
+09/2024       188     223
+10/2024       182     243
+11/2024       175     236
+12/2024       187     224</div>
+  </div>
+  <div class="cell" style="left:960px;top:210px;width:870px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:20px">
+df.pivot_table(index="Category", columns="Customer_Segment",
+               values="Discount_Pct", aggfunc="mean").round(1)
+</pre></div>
+    <div class="out" data-s="3" style="font-size:17.0px">Customer_Segment  Cá nhân  Doanh nghiệp  VIP
+Category                                    
+Laptop                4.5           4.2  4.8
+Phụ kiện              4.3           4.1  3.9
+Tablet                4.4           4.5  5.1
+Điện thoại            4.1           4.0  4.9
+Đồng hồ               4.8           4.8  2.7</div>
+  </div>
+  <div class="note" style="left:960px;top:560px;width:870px;font-size:27px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>"count"</span>: số đơn mỗi tháng mỗi kênh. Tháng nào Online cũng nhiều đơn hơn.</div>
+  <div class="note" style="left:960px;top:700px;width:870px;font-size:27px;line-height:1.45" data-s="4" data-a="right"><span class='mono'>"mean"</span> hợp với tỷ lệ %: cộng các % lại thì vô nghĩa</div>
+  <div class="thbadge">Làm theo cell 25–26</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="Thực hành: bài 4">
+<div class="h">Thực hành: bài 4<small>khoảng 6 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>4</b>Ngành × nhóm khách<span class="cid">cell 27</span><small style="font-size:26px">Bảng chéo doanh thu (triệu) <span class='mono'>Category</span> × <span class='mono'>Customer_Segment</span>, có dòng và cột tổng, làm tròn · Ngành nào khách VIP chi nhiều nhất?</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 27</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · pivot_table" data-title="Đáp án: bài 4">
+<div class="h">Đáp án: bài 4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[27]</i><pre class="py" style="font-size:30px">
+df.pivot_table(index="Category", columns="Customer_Segment", values="Doanh_Thu_Trieu",
+               aggfunc="sum", margins=True).round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Customer_Segment  Cá nhân  Doanh nghiệp      VIP       All
+Category                                                  
+Laptop            27738.0       28407.0  11016.0   67161.0
+Phụ kiện           1198.0        1740.0    580.0    3517.0
+Tablet             8604.0       10377.0   3546.0   22526.0
+Điện thoại        33659.0       40864.0  16792.0   91315.0
+Đồng hồ            2190.0        2711.0   1168.0    6068.0
+All               73389.0       84097.0  33101.0  190587.0</div>
+  </div>
+  <div class="thbadge">cell 27</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Lab" data-title="Lab: Lab: báo cáo năm 2024">
+  <div class="so">🧪</div>
+  <div class="ten">Lab: báo cáo năm 2024</div>
+  <div class="phu">Giám đốc SmartTech cần 4 bảng.</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lab: yêu cầu">
+<div class="h">Lab: báo cáo năm 2024 của SmartTech<small>20 phút · mở notebook xem kết quả dự kiến từng ô</small></div>
+  <ol class="steps dan" style="left:90px;top:250px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>L1</b>Theo tháng<span class="cid">cell 28</span><small style="font-size:26px">doanh_thu, so_don theo <span class='mono'>Month</span> · in tháng cao nhất</small></li>
+    <li data-s="2" style="font-size:34px"><b>L2</b>Tháng × kênh<span class="cid">cell 29</span><small style="font-size:26px">Bảng chéo doanh thu · tháng nào Cửa hàng bán hơn Online?</small></li>
+    <li data-s="3" style="font-size:34px"><b>L3</b>Đơn lớn nhất<span class="cid">cell 30</span><small style="font-size:26px">Đơn lớn nhất của mỗi nhóm khách, dùng hàm top</small></li>
+    <li data-s="4" style="font-size:34px"><b>L4 ⭐</b>Báo cáo ngành, xuất file<span class="cid">cell 31</span><small style="font-size:26px">doanh_thu, so_don, don_tb · xếp giảm dần · <span class='mono'>to_csv</span></small></li>
+  </ol>
+  <div class="thbadge">Lab cell 28–31</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L1">
+<div class="h">Lời giải L1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[28]</i><pre class="py" style="font-size:25px">
+theo_thang = df.groupby("Month").agg(
+    doanh_thu=("Doanh_Thu_Trieu", "sum"),
+    so_don=("Order_ID", "count"),
+).round()
+print("Tháng cao nhất:", theo_thang["doanh_thu"].idxmax())
+theo_thang
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.5px">Tháng cao nhất: 11/2024
+         doanh_thu  so_don
+Month                     
+01/2024    16719.0     425
+02/2024    14154.0     397
+03/2024    13924.0     425
+04/2024    16496.0     411
+05/2024    16197.0     424
+06/2024    14544.0     411
+07/2024    17452.0     425
+08/2024    14570.0     424
+09/2024    15177.0     411
+10/2024    15513.0     425
+11/2024    18849.0     411
+12/2024    16992.0     411</div>
+  </div>
+  <div class="thbadge">cell 28</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L2">
+<div class="h">Lời giải L2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[29]</i><pre class="py" style="font-size:24px">
+thang_kenh = df.pivot_table(index="Month", columns="Channel", values="Doanh_Thu_Trieu", aggfunc="sum").round()
+print(thang_kenh[thang_kenh["Cửa hàng"] &gt; thang_kenh["Online"]])
+thang_kenh.head(3)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:21.6px">Channel  Cửa hàng  Online
+Month                    
+05/2024    8515.0  7682.0
+08/2024    7455.0  7115.0
+Channel  Cửa hàng  Online
+Month                    
+01/2024    7495.0  9224.0
+02/2024    5300.0  8855.0
+03/2024    6332.0  7593.0</div>
+  </div>
+  <div class="thbadge">cell 29</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L3">
+<div class="h">Lời giải L3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[30]</i><pre class="py" style="font-size:29px">
+df.groupby("Customer_Segment").apply(top, n=1)[["Order_ID", "Category", "Doanh_Thu_Trieu"]]
+</pre></div>
+    <div class="out" data-s="1" style="font-size:26.1px">                       Order_ID Category  Doanh_Thu_Trieu
+Customer_Segment                                         
+Cá nhân          2409  ORD02410   Laptop          168.885
+Doanh nghiệp     3971  ORD03972   Laptop          647.824
+VIP              3651  ORD03652   Laptop          639.844</div>
+  </div>
+  <div class="thbadge">cell 30</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L4">
+<div class="h">Lời giải L4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[31]</i><pre class="py" style="font-size:30px">
+bc_nganh = df.groupby("Category").agg(
+    doanh_thu=("Doanh_Thu_Trieu", "sum"),
+    so_don=("Order_ID", "count"),
+    don_tb=("Doanh_Thu_Trieu", "mean"),
+).sort_values("doanh_thu", ascending=False).round(1)
+bc_nganh.to_csv("bao_cao_smarttech.csv")
+print("Đã xuất", len(bc_nganh), "ngành")
+bc_nganh
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Đã xuất 5 ngành
+            doanh_thu  so_don  don_tb
+Category                             
+Điện thoại    91315.1    1771    51.6
+Laptop        67160.5     977    68.7
+Tablet        22526.1     606    37.2
+Đồng hồ        6067.7     393    15.4
+Phụ kiện       3517.4    1253     2.8</div>
+  </div>
+  <div class="thbadge">cell 31</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Tổng kết Buổi 6</div>
+  <table class="tb" style="left:90px;top:220px;width:1100px;font-size:25px">
+    <tr><th>Muốn</th><th>Viết</th></tr>
+    <tr><td>1 chỉ số theo nhóm</td><td class="mono">df.groupby("nhom")["cot"].sum()</td></tr>
+    <tr><td>Nhóm 2 cột, bảng phẳng</td><td class="mono">groupby(["a", "b"], as_index=False)</td></tr>
+    <tr><td>Sắp xếp</td><td class="mono">sort_values("cot", ascending=False)</td></tr>
+    <tr><td>Nhiều chỉ số, đặt tên</td><td class="mono">agg(ten=("cot", "sum"), ...)</td></tr>
+    <tr><td>Mỗi nhóm một bảng nhỏ</td><td class="mono">groupby("nhom").apply(top, n=2)</td></tr>
+    <tr><td>Bảng chéo</td><td class="mono">pivot_table(index, columns, values, aggfunc)</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:220px;width:580px;height:700px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều nhớ nhất hôm nay</div>
+    <ul style="margin-top:14px"><li data-s="1">groupby = <b>tách</b> → <b>tính</b> → <b>gộp</b>, tên nhóm thành nhãn</li><li data-s="2"><span class='mono'>agg</span>: mỗi nhóm một số · <span class='mono'>apply</span>: mỗi nhóm một bảng nhỏ</li><li data-s="3">pivot không ghi <span class='mono'>aggfunc</span> là tính <b>trung bình</b></li></ul>
+    <div class="mo" style="font-size:24px;margin-top:24px" data-s="4">Buổi sau: ngày giờ. Bán chạy nhất thứ mấy, giờ nào?</div>
+  </div>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Dữ liệu ngày giờ: doanh thu theo thứ trong tuần, theo giờ, so sánh cùng kỳ năm trước.</div>
+</section>
+</div>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="b6_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV1 · Buổi 5 · Pandas: đọc, lọc, làm sạch · bản hoạt hình</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
+.o.m{font-family:var(--mono)}
+.o.v{border-color:var(--nhan)}
+.o.x{border-color:var(--xanh);background:#3fb68b22}
+.o.d{border-color:var(--do);background:#ef535018}
+.o.p{border-color:var(--py);background:#4b8bbe22}
+.t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
+.ex li{font-size:28px}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:#ffd43b;color:#1c2033;font-weight:800;font-size:28px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.cid{display:inline-block;margin-left:14px;background:#ffd43b;color:#1c2033;font-weight:800;font-size:24px;line-height:1;padding:5px 16px;border-radius:999px;vertical-align:3px}
+</style>
+<body data-label="Python LV1 · Buổi 5 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 5">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV1 · Buổi 5</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:970px">Pandas: đọc, lọc, làm sạch dữ liệu</div>
+  <div class="abs mo" style="left:90px;top:620px;width:930px;font-size:32px;line-height:1.4">Từ hôm nay dữ liệu là một bảng. Tính cả cột một lần, không viết vòng for.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell" style="left:1060px;top:250px;width:780px">
+    <div class="in"><i>[10]</i><pre class="py" style="font-size:19px">
+df_don = pd.DataFrame(don_hang)
+df_don["thanh_tien"] = df_don["gia"] * df_don["so_luong"]
+df_don["thanh_tien"].sum()
+</pre></div>
+  </div>
+  <div class="abs mo" style="left:1090px;top:520px;font-size:26px;width:750px;line-height:1.4">Cùng kết quả 76,000,000 như vòng for ở Buổi 4, chỉ còn một dòng tính.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì<small>2 giờ 30 phút, có 10 phút nghỉ</small></div>
+  <div class="num" style="left:90px;top:236px" data-s="0" data-d="0">1</div>
+  <div class="abs" style="left:180px;top:230px" data-s="0" data-d="0" data-a="left"><div style="font-size:36px;font-weight:800">Khởi động <span class="mo" style="font-size:25px;font-weight:600">· 5 phút</span></div><div class="mo" style="font-size:24px">cách cũ: vòng for</div></div>
+  <div class="num" style="left:90px;top:336px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:330px" data-s="0" data-d="100" data-a="left"><div style="font-size:36px;font-weight:800">Series <span class="mo" style="font-size:25px;font-weight:600">· 20 phút</span></div><div class="mo" style="font-size:24px">một cột có nhãn, tính cả cột</div></div>
+  <div class="num" style="left:90px;top:436px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:430px" data-s="0" data-d="200" data-a="left"><div style="font-size:36px;font-weight:800">DataFrame <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:24px">tạo bảng, đọc file CSV</div></div>
+  <div class="num" style="left:90px;top:536px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:530px" data-s="0" data-d="300" data-a="left"><div style="font-size:36px;font-weight:800">Lấy và lọc <span class="mo" style="font-size:25px;font-weight:600">· 30 phút</span></div><div class="mo" style="font-size:24px">cột, dòng, loc, điều kiện</div></div>
+  <div class="num" style="left:90px;top:636px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:630px" data-s="0" data-d="400" data-a="left"><div style="font-size:36px;font-weight:800">Làm sạch <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:24px">drop, trùng, ô trống</div></div>
+  <div class="num" style="left:90px;top:736px" data-s="0" data-d="500">6</div>
+  <div class="abs" style="left:180px;top:730px" data-s="0" data-d="500" data-a="left"><div style="font-size:36px;font-weight:800">apply, xuất file <span class="mo" style="font-size:25px;font-weight:600">· 20 phút</span></div><div class="mo" style="font-size:24px">def, lambda, to_csv</div></div>
+  <div class="num" style="left:90px;top:836px" data-s="0" data-d="600">7</div>
+  <div class="abs" style="left:180px;top:830px" data-s="0" data-d="600" data-a="left"><div style="font-size:36px;font-weight:800">Lab <span class="mo" style="font-size:25px;font-weight:600">· 15 phút</span></div><div class="mo" style="font-size:24px">báo cáo nhanh cho giám đốc</div></div>
+  <div class="note" style="left:1250px;top:300px;width:580px" data-s="1">Dữ liệu: <span class="mono">sales_data_raw.csv</span>, 100 đơn hàng, có ô trống, dòng trùng, tên viết lộn xộn. Đặt file <b>cùng thư mục</b> với notebook.</div>
+  <div class="note" style="left:1250px;top:560px;width:580px" data-s="2">Mỗi slide có nhãn vàng <b>cell N</b>: mở notebook, làm đúng ô có dòng <span class="mono">▶ cell N</span>.</div>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: cách cũ">
+<div class="h">Khởi động: tính doanh thu bằng vòng for<small>5 phút · cuối Phần 2 sẽ làm lại bằng pandas</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1740px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:26px">
+don_hang = [
+    {"ma": "DH01", "san_pham": "Laptop", "gia": 25_000_000, "so_luong": 2},
+    {"ma": "DH02", "san_pham": "Chuột", "gia": 350_000, "so_luong": 10},
+    {"ma": "DH03", "san_pham": "Màn hình", "gia": 5_500_000, "so_luong": 3},
+    {"ma": "DH04", "san_pham": "Tai nghe", "gia": 1_200_000, "so_luong": 5},
+]
+tong = 0
+for don in don_hang:
+    tong += don["gia"] * don["so_luong"]
+print(f"Tổng doanh thu: {tong:,}")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.1px">Tổng doanh thu: 76,000,000</div>
+  </div>
+  <div class="note" style="left:90px;top:760px;width:820px;font-size:28px;line-height:1.45" data-s="1" data-a="right">Đây là cách Buổi 3–4: dữ liệu là list of dict, tính gì cũng phải viết vòng lặp.</div>
+  <div class="note" style="left:960px;top:760px;width:870px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Có <b>100 đơn</b>, cần lọc theo khách, gom theo nhân viên, xử lý ô trống… mỗi việc lại một vòng for. <b class='nhan'>Pandas</b> làm mỗi việc bằng một dòng.</div>
+  <div class="thbadge">Làm theo cell 1</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: Series">
+  <div class="so">01</div>
+  <div class="ten">Series</div>
+  <div class="phu">Một cột dữ liệu có nhãn.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Series" data-title="Pandas là gì">
+<div class="h">Pandas: thư viện xử lý dữ liệu dạng bảng<small><span class='mono'>import pandas as pd</span>: pd là tên tắt cả thế giới dùng</small></div>
+  <div class="cell" style="left:90px;top:240px;width:820px">
+    <div class="in"><i>[2]</i><pre class="py" style="font-size:30px">
+import pandas as pd
+print(pd.__version__)
+</pre></div>
+  </div>
+  <div class="card" style="left:90px;top:440px;width:820px" data-s="1"><div class="lbl nhan">Cài một lần (Terminal)</div><div class="mono" style="font-size:28px;margin-top:14px;background:#1e1f26;color:#e6e6e6;padding:14px 22px;border-radius:10px">python -m pip install pandas openpyxl</div><div class="mo" style="font-size:24px;margin-top:10px">Slide MCI ghi <span class="mono">conda install</span>: lớp mình cài Python từ python.org nên dùng pip.</div></div>
+  <div class="card" style="left:980px;top:240px;width:850px;height:640px" data-s="2"><div class="lbl">Hai cấu trúc chính</div>
+    <div style="display:flex;gap:40px;margin-top:30px;align-items:flex-start">
+      <div style="text-align:center"><table class="tb" style="position:static;font-size:24px"><tr><td class="mo">0</td><td>15</td></tr><tr><td class="mo">1</td><td>20</td></tr><tr><td class="mo">2</td><td>12</td></tr></table><div style="font-size:34px;font-weight:800;margin-top:16px">Series</div><div class="mo" style="font-size:24px">một cột</div></div>
+      <div style="text-align:center"><table class="tb" style="position:static;font-size:24px"><tr><th></th><th>san_pham</th><th>gia</th></tr><tr><td class="mo">0</td><td>Laptop</td><td>25000000</td></tr><tr><td class="mo">1</td><td>Chuột</td><td>350000</td></tr><tr><td class="mo">2</td><td>Màn hình</td><td>5500000</td></tr></table><div style="font-size:34px;font-weight:800;margin-top:16px">DataFrame</div><div class="mo" style="font-size:24px">một bảng, nhiều cột</div></div>
+    </div>
+    <div style="font-size:28px;margin-top:40px;line-height:1.45">Cột bên trái màu xám là <b>nhãn</b> (index): pandas tự đánh 0, 1, 2… nếu mình không đặt.</div>
+  </div>
+  <div class="thbadge">Làm theo cell 2</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Series" data-title="Series: một cột có nhãn">
+<div class="h">Series: một cột có nhãn<small>Doanh thu 5 ngày trong tuần, đơn vị triệu đồng</small></div>
+  <div class="hh" data-hh="series" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 3–5</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Series" data-title="Tính cả cột cùng lúc">
+<div class="h">Tính cả cột cùng lúc, không cần for<small>Phép tính và phép so sánh đều chạy cho từng ô của cột</small></div>
+  <div class="hh" data-hh="vector" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 6</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Series" data-title="Thực hành: bài 1">
+<div class="h">Thực hành: bài 1<small>khoảng 4 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>1</b>Tồn kho<span class="cid">cell 7</span><small style="font-size:26px">Series <span class='mono'>ton_kho</span> có sẵn · In tồn của Cáp sạc, tổng tồn, mặt hàng tồn nhiều nhất · Mặt hàng nào tồn dưới 10 (True/False)</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:520px" data-s="2">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:560px;width:900px" data-s="2"><div class="out" style="border-top:0;padding-left:30px;font-size:26px">Cáp sạc: 300
+Tổng tồn: 473
+Tồn nhiều nhất: Cáp sạc
+Chuột       False
+Bàn phím    False
+Tai nghe     True
+Cáp sạc     False
+Màn hình     True
+dtype: bool</div></div>
+  <div class="thbadge">Thực hành cell 7</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · Series" data-title="Đáp án: bài 1">
+<div class="h">Đáp án: bài 1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[7]</i><pre class="py" style="font-size:30px">
+ton_kho = pd.Series([120, 45, 0, 300, 8],
+                    index=["Chuột", "Bàn phím", "Tai nghe", "Cáp sạc", "Màn hình"])
+print("Cáp sạc:", ton_kho["Cáp sạc"])
+print("Tổng tồn:", ton_kho.sum())
+print("Tồn nhiều nhất:", ton_kho.idxmax())
+print(ton_kho &lt; 10)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Cáp sạc: 300
+Tổng tồn: 473
+Tồn nhiều nhất: Cáp sạc
+Chuột       False
+Bàn phím    False
+Tai nghe     True
+Cáp sạc     False
+Màn hình     True
+dtype: bool</div>
+  </div>
+  <div class="thbadge">cell 7</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: DataFrame">
+  <div class="so">02</div>
+  <div class="ten">DataFrame</div>
+  <div class="phu">Nhiều Series đứng cạnh nhau thành một bảng.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Tạo bảng từ dict">
+<div class="h">Tạo bảng từ dict: mỗi khóa thành một cột</div>
+  <div class="hh" data-hh="dict-df" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 8</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Tạo bảng từ list of dict">
+<div class="h">Tạo bảng từ list of dict: mỗi dict thành một dòng<small>Dùng lại don_hang của phần khởi động</small></div>
+  <div class="hh" data-hh="listdict-df" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 9</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Cột mới từ phép tính">
+<div class="h">Thêm cột mới bằng phép tính giữa hai cột<small>Làm lại bài khởi động bằng pandas</small></div>
+  <div class="hh" data-hh="cot-moi" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 10</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Đọc file CSV">
+<div class="h">Đọc file CSV: dữ liệu thật<small>File phải nằm cùng thư mục với notebook</small></div>
+  <div class="cell" style="left:90px;top:230px;width:900px">
+    <div class="in"><i>[11]</i><pre class="py" style="font-size:30px">
+df = pd.read_csv("sales_data_raw.csv")
+df.head()
+</pre></div>
+  </div>
+  <table class="tb" style="left:90px;top:430px;width:1740px;font-size:23px" data-s="1"><tr><th></th><th>Ma_Don_Hang</th><th>Ngay_Ban</th><th>Ten_Nhan_Vien</th><th>Ten_San_Pham</th><th>So_Luong</th><th>Don_Gia</th></tr><tr><td class='mo'>0</td><td>DH001</td><td>2024-01-01</td><td>Trần Thị Bình</td><td>Màn hình LG 27 inch</td><td>7.0</td><td>5500000</td></tr><tr><td class='mo'>1</td><td>DH002</td><td>2024-01-02</td><td>Phạm Hoàng Dũng</td><td>Bàn phím cơ Logitech</td><td>1.0</td><td>1800000</td></tr><tr><td class='mo'>2</td><td>DH003</td><td>2024-01-03</td><td> nguyễn văn an </td><td>iPhone 15 Pro</td><td>7.0</td><td>28000000</td></tr><tr><td class='mo'>3</td><td>DH004</td><td>2024-01-04</td><td>Trần Thị Bình</td><td>Laptop Dell XPS</td><td>3.0</td><td>25000000</td></tr><tr><td class='mo'>4</td><td>DH005</td><td>2024-01-05</td><td>Trần Thị Bình</td><td>iPhone 15 Pro</td><td>6.0</td><td>28000000</td></tr></table>
+  <div class="note" style="left:1040px;top:230px;width:790px;font-size:26px;line-height:1.45" data-s="2" data-a="right">Notebook hiện đủ 11 cột, slide chỉ trích 6 cột. <span class='mono'>head()</span> xem 5 dòng đầu, <span class='mono'>tail()</span> xem 5 dòng cuối.</div>
+  <div class="thbadge">Làm theo cell 11</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Khám nhanh một bảng">
+<div class="h">Khám nhanh một bảng: shape và info()<small>Ba lệnh nên chạy đầu tiên mỗi khi mở một file mới</small></div>
+  <div class="cell" style="left:90px;top:220px;width:1080px">
+    <div class="in"><i>[12]</i><pre class="py" style="font-size:22px">
+print(df.shape)
+df.info()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.7px">(100, 11)
+&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 100 entries, 0 to 99
+Data columns (total 11 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   Ma_Don_Hang           100 non-null    str    
+ 1   Ngay_Ban              100 non-null    str    
+ 2   Ten_Nhan_Vien         99 non-null     str    
+ 3   Phong_Ban             98 non-null     str    
+ 4   Loai_Khach_Hang       100 non-null    str    
+ 5   Kenh_Ban_Hang         100 non-null    str    
+ 6   Ten_San_Pham          100 non-null    str    
+ 7   So_Luong              99 non-null     float64
+ 8   Don_Gia               100 non-null    int64  
+ 9   Chiet_Khau_Phan_Tram  98 non-null     float64
+ 10  Cot_Rac_Can_Xoa       100 non-null    str    
+dtypes: float64(2), int64(1), str(8)
+memory usage: 8.7 KB</div>
+  </div>
+  <div class="note" style="left:1220px;top:220px;width:610px;font-size:27px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>shape</span> = (số dòng, số cột): 100 đơn, 11 cột</div>
+  <div class="note" style="left:1220px;top:420px;width:610px;font-size:27px;line-height:1.45" data-s="3" data-a="right"><b>Non-Null Count</b> nhỏ hơn 100 → cột đó có ô trống: Ten_Nhan_Vien, Phong_Ban, So_Luong, Chiet_Khau_Phan_Tram</div>
+  <div class="note" style="left:1220px;top:680px;width:610px;font-size:27px;line-height:1.45" data-s="4" data-a="right"><span class='mono'>str</span> là chữ, <span class='mono'>int64</span> số nguyên, <span class='mono'>float64</span> số thực. So_Luong là float64 vì có ô trống.</div>
+  <div class="thbadge">Làm theo cell 12</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Sai tên file, đọc Excel">
+<div class="h">Thử lỗi: sai tên file · đọc thêm: file Excel</div>
+  <div class="cell" style="left:90px;top:240px;width:1100px">
+    <div class="in"><i>[13]</i><pre class="py" style="font-size:22px">
+df_sai = pd.read_csv("sales_data.csv")
+</pre></div>
+    <div class="out loi" data-s="1" style="font-size:18.7px">FileNotFoundError: [Errno 2] No such file or directory: 'sales_data.csv'</div>
+  </div>
+  <div class="note" style="left:1240px;top:240px;width:590px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Đọc <b>dòng cuối</b> của lỗi: <span class='mono'>No such file or directory</span> → kiểm tra tên file và file có nằm cùng thư mục không.</div>
+  <div class="cell" style="left:90px;top:560px;width:1100px">
+    <div class="in"><i>[14]</i><pre class="py" style="font-size:26px">
+df_excel = pd.read_excel("sales_data_raw.xlsx")
+print(df_excel.shape)
+</pre></div>
+    <div class="out" data-s="3" style="font-size:22.1px">(100, 11)</div>
+  </div>
+  <div class="note" style="left:1240px;top:560px;width:590px;font-size:27px;line-height:1.45" data-s="3" data-a="right">🔎 Đọc thêm: Excel dùng <span class='mono'>pd.read_excel</span>, cần cài <span class='mono'>openpyxl</span> một lần.</div>
+  <div class="thbadge">Thử lỗi cell 13–14</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Thực hành: bài 2">
+<div class="h">Thực hành: bài 2<small>khoảng 3 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>2</b>Bảng có bao nhiêu đơn, 3 dòng cuối là gì?<span class="cid">cell 15</span><small style="font-size:26px">In số đơn bằng <span class='mono'>len(df)</span> · Xem 3 dòng cuối bằng <span class='mono'>tail(3)</span></small></li>
+  </ol>
+  <div class="note" style="left:90px;top:560px;width:1100px;font-size:30px;line-height:1.45" data-s="2" data-a="right">Nhìn kỹ mã đơn ở 3 dòng cuối: có gì lạ? Phần 4 sẽ xử lý.</div>
+  <div class="thbadge">Thực hành cell 15</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · DataFrame" data-title="Đáp án: bài 2">
+<div class="h">Đáp án: bài 2</div>
+  <div class="cell" style="left:90px;top:230px;width:1000px">
+    <div class="in"><i>[15]</i><pre class="py" style="font-size:30px">
+print("Số đơn:", len(df))
+df.tail(3)
+</pre></div>
+  </div>
+  <table class="tb" style="left:90px;top:470px;width:1740px;font-size:24px" data-s="1"><tr><th></th><th>Ma_Don_Hang</th><th>Ngay_Ban</th><th>Ten_Nhan_Vien</th><th>Ten_San_Pham</th><th>Don_Gia</th></tr><tr><td class='mo'>97</td><td>DH003</td><td>2024-01-03</td><td> nguyễn văn an </td><td>iPhone 15 Pro</td><td>28000000</td></tr><tr><td class='mo'>98</td><td>DH004</td><td>2024-01-04</td><td>Trần Thị Bình</td><td>Laptop Dell XPS</td><td>25000000</td></tr><tr><td class='mo'>99</td><td>DH005</td><td>2024-01-05</td><td>Trần Thị Bình</td><td>iPhone 15 Pro</td><td>28000000</td></tr></table>
+  <div class="cell" style="left:1120px;top:230px;width:710px" data-s="1"><div class="out" style="border-top:0;font-size:28px">Số đơn: 100</div></div>
+  <div class="note" style="left:90px;top:760px;width:1200px;font-size:30px;line-height:1.45" data-s="2" data-a="right">DH003, DH004, DH005 đã có ở đầu bảng: <b>dòng trùng</b>.</div>
+  <div class="thbadge">cell 15</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Lấy cột, lấy dòng, lọc">
+  <div class="so">03</div>
+  <div class="ten">Lấy cột, lấy dòng, lọc</div>
+  <div class="phu">Hỏi bảng đúng câu, lấy đúng phần cần.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Một cột hay nhiều cột">
+<div class="h">Một lớp ngoặc hay hai lớp ngoặc?</div>
+  <div class="hh" data-hh="ngoac" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="2"></i>
+  <div class="thbadge">Làm theo cell 16–17</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Sai tên cột">
+<div class="h">Thử lỗi: sai hoa/thường tên cột</div>
+  <div class="cell" style="left:90px;top:250px;width:900px">
+    <div class="in"><i>[18]</i><pre class="py" style="font-size:30px">
+df["ten_san_pham"]
+</pre></div>
+    <div class="out loi" data-s="1" style="font-size:25.5px">KeyError: 'ten_san_pham'</div>
+  </div>
+  <div class="note" style="left:1040px;top:250px;width:790px;font-size:28px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>KeyError</span>: không có cột tên đó. Tên cột phân biệt <b>hoa/thường</b>, phải gõ đúng từng chữ.</div>
+  <div class="note" style="left:1040px;top:500px;width:790px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Không nhớ tên cột? <span class='mono'>print(list(df.columns))</span> rồi sao chép.</div>
+  <div class="thbadge">Thử lỗi cell 18</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="loc: chọn dòng và cột">
+<div class="h">loc: chọn dòng theo nhãn, cột theo tên</div>
+  <div class="hh" data-hh="loc" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 19</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Lọc một điều kiện">
+<div class="h">Lọc: điều kiện → cột True/False → giữ dòng True<small>Đơn nào có đơn giá trên 20 triệu?</small></div>
+  <div class="hh" data-hh="loc-dk" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 20</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Nhiều điều kiện: & và |">
+<div class="h">Nhiều điều kiện: & (và), | (hoặc)<small>Khách VIP mua Online</small></div>
+  <div class="hh" data-hh="va-hoac" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="4"></i>
+  <div class="thbadge">Làm theo cell 21</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Sửa lỗi: and với cột">
+<div class="h">Sửa lỗi: dùng and để nối hai điều kiện<small>Đếm đơn khách Doanh nghiệp mua Online</small></div>
+  <div class="cell" style="left:90px;top:240px;width:1740px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:25px">
+dn_online = df[(df["Loai_Khach_Hang"] == "Doanh nghiệp") and (df["Kenh_Ban_Hang"] == "Online")]
+print("Doanh nghiệp mua Online:", len(dn_online))
+</pre></div>
+  </div>
+  <div class="note" style="left:90px;top:480px;width:900px;font-size:30px;line-height:1.45" data-s="1" data-a="right">Chạy thử, đọc dòng cuối của lỗi. Sửa thế nào?</div>
+  <div class="cell" style="left:90px;top:620px;width:1740px" data-s="2"><div class="out loi" style="border-top:0;font-size:24px">ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().</div></div>
+  <div class="thbadge">Sửa lỗi cell 22</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Đáp án: sửa lỗi and">
+<div class="h">Đáp án: sửa lỗi and</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:29px">
+dn_online = df[(df["Loai_Khach_Hang"] == "Doanh nghiệp") &amp; (df["Kenh_Ban_Hang"] == "Online")]
+print("Doanh nghiệp mua Online:", len(dn_online))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:26.1px">Doanh nghiệp mua Online: 18</div>
+  </div>
+  <div class="thbadge">cell 22</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Thực hành: bài 3">
+<div class="h">Thực hành: bài 3<small>khoảng 6 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>3a</b>iPhone ở Showroom<span class="cid">cell 23</span><small style="font-size:26px">Lọc đơn <span class='mono'>iPhone 15 Pro</span> bán ở <span class='mono'>Showroom</span> · In số đơn · Hiện 3 cột Ma_Don_Hang, Ten_Nhan_Vien, So_Luong</small></li>
+    <li data-s="2" style="font-size:34px"><b>3b</b>Mua nhiều hoặc giảm sâu<span class="cid">cell 23</span><small style="font-size:26px">Đếm đơn có So_Luong từ 7 trở lên <b>hoặc</b> chiết khấu 20%</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 23</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · Lấy và lọc" data-title="Đáp án: bài 3">
+<div class="h">Đáp án: bài 3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[23]</i><pre class="py" style="font-size:29px">
+iphone_sr = df[(df["Ten_San_Pham"] == "iPhone 15 Pro") &amp; (df["Kenh_Ban_Hang"] == "Showroom")]
+nhieu_hoac_giam = df[(df["So_Luong"] &gt;= 7) | (df["Chiet_Khau_Phan_Tram"] == 20)]
+print("Số đơn iPhone ở Showroom:", len(iphone_sr))
+print("Số lượng từ 7 hoặc giảm 20%:", len(nhieu_hoac_giam))
+iphone_sr[["Ma_Don_Hang", "Ten_Nhan_Vien", "So_Luong"]]
+</pre></div>
+    <div class="out" data-s="1" style="font-size:26.1px">Số đơn iPhone ở Showroom: 7
+Số lượng từ 7 hoặc giảm 20%: 39
+   Ma_Don_Hang    Ten_Nhan_Vien  So_Luong
+2        DH003   nguyễn văn an        7.0
+50       DH051    Trần Thị Bình       6.0
+54       DH055       Lê Văn Cúc       5.0
+57       DH058    Trần Thị Bình       1.0
+58       DH059    Nguyễn Văn An      -1.0
+88       DH089      Vũ Thị Hạnh       4.0
+97       DH003   nguyễn văn an        7.0</div>
+  </div>
+  <div class="thbadge">cell 23</div>
+</section>
+
+<section class="slide glow" data-part="Nghỉ" data-title="Nghỉ giải lao">
+  <div class="abs" style="left:90px;top:360px;font-size:110px;font-weight:800">☕ Nghỉ 10 phút</div>
+  <div class="abs mo" style="left:90px;top:540px;font-size:36px;width:1500px;line-height:1.5">Sau giờ nghỉ: dọn dẹp bảng dữ liệu bẩn. Cột rác, dòng trùng, ô trống, số lượng âm.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: Làm sạch dữ liệu">
+  <div class="so">04</div>
+  <div class="ten">Làm sạch dữ liệu</div>
+  <div class="phu">Dữ liệu bẩn thì báo cáo sai.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Làm sạch" data-title="Khám bệnh bảng">
+<div class="h">Khám bệnh bảng: ô trống và dòng trùng<small>Chạy trước khi sửa gì, để biết bảng bị bệnh gì</small></div>
+  <div class="cell" style="left:90px;top:220px;width:900px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:23px">
+print(df.isna().sum())
+print("Dòng trùng 100%:", df.duplicated().sum())
+</pre></div>
+    <div class="out" data-s="1" style="font-size:19.6px">Ma_Don_Hang             0
+Ngay_Ban                0
+Ten_Nhan_Vien           1
+Phong_Ban               2
+Loai_Khach_Hang         0
+Kenh_Ban_Hang           0
+Ten_San_Pham            0
+So_Luong                1
+Don_Gia                 0
+Chiet_Khau_Phan_Tram    2
+Cot_Rac_Can_Xoa         0
+dtype: int64
+Dòng trùng 100%: 5</div>
+  </div>
+  <div class="note" style="left:1040px;top:220px;width:790px;font-size:28px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>isna()</span> đánh dấu ô trống là True, <span class='mono'>.sum()</span> đếm True của từng cột</div>
+  <div class="note" style="left:1040px;top:450px;width:790px;font-size:28px;line-height:1.45" data-s="3" data-a="right"><span class='mono'>duplicated()</span>: dòng giống hệt một dòng phía trên → 5 dòng (DH001–DH005 bị chép lại ở cuối bảng)</div>
+  <div class="thbadge">Làm theo cell 24</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Làm sạch" data-title="drop: phải gán lại">
+<div class="h">drop trả về bảng mới: quên gán lại thì như chưa làm<small>drop(columns=...) xóa cột · drop(index=...) xóa dòng</small></div>
+  <div class="hh" data-hh="gan-lai" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="2"></i>
+  <div class="thbadge">Làm theo cell 25</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Làm sạch" data-title="Xóa dòng trùng">
+<div class="h">Xóa dòng trùng: toàn bộ dòng, hoặc theo một cột<small>Giữ dòng xuất hiện đầu tiên, xóa các dòng lặp lại phía sau</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1100px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:23px">
+df = df.drop_duplicates()
+print("Sau khi xóa trùng 100%:", df.shape)
+print("Mã đơn còn trùng:", df.duplicated(subset="Ma_Don_Hang").sum())
+df = df.drop_duplicates(subset="Ma_Don_Hang")
+print("Sau khi xóa trùng mã đơn:", df.shape)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:19.6px">Sau khi xóa trùng 100%: (95, 10)
+Mã đơn còn trùng: 1
+Sau khi xóa trùng mã đơn: (94, 10)</div>
+  </div>
+  <div class="note" style="left:1240px;top:230px;width:590px;font-size:27px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>drop_duplicates()</span>: xóa dòng giống hệt nhau ở <b>mọi cột</b> → còn 95</div>
+  <div class="note" style="left:1240px;top:470px;width:590px;font-size:27px;line-height:1.45" data-s="3" data-a="right"><span class='mono'>subset="Ma_Don_Hang"</span>: chỉ cần trùng mã đơn là xóa (DH050 nhập 2 lần, khác ngày) → còn 94</div>
+  <div class="thbadge">Làm theo cell 26</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Làm sạch" data-title="Ô trống: dropna, fillna">
+<div class="h">Ô trống: xóa dòng hay điền giá trị?<small>Mỗi cột một quyết định, tùy nghiệp vụ</small></div>
+  <div class="hh" data-hh="o-trong" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 27–28</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · Làm sạch" data-title="Số liệu vô lý">
+<div class="h">Soát số liệu vô lý: số lượng âm<small>Còn 91 đơn sạch</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1100px">
+    <div class="in"><i>[29]</i><pre class="py" style="font-size:22px">
+print("Số lượng nhỏ nhất:", df["So_Luong"].min())
+print("Đơn không hợp lệ:", list(df[df["So_Luong"] &lt;= 0]["Ma_Don_Hang"]))
+df = df[df["So_Luong"] &gt; 0]
+print(df.shape)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:18.7px">Số lượng nhỏ nhất: -2.0
+Đơn không hợp lệ: ['DH006', 'DH059']
+(91, 10)</div>
+  </div>
+  <div class="note" style="left:1240px;top:230px;width:590px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Không có ô trống nhưng vẫn sai: số lượng <b>âm</b> là lỗi nhập liệu</div>
+  <div class="note" style="left:1240px;top:470px;width:590px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Lọc giữ dòng hợp lệ rồi <b>gán lại</b> vào df: cách lọc của Phần 3 cũng là một cách làm sạch</div>
+  <div class="thbadge">Làm theo cell 29</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 5" data-title="Phần 5: apply và xuất file">
+  <div class="so">05</div>
+  <div class="ten">apply và xuất file</div>
+  <div class="phu">Đưa từng ô qua một hàm, rồi lưu bảng sạch.</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · apply và xuất file" data-title="apply: hàm chạy trên từng ô">
+<div class="h">apply: đưa từng ô của cột qua một hàm<small>Tên nhân viên viết lộn xộn: hoa, thường, thừa khoảng trắng</small></div>
+  <div class="hh" data-hh="apply" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="5"></i>
+  <div class="thbadge">Làm theo cell 30</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · apply và xuất file" data-title="lambda: hàm viết tắt">
+<div class="h">lambda: hàm một dòng viết tắt<small>apply(int) dùng hàm có sẵn · apply(lambda ...) dùng hàm viết tắt</small></div>
+  <div class="hh" data-hh="lambda" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 31</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · apply và xuất file" data-title="Thành tiền và loại đơn">
+<div class="h">Thành tiền cả cột, phân loại đơn bằng def<small>Lớn: từ 100 triệu · Vừa: từ 20 triệu · Nhỏ: còn lại</small></div>
+  <div class="cell" style="left:90px;top:220px;width:1240px">
+    <div class="in"><i>[32]</i><pre class="py" style="font-size:20px">
+df["Thanh_Tien"] = df["So_Luong"] * df["Don_Gia"] * (100 - df["Chiet_Khau_Phan_Tram"]) / 100
+
+def loai_don(tien):
+    if tien &gt;= 100_000_000:
+        return "Lớn"
+    elif tien &gt;= 20_000_000:
+        return "Vừa"
+    return "Nhỏ"
+
+df["Loai_Don"] = df["Thanh_Tien"].apply(loai_don)
+df["Loai_Don"].value_counts()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:17.0px">Loai_Don
+Nhỏ    37
+Vừa    35
+Lớn    19
+Name: count, dtype: int64</div>
+  </div>
+  <div class="note" style="left:1370px;top:220px;width:460px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Thành tiền: tính bằng phép toán trên cột, <b>không cần apply</b></div>
+  <div class="note" style="left:1370px;top:470px;width:460px;font-size:27px;line-height:1.45" data-s="3" data-a="right">Phân loại có <span class='mono'>if/elif</span> nhiều dòng → viết <span class='mono'>def</span> rồi <span class='mono'>apply</span></div>
+  <div class="thbadge">Làm theo cell 32</div>
+</section>
+
+<section class="slide" data-part="Phần 5 · apply và xuất file" data-title="Xuất file to_csv">
+<div class="h">Xuất bảng sạch: to_csv<small>File sạch dùng cho báo cáo, Excel, hoặc buổi sau</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1240px">
+    <div class="in"><i>[33]</i><pre class="py" style="font-size:24px">
+df.to_csv("sales_data_clean.csv", index=False)
+kiem_tra = pd.read_csv("sales_data_clean.csv")
+print(kiem_tra.shape)
+kiem_tra[["Ma_Don_Hang", "Ten_Nhan_Vien", "Thanh_Tien", "Loai_Don"]].head(3)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:20.4px">(91, 13)
+  Ma_Don_Hang    Ten_Nhan_Vien   Thanh_Tien Loai_Don
+0       DH001    Trần Thị Bình   30800000.0      Vừa
+1       DH002  Phạm Hoàng Dũng    1800000.0      Nhỏ
+2       DH003    Nguyễn Văn An  166600000.0      Lớn</div>
+  </div>
+  <div class="note" style="left:1370px;top:230px;width:460px;font-size:27px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>index=False</span>: không ghi cột nhãn 0, 1, 2… vào file. Quên thì đọc lại sẽ thừa cột <span class='mono'>Unnamed: 0</span></div>
+  <div class="note" style="left:1370px;top:560px;width:460px;font-size:27px;line-height:1.45" data-s="3" data-a="right">Đọc lại file vừa ghi để chắc chắn: 91 dòng × 13 cột</div>
+  <div class="thbadge">Làm theo cell 33</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Lab" data-title="Lab: Lab: báo cáo nhanh cho giám đốc">
+  <div class="so">🧪</div>
+  <div class="ten">Lab: báo cáo nhanh cho giám đốc</div>
+  <div class="phu">Dùng bảng df đã làm sạch: Thanh_Tien, Loai_Don.</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lab: yêu cầu">
+<div class="h">Lab: 4 câu hỏi của giám đốc<small>15 phút · chạy hết các ô Phần 4–5 trước</small></div>
+  <ol class="steps dan" style="left:90px;top:250px;width:1100px">
+    <li data-s="1" style="font-size:34px"><b>L1</b>Tổng quan<span class="cid">cell 34</span><small style="font-size:26px">Tổng doanh thu, số đơn, trung bình mỗi đơn</small></li>
+    <li data-s="2" style="font-size:34px"><b>L2</b>Khách VIP<span class="cid">cell 35</span><small style="font-size:26px">Doanh thu VIP mua Online và VIP mua qua Đại lý</small></li>
+    <li data-s="3" style="font-size:34px"><b>L3</b>Một nhân viên<span class="cid">cell 36</span><small style="font-size:26px">Trần Thị Bình: số đơn, doanh thu, số đơn loại Lớn</small></li>
+    <li data-s="4" style="font-size:34px"><b>L4 ⭐</b>Xuất danh sách<span class="cid">cell 37</span><small style="font-size:26px">Đơn Lớn của khách VIP, 4 cột, ra file <span class='mono'>don_vip_lon.csv</span></small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:1240px;top:250px" data-s="5">Kết quả cần đạt</div>
+  <div class="cell" style="left:1240px;top:290px;width:590px" data-s="5"><div class="out" style="border-top:0;padding-left:30px;font-size:24px">Tổng doanh thu: 4,668,870,000
+Số đơn: 91
+Trung bình mỗi đơn: 51,306,264
+VIP Online: 94,885,000
+VIP Đại lý: 362,085,000
+Số đơn: 26
+Doanh thu: 1,160,222,500
+Đơn lớn: 4
+Đã xuất 3 đơn</div></div>
+  <div class="thbadge">Lab cell 34–37</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L1">
+<div class="h">Lời giải L1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[34]</i><pre class="py" style="font-size:30px">
+print(f"Tổng doanh thu: {df['Thanh_Tien'].sum():,.0f}")
+print("Số đơn:", len(df))
+print(f"Trung bình mỗi đơn: {df['Thanh_Tien'].mean():,.0f}")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Tổng doanh thu: 4,668,870,000
+Số đơn: 91
+Trung bình mỗi đơn: 51,306,264</div>
+  </div>
+  <div class="thbadge">cell 34</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L2">
+<div class="h">Lời giải L2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[35]</i><pre class="py" style="font-size:30px">
+vip = df[df["Loai_Khach_Hang"] == "VIP"]
+vip_online = vip[vip["Kenh_Ban_Hang"] == "Online"]
+vip_dai_ly = vip[vip["Kenh_Ban_Hang"] == "Đại lý"]
+print(f"VIP Online: {vip_online['Thanh_Tien'].sum():,.0f}")
+print(f"VIP Đại lý: {vip_dai_ly['Thanh_Tien'].sum():,.0f}")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">VIP Online: 94,885,000
+VIP Đại lý: 362,085,000</div>
+  </div>
+  <div class="thbadge">cell 35</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L3">
+<div class="h">Lời giải L3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[36]</i><pre class="py" style="font-size:30px">
+binh = df[df["Ten_Nhan_Vien"] == "Trần Thị Bình"]
+print("Số đơn:", len(binh))
+print(f"Doanh thu: {binh['Thanh_Tien'].sum():,.0f}")
+print("Đơn lớn:", len(binh[binh["Loai_Don"] == "Lớn"]))
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Số đơn: 26
+Doanh thu: 1,160,222,500
+Đơn lớn: 4</div>
+  </div>
+  <div class="thbadge">cell 36</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L4">
+<div class="h">Lời giải L4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[37]</i><pre class="py" style="font-size:30px">
+vip_lon = df[(df["Loai_Khach_Hang"] == "VIP") &amp; (df["Loai_Don"] == "Lớn")]
+vip_lon = vip_lon[["Ma_Don_Hang", "Ten_Nhan_Vien", "Ten_San_Pham", "Thanh_Tien"]]
+vip_lon.to_csv("don_vip_lon.csv", index=False)
+print("Đã xuất", len(vip_lon), "đơn")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Đã xuất 3 đơn</div>
+  </div>
+  <div class="thbadge">cell 37</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Tổng kết Buổi 5</div>
+  <table class="tb" style="left:90px;top:220px;width:1100px;font-size:26px">
+    <tr><th>Việc</th><th>Lệnh</th></tr>
+    <tr><td>Tạo</td><td class="mono">pd.Series · pd.DataFrame(dict / list of dict)</td></tr>
+    <tr><td>Đọc, xem</td><td class="mono">read_csv · head · tail · shape · info</td></tr>
+    <tr><td>Lấy</td><td class="mono">df["a"] · df[["a", "b"]] · df.loc[dòng, cột]</td></tr>
+    <tr><td>Lọc</td><td class="mono">df[df["a"] &gt; x] · &amp; · | · ( )</td></tr>
+    <tr><td>Làm sạch</td><td class="mono">drop · drop_duplicates · isna · dropna · fillna</td></tr>
+    <tr><td>Biến đổi, xuất</td><td class="mono">cột × cột · apply · lambda · to_csv</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:220px;width:580px;height:700px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều nhớ nhất hôm nay</div>
+    <ul style="margin-top:14px"><li data-s="1">Phép tính trên cột chạy cho <b>cả cột</b>, không cần for</li><li data-s="2">Lọc = cột True/False, giữ dòng True · <span class='mono'>&amp;</span> <span class='mono'>|</span> và ngoặc tròn</li><li data-s="3"><span class='mono'>drop</span>, <span class='mono'>fillna</span>… trả về bảng mới: <b>phải gán lại</b></li></ul>
+    <div class="mo" style="font-size:24px;margin-top:24px" data-s="4">Buổi sau: groupby. "Doanh thu từng nhân viên" chỉ còn một dòng.</div>
+  </div>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Gom nhóm: groupby, agg, pivot table. Báo cáo theo nhân viên, theo kênh, theo tháng.</div>
+</section>
+</div>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="b5_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>

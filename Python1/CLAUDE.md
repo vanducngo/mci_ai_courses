@@ -23,7 +23,7 @@ Python1/
 | `tai_lieu_giang_vien/buoi_1/b1_thuchanhtren_lop_giangvien.ipynb` | `giaotrinh_v2/` (bản giảng viên). Đã sửa `read_csv("../smarttech_sales.csv")` thành `read_csv("smarttech_sales.csv")` |
 | `tai_lieu_giang_vien/buoi_1/smarttech_sales.csv` | dữ liệu notebook giảng viên buổi 1 dùng |
 
-Buổi 5–10 chưa có bản v2.
+Buổi 5–7 soạn mới 22/12/2026 (xem mục bên dưới); Buổi 8–10 chưa có bản v2.
 
 ## Buổi 2–4 (soạn mới 13/12/2026)
 
@@ -56,3 +56,18 @@ Mỗi buổi N gồm:
 - Code trên slide phải trùng code trong notebook giảng viên (cùng tên biến, cùng dữ liệu).
 - Kiểm bố cục: Edge headless, mở `b1_slide.html?still=1#slide.bước`.
 - Xuất PDF: Edge `--headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=...` mở `bN_slide.html?pdf`. Edge ghi file sau khi lệnh trả về: kiểm giờ sửa và số trang của PDF.
+
+## Buổi 5–7 (soạn mới 22/12/2026)
+
+- **Chốt của GV:** theo slide MCI nhưng gọn lại, mỗi buổi 2h30 và xong trong buổi; soạn lại cả notebook như Buổi 4; deck HTML ưu tiên hoạt hình giải thích kỹ (như Buổi 4); hàm trong `apply` dạy bằng `def` trước, `lambda` sau.
+- Mỗi buổi N: `tai_lieu_giang_vien/buoi_N/src/bN_tao_notebook.py` (cần pandas) sinh notebook GV + HV; `src/bN_tao_slide.py` sinh `bN_slide.html` (đầu file lấy từ `../buoi_4/b4_slide_v3.html`, code và kết quả lấy từ notebook GV) và ghi `src/bN_cell_slide.json`. Thứ tự chạy: notebook → slide → notebook. Hoạt hình ở `bN_slide_files/hoat_hinh.js` (viết tay, bộ hàm vẽ chép từ buổi trước: khi chép, cắt đúng dòng `  return {` thụt 2 khoảng trắng). Không sửa tay notebook hay deck.
+- Chạy bằng **pandas 3** (dtype chữ là `str`; `groupby().apply()` bỏ cột nhóm; `resample` dùng `"ME"`, `"QE"`, `"YE"`). Output trong notebook GV và slide là của pandas 3.
+
+| Buổi | Nội dung | Dữ liệu | Ô code | Slide | Hoạt hình |
+|---|---|---|---|---|---|
+| 5 | Series, DataFrame, đọc file, lấy cột/dòng, lọc, drop, ô trống, apply, to_csv | `sales_data_raw.csv` + `.xlsx` (100 đơn có lỗi cố ý) | 37 | 48 | 13 |
+| 6 | groupby → agg → apply theo nhóm → pivot_table | bảng `don` 8 đơn gõ trong notebook + `smarttech_sales.csv` | 31 | 40 | 7 |
+| 7 | datetime/timedelta, strptime/strftime → to_datetime + .dt → lọc theo thời gian (bẫy `<= ngày cuối`) → resample/shift/date_range → lab "Khi nào khách mua?" | `hoa_don_uk.csv` | 29 | 40 | 8 |
+
+- `hoa_don_uk.csv` (Buổi 7, 2,3MB): 40.077 hóa đơn, mỗi hóa đơn một dòng, gom từ `online_retails_II_clean.csv` của dự án gốc bằng `buoi_7/src/b7_tao_du_lieu.py`. Không dùng `smarttech_sales.csv` cho Buổi 7 vì giờ đặt hàng trong đó rải đều (khoảng 208 đơn mỗi giờ), không có giờ vàng.
+- PDF học viên `tai_lieu_hoc_vien/buoi_N/bN_slide.pdf` xuất từ `bN_slide.html`. Chưa có BTVN và thuyết minh cho Buổi 5–7.

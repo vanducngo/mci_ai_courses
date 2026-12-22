@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Python LV1 · Buổi 7 · dữ liệu ngày giờ · bản hoạt hình</title>
+<link rel="stylesheet" href="../../../_chung/slide_engine/engine.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/code.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/theme_python.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/hoat_hinh.css">
+<link rel="stylesheet" href="../../../_chung/slide_engine/nen_sang.css">
+<script src="../../../_chung/slide_engine/nen_sang.js"></script>
+<style>/* riêng deck này */
+.o{position:absolute;border-radius:14px;background:var(--the);border:3px solid #ffffff24;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:34px;line-height:1.25;padding:0 14px}
+.o.m{font-family:var(--mono)}
+.o.v{border-color:var(--nhan)}
+.o.x{border-color:var(--xanh);background:#3fb68b22}
+.o.d{border-color:var(--do);background:#ef535018}
+.o.p{border-color:var(--py);background:#4b8bbe22}
+.t{position:absolute;line-height:1.45}
+html.sang .o{border-color:#1c203322}
+/* màu chữ code nằm ngoài ô tối: đậm hơn cho nền sáng */
+html.sang .slide .tk-k{color:#a626a4}html.sang .slide .tk-d{color:#1f5fa8}html.sang .slide .tk-s{color:#a8441a}html.sang .slide .tk-c{color:#3f7a3a}html.sang .slide .tk-n{color:#2f7d4f}html.sang .slide .tk-f{color:#8a6d00}html.sang .slide .tk-v{color:#1f6fb2}html.sang .slide .tk-o{color:#333}
+html.sang .cell .tk-k,html.sang pre .tk-k,html.sang .term .tk-k{color:#c586c0}html.sang .cell .tk-d,html.sang pre .tk-d,html.sang .term .tk-d{color:#569cd6}html.sang .cell .tk-s,html.sang pre .tk-s,html.sang .term .tk-s{color:#ce9178}html.sang .cell .tk-c,html.sang pre .tk-c,html.sang .term .tk-c{color:#6a9955}html.sang .cell .tk-n,html.sang pre .tk-n,html.sang .term .tk-n{color:#b5cea8}html.sang .cell .tk-f,html.sang pre .tk-f,html.sang .term .tk-f{color:#dcdcaa}html.sang .cell .tk-v,html.sang pre .tk-v,html.sang .term .tk-v{color:#9cdcfe}html.sang .cell .tk-o,html.sang pre .tk-o,html.sang .term .tk-o{color:#d4d4d4}
+html.sang .o.v{border-color:var(--nhan)}
+html.sang .o.x{border-color:var(--xanh);background:#17845c18}
+html.sang .o.d{border-color:var(--do);background:#c8302d14}
+html.sang .o.p{border-color:var(--pysang);background:#2a6a9916}
+.ex li{font-size:28px}
+.thbadge{position:absolute;right:90px;top:52px;z-index:6;background:#ffd43b;color:#1c2033;font-weight:800;font-size:28px;line-height:1;padding:11px 24px;border-radius:999px;box-shadow:0 2px 10px #0003}
+.cid{display:inline-block;margin-left:14px;background:#ffd43b;color:#1c2033;font-weight:800;font-size:24px;line-height:1;padding:5px 16px;border-radius:999px;vertical-align:3px}
+</style>
+<body data-label="Python LV1 · Buổi 7 · GV: Văn Đức Ngọ">
+<div id="stage">
+
+<section class="slide glow" data-title="Bìa: Buổi 7">
+  <div class="abs lbl nhan" style="left:90px;top:250px;font-size:26px">Python LV1 · Buổi 7</div>
+  <div class="abs" style="left:86px;top:292px;font-size:88px;font-weight:800;line-height:1.1;width:970px">Dữ liệu ngày giờ</div>
+  <div class="abs mo" style="left:90px;top:520px;width:930px;font-size:32px;line-height:1.4">Khách mua vào tháng nào, thứ mấy, mấy giờ? Cộng trừ ngày, lọc theo kỳ, gom theo tháng.</div>
+  <div class="abs mo" style="left:90px;top:820px;font-size:26px">Giảng viên: Văn Đức Ngọ · Học Viện Công Nghệ MCI</div>
+  <div class="cell" style="left:1060px;top:250px;width:780px">
+    <div class="in"><i>[8]</i><pre class="py" style="font-size:26px">
+ngay_tra = datetime(2011, 2, 3)
+tre = ngay_tra - han_tt
+print(tre)
+print("Trễ", tre.days, "ngày")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.1px">20 days, 0:00:00
+Trễ 20 ngày</div>
+  </div>
+  <div class="abs mo" style="left:1060px;top:600px;font-size:26px;width:780px;line-height:1.4">Ngày trừ ngày ra số ngày trễ hạn: việc kế toán làm mỗi tháng.</div>
+</section>
+
+<section class="slide" data-title="Hôm nay học gì">
+<div class="h">Hôm nay học gì<small>2 giờ 30 phút, có 10 phút nghỉ</small></div>
+  <div class="num" style="left:90px;top:246px" data-s="0" data-d="0">1</div>
+  <div class="abs" style="left:180px;top:240px" data-s="0" data-d="0" data-a="left"><div style="font-size:37px;font-weight:800">Khởi động <span class="mo" style="font-size:25px;font-weight:600">· 5 phút</span></div><div class="mo" style="font-size:25px">chuỗi ngày không cộng được</div></div>
+  <div class="num" style="left:90px;top:358px" data-s="0" data-d="100">2</div>
+  <div class="abs" style="left:180px;top:352px" data-s="0" data-d="100" data-a="left"><div style="font-size:37px;font-weight:800">datetime <span class="mo" style="font-size:25px;font-weight:600">· 30 phút</span></div><div class="mo" style="font-size:25px">một thời điểm, cộng trừ ngày, đọc và in ngày</div></div>
+  <div class="num" style="left:90px;top:470px" data-s="0" data-d="200">3</div>
+  <div class="abs" style="left:180px;top:464px" data-s="0" data-d="200" data-a="left"><div style="font-size:37px;font-weight:800">to_datetime và .dt <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:25px">cả cột ngày giờ trong pandas</div></div>
+  <div class="num" style="left:90px;top:582px" data-s="0" data-d="300">4</div>
+  <div class="abs" style="left:180px;top:576px" data-s="0" data-d="300" data-a="left"><div style="font-size:37px;font-weight:800">Lọc theo thời gian <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:25px">3 cách, một cái bẫy</div></div>
+  <div class="num" style="left:90px;top:694px" data-s="0" data-d="400">5</div>
+  <div class="abs" style="left:180px;top:688px" data-s="0" data-d="400" data-a="left"><div style="font-size:37px;font-weight:800">resample <span class="mo" style="font-size:25px;font-weight:600">· 30 phút</span></div><div class="mo" style="font-size:25px">gom theo tháng, so với tháng trước, tạo lịch</div></div>
+  <div class="num" style="left:90px;top:806px" data-s="0" data-d="500">6</div>
+  <div class="abs" style="left:180px;top:800px" data-s="0" data-d="500" data-a="left"><div style="font-size:37px;font-weight:800">Lab <span class="mo" style="font-size:25px;font-weight:600">· 25 phút</span></div><div class="mo" style="font-size:25px">khi nào khách mua?</div></div>
+  <div class="note" style="left:1250px;top:300px;width:580px" data-s="1">Dữ liệu: <span class="mono">hoa_don_uk.csv</span>, <b>40.077 hóa đơn</b> thật của một cửa hàng quà tặng online ở Anh, 12/2009 → 12/2011, tiền bảng Anh (£).</div>
+  <div class="note" style="left:1250px;top:580px;width:580px" data-s="2">Mỗi slide có nhãn vàng <b>cell N</b>: mở notebook, làm đúng ô có dòng <span class="mono">▶ cell N</span>.</div>
+</section>
+
+<section class="slide" data-part="Khởi động" data-title="Khởi động: hạn thanh toán">
+<div class="h">Khởi động: hạn thanh toán sau 30 ngày<small>Hóa đơn ngày 15/12/2010, khách được trả chậm 30 ngày</small></div>
+  <div class="cell" style="left:90px;top:230px;width:1000px">
+    <div class="in"><i>[1]</i><pre class="py" style="font-size:27px">
+ngay = "15/12/2010"
+ngay + 30
+</pre></div>
+    <div class="out loi" data-s="1" style="font-size:22.9px">TypeError: can only concatenate str (not "int") to str</div>
+  </div>
+  <div class="note" style="left:1140px;top:230px;width:690px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Chuỗi chỉ là chữ: Python không biết <span class='mono'>"15/12/2010"</span> là ngày, càng không biết tháng 12 có 31 ngày.</div>
+  <div class="note" style="left:1140px;top:470px;width:690px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Hôm nay: biến chữ thành <b>ngày</b>, rồi cộng trừ, lọc theo kỳ, gom theo tháng, thứ, giờ.</div>
+  <div class="thbadge">Thử lỗi cell 1</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 1" data-title="Phần 1: datetime và timedelta">
+  <div class="so">01</div>
+  <div class="ten">datetime và timedelta</div>
+  <div class="phu">Một thời điểm, một khoảng thời gian.</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="datetime: hộp nhiều ngăn">
+<div class="h">datetime: một thời điểm, nhiều ngăn<small>Cell 2 nạp thư viện: from datetime import datetime, timedelta</small></div>
+  <div class="hh" data-hh="datetime-hop" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 2–3</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="strptime và strftime">
+<div class="h">Đọc chuỗi thành ngày, in ngày ra chuỗi<small>strptime: string → time · strftime: time → string</small></div>
+  <div class="hh" data-hh="ma-dinh-dang" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 4–5</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="Lỗi định dạng">
+<div class="h">Thử lỗi: định dạng không khớp chuỗi</div>
+  <div class="cell" style="left:90px;top:230px;width:1740px">
+    <div class="in"><i>[6]</i><pre class="py" style="font-size:32px">
+datetime.strptime("15/12/2010", "%m/%d/%Y")
+</pre></div>
+    <div class="out loi" data-s="1" style="font-size:27.2px">ValueError: time data '15/12/2010' does not match format '%m/%d/%Y'</div>
+  </div>
+  <div class="note" style="left:90px;top:520px;width:840px;font-size:28px;line-height:1.45" data-s="2" data-a="right">Định dạng nói <span class='mono'>%m</span> đứng đầu, tức tháng là <b>15</b>: không có tháng 15 nên báo lỗi.</div>
+  <div class="note" style="left:990px;top:520px;width:840px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Đọc lỗi: <span class='mono'>does not match format</span> = chuỗi và mã định dạng không khớp. Đặt chồng hai cái lên nhau mà so.</div>
+  <div class="thbadge">Thử lỗi cell 6</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="timedelta">
+<div class="h">timedelta: cộng trừ ngày trên trục thời gian<small>Hạn thanh toán và số ngày trễ</small></div>
+  <div class="hh" data-hh="truc-thoi-gian" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 7–8</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="Thực hành: bài 1">
+<div class="h">Thực hành: bài 1<small>khoảng 6 phút · đọc chuỗi bằng strptime, cộng timedelta, trừ hai ngày</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>1</b>Hạn thanh toán và số ngày trễ<span class="cid">cell 9</span><small style="font-size:26px">Hóa đơn ngày <span class='mono'>"28/01/2011"</span> (chuỗi), trả chậm <b>45 ngày</b> · in hạn dạng dd/mm/yyyy kèm tên thứ · khách trả ngày 20/03/2011 thì trễ bao nhiêu ngày?</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:520px" data-s="2">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:560px;width:900px" data-s="2"><div class="out" style="border-top:0;padding-left:30px;font-size:30px">Hạn: Monday, 14/03/2011
+Trễ 6 ngày</div></div>
+  <div class="thbadge">Thực hành cell 9</div>
+</section>
+
+<section class="slide" data-part="Phần 1 · datetime" data-title="Đáp án: bài 1">
+<div class="h">Đáp án: bài 1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[9]</i><pre class="py" style="font-size:30px">
+hd1 = datetime.strptime("28/01/2011", "%d/%m/%Y")
+han1 = hd1 + timedelta(days=45)
+print("Hạn:", han1.strftime("%A, %d/%m/%Y"))
+print("Trễ", (datetime(2011, 3, 20) - han1).days, "ngày")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">Hạn: Monday, 14/03/2011
+Trễ 6 ngày</div>
+  </div>
+  <div class="thbadge">cell 9</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 2" data-title="Phần 2: to_datetime và .dt">
+  <div class="so">02</div>
+  <div class="ten">to_datetime và .dt</div>
+  <div class="phu">Cả cột ngày giờ trong pandas.</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="Đọc hóa đơn">
+<div class="h">40.077 hóa đơn: cột ngày đang là chữ</div>
+  <div class="cell" style="left:90px;top:205px;width:1740px">
+    <div class="in"><i>[10]</i><pre class="py" style="font-size:24px">
+hd = pd.read_csv("hoa_don_uk.csv")
+print(hd.shape)
+print(hd.dtypes)
+hd.head(3)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:20.4px">(40077, 6)
+invoice             str
+invoice_date        str
+customer_id     float64
+country             str
+so_mat_hang       int64
+total_amount    float64
+dtype: object
+  invoice         invoice_date  customer_id         country  so_mat_hang  total_amount
+0  489434  2009-12-01 07:45:00      13085.0  United Kingdom            8        505.30
+1  489435  2009-12-01 07:46:00      13085.0  United Kingdom            4        145.80
+2  489436  2009-12-01 09:06:00      13078.0  United Kingdom           19        630.33</div>
+  </div>
+  <div class="note" style="left:90px;top:850px;width:1740px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Mỗi dòng là <b>một hóa đơn</b> · <span class='mono'>invoice_date</span> kiểu <b>str</b>: đọc từ CSV thì cái gì không phải số đều là chữ · <span class='mono'>customer_id</span> là số thực (13085.0) vì có ô trống: khách không đăng nhập.</div>
+  <div class="thbadge">Làm theo cell 10</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="Lỗi .dt trên cột chữ">
+<div class="h">Thử lỗi: cột chữ chưa có .dt</div>
+  <div class="cell" style="left:90px;top:230px;width:1740px">
+    <div class="in"><i>[11]</i><pre class="py" style="font-size:30px">
+hd["invoice_date"].dt.year
+</pre></div>
+    <div class="out loi" data-s="1" style="font-size:25.5px">AttributeError: Can only use .dt accessor with datetimelike values. Did you mean: 'at'?</div>
+  </div>
+  <div class="note" style="left:90px;top:520px;width:1000px;font-size:28px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>.dt</span> chỉ dùng được với cột <b>ngày giờ</b>. Cột còn là chữ thì phải đổi kiểu trước.</div>
+  <div class="thbadge">Thử lỗi cell 11</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="to_datetime và .dt">
+<div class="h">to_datetime đổi cả cột, .dt lấy phần cho cả cột<small>Cell 13 tách thêm cột thang · cell 14 thêm thang_nam bằng .dt.strftime("%Y-%m")</small></div>
+  <div class="hh" data-hh="to-datetime" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 12–14</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="groupby theo năm">
+<div class="h">Có cột nam rồi thì groupby như Buổi 6</div>
+  <div class="cell" style="left:90px;top:230px;width:1000px">
+    <div class="in"><i>[15]</i><pre class="py" style="font-size:30px">
+hd.groupby("nam")["total_amount"].sum().round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:25.5px">nam
+2009     822484.0
+2010    9833100.0
+2011    9820676.0
+Name: total_amount, dtype: float64</div>
+  </div>
+  <div class="note" style="left:1140px;top:230px;width:690px;font-size:28px;line-height:1.45" data-s="2" data-a="right">2010 và 2011 gần bằng nhau, khoảng 9,8 triệu £.</div>
+  <div class="note" style="left:1140px;top:420px;width:690px;font-size:28px;line-height:1.45" data-s="3" data-a="right">Đừng so năm 2009 (chỉ có tháng 12) hay năm 2011 (dừng ở 09/12) với cả năm 2010: <b>kỳ phải bằng nhau</b> mới so.</div>
+  <div class="thbadge">Làm theo cell 15</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="Thực hành: bài 2">
+<div class="h">Thực hành: bài 2<small>khoảng 4 phút · ngày trừ ngày như Phần 1, giờ áp dụng cho cột</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>2</b>Dữ liệu kéo dài bao lâu?<span class="cid">cell 16</span><small style="font-size:26px">Hóa đơn đầu tiên và cuối cùng là lúc nào (<span class='mono'>min</span>, <span class='mono'>max</span> của <span class='mono'>invoice_date</span>)? Hai mốc cách nhau bao nhiêu ngày?</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:520px" data-s="2">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:560px;width:900px" data-s="2"><div class="out" style="border-top:0;padding-left:30px;font-size:30px">2009-12-01 07:45:00 → 2011-12-09 12:50:00
+738 ngày</div></div>
+  <div class="thbadge">Thực hành cell 16</div>
+</section>
+
+<section class="slide" data-part="Phần 2 · to_datetime" data-title="Đáp án: bài 2">
+<div class="h">Đáp án: bài 2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[16]</i><pre class="py" style="font-size:30px">
+dau = hd["invoice_date"].min()
+cuoi = hd["invoice_date"].max()
+print(dau, "→", cuoi)
+print((cuoi - dau).days, "ngày")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">2009-12-01 07:45:00 → 2011-12-09 12:50:00
+738 ngày</div>
+  </div>
+  <div class="thbadge">cell 16</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 3" data-title="Phần 3: Lọc theo thời gian">
+  <div class="so">03</div>
+  <div class="ten">Lọc theo thời gian</div>
+  <div class="phu">Ba cách, một cái bẫy.</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · lọc theo thời gian" data-title="Cách 1: điều kiện trên cột">
+<div class="h">Cách 1: điều kiện trên cột nam, thang</div>
+  <div class="cell" style="left:90px;top:230px;width:1150px">
+    <div class="in"><i>[17]</i><pre class="py" style="font-size:25px">
+t11 = hd[(hd["nam"] == 2010) &amp; (hd["thang"] == 11)]
+print(len(t11), "hóa đơn ·", round(t11["total_amount"].sum()), "£")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:21.2px">2747 hóa đơn · 1464293 £</div>
+  </div>
+  <div class="note" style="left:1290px;top:230px;width:540px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Giống lọc Buổi 5: hai điều kiện nối bằng <span class='mono'>&amp;</span>, mỗi điều kiện trong ngoặc tròn.</div>
+  <div class="note" style="left:1290px;top:470px;width:540px;font-size:27px;line-height:1.45" data-s="3" data-a="right">Tháng 11/2010 gần <b>1,46 triệu £</b>, khoảng 15% doanh thu cả năm: mùa mua quà Giáng sinh.</div>
+  <div class="thbadge">Làm theo cell 17</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · lọc theo thời gian" data-title="Cách 2 và cái bẫy">
+<div class="h">Cách 2: khoảng ngày · lỗi im lặng<small>Chạy thử cell 18: lọc quý 1/2011 được bao nhiêu hóa đơn?</small></div>
+  <div class="hh" data-hh="bay-ngay" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="2"></i>
+  <div class="thbadge">Sửa lỗi cell 18</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · lọc theo thời gian" data-title="Cách 3: ngày làm index">
+<div class="h">Cách 3: ngày làm index, loc bằng chuỗi<small>Gọn nhất, và Phần 4 cần đúng bảng hd_ts này</small></div>
+  <div class="hh" data-hh="loc-chuoi" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 19</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · lọc theo thời gian" data-title="Thực hành: bài 3">
+<div class="h">Thực hành: bài 3<small>khoảng 5 phút</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>3</b>Tháng đầu lên hệ thống<span class="cid">cell 20</span><small style="font-size:26px">Tháng 12/2009 có bao nhiêu hóa đơn, bao nhiêu khách (<span class='mono'>customer_id</span>, <span class='mono'>nunique</span>), doanh thu bao nhiêu (làm tròn)? Cách lọc nào cũng được</small></li>
+  </ol>
+  <div class="lbl xanh" style="position:absolute;left:90px;top:520px" data-s="2">Kết quả cần đạt</div>
+  <div class="cell" style="left:90px;top:560px;width:1100px" data-s="2"><div class="out" style="border-top:0;padding-left:30px;font-size:30px">1682 hóa đơn · 955 khách · 822484 £</div></div>
+  <div class="thbadge">Thực hành cell 20</div>
+</section>
+
+<section class="slide" data-part="Phần 3 · lọc theo thời gian" data-title="Đáp án: bài 3">
+<div class="h">Đáp án: bài 3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[20]</i><pre class="py" style="font-size:25px">
+t12 = hd_ts.loc["2009-12"]
+print(len(t12), "hóa đơn ·", t12["customer_id"].nunique(), "khách ·", round(t12["total_amount"].sum()), "£")
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.5px">1682 hóa đơn · 955 khách · 822484 £</div>
+  </div>
+  <div class="thbadge">cell 20</div>
+</section>
+
+<section class="slide glow" data-part="Nghỉ" data-title="Nghỉ giải lao">
+  <div class="abs" style="left:90px;top:360px;font-size:110px;font-weight:800">☕ Nghỉ 10 phút</div>
+  <div class="abs mo" style="left:90px;top:540px;font-size:36px;width:1500px;line-height:1.5">Sau giờ nghỉ: gom 40.000 hóa đơn thành từng tháng, so mỗi tháng với tháng trước, tạo lịch ngày.</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Phần 4" data-title="Phần 4: resample, shift, date_range">
+  <div class="so">04</div>
+  <div class="ten">resample, shift, date_range</div>
+  <div class="phu">Gom theo khung thời gian.</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="resample theo tháng">
+<div class="h">resample: gom theo khung thời gian<small>Cần index là ngày: dùng hd_ts của Phần 3</small></div>
+  <div class="hh" data-hh="resample" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="3"></i>
+  <div class="thbadge">Làm theo cell 21</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="resample theo ngày">
+<div class="h">resample theo ngày: ngày trống vẫn có dòng</div>
+  <div class="cell" style="left:90px;top:220px;width:1000px">
+    <div class="in"><i>[22]</i><pre class="py" style="font-size:24px">
+so_hd_ngay = hd_ts["invoice"].resample("D").count()
+print(so_hd_ngay.head(7))
+print("Số ngày không có hóa đơn:", (so_hd_ngay == 0).sum())
+</pre></div>
+    <div class="out" data-s="1" style="font-size:20.4px">invoice_date
+2009-12-01    119
+2009-12-02    115
+2009-12-03    124
+2009-12-04     89
+2009-12-05     30
+2009-12-06     74
+2009-12-07    101
+Freq: D, Name: invoice, dtype: int64
+Số ngày không có hóa đơn: 135</div>
+  </div>
+  <div class="note" style="left:1140px;top:220px;width:690px;font-size:27px;line-height:1.45" data-s="2" data-a="right"><span class='mono'>count()</span> đếm số hóa đơn mỗi ngày. Ngày không bán vẫn hiện, ra <b>0</b>: groupby thì không có dòng đó.</div>
+  <div class="note" style="left:1140px;top:470px;width:690px;font-size:27px;line-height:1.45" data-s="3" data-a="right">135 ngày không có hóa đơn: hầu hết là <b>thứ Bảy</b> và kỳ nghỉ lễ cuối năm. Lab sẽ thấy rõ.</div>
+  <div class="thbadge">Làm theo cell 22</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="shift: so với tháng trước">
+<div class="h">shift: so mỗi tháng với tháng trước<small>Tăng trưởng tháng sau so với tháng trước, như cột % trong Excel</small></div>
+  <div class="hh" data-hh="shift" style="left:90px;top:230px;width:1740px;height:780px"></div>
+  <i data-s="2"></i>
+  <div class="thbadge">Làm theo cell 23</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="date_range">
+<div class="h">date_range: tạo một dãy ngày đều nhau</div>
+  <div class="cell" style="left:90px;top:220px;width:1000px">
+    <div class="in"><i>[24]</i><pre class="py" style="font-size:26px">
+lich = pd.date_range("2011-12-01", periods=7, freq="D")
+pd.DataFrame({"ngay": lich, "thu": lich.day_name()})
+</pre></div>
+    <div class="out" data-s="1" style="font-size:22.1px">        ngay        thu
+0 2011-12-01   Thursday
+1 2011-12-02     Friday
+2 2011-12-03   Saturday
+3 2011-12-04     Sunday
+4 2011-12-05     Monday
+5 2011-12-06    Tuesday
+6 2011-12-07  Wednesday</div>
+  </div>
+  <div class="note" style="left:1140px;top:220px;width:690px;font-size:27px;line-height:1.45" data-s="2" data-a="right">Một ngày bắt đầu, <span class='mono'>periods</span> bao nhiêu ngày, <span class='mono'>freq</span> bước nhảy: <span class='mono'>"D"</span> ngày · <span class='mono'>"W"</span> tuần · <span class='mono'>"MS"</span> đầu tháng.</div>
+  <div class="note" style="left:1140px;top:470px;width:690px;font-size:27px;line-height:1.45" data-s="3" data-a="right">Dùng làm lịch giao hàng, lịch nhắc nợ, hay khung ngày đủ để ghép số liệu vào.</div>
+  <div class="thbadge">Làm theo cell 24</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="Thực hành: bài 4">
+<div class="h">Thực hành: bài 4<small>khoảng 5 phút · giống resample theo tháng, chỉ đổi chữ khung</small></div>
+  <ol class="steps dan" style="left:90px;top:270px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>4</b>Doanh thu theo quý<span class="cid">cell 25</span><small style="font-size:26px"><span class='mono'>resample("QE")</span> trên <span class='mono'>total_amount</span>, làm tròn · quý nào cao nhất (<span class='mono'>idxmax</span>)?</small></li>
+  </ol>
+  <div class="thbadge">Thực hành cell 25</div>
+</section>
+
+<section class="slide" data-part="Phần 4 · resample" data-title="Đáp án: bài 4">
+<div class="h">Đáp án: bài 4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[25]</i><pre class="py" style="font-size:30px">
+quy = hd_ts["total_amount"].resample("QE").sum().round()
+print(quy)
+print("Cao nhất:", quy.idxmax())
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">invoice_date
+2009-12-31     822484.0
+2010-03-31    2033575.0
+2010-06-30    2086118.0
+2010-09-30    2265759.0
+2010-12-31    3447648.0
+2011-03-31    1928572.0
+2011-06-30    2066812.0
+2011-09-30    2532353.0
+2011-12-31    3292939.0
+Freq: QE-DEC, Name: total_amount, dtype: float64
+Cao nhất: 2010-12-31 00:00:00</div>
+  </div>
+  <div class="thbadge">cell 25</div>
+</section>
+
+<section class="slide chiaphan glow" data-part="Lab" data-title="Lab: Lab: khi nào khách mua?">
+  <div class="so">🧪</div>
+  <div class="ten">Lab: khi nào khách mua?</div>
+  <div class="phu">Giám đốc cần biết để xếp ca kho và chạy quảng cáo.</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lab: yêu cầu">
+<div class="h">Lab: khi nào khách mua?<small>25 phút · mở notebook xem kết quả dự kiến từng ô</small></div>
+  <ol class="steps dan" style="left:90px;top:250px;width:1740px">
+    <li data-s="1" style="font-size:34px"><b>L1</b>Theo năm<span class="cid">cell 26</span><small style="font-size:26px">doanh_thu, so_hoa_don, so_khach theo <span class='mono'>nam</span></small></li>
+    <li data-s="2" style="font-size:34px"><b>L2</b>Ngày vàng<span class="cid">cell 27</span><small style="font-size:26px">Tổng doanh thu theo <span class='mono'>thu</span>, xếp giảm dần</small></li>
+    <li data-s="3" style="font-size:34px"><b>L3</b>Giờ vàng<span class="cid">cell 28</span><small style="font-size:26px">Số hóa đơn theo <span class='mono'>gio</span>, 3 giờ đông nhất</small></li>
+    <li data-s="4" style="font-size:34px"><b>L4 ⭐</b>So cùng kỳ<span class="cid">cell 29</span><small style="font-size:26px">pivot_table dòng <span class='mono'>thang</span>, cột <span class='mono'>nam</span> · tháng 11/2011 tăng bao nhiêu % so với 11/2010?</small></li>
+  </ol>
+  <div class="thbadge">Lab cell 26–29</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L1">
+<div class="h">Lời giải L1</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[26]</i><pre class="py" style="font-size:30px">
+bc_nam = hd.groupby("nam").agg(
+    doanh_thu=("total_amount", "sum"),
+    so_hoa_don=("invoice", "count"),
+    so_khach=("customer_id", "nunique"),
+).round()
+bc_nam
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">      doanh_thu  so_hoa_don  so_khach
+nam                                  
+2009   822484.0        1682       955
+2010  9833100.0       19994      4231
+2011  9820676.0       18401      4219</div>
+  </div>
+  <div class="thbadge">cell 26</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L2">
+<div class="h">Lời giải L2</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[27]</i><pre class="py" style="font-size:30px">
+hd.groupby("thu")["total_amount"].sum().sort_values(ascending=False).round()
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">thu
+Thursday     4195213.0
+Tuesday      4078150.0
+Monday       3581594.0
+Wednesday    3488444.0
+Friday       3323909.0
+Sunday       1799147.0
+Saturday        9803.0
+Name: total_amount, dtype: float64</div>
+  </div>
+  <div class="thbadge">cell 27</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L3">
+<div class="h">Lời giải L3</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[28]</i><pre class="py" style="font-size:30px">
+hd.groupby("gio")["invoice"].count().sort_values(ascending=False).head(3)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:27.0px">gio
+12    6426
+13    5695
+14    5071
+Name: invoice, dtype: int64</div>
+  </div>
+  <div class="thbadge">cell 28</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Lời giải L4">
+<div class="h">Lời giải L4</div>
+  <div class="cell" style="left:90px;top:220px;width:1740px">
+    <div class="in"><i>[29]</i><pre class="py" style="font-size:27px">
+cung_ky = hd.pivot_table(index="thang", columns="nam", values="total_amount", aggfunc="sum").round()
+t11_2010 = cung_ky.loc[11, 2010]
+t11_2011 = cung_ky.loc[11, 2011]
+print("Tháng 11 tăng", round((t11_2011 - t11_2010) / t11_2010 * 100, 1), "%")
+cung_ky.tail(3)
+</pre></div>
+    <div class="out" data-s="1" style="font-size:24.3px">Tháng 11 tăng 2.7 %
+nam        2009       2010       2011
+thang                                
+10          NaN  1161902.0  1151264.0
+11          NaN  1464293.0  1503867.0
+12     822484.0   821453.0   637808.0</div>
+  </div>
+  <div class="thbadge">cell 29</div>
+</section>
+
+<section class="slide" data-part="Lab" data-title="Gửi giám đốc">
+<div class="h">Đọc số: gửi giám đốc<small>Mỗi câu một con số lấy từ L1 → L4</small></div>
+  <div class="note" style="left:90px;top:230px;width:1740px;font-size:32px;line-height:1.45" data-s="1" data-a="right"><b>Mùa:</b> tháng 10–11 cao nhất năm, tháng 11/2011 tăng 2,7% so với cùng kỳ: tăng ca kho từ tháng 10.</div>
+  <div class="note" style="left:90px;top:400px;width:1740px;font-size:32px;line-height:1.45" data-s="2" data-a="right"><b>Thứ:</b> thứ Năm và thứ Ba bán tốt nhất, thứ Bảy gần như nghỉ (khách chủ yếu là cửa hàng, doanh nghiệp).</div>
+  <div class="note" style="left:90px;top:570px;width:1740px;font-size:32px;line-height:1.45" data-s="3" data-a="right"><b>Giờ:</b> 12h, 13h, 14h đông nhất: gửi email quảng cáo khoảng 11h để đón đầu.</div>
+  <div class="note" style="left:90px;top:740px;width:1740px;font-size:28px;line-height:1.45" data-s="4" data-a="right">Ô <span class='mono'>NaN</span> trong bảng cùng kỳ là <b>không có dữ liệu</b>, không phải bán được 0.</div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="Tổng kết">
+<div class="h">Tổng kết Buổi 7</div>
+  <table class="tb" style="left:90px;top:210px;width:1100px;font-size:23px">
+    <tr><th>Muốn</th><th>Viết</th></tr>
+    <tr><td>Một thời điểm</td><td class="mono">datetime(2010, 12, 15, 9, 30)</td></tr>
+    <tr><td>Chuỗi ↔ ngày</td><td class="mono">strptime(s, "%d/%m/%Y") · d.strftime(...)</td></tr>
+    <tr><td>Cộng, trừ ngày</td><td class="mono">d + timedelta(days=30) · (d2 - d1).days</td></tr>
+    <tr><td>Cả cột thành ngày</td><td class="mono">pd.to_datetime(hd["cot"])</td></tr>
+    <tr><td>Lấy phần cho cả cột</td><td class="mono">.dt.year · .dt.hour · .dt.day_name()</td></tr>
+    <tr><td>Lọc theo kỳ</td><td class="mono">&gt;= "đầu kỳ" &amp; &lt; "đầu kỳ sau" · loc["2010-11"]</td></tr>
+    <tr><td>Gom theo tháng</td><td class="mono">hd_ts["cot"].resample("ME").sum()</td></tr>
+    <tr><td>So với kỳ trước</td><td class="mono">cot.shift(1)</td></tr>
+  </table>
+  <div class="card" style="left:1250px;top:210px;width:580px;height:720px;border-color:var(--nhan)" data-s="1" data-a="right">
+    <div class="lbl nhan">3 điều nhớ nhất hôm nay</div>
+    <ul style="margin-top:14px"><li data-s="1">Đọc từ CSV, cột ngày là <b>chữ</b>: <span class='mono'>to_datetime</span> trước rồi mới <span class='mono'>.dt</span></li><li data-s="2"><span class='mono'>"2011-03-31"</span> là <b>0 giờ</b>: lọc bằng <span class='mono'>&lt; ngày đầu kỳ sau</span></li><li data-s="3"><span class='mono'>resample</span> = groupby theo <b>khung thời gian</b></li></ul>
+    <div class="mo" style="font-size:24px;margin-top:24px" data-s="4">Buổi sau: vẽ biểu đồ từ chính các bảng hôm nay.</div>
+  </div>
+</section>
+
+<section class="slide glow" data-part="Tổng kết" data-title="Kết thúc">
+  <div class="abs" style="left:90px;top:300px;font-size:110px;font-weight:800">Cảm ơn cả lớp</div>
+  <div class="card" style="left:90px;top:480px;width:1100px;height:220px">
+    <div class="lbl">Gõ vào chat Zoom</div>
+    <div style="font-size:36px;font-weight:600;margin-top:16px;line-height:1.4">1 điều bạn thích nhất hôm nay, và 1 điều còn mơ hồ.<br><span class="mo" style="font-size:28px;font-weight:400">GV giải đáp đầu buổi sau.</span></div>
+  </div>
+  <div class="abs" style="left:90px;top:780px;font-size:32px;line-height:1.5;width:1700px"><span class="lbl nhan">Buổi sau</span><br>Vẽ biểu đồ với matplotlib và seaborn: doanh thu theo tháng, theo giờ thành hình.</div>
+</section>
+</div>
+<script src="../../../_chung/slide_engine/hoat_hinh.js"></script>
+<script src="b7_slide_files/hoat_hinh.js"></script>
+<script src="../../../_chung/slide_engine/code.js"></script>
+<script src="../../../_chung/slide_engine/engine.js"></script>
+</body></html>
