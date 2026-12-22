@@ -119,7 +119,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
   const dai = (cha, x, y, w, h, mau) => { const r = tao('rect', { x, y, width: w, height: h, rx: 10, style: `fill:${mau}22;stroke:${mau};stroke-width:3` }, cha); r.style.opacity = 0; return r; };
 
   return {
-    /* ===== Series: list → cột có nhãn (cell 3–5) ===== */
+    /* ===== Series: list → cột có nhãn (cell 2–4) ===== */
     'series'(svg) {
       dauMui(svg);
       const C = maCode(svg, 0, 0, 980, [
@@ -134,8 +134,8 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       const tieuDe = nhanCot(svg, 1340, 52, 'list: chỉ có vị trí 0, 1, 2…', 'var(--mo)', 26);
       const viTri = v.map((_, i) => { const t = chuIdx(svg, i, 22); dd(t, { x: 1080 + i * 140, y: 150 }); return t; });
       const chips = v.map(x => oBang(svg, 110, 64, x, { fs: 32, vien: XANH, dam: 800 }));
-      const so = v.map((_, i) => { const t = chuIdx(svg, i, 28); return t; });
-      const ten = nh.map(t => chuIdx(svg, t, 28));
+      const so = v.map((_, i) => { const t = chuIdx(svg, i, 30); t.style.fill = XANH; return t; });
+      const ten = nh.map(t => { const n = chuIdx(svg, t, 30); n.style.fill = XANH; return n; });
       const hIdx = nhanCot(svg, IX, 100, 'index', XANH, 24);
       const hVal = nhanCot(svg, CX, 100, 'giá trị', XANH, 24);
       const hTen = nhanCot(svg, CX, 590, 'Name: doanh_thu', 'var(--mo)', 24);
@@ -164,11 +164,55 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
         bong.forEach((n, i) => dd(n, st === 4 ? { x: 1660, y: 430, o: 0, s: .4 } : { x: CX, y: y(i), o: 0 }));
         dd(kqTong, { x: 1660, y: 440, o: st === 4 ? 1 : 0, tre: st === 4 ? 500 : 0 });
         mo(nhanTong, st === 4, 500);
-        ten.forEach((t, i) => { t.style.fill = st === 3 && i === 3 ? VANG : ''; });
+        ten.forEach((t, i) => { t.style.fill = st === 3 && i === 3 ? VANG : XANH; });
       };
     },
 
-    /* ===== Tính cả cột cùng lúc (cell 6) ===== */
+    /* ===== Hai cấu trúc: Series và DataFrame (sau cell 1) ===== */
+    'cau-truc'(svg) {
+      const y = r => 230 + r * 90;
+      const nhanIdx = (cha, x, r) => { const t = chuIdx(cha, r, 30); t.style.fill = XANH; dd(t, { x, y: y(r) }); return t; };
+      // Series
+      const lopS = g(svg);
+      nhanCot(lopS, 140, 150, 'nhãn', XANH, 24); nhanCot(lopS, 320, 150, 'giá trị', 'var(--mo)', 24);
+      [15, 20, 12].forEach((v, r) => { nhanIdx(lopS, 140, r); const n = oBang(lopS, 150, 70, v, { fs: 32, vien: XANH, dam: 800 }); dd(n, { x: 320, y: y(r) }); });
+      tao('path', { d: `M75 ${y(0) - 45} V${y(2) + 45}`, style: `stroke:${XANH};stroke-width:3;stroke-dasharray:6 6` }, lopS);
+      chu(lopS, 240, 560, 'Series', { 'font-size': 48, style: 'fill:var(--chu);font-weight:800' });
+      chu(lopS, 240, 600, 'một cột', { 'font-size': 26, style: 'fill:var(--mo);font-weight:600' });
+      // DataFrame
+      const lopD = g(svg); lopD.style.opacity = 0;
+      const XI = 820, XS = 1030, XG = 1300;
+      nhanCot(lopD, XI, 150, 'nhãn', XANH, 24);
+      [['san_pham', XS, 240], ['gia', XG, 220]].forEach(([t, x, w]) => { const n = oBang(lopD, w, 60, t, { fs: 24, vien: XANH, dam: 800, nen: '#2f7fc11a' }); dd(n, { x, y: 150 }); });
+      [['Laptop', '25000000'], ['Chuột', '350000'], ['Màn hình', '5500000']].forEach(([a, b], r) => {
+        nhanIdx(lopD, XI, r);
+        const n1 = oBang(lopD, 240, 70, a, { fs: 28, dam: 700 }); dd(n1, { x: XS, y: y(r) });
+        const n2 = oBang(lopD, 220, 70, b, { fs: 28, dam: 700 }); dd(n2, { x: XG, y: y(r) });
+      });
+      tao('path', { d: `M755 ${y(0) - 45} V${y(2) + 45}`, style: `stroke:${XANH};stroke-width:3;stroke-dasharray:6 6` }, lopD);
+      chu(lopD, 1060, 560, 'DataFrame', { 'font-size': 48, style: 'fill:var(--chu);font-weight:800' });
+      chu(lopD, 1060, 600, 'một bảng, nhiều cột', { 'font-size': 26, style: 'fill:var(--mo);font-weight:600' });
+      const muiSD = g(svg); muiSD.style.opacity = 0;
+      chu(muiSD, 600, y(1) + 12, '→', { 'font-size': 60, style: 'fill:var(--mo);font-weight:800' });
+      // nấc 3: một cột, một dòng
+      const dCot = dai(svg, XG - 122, 112, 244, y(2) + 42 - 112, VANG);
+      const nCot = chu(svg, XG, 495, 'một cột = một Series', { 'font-size': 26, style: `fill:${VANG};font-weight:800` }); nCot.style.opacity = 0;
+      const dDong = dai(svg, XI - 50, y(1) - 42, XG + 120 - (XI - 50), 84, LUC);
+      const nDong = chu(svg, XG + 140, y(1) + 10, '← một dòng = một đơn hàng', { 'text-anchor': 'start', 'font-size': 24, style: `fill:${LUC};font-weight:800` }); nDong.style.opacity = 0;
+      const gt = loiGiai(svg, 0, 690, [
+        [T(XANH, 'Nhãn') + ' (index) bên trái: pandas tự đánh 0, 1, 2… nếu mình không đặt. Bên phải là giá trị'],
+        ['DataFrame = nhiều Series đứng cạnh nhau, ' + T(XANH, 'dùng chung một cột nhãn') + ', mỗi cột có tên'],
+        [M('df["gia"]') + ' lấy một cột ra → được ' + T(VANG, 'một Series') + ' · mỗi dòng là ' + T(LUC, 'một bản ghi')],
+      ], 30);
+      return st => {
+        gt(st, 300);
+        mo(lopD, st >= 1, 300); mo(muiSD, st >= 1, 200);
+        mo(dCot, st === 2, 200); mo(nCot, st === 2, 300);
+        mo(dDong, st === 2, 700); mo(nDong, st === 2, 800);
+      };
+    },
+
+    /* ===== Tính cả cột cùng lúc (cell 5) ===== */
     'vector'(svg) {
       const C = maCode(svg, 0, 0, 900, [
         '# Cách cũ: vòng for, từng phần tử một',
@@ -208,7 +252,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== dict of list → DataFrame (cell 8) ===== */
+    /* ===== dict of list → DataFrame (cell 7) ===== */
     'dict-df'(svg) {
       const C = maCode(svg, 0, 0, 760, [
         'bang = pd.DataFrame({',
@@ -246,7 +290,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== list of dict → DataFrame (cell 9) ===== */
+    /* ===== list of dict → DataFrame (cell 8) ===== */
     'listdict-df'(svg) {
       const khoa = ['ma', 'san_pham', 'gia', 'so_luong'];
       const rows = [['DH01', 'Laptop', '25000000', '2'], ['DH02', 'Chuột', '350000', '10'], ['DH03', 'Màn hình', '5500000', '3'], ['DH04', 'Tai nghe', '1200000', '5']];
@@ -284,7 +328,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== Cột mới = cột × cột (cell 10) ===== */
+    /* ===== Cột mới = cột × cột (cell 9) ===== */
     'cot-moi'(svg) {
       const C = maCode(svg, 0, 0, 1000, [
         'print(type(df_don["gia"]))',
@@ -307,7 +351,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
         ['Mỗi cột lấy ra là một Series', M('type(...)') + ' cho thấy điều đó'],
         ['Cột × cột: nhân ' + T(CAM, 'theo từng dòng'), 'dòng 0 với dòng 0, dòng 1 với dòng 1…', 'cả cột cùng lúc, không cần for'],
         ['Gán vào tên cột chưa có', '→ pandas ' + T(LUC, 'thêm cột mới') + ' vào bảng'],
-        [M('.sum()') + ' cộng cả cột: 76,000,000', T(LUC, 'giống hệt') + ' kết quả vòng for', 'ở phần khởi động, chỉ một dòng'],
+        [M('.sum()') + ' cộng cả cột: 76,000,000', 'Buổi 4 phải viết ' + T(LUC, 'vòng for') + ',', 'giờ chỉ một dòng'],
       ], 30);
       return st => {
         C.sang([0, 1, 1, 2][st]);
@@ -320,7 +364,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== df["cot"] ra Series, df[["a","b"]] ra DataFrame (cell 16–17) ===== */
+    /* ===== df["cot"] ra Series, df[["a","b"]] ra DataFrame (cell 15–16) ===== */
     'ngoac'(svg) {
       const C = maCode(svg, 0, 0, 1100, [
         'df["Ten_San_Pham"]',
@@ -361,9 +405,9 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== loc[0:2, [cột]] (cell 19) ===== */
+    /* ===== loc[0:2, [cột]] (cell 18) ===== */
     'loc'(svg) {
-      const C = maCode(svg, 0, 0, 1060, ['df.loc[0:2, ["Ma_Don_Hang", "Ten_Nhan_Vien", "Don_Gia"]]'], 26);
+      const C = maCode(svg, 0, 0, 1500, ['print(len(df.loc[0:2]), "dòng với loc[0:2] ·", len(df.iloc[0:2]), "dòng với iloc[0:2]")', 'df.loc[0:2, ["Ma_Don_Hang", "Ten_Nhan_Vien", "Don_Gia"]]'], 24);
       const hdr = ['Ma_Don_Hang', 'Ten_Nhan_Vien', 'Kenh_Ban_Hang', 'Don_Gia'];
       const rows = [['DH001', 'Trần Thị Bình', 'Đại lý', '5500000'], ['DH002', 'Phạm Hoàng Dũng', 'Online', '1800000'], ['DH003', 'nguyễn văn an', 'Showroom', '28000000'], ['DH004', 'Trần Thị Bình', 'Online', '25000000'], ['DH005', 'Trần Thị Bình', 'Đại lý', '28000000']];
       const rong = [170, 230, 190, 160], RH = 66;
@@ -377,16 +421,24 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       const kH = cotChon.map((c, k) => oBang(svg, rr[k] - 8, RH - 10, hdr[c], { fs: 19, vien: XANH, dam: 800, nen: '#2f7fc11a' }));
       const kC = [0, 1, 2].map(r => cotChon.map((c, k) => oBang(svg, rr[k] - 8, RH - 10, rows[r][c], { fs: 21 })));
       const kI = [0, 1, 2].map(r => chuIdx(svg, r, 22));
+      const ngoac = (x, r0, r1, mau) => tao('path', { d: `M${x} ${B.cy(r0) - RH / 2 + 6} h18 V${B.cy(r1) + RH / 2 - 6} h-18`, style: `fill:none;stroke:${mau};stroke-width:4` }, svg);
+      const soSanh = g(svg); soSanh.style.opacity = 0;
+      soSanh.appendChild(ngoac(W + 20, 0, 2, VANG)); soSanh.appendChild(ngoac(W + 70, 0, 1, LUC));
+      const nhanSS = (y, html) => { const t = chu(soSanh, W + 110, y, '', { 'text-anchor': 'start', 'font-size': 28, style: 'fill:var(--chu);font-weight:700' }); t.innerHTML = html; };
+      nhanSS(B.cy(0) + 40, M('iloc[0:2]') + ': ' + T(LUC, 'vị trí 0, 1') + ' → 2 dòng, như cắt list');
+      nhanSS(B.cy(2) + 10, M('loc[0:2]') + ': ' + T(VANG, 'nhãn 0, 1, 2') + ' → 3 dòng');
       const nhanD = chu(svg, W + 20, B.cy(1) + 10, '0:2', { 'text-anchor': 'start', 'font-size': 32, style: `fill:${VANG};font-weight:800;font-family:${MONO}` });
       const gt = loiGiai(svg, 0, 560, [
         [M('df.loc[dòng, cột]') + ': chọn theo ' + T(VANG, 'nhãn dòng') + ' và ' + T(XANH, 'tên cột')],
         [M('0:2') + ' lấy dòng có nhãn 0, 1 ' + T(DO, 'và cả 2'), 'Khác cắt list ' + M('[0:2]') + ' chỉ lấy 0, 1: loc tính theo nhãn, lấy đến hết nhãn cuối'],
         ['List tên cột chọn đúng 3 cột, bỏ qua cột Kenh_Ban_Hang'],
         ['Kết quả là phần giao của dòng đã chọn và cột đã chọn: một bảng nhỏ 3 × 3'],
+        [M('loc') + ' theo ' + T(VANG, 'nhãn') + ': lấy cả nhãn cuối · ' + M('iloc') + ' theo ' + T(LUC, 'vị trí') + ': bỏ vị trí cuối', 'Dòng print ở đầu ô chứng minh: 3 dòng so với 2 dòng'],
       ], 30);
       return st => {
-        C.sang(st >= 1 ? 0 : -1);
+        C.sang(st === 4 ? 0 : st >= 1 ? 1 : -1);
         gt(st, 300);
+        mo(soSanh, st === 4, 300);
         mo(dDong, st === 1 || st === 2); mo(nhanD, st === 1 || st === 2);
         dCot.forEach(r => mo(r, st === 2));
         [0, 1, 2].forEach(r => cotChon.forEach(c => mo(B.C[r][c].vien, st === 3)));
@@ -396,7 +448,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== Lọc: điều kiện → cột True/False → giữ dòng True (cell 20) ===== */
+    /* ===== Lọc: điều kiện → cột True/False → giữ dòng True (cell 19) ===== */
     'loc-dk'(svg) {
       const C = maCode(svg, 0, 0, 1000, [
         'dieu_kien = df["Don_Gia"] > 20_000_000',
@@ -436,7 +488,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== & và | (cell 21) ===== */
+    /* ===== & và | (cell 20) ===== */
     'va-hoac'(svg) {
       const C = maCode(svg, 0, 0, 1740, ['vip_online = df[(df["Loai_Khach_Hang"] == "VIP") & (df["Kenh_Ban_Hang"] == "Online")]'], 25);
       const loai = ['VIP', 'VIP', 'VIP', 'Cá nhân', 'Cá nhân', 'VIP'], kenh = ['Đại lý', 'Online', 'Showroom', 'Online', 'Đại lý', 'Online'];
@@ -464,7 +516,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== drop trả về bảng mới, phải gán lại (cell 25) ===== */
+    /* ===== drop trả về bảng mới, phải gán lại (cell 24) ===== */
     'gan-lai'(svg) {
       dauMui(svg);
       const C = maCode(svg, 0, 0, 940, [
@@ -507,7 +559,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== Ô trống: isna → dropna → fillna (cell 24, 27–28) ===== */
+    /* ===== Ô trống: isna → dropna → fillna (cell 23, 26–27) ===== */
     'o-trong'(svg) {
       const C = maCode(svg, 0, 0, 1100, [
         'df = df.dropna(subset=["Ten_Nhan_Vien"])',
@@ -541,7 +593,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== apply: hàm chạy trên từng ô (cell 30) ===== */
+    /* ===== apply: hàm chạy trên từng ô (cell 29) ===== */
     'apply'(svg) {
       dauMui(svg);
       const C = maCode(svg, 0, 0, 1100, [
@@ -576,7 +628,7 @@ HOAT_HINH(({ tao, g, chu, dat, tinh, VANG, XANH, DO, LUC }) => {
       };
     },
 
-    /* ===== def → lambda (cell 31) ===== */
+    /* ===== def → lambda (cell 30) ===== */
     'lambda'(svg) {
       const FS = 46, CW = FS * .55, X0 = 70, Y1 = 150, Y2 = 230;
       tao('rect', { x: 0, y: 60, width: 1100, height: 240, rx: 18, style: 'fill:#1e1f26' }, svg);

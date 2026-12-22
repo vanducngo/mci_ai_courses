@@ -65,9 +65,10 @@ Mỗi buổi N gồm:
 
 | Buổi | Nội dung | Dữ liệu | Ô code | Slide | Hoạt hình |
 |---|---|---|---|---|---|
-| 5 | Series, DataFrame, đọc file, lấy cột/dòng, lọc, drop, ô trống, apply, to_csv | `sales_data_raw.csv` + `.xlsx` (100 đơn có lỗi cố ý) | 37 | 48 | 13 |
+| 5 | Series, DataFrame, đọc file, lấy cột/dòng, lọc, drop, ô trống, apply, to_csv | `sales_data_raw.csv` + `.xlsx` (100 đơn có lỗi cố ý) | 36 | 50 | 14 |
 | 6 | groupby → agg → apply theo nhóm → pivot_table | bảng `don` 8 đơn gõ trong notebook + `smarttech_sales.csv` | 31 | 40 | 7 |
 | 7 | datetime/timedelta, strptime/strftime → to_datetime + .dt → lọc theo thời gian (bẫy `<= ngày cuối`) → resample/shift/date_range → lab "Khi nào khách mua?" | `hoa_don_uk.csv` | 29 | 40 | 8 |
 
 - `hoa_don_uk.csv` (Buổi 7, 2,3MB): 40.077 hóa đơn, mỗi hóa đơn một dòng, gom từ `online_retails_II_clean.csv` của dự án gốc bằng `buoi_7/src/b7_tao_du_lieu.py`. Không dùng `smarttech_sales.csv` cho Buổi 7 vì giờ đặt hàng trong đó rải đều (khoảng 208 đơn mỗi giờ), không có giờ vàng.
+- Buổi 5 (GV góp ý 22/12/2026): bỏ phần khởi động bằng vòng for, mở đầu bằng 2 slide "Pandas là gì" và "Pandas sinh ra để làm gì" (so Excel / list of dict + for / pandas); slide hoạt hình "Hai cấu trúc chính" (Series → DataFrame dùng chung cột nhãn → mỗi cột là một Series); slide `loc` có thêm nấc so `loc[0:2]` (theo nhãn, lấy cả nhãn 2) với `iloc[0:2]` (theo vị trí, như cắt list).
 - PDF học viên `tai_lieu_hoc_vien/buoi_N/bN_slide.pdf` xuất từ `bN_slide.html`. Chưa có BTVN và thuyết minh cho Buổi 5–7.

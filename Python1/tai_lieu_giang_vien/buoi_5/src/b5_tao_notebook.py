@@ -42,7 +42,7 @@ O = [
 
 | Phần | Nội dung | Thời gian |
 |---|---|---|
-| Khởi động | Tính doanh thu bằng vòng for (cách cũ) | 5 phút |
+| Mở đầu | Pandas là gì, sinh ra để làm gì | 5 phút |
 | 1 | Series: một cột dữ liệu có nhãn | 20 phút |
 | 2 | DataFrame: tạo bảng, đọc file CSV | 25 phút |
 | 3 | Lấy cột, lấy dòng, lọc dữ liệu | 30 phút |
@@ -59,21 +59,21 @@ O = [
 - Ô **❌ Thử lỗi** → chạy để đọc thông báo lỗi, đọc dòng cuối cùng trước.
 - Chạy các ô **theo thứ tự từ trên xuống**: ô sau dùng bảng mà ô trước đã sửa."""),
 
-    # ------------------------------------------------------------ KHỞI ĐỘNG
+    # ------------------------------------------------------------ MỞ ĐẦU
     (M, """---
-## KHỞI ĐỘNG: TÍNH DOANH THU BẰNG VÒNG `for` (5 phút)
-Cách đã học ở Buổi 3–4: dữ liệu là list of dict, muốn tính gì cũng phải viết vòng lặp. Hôm nay làm lại bằng pandas."""),
-    ("theo", "Khởi động: tổng doanh thu 4 đơn hàng bằng vòng for", 6,
-     """don_hang = [
-    {"ma": "DH01", "san_pham": "Laptop", "gia": 25_000_000, "so_luong": 2},
-    {"ma": "DH02", "san_pham": "Chuột", "gia": 350_000, "so_luong": 10},
-    {"ma": "DH03", "san_pham": "Màn hình", "gia": 5_500_000, "so_luong": 3},
-    {"ma": "DH04", "san_pham": "Tai nghe", "gia": 1_200_000, "so_luong": 5},
-]
-tong = 0
-for don in don_hang:
-    tong += don["gia"] * don["so_luong"]
-print(f"Tổng doanh thu: {tong:,}")"""),
+## MỞ ĐẦU: PANDAS LÀ GÌ, SINH RA ĐỂ LÀM GÌ? (5 phút)
+- **pandas** là thư viện Python để xử lý **dữ liệu dạng bảng**: hàng và cột, giống một sheet Excel nhưng điều khiển bằng code.
+- Tên lấy từ *panel data* (dữ liệu bảng trong kinh tế lượng). Wes McKinney viết pandas từ năm 2008 khi làm ở một quỹ đầu tư, vì cần phân tích dữ liệu tài chính nhanh hơn Excel; năm 2009 mở mã nguồn miễn phí. Nay là công cụ quen thuộc nhất của Data Analyst dùng Python.
+- **Vì sao cần pandas?**
+
+| | Excel | list of dict + `for` (Buổi 3–4) | pandas |
+|---|---|---|---|
+| Số dòng | tối đa 1.048.576 dòng, nặng dần | không giới hạn | hàng triệu dòng vẫn nhanh |
+| Một việc (lọc, tính tổng…) | bấm chuột, làm lại bằng tay | viết một vòng lặp | **một dòng lệnh** |
+| Làm lại tháng sau | làm lại từ đầu | chạy lại code | chạy lại code |
+| Đọc file | xlsx, csv | phải tự viết | `read_csv`, `read_excel`, cả database |
+
+- **Quy trình làm việc với pandas** (Buổi 5 → 7): đọc file → xem bảng → lấy, lọc → làm sạch → tính, gom nhóm → xuất kết quả."""),
 
     # ------------------------------------------------------------ PHẦN 1: SERIES
     (M, """---
@@ -123,8 +123,14 @@ print(ton_kho < 10)"""),
     "so_luong": [2, 10, 3],
 })
 bang"""),
-    ("theo", "Tạo DataFrame từ list of dict của phần khởi động: mỗi dict thành một dòng", 0,
-     """df_don = pd.DataFrame(don_hang)
+    ("theo", "Tạo DataFrame từ list of dict (kiểu dữ liệu Buổi 3–4): mỗi dict thành một dòng", 0,
+     """don_hang = [
+    {"ma": "DH01", "san_pham": "Laptop", "gia": 25_000_000, "so_luong": 2},
+    {"ma": "DH02", "san_pham": "Chuột", "gia": 350_000, "so_luong": 10},
+    {"ma": "DH03", "san_pham": "Màn hình", "gia": 5_500_000, "so_luong": 3},
+    {"ma": "DH04", "san_pham": "Tai nghe", "gia": 1_200_000, "so_luong": 5},
+]
+df_don = pd.DataFrame(don_hang)
 df_don"""),
     ("theo", "Mỗi cột là một Series. Tạo cột mới bằng phép tính giữa hai cột", 0,
      """print(type(df_don["gia"]))
@@ -166,8 +172,9 @@ san_pham.head(3)"""),
 gon.head(3)"""),
     ("loi", "❌ Thử lỗi: gõ sai hoa/thường tên cột", 0,
      """df["ten_san_pham"]"""),
-    ("theo", "Lấy dòng theo nhãn bằng loc: lấy cả dòng, hoặc một khúc dòng × cột", 0,
+    ("theo", "Lấy dòng theo nhãn bằng loc: lấy cả dòng, hoặc một khúc dòng × cột. loc[0:2] lấy CẢ nhãn 2; iloc[0:2] theo vị trí, bỏ vị trí 2 như cắt list", 0,
      """print(df.loc[0])
+print(len(df.loc[0:2]), "dòng với loc[0:2] ·", len(df.iloc[0:2]), "dòng với iloc[0:2]")
 df.loc[0:2, ["Ma_Don_Hang", "Ten_Nhan_Vien", "Don_Gia"]]"""),
     ("theo", "Lọc 1 điều kiện: điều kiện tạo ra cột True/False, bảng chỉ giữ dòng True", 0,
      """dieu_kien = df["Don_Gia"] > 20_000_000
