@@ -6,12 +6,11 @@
 
 ```
 Python2/
-  PYTHON LV2 BUỔI N.pptx         slide gốc của MCI (N = 1..10), chỉ đọc
   tai_lieu_giang_vien/buoi_N/    bản giảng viên, tên file bắt đầu bằng bN_
   tai_lieu_hoc_vien/buoi_N/      file phát cho học viên (chưa có)
 ```
 
-Đọc chữ trong pptx: không có `python-pptx`, giải nén (file zip) rồi đọc XML trong `ppt/slides/`. Ảnh sơ đồ ở `ppt/media/`.
+Slide gốc của MCI (`PYTHON LV2 BUỔI N.pptx`, N = 1..10, chỉ đọc) nằm **ngoài repo**: `D:\GiangDay\MCI\Python2\SlideTrungTamCungCap\`. Đọc chữ trong pptx: không có `python-pptx`, giải nén (file zip) rồi đọc XML trong `ppt/slides/`. Ảnh sơ đồ ở `ppt/media/`.
 
 | Buổi | Chủ đề theo pptx |
 |---|---|
@@ -19,11 +18,11 @@ Python2/
 | 2 | EDA **(đã có slide HTML)** |
 | 3 | Feature Engineering, kiểm định giả thuyết, A/B testing **(đã có slide HTML)** |
 | 4 | Hồi quy (tuyến tính, đa thức, logistic, softmax), đánh giá mô hình, Naive Bayes **(đã có slide HTML)** |
-| 5 | Chính quy hóa: Ridge, Lasso |
+| 5 | Ridge, Lasso, Elastic Net, cây quyết định, Random Forest, SVM |
 | 6 | Hồi quy tuyến tính, Gradient Descent |
-| 7 | K-Means |
-| 8 | Deep Learning |
-| 9–10 | NLP, Text Mining |
+| 7 | K-Means (elbow), PCA, phân cụm phân cấp (dendrogram), GMM |
+| 8 | Perceptron, MLP, hàm kích hoạt, huấn luyện MLP bằng TensorFlow |
+| 9–10 | NLP: tiền xử lý, tách từ, Bag-of-Words, TF-IDF, Word2Vec; Buổi 10 phân loại cảm xúc đánh giá phim (`labeledTrainData.tsv`, khen / chê) |
 
 ## Chuẩn slide cho cả khóa (GV chốt 14/12/2026)
 
@@ -41,18 +40,19 @@ Phạm vi Buổi 1 (GV chốt): làm quen ML, phân loại ML, tổng quan và h
 
 | File (`tai_lieu_giang_vien/buoi_1/`) | Nội dung |
 |---|---|
-| `b1_slide.html` | **Bản dùng dạy**, 39 slide, 7 ô code. Phím **N** mở lời giảng |
-| `b1_thuyet_minh_slide.md` | Kịch bản giảng từng slide, từng nấc bấm, mốc giờ, chỗ người mới hay vấp, câu hỏi hay gặp. Sửa xong chạy `b1_slide_files/tao_thuyet_minh.py` để sinh `thuyetminh.js` |
+| `b1_slide.html` | **Bản dùng dạy**, 40 slide, 7 ô code. Phím **N** mở lời giảng |
+| `b1_kich_ban_giang.md` | **Lời thoại đầy đủ** để GV luyện tập (từng slide, từng nấc bấm, giọng thân thiện), kiến thức nền, câu hỏi hay gặp, tự kiểm tra |
+| `b1_thuyet_minh_slide.md` | Bản gạch đầu dòng (hiện ở phím N): từng slide, từng nấc bấm, mốc giờ, chỗ người mới hay vấp, câu hỏi hay gặp. Sửa xong chạy `b1_slide_files/tao_thuyet_minh.py` để sinh `thuyetminh.js` |
 | `b1_slide_day_du.html` | Bản đầy đủ 54 slide (quá tải, giữ để lấy lại slide: hồi quy, PCA, K-Means bằng code, lab rượu vang...) |
 | `b1_slide_files/hoat_hinh.js` | Hoạt hình của buổi (cả hai bản dùng chung). Từ 22/12/2026 thêm `hoa-thanh-so` (bông hoa → hàng số → X, y) và `bon-ham` (train_test_split → fit → predict → accuracy_score) |
 | `b1_slide_files/ve.js`, `du_lieu.js` | Biểu đồ, ảnh chữ số, ma trận nhầm lẫn |
 | `b1_slide_files/tao_du_lieu.py` | Chạy code của bản đầy đủ (gồm cả code bản v2 dùng), sinh `du_lieu.js` |
 
-Bản 22/12/2026 (làm cho người mới dễ hiểu hơn): slide 27 thay lưới X/y trừu tượng bằng hoạt hình bông hoa (số iris thật), slide 28 thay bảng hàm bằng hoạt hình 4 hàm / 4 biến, slide 35 thêm nấc đọc theo hàng (`data-hang` trong `ve.js`), thêm slide 36 "Từ điển nhỏ".
+Bản 22/12/2026 (làm cho người mới dễ hiểu hơn): slide 28 thay lưới X/y trừu tượng bằng hoạt hình bông hoa (số iris thật), slide 29 thay bảng hàm bằng hoạt hình 4 hàm / 4 biến, slide 36 thêm nấc đọc theo hàng (`data-hang` trong `ve.js`), thêm slide 37 "Từ điển nhỏ". Bản 24/12/2026: thêm slide 4 "LV2 học gì, không học gì" (dùng ChatGPT / làm ra ChatGPT / tự dạy máy từ dữ liệu của mình), lộ trình slide 3 ghi đúng nội dung pptx từng buổi. Số slide ở trên là số hiện tại.
 
-Số liệu trong hoạt hình vặn núm, train/test (11/12), K-Means, KNN, sơ đồ 16 hàng ở slide 28 (3/4 đúng) là minh họa. Kết quả trên slide lấy với scikit-learn 1.10.0.
+Số liệu trong hoạt hình vặn núm, train/test (11/12), K-Means, KNN, sơ đồ 16 hàng ở slide 29 (3/4 đúng) là minh họa. Kết quả trên slide lấy với scikit-learn 1.10.0.
 
-Dự kiến thời lượng (chưa dạy thử): mở đầu 10', ML là gì 35', phân loại 30', nghỉ 10', Scikit-Learn 35', chữ số 22', tổng kết 8'.
+Dự kiến thời lượng (chưa dạy thử): mở đầu 15', ML là gì 33', phân loại 27', nghỉ 10', Scikit-Learn 35', chữ số 22', tổng kết 8'.
 
 **Chưa có:** notebook thực hành, bản PDF cho học viên (xuất bằng `?pdf`, xem README bộ máy).
 
